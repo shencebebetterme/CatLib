@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.SlTwo.AdjointSix.Classification
 public import CatLib.FusionCategory.FSymbol.Balancing
-public import CatLib.Modular.MugerCriterion
+public import CatLib.Modular.MugerNondegeneracy
 
 /-! # Transparent simples in the level-six even rule
 
@@ -70,8 +70,8 @@ theorem degenerate : ¬ IsMugerNondegenerate C := by
   exact (by decide : (1 : Label) ≠ 0)
     (e.injective (u.trans (laws.simple_labels ℂ e h).1.symm))
 
-theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ := by
+theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ :=
   let := BraidedFusionCategory.ofExisting ℂ C
-  exact r.isModular_iff_isMugerNondegenerate.not.mpr (degenerate e h)
+  mt (r.isMugerNondegenerate_of_isModular ℂ) (degenerate e h)
 
 end CatLib.RankFour.AdjointSix

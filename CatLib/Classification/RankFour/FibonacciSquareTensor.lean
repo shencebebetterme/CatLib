@@ -115,12 +115,8 @@ theorem tensor_iff_globalDim :
   ⟨IsTensorEquivalent.globalDim_eq, fun h => (P.tensor_iff Q).mpr (P.dimensions_eq_of_globalDim Q h)⟩
 
 theorem pivotal_iff (p : PivotalStructure C) (q : PivotalStructure D) :
-    PivotallyEquivalent ℂ p q ↔ P.dimensions = Q.dimensions := by
-  rw [← P.tensor_iff Q]
-  refine ⟨fun h => h.tensor,fun h => ?_⟩
-  obtain ⟨E,m,_,l⟩ := (isTensorEquivalent_iff ℂ C D).mp h
-  let := P.uniquePivot
-  exact pivotallyEquivalent_of_unique p q E l
+    PivotallyEquivalent ℂ p q ↔ P.dimensions = Q.dimensions :=
+  (PivotallyEquivalent.iff_tensor_of_unique ℂ p q P.uniquePivot).trans (P.tensor_iff Q)
 
 end SquareFactors
 end CatLib.Fibonacci

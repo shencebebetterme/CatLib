@@ -10,6 +10,7 @@ public import CatLib.FusionCategory.Grading.DimensionFourIsing
 public import CatLib.FusionCategory.Grading.PrimeSquareTransfer
 public import CatLib.FusionCategory.Dimension.Gap
 public import CatLib.CategoryTheory.Abelian.DeligneSimple
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Modular generalized Tambara–Yamagami categories
 
@@ -81,8 +82,7 @@ theorem of_product_over (pt : IsPointedTensorCategory (C := A))
   let T := ofFusion k A D
   have mass (X : A) (Y : D) [Simple X] :
       fusionFPDim k (F.obj (T.tensor.obj.obj (X,Y))) ^ 2 = fusionFPDim k Y ^ 2 := by
-    rw [fusionFPDim_map k F (fun U V => (Functor.Monoidal.μIso F U V).symm)
-      (Functor.Monoidal.εIso F).symm, fusionProduct_objFPDim, mul_pow,
+    rw [fusionFPDim_monoidal k F, fusionProduct_objFPDim, mul_pow,
       (simple_invertible_iff_fpDim_sq_one k X).mp (pt X inferInstance), one_mul]
   apply generalizedTambaraYamagami_of_fpDim_sq_two k
   · intro all

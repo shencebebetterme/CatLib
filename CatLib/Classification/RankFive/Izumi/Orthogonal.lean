@@ -46,12 +46,18 @@ theorem direct_part (x : ℂ) :
     Finset.mem_univ,Finset.sum_ite_irrel,ite_true,Finset.sum_const_zero]
   ring
 
-theorem exchange_part (x : ℂ) :
-    Keeps U (fun i j k l => if i = l ∧ j = k then x else 0) := by
+/-- Intertwining is preserved by interchanging the two outgoing lines. -/
+theorem Keeps.flip {F : Four} (h : Keeps U F) :
+    Keeps U (fun i j k l => F i j l k) := by
   intro i j k l
-  simp only [ite_and,mul_ite,ite_mul,mul_zero,zero_mul,Finset.sum_ite_eq,Finset.sum_ite_eq',
-    Finset.mem_univ,Finset.sum_ite_irrel,ite_true,Finset.sum_const_zero]
-  ring
+  refine (h i j l k).trans ?_
+  rw [Finset.sum_comm]
+  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
+    congrArg (_ * ·) (mul_comm _ _)
+
+theorem exchange_part (x : ℂ) :
+    Keeps U (fun i j k l => if i = l ∧ j = k then x else 0) :=
+  (direct_part (U := U) x).flip
 
 theorem Keeps.add_iff {F G : Four} (h : Keeps U F) :
     Keeps U (fun i j k l => F i j k l + G i j k l) ↔ Keeps U G := by

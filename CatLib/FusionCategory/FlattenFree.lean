@@ -5,6 +5,7 @@ Created: 2026-12-30 10:11:48 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.InverseComparison
 public import CatLib.FusionCategory.FlattenExtension
 public import CatLib.FusionCategory.FreeTransport
 
@@ -75,17 +76,8 @@ theorem freeInStages (F : W ⥤ C) [F.Monoidal]
   intro N m g
   let J := (R).equiv
   let : J.inverse.Monoidal := J.inverseMonoidal
-  let : J.unitIso.hom.IsMonoidal := inferInstanceAs J.unit.IsMonoidal
   obtain ⟨b,mb⟩ := (IsFreeOn.free tr').exists_iso (flattenFree ha u (IsFreeOn.free tr) N g)
-  let c : freeOn F B tr' ⋙ J.inverse ≅ N :=
-    Functor.isoWhiskerRight b J.inverse ≪≫
-      Functor.associator N J.functor J.inverse ≪≫
-      Functor.isoWhiskerLeft N J.unitIso.symm ≪≫ Functor.rightUnitor N
-  have mc : c.hom.IsMonoidal := by
-    simp only [c,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerRight_hom,
-      Functor.isoWhiskerLeft_hom]
-    infer_instance
-  exact ⟨c,mc⟩
+  exact ⟨Iso.compInverseIso (H := J) b, compInverseIso_monoidal J b⟩
 
 /-- With transparent relative algebra, the second step can use the
 free functor on every local module of the first step. -/

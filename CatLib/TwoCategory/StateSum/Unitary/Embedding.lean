@@ -52,7 +52,7 @@ theorem embed_dagger (G : Type*) : DaggerPseudofunctor (embed G) where
 theorem norm_unit {X Y : Line G} {f g : X ⟶ Y} {e : f ≅ g} (h : IsUnitaryIso e) :
     ‖read e.hom‖ = 1 := by
   have eq : ‖read e.hom‖ ^ 2 = 1 := by
-    have d := CStarCategory.double_norm e.hom
+    have d := CStarCategory.norm_comp_dagger e.hom
     rw [h,e.hom_inv_id] at d
     exact d.symm.trans (norm_one (α := ℂ))
   exact (sq_eq_sq₀ (norm_nonneg _) zero_le_one).mp (by rw [eq,one_pow])

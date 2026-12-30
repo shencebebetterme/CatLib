@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.Semisimple.Grading
 public import CatLib.CategoryTheory.Linear.SchurIso
 public import CatLib.CategoryTheory.Monoidal.TensorDefect
 public import CatLib.CategoryTheory.Semisimple.SimpleComponentIso
-public import CatLib.FusionCategory.Center.IdentityAutBasic
+public import CatLib.FusionCategory.Center.IdentityScalars
 
 /-! # Tensor automorphisms and the universal grading group (EGNO 4.14.3)
 
@@ -33,26 +33,19 @@ local notation "d" => semisimpleUniversalGrading k C
 
 /-- Scalar of a tensor automorphism on a simple representative. -/
 def simpleScalar (s : TensorIdentityAut C) (i : SimpleClass C) : kˣ :=
-  (exists_unit_smul_id (split_of_isAlgClosed C k i.rep) (asIso (s.app i.rep))).choose
+  s.scalar (hasScalarEnd_simple k i.rep)
 
 theorem simpleScalar_spec (s : TensorIdentityAut C) (i : SimpleClass C) :
     s.app i.rep = (s.simpleScalar k i : k) • 𝟙 i.rep :=
-  (exists_unit_smul_id (split_of_isAlgClosed C k i.rep) (asIso (s.app i.rep))).choose_spec
-
-omit [IsAlgClosed k] in
-private theorem tensor_scalars (X Y : C) (a b : k) :
-    (a • 𝟙 X) ⊗ₘ (b • 𝟙 Y) = (a * b) • 𝟙 (X ⊗ Y) := by
-  simp [tensorHom_def, Linear.comp_smul, smul_smul, mul_comm]
+  s.scalar_spec (hasScalarEnd_simple k i.rep)
 
 /-- A nonzero map from the simple l to i ⊗ j forces the scalar at l to be
 the product of the two scalars. -/
 theorem simpleScalar_tensor (s : TensorIdentityAut C) (i j l : SimpleClass C)
     {f : l.rep ⟶ i.rep ⊗ j.rep} (hf : f ≠ 0) :
-    s.simpleScalar k l = s.simpleScalar k i * s.simpleScalar k j := by
-  have e := s.naturality f
-  rw [s.app_tensor, s.simpleScalar_spec k i, s.simpleScalar_spec k j, s.simpleScalar_spec k l,
-    tensor_scalars, Linear.comp_smul, Linear.smul_comp, Category.comp_id, Category.id_comp] at e
-  exact Units.ext (smul_left_injective k hf e.symm)
+    s.simpleScalar k l = s.simpleScalar k i * s.simpleScalar k j :=
+  s.scalar_tensor (hasScalarEnd_simple k i.rep) (hasScalarEnd_simple k j.rep)
+    (hasScalarEnd_simple k l.rep) hf
 
 /-- The grading of the simple basis associated to a tensor automorphism. -/
 def scalarGrading (s : TensorIdentityAut C) : SemisimpleGrading k C kˣ where
@@ -140,11 +133,7 @@ def characterEquiv : TensorIdentityAut C ≃* (U →* kˣ) where
     intro g
     obtain ⟨i, rfl⟩ := semisimpleUniversalGrading_faithful k ss g
     rw [MonoidHom.mul_apply, character_degree, character_degree, character_degree]
-    apply Units.ext
-    apply smul_left_injective k (id_nonzero i.rep)
-    dsimp only
-    rw [← simpleScalar_spec k, mul_app, s.simpleScalar_spec k, t.simpleScalar_spec k,
-      Linear.smul_comp, Category.id_comp, smul_smul, Units.val_mul]
+    exact scalar_mul s t (hasScalarEnd_simple k i.rep)
 
 /-- Evaluation on each simple specifies the isomorphism without any basis choices. -/
 theorem characterEquiv_spec (s : TensorIdentityAut C) (i : SimpleClass C) :

@@ -46,6 +46,41 @@ noncomputable def quotientKerEquiv (hd : d.IsFaithful B) :
     d.quotientKerEquiv B hd (QuotientGroup.mk (B.universalGrading.degree i)) = d.degree i :=
   d.lift_degree B i
 
+/-- The second grading factors through a faithful first grading exactly
+when the corresponding universal kernels are nested. The second grading
+can have smaller support than its grading group. -/
+theorem factor_iff_ker_le (hd : d.IsFaithful B) :
+    (∃! φ : G →* H, ∀ i, φ (d.degree i) = e.degree i) ↔
+      (d.lift B).ker ≤ (e.lift B).ker := by
+  constructor
+  · rintro ⟨φ,hφ,_⟩
+    rw [← e.lift_unique B (φ.comp (d.lift B)) (fun i => by simp [hφ])]
+    intro x hx
+    exact MonoidHom.mem_ker.mpr
+      ((congrArg φ (MonoidHom.mem_ker.mp hx)).trans (map_one φ))
+  · intro h
+    let φ := (d.lift B).liftOfSurjective (d.lift_surjective B hd) ⟨e.lift B,h⟩
+    have comp : φ.comp (d.lift B) = e.lift B :=
+      MonoidHom.liftOfRightInverse_comp _ _ _ _
+    have step (i : ι) : φ (d.degree i) = e.degree i := by
+      rw [← d.lift_degree B, ← MonoidHom.comp_apply, comp, e.lift_degree]
+    refine ⟨φ,step,fun f hf => MonoidHom.ext fun g => ?_⟩
+    obtain ⟨i,rfl⟩ := hd g
+    exact (hf i).trans (step i).symm
+
+/-- If the universal grading is faithful, containment of kernels
+is detected on individual basis elements of degree one. -/
+theorem lift_ker_le_iff (hu : B.universalGrading.IsFaithful B) :
+    (d.lift B).ker ≤ (e.lift B).ker ↔ ∀ i, d.degree i = 1 → e.degree i = 1 := by
+  constructor
+  · intro h i hi
+    rw [← e.lift_degree B, ← MonoidHom.mem_ker]
+    exact h (MonoidHom.mem_ker.mpr ((d.lift_degree B i).trans hi))
+  · intro h x
+    obtain ⟨i,rfl⟩ := hu x
+    rw [MonoidHom.mem_ker, MonoidHom.mem_ker, d.lift_degree, e.lift_degree]
+    exact h i
+
 /-- The kernel test for equivalence, with no size constraint on either group. -/
 theorem equivalent_iff_ker_eq (hd : d.IsFaithful B) (he : e.IsFaithful B) :
     d.Equivalent B e ↔ (d.lift B).ker = (e.lift B).ker := by
@@ -145,17 +180,10 @@ theorem quotientGrading_universal (H : {H : Subgroup B.UniversalGradingGroup // 
     (trivial : ∀ i, B.universalGrading.degree i ∈ H.val → d.degree i = 1) :
     ∃! f : (B.quotientGrading hu H).G →* G, ∀ i,
       f ((B.quotientGrading hu H).grading.degree i) = d.degree i := by
-  let := H.property
-  have le : H.val ≤ (d.lift B.toPositiveBasis).ker := by
-    intro g hg
-    obtain ⟨i, rfl⟩ := B.universalGrading_faithful hu g
-    rw [MonoidHom.mem_ker, PositiveBasis.Grading.lift_degree]
-    exact trivial i hg
-  refine ⟨QuotientGroup.lift H.val _ le, d.lift_degree B.toPositiveBasis, ?_⟩
-  intro f hf
-  ext x
-  obtain ⟨i, rfl⟩ := (B.quotientGrading hu H).faithful x
-  exact (hf i).trans (d.lift_degree B.toPositiveBasis i).symm
+  let q := B.quotientGrading hu H
+  apply (q.grading.factor_iff_ker_le B.toPositiveBasis d q.faithful).mpr
+  apply (q.grading.lift_ker_le_iff B.toPositiveBasis d (B.universalGrading_faithful hu)).mpr
+  exact fun i hi => trivial i ((B.quotientGrading_degree_eq_one_iff hu H i).mp hi)
 
 /-- The lift of the quotient grading is the canonical quotient map. -/
 @[simp] theorem gradingKernel_quotientGrading

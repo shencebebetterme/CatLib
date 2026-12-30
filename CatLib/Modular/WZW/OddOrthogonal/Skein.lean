@@ -5,6 +5,7 @@ Created: 2026-12-22 23:22:06 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.IsotypicSpectrum
 public import CatLib.Modular.WZW.OddOrthogonal.Signs
 
 /-! # Braided reconstruction on the orthogonal graph -/
@@ -56,59 +57,28 @@ def part : Retract (o).rep (X ⊗ X) := V.returns.some
 
 def vacuumIso : (o).rep ≅ 𝟙_ C := fusionUnitClassRepIso ℂ
 
-def vacuum : Retract (𝟙_ C) (X ⊗ X) where
-  i := (vacuumIso (C:=C)).inv ≫ V.part.i
-  r := V.part.r ≫ (vacuumIso (C:=C)).hom
-  retract := by simp [V.part.retract_assoc]
+def vacuum : Retract (𝟙_ C) (X ⊗ X) :=
+  (Retract.ofIso (vacuumIso (C:=C)).symm).trans V.part
 
 private theorem proj : projector V.vacuum = V.part.r ≫ V.part.i := by
-  simp [projector,vacuum]
+  simp [projector,vacuum,Retract.ofIso]
 
 include V in
 private theorem rank_one : Module.finrank ℂ ((o).rep ⟶ X ⊗ X) = 1 :=
   le_antisymm (V.mult _ _) (occurs_iff.mp V.returns)
 
-private theorem through {j : L} (f : j.rep ⟶ X ⊗ X) :
-    f ≫ projector V.vacuum = if j = (o) then f else 0 := by
-  rw [V.proj]
-  split_ifs with e
-  · subst j
-    have ne : V.part.i ≠ 0 := fun h => id_nonzero _ (by rw [← V.part.retract,h,zero_comp])
-    obtain ⟨c,rfl⟩ := (finrank_eq_one_iff_of_nonzero' _ ne).mp V.rank_one f
-    rw [Linear.smul_comp,V.part.retract_assoc]
-  have zero : f ≫ V.part.r = 0 := by
-    by_contra n
-    have := isIso_of_hom_simple n
-    apply e
-    simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨asIso (f ≫ V.part.r)⟩
-  rw [← assoc,zero,zero_comp]
-
 theorem eigen : I • (projector V.vacuum ≫ (β_ X X).hom) = projector V.vacuum := by
-  have h := V.spectrum.1 V.part.i
-  rw [Linear.comp_smul,one_smul] at h
-  rw [V.proj,assoc,← Linear.comp_smul,h]
+  rw [V.proj]
+  simpa only [one_smul] using (Semisimple.retract_eigen_iff V.part _ I 1).mpr
+    (V.spectrum.1 V.part.i)
 
 theorem quad : (β_ X X).hom ≫ (β_ X X).hom =
     𝟙 (X ⊗ X) + (parameters q D).linear • (β_ X X).hom +
       (parameters q D).vacuum • projector V.vacuum := by
-  apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k:=ℂ) _)
-  intro j f
-  change f ≫ _ = f ≫ _
-  by_cases n : f = 0
-  · rw [n,zero_comp,zero_comp]
   have nz := I_ne_zero
-  suffices ∃ v : ℂ, OnLine x j (I * v) ∧
-      v^2 = 1 + (parameters q D).linear * v + (if j = (o) then (parameters q D).vacuum else 0) by
-    obtain ⟨v,l,hv⟩ := this
-    have ev : f ≫ (β_ X X).hom = v • f := by
-      have h := l f
-      rw [Linear.comp_smul,mul_smul] at h
-      exact smul_right_injective _ nz h
-    rw [Preadditive.comp_add,Preadditive.comp_add,comp_id,Linear.comp_smul,Linear.comp_smul,
-      V.through,← assoc,ev,Linear.smul_comp,ev,smul_smul,smul_smul,← pow_two,hv,add_smul,
-      add_smul,one_smul]
-    split <;> simp
-
+  rw [V.proj]
+  apply Semisimple.quadratic_of_retract_spectrum ℂ V.part V.rank_one nz
+  intro j n
   by_cases e : j = (o)
   · subst j
     refine ⟨I⁻¹,by rw [mul_inv_cancel₀ nz]; exact V.spectrum.1,?_⟩
@@ -118,7 +88,7 @@ theorem quad : (β_ X X).hom ≫ (β_ X X).hom =
     field_simp
     ring
   rw [ite_eq_right e]
-  rcases V.spectrum.2 j (occurs_of_in n) e with h|h
+  rcases V.spectrum.2 j (occurs_iff.mpr n) e with h|h
   · exact ⟨q,h,by dsimp only [parameters]; have := V.q_ne; field_simp; ring⟩
   refine ⟨-q⁻¹,by rw [mul_neg,← neg_mul]; exact h,?_⟩
   dsimp only [parameters]

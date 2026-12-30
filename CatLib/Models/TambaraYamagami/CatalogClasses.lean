@@ -6,7 +6,7 @@ Created: 2026-12-30 02:52:54 +08:00
 module
 
 public import CatLib.Models.TambaraYamagami.CatalogRow
-public import CatLib.Classification.Invariant
+public import CatLib.Classification.ModelClasses
 
 /-! # Actual tensor, braided and ribbon classes of a Tambara–Yamagami row
 
@@ -113,39 +113,33 @@ theorem existsUnique_ribbon {I : Type*} (P : RibbonRealization ℂ h)
   rfl
 
 theorem tensor_classification :
-    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ h) R.tensorInvariant (fun _ => True) where
-  exists_iff x := by
-    induction x using Quotient.inductionOn with
-    | _ P => exact ⟨fun _ => ⟨R.tensorModel P,R.tensorInvariant_model P⟩,fun _ => trivial⟩
-  equiv_iff P Q := by
-    rw [Realization.tensorSetoid_iff,R.tensor_iff]
+    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ h) R.tensorInvariant (fun _ => True) :=
+  ClassifiedBy.ofSection (fun q => R.tensorModel q.out)
+    (fun q => (R.tensorInvariant_model q.out).trans (Quotient.out_eq q))
+    fun P Q => (Realization.tensorSetoid_iff P Q).trans (R.tensor_iff P Q)
 
 theorem braided_classification :
     ClassifiedBy (BraidedRealization.braidedSetoid.{1,0} ℂ h) R.braidedInvariant
-      (fun _ => True) where
-  exists_iff x := by
-    induction x using Quotient.inductionOn with
-    | _ P => exact ⟨fun _ => ⟨R.braidedModel P,R.braidedInvariant_model P⟩,fun _ => trivial⟩
-  equiv_iff P Q := by
-    rw [BraidedRealization.braidedSetoid_iff,R.braided_iff]
+      (fun _ => True) :=
+  ClassifiedBy.ofSection (fun q => R.braidedModel q.out)
+    (fun q => (R.braidedInvariant_model q.out).trans (Quotient.out_eq q))
+    fun P Q => (BraidedRealization.braidedSetoid_iff P Q).trans (R.braided_iff P Q)
 
 theorem ribbon_classification :
     ClassifiedBy (RibbonRealization.ribbonSetoid.{1,0} ℂ h) R.ribbonInvariant
-      (fun _ => True) where
-  exists_iff x := by
-    obtain ⟨x,s⟩ := x
-    induction x using Quotient.inductionOn with
-    | _ P => exact ⟨fun _ => ⟨R.ribbonModel P s,R.ribbonInvariant_model P s⟩,fun _ => trivial⟩
-  equiv_iff P Q := by
-    rw [RibbonRealization.ribbonSetoid_iff,R.ribbon_iff]
+      (fun _ => True) :=
+  ClassifiedBy.ofSection (fun p => R.ribbonModel p.1.out p.2)
+    (fun p => (R.ribbonInvariant_model p.1.out p.2).trans
+      (Prod.ext (Quotient.out_eq p.1) rfl))
+    fun P Q => (RibbonRealization.ribbonSetoid_iff P Q).trans (R.ribbon_iff P Q)
 
 def tensorClasses : TensorClass h ≃ TensorData.Classes A :=
-  R.tensor_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  R.tensor_classification.labelsEquiv
 
 def braidedClasses : BraidedClass h ≃ BraidedData.Classes A :=
-  R.braided_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  R.braided_classification.labelsEquiv
 
 def ribbonClasses : RibbonClass h ≃ BraidedData.Classes A × TwistSign :=
-  R.ribbon_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  R.ribbon_classification.labelsEquiv
 
 end CatLib.TambaraYamagami.CatalogRow

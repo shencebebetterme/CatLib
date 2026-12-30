@@ -5,9 +5,8 @@ Created: 2026-12-18 22:40:58 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SubcategoryRestriction
 public import CatLib.FusionCategory.Grading.PointedRadical
-public import CatLib.FusionCategory.CentralizerTransport
-public import CatLib.CategoryTheory.Monoidal.InvertibleMap
 
 /-! # Invariance of the join of minimal Tannakian subcategories -/
 
@@ -59,27 +58,9 @@ theorem preserves_even (S : Sub) : ((a) S).Tannakian ↔ S.Tannakian := by
     rw [← drinfeldDimension_map k e.equiv.functor X]
     exact h.2 _ ((comapEquivalence_property k e.equiv S X).mp hx)
 
-theorem characteristic_invertibles : Characteristic (P) := by
-  intro e
-  apply SetLike.ext
-  intro i
-  change (comapEquivalence k e.equiv (P)).mem i ↔ (P).mem i
-  rw [← simple_rep,comapEquivalence_property]
-  let F := e.equiv.functor
-  let := simple_obj F i.rep
-  have m : (P).property (F.obj i.rep) ↔ IsTensorInvertible (F.obj i.rep) := by
-    constructor
-    · intro h
-      exact (show IsTensorInvertible (SimpleClass.of (F.obj i.rep)).rep from h _
-        ⟨(SimpleClass.repOfIso _).hom,(isIso_iff_nonzero _).mp inferInstance⟩).of_iso
-          (SimpleClass.repOfIso _)
-    · intro h
-      rw [invertibles_property]
-      exact fun _ _ _ gen => gen _ h
-  rw [m]
-  change IsTensorInvertible (F.obj i.rep) ↔ IsTensorInvertible i.rep
-  exact ⟨fun h => (h.map e.symm.equiv.functor).of_iso (e.equiv.unitIso.app i.rep).symm,
-    fun h => h.map F⟩
+omit [Fintype (SimpleClass C)] in
+theorem characteristic_invertibles : Characteristic (P) :=
+  fun e => comap_invertibles k e.equiv
 
 omit [Fintype (SimpleClass C)] in
 theorem Characteristic.centralizer {S : Sub} (h : S.Characteristic) : S.centralizer.Characteristic :=

@@ -7,9 +7,10 @@ module
 
 public import CatLib.Classification.RankFour.RepD10.Models
 public import CatLib.Classification.RankFour.RepD10.Reduction
-public import CatLib.Modular.MugerCriterion
+public import CatLib.Modular.MugerNondegeneracy
 public import CatLib.Modular.TwistTransport
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
+public import CatLib.TensorCategory.Equivalence.BraidedModels
 
 /-! # Braided and ribbon normal forms for the dihedral fusion rule
 
@@ -67,9 +68,9 @@ theorem braided_normal_form :
   ⟨_,comparison h,fun t w => ((braided_iff_parameter h t).mp w).symm⟩
 
 theorem ribbon_normal_form (r : RibbonStructure C) :
-    ∃! t, IsRibbonEquivalent ℂ r.θ (ribbon t).θ := by
-  simp_rw [ribbon_iff_parameter h r]
-  exact ⟨_,rfl,fun _ ht => ht.symm⟩
+    ∃! t, IsRibbonEquivalent ℂ r.θ (ribbon t).θ :=
+  (r.existsUnique_model_iff_of_unique_pivot Model ℂ ribbon
+    (unique_pivot h)).mpr (braided_normal_form h)
 
 theorem exists_ribbon : Nonempty (RibbonStructure C) :=
   ⟨(ribbon (parameter h)).pullback (comparison h).some.equiv.functor⟩
@@ -83,9 +84,9 @@ theorem positive (r : RibbonStructure C) :
   exact (action (parameter h)).positive.of_preservesTwist F
     (r.map_of_unique_pivot (ribbon _) F)
 
-theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ := by
+theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ :=
   let := BraidedFusionCategory.ofExisting ℂ C
-  exact fun m => not_nondegenerate h (r.isModular_iff_isMugerNondegenerate.mp m)
+  mt (r.isMugerNondegenerate_of_isModular ℂ) (not_nondegenerate h)
 
 /-- The underlying tensor realization of any braiding belongs to this one class. -/
 theorem tensor : IsTensorEquivalent ℂ C (FDRep ℂ (DihedralGroup 5)) :=

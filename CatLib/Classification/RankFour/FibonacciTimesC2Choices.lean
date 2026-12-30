@@ -8,6 +8,7 @@ module
 public import CatLib.Classification.RankFour.FibonacciTimesC2
 public import CatLib.Classification.RankTwo.FibonacciRepresentatives
 public import CatLib.Classification.Pointed.Choices
+import CatLib.FusionCategory.Grothendieck.ModularFiber
 
 /-! # Representatives and forgetful maps for Fibonacci times C₂
 
@@ -187,8 +188,10 @@ theorem card_ribbons (M : BraidedModel) : Nat.card (Quotient M.ribbonChoiceSetoi
 
 /-- Both signs above a nondegenerate braiding give modular ribbons. -/
 theorem card_modular_fiber (q : NondegenerateClass) :
-    Nat.card {r : ModularClass // RibbonRealization.forgetModularRibbon H r = q} = 2 :=
-  fiber_card modularParameters nondegenerateParameters _ _ forget_modular 2 (by decide +kernel) q
+    Nat.card {r : ModularClass // RibbonRealization.forgetModularRibbon H r = q} = 2 := by
+  obtain ⟨P,rfl⟩ := Quotient.exists_rep q
+  exact (Nat.card_congr (P.val.ribbonClassesOverNondegenerate P.property)).symm.trans
+    (card_ribbons P.val)
 
 /-- The pointed associator completely decides whether the braiding is
 nondegenerate. In particular this property is constant on each tensor class. -/

@@ -14,6 +14,7 @@ public import CatLib.FusionCategory.FusionMultiplicity.Specialization
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.FusionCategory.Grothendieck.TableLabels
 public import CatLib.FusionCategory.Grothendieck.TableDimension
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 
 /-! # A non-self-dual rank-five complex fusion category of dimension 24 -/
 
@@ -44,10 +45,8 @@ instance fusionStructure : FusionCategory ℂ Category := form.fusion
 
 def labels : Fin 5 ≃ SimpleClass Category := recoupling.numbering (Equiv.refl Label)
 
-theorem table : categoryTable ℂ labels = RankFive.table .lpr24 := by
-  funext a b c
-  rw [labels, recoupling.categoryTable_numbering]
-  exact channels.slots_card a b c
+theorem table : categoryTable ℂ labels = RankFive.table .lpr24 :=
+  channels.categoryTable_numbering recoupling (Equiv.refl Label)
 
 /-- The actual category with its based Grothendieck ring identification. -/
 def realization : FusionTable.Realization.{1, 0} ℂ (table_laws .lpr24) :=

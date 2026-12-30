@@ -31,8 +31,8 @@ local notation "E" => centralizer (⊤ : Sub)
 local notation "P" => ClosedSimpleClasses.invertibles ℂ X.C
 variable {S T : ClosedSimpleClasses ℂ X.C}
 
-theorem piece_simple (an : IsCompletelyAnisotropic ℂ X.C) (a : SSimple S) :
-    SSimple (⊤ : ClosedSimpleClasses ℂ (piece X S a.center an).C) := by
+theorem piece_simple (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C) (a : SSimple S) :
+    SSimple (⊤ : ClosedSimpleClasses ℂ (piece X S a.center nt).C) := by
   let := BraidedFusionCategory.ofExisting ℂ S.Category
   let := SimpleClass.fintype ℂ S.Category
   change SSimple (⊤ : ClosedSimpleClasses ℂ S.Category)
@@ -68,7 +68,7 @@ theorem piece_simple (an : IsCompletelyAnisotropic ℂ X.C) (a : SSimple S) :
       rw [property_inf,centralizer,centralizerClasses_property]
       exact ⟨U.property,fun V hv =>
         (centralizes_map_iff S.property.ι _ _).mpr (h ⟨V,hv⟩ trivial)⟩
-    rw [meet X a.center an,centralizer,centralizerClasses_property,property_top] at m
+    rw [meet X a.center nt,centralizer,centralizerClasses_property,property_top] at m
     exact m
   have lower : E ≤ R := by
     apply (property_le_iff ..).mp
@@ -92,12 +92,12 @@ theorem piece_simple (an : IsCompletelyAnisotropic ℂ X.C) (a : SSimple S) :
   exact U.property
 
 theorem mem_orderTwo (an : IsCompletelyAnisotropic ℂ X.C) (a : SSimple S)
-    (h : pieceClass X an S = -pieceClass X an S) : pieceClass X an S ∈ orderTwo := by
-  by_cases z : pieceClass X an S = 0
+    (h : pieceClass X (no_tannakian X an) S = -pieceClass X (no_tannakian X an) S) : pieceClass X (no_tannakian X an) S ∈ orderTwo := by
+  by_cases z : pieceClass X (no_tannakian X an) S = 0
   · exact z.symm ▸ orderTwo.zero_mem
-  have o : addOrderOf (pieceClass X an S) = 2 :=
+  have o : addOrderOf (pieceClass X (no_tannakian X an) S) = 2 :=
     addOrderOf_eq_prime (by rw [two_smul,← neg_eq_iff_add_eq_zero]; exact h.symm) z
-  rw [pieceClass_eq X an a.center] at o ⊢
-  exact AddSubgroup.subset_closure ⟨_,piece_anisotropic X a.center an,piece_simple X an a,o,rfl⟩
+  rw [pieceClass_eq X (no_tannakian X an) a.center] at o ⊢
+  exact AddSubgroup.subset_closure ⟨_,piece_anisotropic X a.center an,piece_simple X (no_tannakian X an) a,o,rfl⟩
 
 end CatLib.SuperWitt

@@ -5,6 +5,7 @@ Created: 2026-12-30 04:02:46 +08:00
 -/
 module
 
+public import CatLib.Models.RankFour.InvolutionEntries
 public import CatLib.Models.RankFour.SPrime.Solve
 
 /-! # Rigidity of the normalized S′ associator
@@ -17,7 +18,7 @@ The common free-involution comparison then propagates uniqueness.
 @[expose] public section
 noncomputable section
 namespace CatLib.RankFour.SPrime
-open FreeInvolution (Index coeff)
+open FreeInvolution (coeff)
 open FSymbol
 
 theorem Admissible.constraints {F : Symbol} (h : Admissible F) (p : Pivots F) :
@@ -42,27 +43,6 @@ theorem Admissible.complete {F : Symbol} (h : Admissible F) (p : Pivots F) :
   · refine FreeInvolution.gauge_pivot F g (Admissible.constraints h p).h_ne ?_
     simp [g,a]
 
-private def entries : List Index :=
-  [(1,1,1,1,0,0),(1,1,2,2,0,3),(1,1,3,3,0,2),(1,2,1,2,3,3),(1,2,2,0,3,1),
-    (1,2,2,2,3,3),(1,2,2,3,3,2),(1,2,3,1,3,0),(1,2,3,2,3,3),(1,2,3,3,3,2),
-    (1,3,1,3,2,2),(1,3,2,1,2,0),(1,3,2,2,2,3),(1,3,2,3,2,2),(1,3,3,0,2,1),
-    (1,3,3,2,2,3),(1,3,3,3,2,2),(2,1,1,2,3,0),(2,1,2,0,3,3),(2,1,2,2,3,3),
-    (2,1,2,3,3,3),(2,1,3,1,3,2),(2,1,3,2,3,2),(2,1,3,3,3,2),(2,2,1,0,1,3),
-    (2,2,1,2,3,3),(2,2,1,3,2,3),(2,2,2,0,3,3),(2,2,2,1,2,2),(2,2,2,2,2,2),
-    (2,2,2,2,2,3),(2,2,2,2,3,2),(2,2,2,2,3,3),(2,2,2,3,1,1),(2,2,2,3,1,2),
-    (2,2,2,3,1,3),(2,2,2,3,2,1),(2,2,2,3,2,2),(2,2,2,3,2,3),(2,2,2,3,3,1),
-    (2,2,2,3,3,2),(2,2,2,3,3,3),(2,3,1,1,0,2),(2,3,1,2,3,2),(2,3,1,3,2,2),
-    (3,1,1,3,2,0),(3,1,2,1,2,3),(3,1,2,2,2,3),(3,1,2,3,2,3),(3,1,3,0,2,2),
-    (3,1,3,2,2,2),(3,1,3,3,2,2),(3,2,1,1,0,3),(3,2,1,2,3,3),(3,2,1,3,2,3),
-    (3,3,1,0,1,2),(3,3,1,2,3,2),(3,3,1,3,2,2)]
-
-set_option maxHeartbeats 1800000 in
-private theorem covers : ∀ a b c d x y,
-    ¬(a = 0 ∨ b = 0 ∨ c = 0) →
-    (a = 1 ∨ b = 1 ∨ c = 1 ∨ (a = 2 ∧ b = 2 ∧ c = 2)) →
-    (allows a b x ∧ allows x c d ∧ allows b c y ∧ allows a y d) →
-    (a,b,c,d,x,y) ∈ entries := by decide +kernel
-
 set_option maxHeartbeats 1600000 in
 /-- The phase and last gauge coordinate determine the full associator. -/
 theorem Admissible.unique {F G : Symbol} (h : Admissible F) (p : Pivots F)
@@ -82,8 +62,12 @@ theorem Admissible.unique {F G : Symbol} (h : Admissible F) (p : Pivots F)
   have dw : F 3 3 2 3 2 2 = G 3 3 2 3 2 2 := congrArg Coefficients.w d
   have du : F 3 3 3 3 2 2 = G 3 3 3 3 2 2 := congrArg Coefficients.u d
   have dv : F 3 3 3 3 2 3 = G 3 3 3 3 2 3 := congrArg Coefficients.v d
-  apply h.ext_entries k covers
-  simp only [entries,List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,
+  apply h.ext_generatingEntries k
+  simp (disch := decide +kernel) only [FreeInvolution.generatingEntries,
+    List.flatMap_cons, List.flatMap_nil, ite_eq_left, ite_eq_right,
+    List.filter_cons_of_pos, List.filter_cons_of_neg, List.filter_nil, List.map_cons,
+    List.map_nil, List.cons_append, List.nil_append]
+  simp only [List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,
     implies_true,and_true,coeff,
     s.c111100,p.p112203,s.c113302,p.p121233,p.p122031,p.p122233,p.p122332,p.p123130,
     p.p123233,p.p123332,s.c131322,s.c132120,s.c132223,s.c132322,s.c133021,s.c133223,

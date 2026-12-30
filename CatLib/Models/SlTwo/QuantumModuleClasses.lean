@@ -67,6 +67,36 @@ variable {N : Type*} [Category* N] [Abelian N] [Linear ℂ N]
     (tt : ∀ m : N, IsFiniteSemisimple m)
     (jrr : IsIndecomposableSemisimpleAction (C := Tilting.Quotient (principal ℓ)) (M := N))
 
+omit [Nonempty (SimpleClass M)] [Nonempty (SimpleClass N)] in
+include ss tt in
+/-- The action of the standard two-dimensional module determines a
+finite semisimple action up to equivalence. No hypothesis on the
+number of components, including nonvanishing, is needed. -/
+theorem module_equiv_iff_standard :
+    Nonempty (ModuleEquivalence (Tilting.Quotient (principal ℓ)) M N) ↔
+      ∃ e : SimpleClass M ≃ SimpleClass N, ∀ i j,
+        moduleActionMatrix ℂ (standard ℓ) (e j) (e i) = moduleActionMatrix ℂ (standard ℓ) j i := by
+  let := RestrictAction.action (E).inverse M
+  let := RestrictAction.action (E).inverse N
+  let := RestrictAction.linear (M := M) (E).inverse ℂ
+  let := RestrictAction.linear (M := N) (E).inverse ℂ
+  refine (RestrictAction.equivalent_iff (M := M) (N := N) (E).inverse).symm.trans ?_
+  refine ((SU2.data ℓ).module_equiv_iff_spinHalf (NeZero.pos ℓ) ss tt).trans ?_
+  change (∃ e : SimpleClass M ≃ SimpleClass N, ∀ i j,
+    moduleActionMatrix ℂ X (e j) (e i) = moduleActionMatrix ℂ X j i) ↔ _
+  simp only [moduleActionMatrix,spinHalf_multiplicity (ℓ := ℓ)]
+
+omit [Nonempty (SimpleClass M)] [Nonempty (SimpleClass N)] in
+include ss tt in
+/-- The graph criterion for any choice of adjacency labels. -/
+theorem module_equiv_iff_graph_iso {G : RootedGraph.{u}} {H : RootedGraph.{v}}
+    (a : SimpleClass M ≃ G.V) (b : SimpleClass N ≃ H.V)
+    (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep))
+    (gb : ∀ i j, H.adj (b i) (b j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep)) :
+    Nonempty (ModuleEquivalence (Tilting.Quotient (principal ℓ)) M N) ↔ G.UnrootedIso H := by
+  exact (module_equiv_iff_standard ss tt).trans
+    (RootedGraph.unrootedIso_iff_action ℂ a b (standard ℓ) ga gb).symm
+
 include ss irr tt jrr
 
 /-- Rank detects equivalence, even for modules with different universes. -/
@@ -81,18 +111,6 @@ theorem module_equiv_iff_rank :
     (SU2.module_equiv_iff_rank (NeZero.pos ℓ) ss
       (RestrictAction.indecomposable (E).inverse ss irr) tt
       (RestrictAction.indecomposable (E).inverse tt jrr))
-
-/-- Graph classification for any chosen adjacency labels. -/
-theorem module_equiv_iff_graph_iso {G : RootedGraph.{u}} {H : RootedGraph.{v}}
-    (a : SimpleClass M ≃ G.V) (b : SimpleClass N ≃ H.V)
-    (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep))
-    (gb : ∀ i j, H.adj (b i) (b j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep)) :
-    Nonempty (ModuleEquivalence (Tilting.Quotient (principal ℓ)) M N) ↔ G.UnrootedIso H := by
-  have g := (ade_moduleGraph ss irr).shape_of_adjacency a ga
-  have h := (ade_moduleGraph tt jrr).shape_of_adjacency b gb
-  rw [module_equiv_iff_rank ss irr tt jrr, RootedGraph.unrootedIso_iff_card
-    (by have := NeZero.pos ℓ; omega) g h, Nat.card_congr a, Nat.card_congr b,
-    Nat.card_eq_fintype_card, Nat.card_eq_fintype_card]
 
 end Actions
 

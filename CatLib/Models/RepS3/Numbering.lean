@@ -6,7 +6,7 @@ Created: 2026-12-30 01:58:49 +08:00
 module
 
 public import CatLib.Models.RepS3.Models
-public import CatLib.FusionCategory.FSymbol.NormalForm
+public import CatLib.FusionCategory.Matrix.NormalForm
 public import CatLib.Models.RankThree.Tables
 public import CatLib.FusionCategory.Grothendieck.MarkedTable
 public import CatLib.FusionCategory.Grothendieck.TableDimension
@@ -36,10 +36,10 @@ abbrev Presentation (C : Type*) [Category* C] [FusionCategory ℂ C] :=
   NormalForm ℂ N 0 (fun z : Phase => symbol z) C
 
 def TensorModel.presentation (z : Phase) : Presentation (TensorModel z) :=
-  ⟨basis z, Iso.refl _, unital z, generates z, z, associator z⟩
+  FusionMat.Coherent.normalForm (fun w : Phase => symbol w) z (coherent z.property) (rigid z)
 
 def BraidedModel.presentation (r : Phase) : Presentation (BraidedModel r) :=
-  ⟨basis r, Iso.refl _, unital r, generates r, trivial, associator r⟩
+  TensorModel.presentation trivial
 
 variable {C D : Type*} [Category* C] [FusionCategory ℂ C] [Category* D] [FusionCategory ℂ D]
 

@@ -155,8 +155,7 @@ theorem iso_of_induction_factor (hk : 1 ≤ k) {A B : Mon (SU2 k)}
     simp only [e,Equiv.trans_apply,Equiv.symm_apply_apply]
     exact action_of_induction H L left A B sa sb a b ha hb X t s
   obtain ⟨E,hE⟩ := (data k).spinHalf_recognition hk ss tt
-    (RightModules.indecomposable_of_separable_of_finrank_one ℂ A.X sa ca)
-    (RightModules.indecomposable_of_separable_of_finrank_one ℂ B.X sb cb) e (matchX _)
+    e (matchX _)
   have reg : e x = SimpleClass.of (RightModules.regular B.X) :=
     regular_of_induction H A B sa sb a b ha hb
   refine RightModules.iso_of_regular sa ca sb cb u E ?_

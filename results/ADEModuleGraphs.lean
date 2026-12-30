@@ -87,6 +87,7 @@ from tensor powers. The Hom universes of the two categories can differ.
 #check module_equivalence_of_action_graph
 #check SlTwo.RecouplingData.spinHalf_support
 #check SlTwo.RecouplingData.spinHalf_recognition
+#check SlTwo.RecouplingData.module_equiv_iff_spinHalf
 #check RootedGraph.unrootedIso_iff_card
 #check SlTwo.SU2.EvenLevel.separable
 #check SlTwo.SU2.module_action_of_spinHalf
@@ -179,6 +180,7 @@ open scoped CatLib.QuantumSL2.Weyl.Principal
 #check Principal.moduleClassesEquiv
 #check Principal.module_classifiedBy_rank
 #check Principal.module_equiv_iff_rank
+#check Principal.module_equiv_iff_standard
 #check Principal.module_equiv_iff_graph_iso
 #check Principal.module_representative
 #check Principal.module_realization_iff
@@ -204,5 +206,4 @@ open scoped CatLib.QuantumSL2.Weyl.Principal
 -- Nonzero and indecomposable can also be tested on product decompositions.
 #check CatLib.nonzero_indecomposable_iff_simpleSupport
 #check Principal.ade_moduleGraph_of_products
-#check Principal.module_equiv_iff_graph_iso_of_products
 #check Principal.module_realization_products

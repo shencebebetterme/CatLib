@@ -25,13 +25,6 @@ set_option maxRecDepth 4000
 
 set_option backward.isDefEq.respectTransparency false
 
-theorem FusionImage.reflect_simple (k : Type*) [Field k] [IsAlgClosed k] {A B : Type*} [Category* A] [Category* B] [FusionCategory k A]
-    [FusionCategory k B] (E : A ⥤ B) [E.Additive] [E.Linear k] (ff : E.FullyFaithful)
-    (X : A) [Simple (E.obj X)] : Simple X := by
-  let d := LinearEquiv.ofBijective (E.mapLinearMap k (X := X) (Y := X)) (ff.map_bijective X X)
-  exact (IsMultifusionCategory.semisimple (k := k) X).simple_of_end_finrank_one k
-    (d.finrank_eq.trans (finrank_endomorphism_simple_eq_one k (E.obj X)))
-
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{0} C] [Category* D] [BraidedFusionCategory k C]
     [BraidedFusionCategory k D] [Fintype (SimpleClass C)] {G : Type} [Group G] [Fintype G]

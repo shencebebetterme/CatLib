@@ -7,7 +7,8 @@ module
 
 public import CatLib.TensorCategory.ExactSequence.Central.Trivializing
 public import CatLib.TensorCategory.ExactSequence.Central.Free
-public import CatLib.CategoryTheory.LinearAdjunction
+public import CatLib.CategoryTheory.AdditiveAdjunction
+public import CatLib.CategoryTheory.Linear.Adjoints
 
 /-! # Reconstruction of the tensor functor and its exact sequence -/
 
@@ -20,6 +21,28 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 universe v
 namespace TensorFunctor
+section
+variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
+    [MultitensorCategory k C] [MultitensorCategory k D] {F : C ⥤ D}
+    [F.Monoidal] {R : D ⥤ C} (a : F ⊣ R)
+local notation "A" => Mon.X (inducedUnitAlgebra a)
+local notation "K" => modules a
+variable [F.Linear k]
+
+theorem modulesLinear : (K).Linear k := by
+  let := linear_of_left_adjoint k a
+  exact ⟨fun f r => Monad.Algebra.Hom.ext (R.map_smul r f)⟩
+
+variable [R.Faithful] [PreservesFiniteColimits R]
+
+/-- Proposition 5.1, including the linear equivalence and the monoidal triangle. -/
+theorem reconstruct :
+    letI := strong a
+    (K).IsEquivalence ∧ (K).Linear k ∧ (triangle a).hom.IsMonoidal :=
+  ⟨modules_equivalence a,modulesLinear k a,triangle_monoidal a⟩
+
+end
+
 variable (k : Type*) [Field k] {C D : Type*} [Category.{v} C] [Category.{v} D]
     [TensorCategory k C] [TensorCategory k D] {F : C ⥤ D}
     [F.Monoidal] {R : D ⥤ C} (a : F ⊣ R)
@@ -29,25 +52,11 @@ local notation "T" => rightModuleMonad (A)
 local notation "J" => Monad.free (T)
 variable [F.Additive] [F.Linear k]
 
-omit [F.Monoidal] [F.Additive] in
-include a in
-theorem linearRight : R.Linear k := by
-  apply (Functor.linear_iff k R).mpr
-  intro X r
-  apply (a.homEquiv (R.obj X) X).symm.injective
-  rw [Adjunction.homEquiv_counit,Adjunction.homEquiv_counit]
-  erw [a.counit.naturality]
-  simp
-
 omit [F.Additive] in
-theorem modulesLinear : (K).Linear k := by
-  let := linearRight k a
-  exact ⟨fun f r => Monad.Algebra.Hom.ext (R.map_smul r f)⟩
-
 include a in
 theorem connected : Module.finrank k (𝟙_ C ⟶ R.obj (𝟙_ D)) = 1 := by
-  rw [(LinearAdjunction.homEquiv k a _ _).finrank_eq,
-    (Linear.homCongr k (Functor.Monoidal.εIso F).symm (Iso.refl (𝟙_ D))).finrank_eq,
+  let := (adjunction_additive a).1
+  rw [(LinearAdjunction.unitHomEquiv k a (𝟙_ D)).finrank_eq,
     ← End.linearEquiv.finrank_eq, ← (TensorCategory.unitEndEquiv (k := k) (C := D)).toLinearEquiv.finrank_eq,
     Module.finrank_self]
 
@@ -61,13 +70,6 @@ variable [R.Faithful] [PreservesFiniteColimits R]
   let := (K).asEquivalence.inverseMonoidal
   let : RigidCategory (RightModules (A)) := rigidCategoryOfEquivalence (K).asEquivalence.symm.toAdjunction
   exact CentralMonObj.tensorOfConnected k (A) (connected k a)
-
-omit [F.Additive] in
-/-- Proposition 5.1, including the linear equivalence and the monoidal triangle. -/
-theorem reconstruct :
-    letI := strong a
-    (K).IsEquivalence ∧ (K).Linear k ∧ (triangle a).hom.IsMonoidal :=
-  ⟨modules_equivalence a,modulesLinear k a,triangle_monoidal a⟩
 
 variable {B : Type*} [Category* B] {i : B ⥤ C}
 

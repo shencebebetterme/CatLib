@@ -31,16 +31,24 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     (S : ClosedSimpleClasses k C)
 
 omit [IsAlgClosed k] [Fintype (SimpleClass C)] in
+/-- Étaleness restricts to any full fusion subcategory containing the carrier. -/
+theorem restrictEtaleAlgebra {A : C} [MonObj A] (a : IsEtaleAlgebraObject A)
+    (h : S.property A) :
+    letI := restrictMonObj S.property h
+    IsEtaleAlgebraObject (⟨A,h⟩ : S.Category) := by
+  let := restrictMonObj S.property h
+  refine ⟨⟨?_⟩,a.2.restrict S.property h⟩
+  apply ObjectProperty.hom_ext
+  exact a.1.mul_comm
+
+omit [IsAlgClosed k] [Fintype (SimpleClass C)] in
 theorem restrictEtale {A : C} [MonObj A] (a : IsConnectedEtaleAlgebraObject k A)
     (h : S.property A) :
     letI := restrictMonObj S.property h
     IsConnectedEtaleAlgebraObject k (⟨A,h⟩ : S.Category) := by
   let := restrictMonObj S.property h
-  refine ⟨⟨⟨?_⟩,a.1.2.restrict S.property h⟩,?_⟩
-  · apply ObjectProperty.hom_ext
-    exact a.1.1.mul_comm
-  · exact (tensorUnitHomEquiv (k := k) S.property.ι S.property.fullyFaithfulι
-      (⟨A,h⟩ : S.Category)).finrank_eq.trans a.2
+  exact ⟨S.restrictEtaleAlgebra a.1 h, (tensorUnitHomEquiv (k := k) S.property.ι
+    S.property.fullyFaithfulι (⟨A,h⟩ : S.Category)).finrank_eq.trans a.2⟩
 
 variable (h : ∀ (A : C) [MonObj A], IsConnectedEtaleAlgebraObject k A → S.property A)
 

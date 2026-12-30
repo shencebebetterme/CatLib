@@ -3,36 +3,37 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 10:57:16 +08:00
 -/
-import CatLib.FusionCategory.DominantModuleImage
+import CatLib.TensorCategory.Dominance.ModuleImage
 
-/-! # Tensor comparison on all right modules, without connectedness -/
+/-! # Tensor comparison on all right modules, without separability -/
 
 open CatLib CatLib.TensorFunctor CatLib.AdjunctionRetracts CategoryTheory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
-universe v
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
-    [FusionCategory k C] [FusionCategory k D] [BraidedCategory D]
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D]
     {F : C ⥤ D} {R : D ⥤ C} [R.LaxMonoidal] {B : D} [MonObj B]
 
-example [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
-    (h : IsEtaleAlgebraObject B) :
-    (RightModules.mapAlgebra R B).IsEquivalence :=
-  dom.laxImage_rightAdjoint a h
+omit [R.LaxMonoidal] in
+example [F.Monoidal] (a : F ⊣ R) (dom : IsDominant F) (P : D) [Projective P] :
+    R.Faithful ∧ Limits.PreservesFiniteColimits R ∧ Projective (F.obj (R.obj P)) :=
+  ⟨dom.faithful_rightAdjoint a, dom.rightAdjoint_preservesFiniteColimits k a,
+    dom.projective_counit_source k a P⟩
 
-example [BraidedCategory C] [F.Braided] [F.Linear k] (a : F ⊣ R) [a.IsMonoidal]
-    (dom : IsDominant F) (h : IsEtaleAlgebraObject B) :
-    letI := h.1
-    letI := (h.rightAdjoint (k := k) a).1
+example [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F) :
+    (RightModules.mapAlgebra R B).IsEquivalence :=
+  dom.laxImage_rightAdjoint (k := k) a B
+
+example [BraidedCategory C] [BraidedCategory D] [F.Braided] [F.Linear k] (a : F ⊣ R) [a.IsMonoidal]
+    (dom : IsDominant F) [IsCommMonObj B] :
+    letI := rightAdjoint_comm a B
     ∃ E : RightModules B ≌ RightModules (R.mapMon.obj (Mon.mk B)).X,
       E.functor.Linear k ∧ Nonempty E.functor.Monoidal ∧
       E.functor ⋙ (rightModuleMonad (R.mapMon.obj (Mon.mk B)).X).forget =
         (rightModuleMonad B).forget ⋙ R := by
-  let := h.1
-  let := (h.rightAdjoint (k := k) a).1
-  obtain ⟨eq, lin, ten⟩ := dom.rightModules_rightAdjoint a h
+  let := rightAdjoint_comm a B
+  obtain ⟨eq, lin, ten⟩ := dom.rightModules_rightAdjoint (k := k) a B
   exact ⟨(RightModules.laxImage R (Mon.mk B)).asEquivalence, lin, ten, rfl⟩
 
 example [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (B : Mon D) (X : C) :
@@ -43,3 +44,6 @@ example [F.Monoidal] (a : F ⊣ R) [a.IsMonoidal] (B : Mon D) (X : C) :
 #print axioms CatLib.RightModules.laxImage_isEquivalence
 #print axioms CatLib.RightModules.laxImageMonoidalOfAdjoint
 #print axioms CatLib.IsDominant.rightModules_rightAdjoint
+
+#print axioms CatLib.RightModules.laxImage_isEquivalence_of_preservesCoequalizers
+#print axioms CatLib.RightModules.laxImageMonoidalOfPreservesCoequalizers

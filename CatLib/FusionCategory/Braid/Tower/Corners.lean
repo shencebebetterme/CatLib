@@ -5,6 +5,7 @@ Created: 2026-12-22 21:21:24 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Semisimple.AlgebraicFrame
 public import CatLib.FusionCategory.Braid.Tower.Spectral
 public import CatLib.FusionCategory.Grothendieck.FusionDuality
 

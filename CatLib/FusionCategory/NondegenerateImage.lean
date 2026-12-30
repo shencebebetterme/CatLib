@@ -5,7 +5,7 @@ Created: 2026-12-10 03:05:50 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.SumOfUnits
+public import CatLib.FusionCategory.NondegenerateEquivalence
 public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.MugerDoubleCentralizer
 
@@ -62,14 +62,6 @@ section Braiding
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   [BraidedCategory C] [BraidedCategory D]
 
-/-- A faithful braided tensor functor detects `c_{Y,X} c_{X,Y} = id`. -/
-theorem centralizes_map_iff (F : C ⥤ D) [F.Braided] [F.Faithful] (X Y : C) :
-    Centralizes (F.obj X) (F.obj Y) ↔ Centralizes X Y := by
-  change (β_ _ _).hom ≫ (β_ _ _).hom = 𝟙 _ ↔ (β_ X Y).hom ≫ (β_ Y X).hom = 𝟙 _
-  rw [← F.map_injective.eq_iff, ← cancel_epi (Functor.LaxMonoidal.μ F X Y), F.map_comp, F.map_id,
-    Functor.LaxBraided.braided_assoc, Functor.LaxBraided.braided, Category.comp_id,
-    ← Category.assoc, ← cancel_mono (Functor.LaxMonoidal.μ F X Y), Category.id_comp]
-
 /-- Reversing both crossings preserves Müger centralization. -/
 theorem centralizes_reverse_iff (X Y : C) :
     (letI := reverseBraiding C; Centralizes X Y) ↔ Centralizes X Y := by
@@ -99,8 +91,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D E : Type*} [Category* C] [Ca
   [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
 
 namespace FusionImage
-variable [CharZero k] [Fintype (SimpleClass E)]
-  (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided] (ff : F.FullyFaithful)
+variable (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided] (ff : F.FullyFaithful)
   (G : D ⥤ E) [G.Additive] [G.Linear k] [G.Braided] (gg : G.FullyFaithful)
 
 include ff gg in

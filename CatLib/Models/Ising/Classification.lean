@@ -8,7 +8,7 @@ module
 public import CatLib.Models.Ising.Indices
 public import CatLib.Models.Ising.RibbonClassification
 public import CatLib.FusionCategory.Grothendieck.RealizationClasses
-public import CatLib.Classification.Invariant
+public import CatLib.Classification.ModelClasses
 
 /-! # Tensor, braided and ribbon classes of the Ising fusion ring
 
@@ -23,6 +23,7 @@ noncomputable section
 namespace CatLib.Ising
 open CategoryTheory FusionTable
 open scoped Classical
+attribute [local instance] BraidedFusionCategory.ofExisting
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
@@ -35,12 +36,10 @@ def tensorSign (P : Realization.{1,0} ℂ I) : ℤˣ :=
 
 /-- The positive spin twist on all braided realizations of the Ising table. -/
 def braidedCharge (P : BraidedRealization.{1,0} ℂ I) : Charge :=
-  letI := BraidedFusionCategory.ofExisting ℂ P.C
   Marking.charge P.identification
 
 /-- The positive spin twist together with the choice of ribbon. -/
 def ribbonParameter (P : RibbonRealization.{1,0} ℂ I) : Charge × Bool :=
-  letI := BraidedFusionCategory.ofExisting ℂ P.C
   Marking.ribbonParameter P.identification P.ribbon
 
 /-- A representative of each tensor class, with its based-ring identification. -/
@@ -59,42 +58,35 @@ def ribbonRepresentative (p : Charge × Bool) : RibbonRealization.{1,0} ℂ I wh
 
 /-- Both tensor signs occur and distinguish unmarked equivalence classes. -/
 theorem tensor_classification :
-    ClassifiedBy (Realization.tensorSetoid ℂ I) tensorSign (fun _ => True) where
-  exists_iff ε := ⟨fun _ => ⟨tensorRepresentative ε, sign_tensorMarking ε⟩, fun _ => trivial⟩
-  equiv_iff P Q :=
+    ClassifiedBy (Realization.tensorSetoid ℂ I) tensorSign (fun _ => True) :=
+  ClassifiedBy.ofSection tensorRepresentative sign_tensorMarking fun P Q =>
     (Realization.tensorSetoid_iff P Q).trans
       ((Marking.based_iff P.identification Q.identification).symm.trans
         (Marking.based_iff_sign P.identification Q.identification))
 
 /-- All and only the eight positive charges, with actual braided equivalences. -/
 theorem braided_classification :
-    ClassifiedBy (BraidedRealization.braidedSetoid ℂ I) braidedCharge (fun _ => True) where
-  exists_iff z := ⟨fun _ => ⟨braidedRepresentative z, z.marking_charge⟩, fun _ => trivial⟩
-  equiv_iff P Q := by
-    let := BraidedFusionCategory.ofExisting ℂ P.C
-    let := BraidedFusionCategory.ofExisting ℂ Q.C
-    exact Marking.braided_iff_charge P.identification Q.identification
+    ClassifiedBy (BraidedRealization.braidedSetoid ℂ I) braidedCharge (fun _ => True) :=
+  ClassifiedBy.ofSection braidedRepresentative (fun z => z.marking_charge) fun P Q =>
+    Marking.braided_iff_charge P.identification Q.identification
 
 /-- All and only the sixteen signed classes, with actual ribbon equivalences. -/
 theorem ribbon_classification :
-    ClassifiedBy (RibbonRealization.ribbonSetoid ℂ I) ribbonParameter (fun _ => True) where
-  exists_iff p := ⟨fun _ => ⟨ribbonRepresentative p, p.1.ribbonParameter p.2⟩, fun _ => trivial⟩
-  equiv_iff P Q := by
-    let := BraidedFusionCategory.ofExisting ℂ P.C
-    let := BraidedFusionCategory.ofExisting ℂ Q.C
-    exact Marking.ribbon_iff_parameter P.identification Q.identification P.ribbon Q.ribbon
+    ClassifiedBy (RibbonRealization.ribbonSetoid ℂ I) ribbonParameter (fun _ => True) :=
+  ClassifiedBy.ofSection ribbonRepresentative (fun p => p.1.ribbonParameter p.2) fun P Q =>
+    Marking.ribbon_iff_parameter P.identification Q.identification P.ribbon Q.ribbon
 
 /-- The set of tensor equivalence classes. -/
 def tensorClasses : Quotient (Realization.tensorSetoid.{1,0} ℂ I) ≃ ℤˣ :=
-  tensor_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => trivial)
+  tensor_classification.labelsEquiv
 
 /-- The set of braided equivalence classes. -/
 def braidedClasses : Quotient (BraidedRealization.braidedSetoid.{1,0} ℂ I) ≃ Charge :=
-  braided_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => trivial)
+  braided_classification.labelsEquiv
 
 /-- The set of ribbon equivalence classes. -/
 def ribbonClasses : Quotient (RibbonRealization.ribbonSetoid.{1,0} ℂ I) ≃ Charge × Bool :=
-  ribbon_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => trivial)
+  ribbon_classification.labelsEquiv
 
 /-- Exact counts of classes, with no primeness or positivity hypotheses. -/
 theorem card_classes :

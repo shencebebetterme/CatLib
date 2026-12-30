@@ -25,8 +25,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1400000
 
 namespace ActionLink
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
-    {C M N : Type*} [Category.{0} C] [FusionCategory k C]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C M N : Type*} [Category* C] [FusionCategory k C]
     [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction C N]
     [LinearModuleCategory C M k] [LinearModuleCategory C N k]
@@ -37,7 +37,6 @@ def asIso {C M N : Type*} [Category* C] [Category* M] [Category* N] [MonoidalCat
     (P : ActionLink E X) : E ⋙ actionLeft N X ≅ actionLeft M X ⋙ E :=
   NatIso.ofComponents P.app (fun f => P.natural f)
 
-omit [CharZero k] in
 theorem extend (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (level X n)))
     (full : ∀ n m, (P.power n).FullPair (P.power m)) :
     ∃ L : ∀ Y : C, ActionLink E Y, (∀ Y Z, (L Y).FullPair (L Z)) ∧
@@ -70,14 +69,14 @@ theorem extend (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (l
   exact ⟨fun Y => ofIso (t.app Y),fun Y Z f m => congrArg (fun u => u.app m)
     (t.hom.naturality f),fun n m => congrArg (fun u => u.app m) (h n)⟩
 
-omit [CharZero k] [IsAlgClosed k] in
+omit [IsAlgClosed k] in
 theorem test {D : Type*} [Category* D] [Abelian D]
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (level X n)))
     (H : C ⥤ D) [H.Additive] {Y : C} {Z : D} {f g : H.obj Y ⟶ Z}
     (h : ∀ n (a : level X n ⟶ Y), H.map a ≫ f = H.map a ≫ g) : f = g :=
   TensorLink.test_family (level X) cover H h
 
-omit [CharZero k] [IsAlgClosed k] in
+omit [IsAlgClosed k] in
 theorem tensor_test {D : Type*} [Category* D] [Abelian D]
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (level X n)))
     (H : C ⥤ D) [H.Additive] {U V : C} {Z : D} {f g : H.obj (U ⊗ V) ⟶ Z}
@@ -93,7 +92,7 @@ theorem tensor_test {D : Type*} [Category* D] [Abelian D]
 /-- Extend an intertwiner of the self-dual action to a strong module
 functor when tensor powers are exhaustive with the given parity rule. -/
 theorem Dual.leftLinear [Simple X] [ExactPairing X X] {P : ActionLink E X}
-    (d : P.Dual) (step : ∀ n, TensorLink.OneNew k (level X (n+2)) (level X n))
+    (d : P.Dual) (step : ∀ n, Semisimple.OneNew k (level X (n+2)) (level X n))
     (apart : ∀ n, ∀ f : level X n ⟶ level X (n+1), f = 0)
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (level X n))) :
     Nonempty (E.LeftLinear C) := by

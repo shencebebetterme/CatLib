@@ -5,10 +5,8 @@ Created: 2026-12-30 00:40:10 +08:00
 -/
 module
 
-public import CatLib.Classification.Invariant
-public import CatLib.NumberTheory.PrimitiveRootCount
+public import CatLib.Classification.TwistInvariant
 public import CatLib.Classification.RankTwo.FibonacciModels
-public import CatLib.FusionCategory.Grothendieck.ForgetRealization
 
 /-! # The two tensor classes and four braided classes of the Fibonacci ring
 
@@ -116,16 +114,8 @@ theorem ribbon_classification :
     ((numbering M.toRealization).ribbon_iff (numbering N.toRealization) M.ribbon N.ribbon)
 
 theorem braided_classification :
-    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 5) where
-  exists_iff z := by
-    constructor
-    · intro h
-      obtain ⟨M,e⟩ := (ribbon_classification.exists_iff z).mp h
-      exact ⟨M.toBraidedRealization,(braidedInvariant_forget M).trans e⟩
-    · rintro ⟨M,rfl⟩
-      exact (numbering M.toRealization).primitive (canonicalRibbon M)
-  equiv_iff M N := (BraidedRealization.braidedSetoid_iff M N).trans
-    ((numbering M.toRealization).braided_iff (numbering N.toRealization) (canonicalRibbon M) (canonicalRibbon N))
+    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 5) :=
+  ribbon_classification.braided_of_unique_pivot canonicalRibbon (fun P => (numbering P).uniquePivot)
 
 theorem card_tensor : Nat.card (Quotient tensorRel) = 2 := by
   let S : Finset ℂ := {d₊,d₋}
@@ -135,22 +125,18 @@ theorem card_tensor : Nat.card (Quotient tensorRel) = 2 := by
   exact Finset.card_pair dimensions_ne
 
 theorem card_braided : Nat.card (Quotient braidedRel) = 4 :=
-  (Nat.card_congr braided_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 5).trans (by decide))
+  braided_classification.card_primitiveRoots.trans (by decide)
 
 theorem card_ribbon : Nat.card (Quotient ribbonRel) = 4 :=
-  (Nat.card_congr ribbon_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 5).trans (by decide))
+  ribbon_classification.card_primitiveRoots.trans (by decide)
 
 /-- Forgetting the twist is bijective on the equivalence classes. -/
 def forgetRibbon : Quotient ribbonRel ≃ Quotient braidedRel :=
-  ribbon_classification.classesEquiv.trans braided_classification.classesEquiv.symm
+  RibbonRealization.forgetEquivOfUniquePivot ℂ _ (fun B => ⟨canonicalRibbon B⟩)
+    (fun P => (numbering P).uniquePivot)
 
 @[simp] theorem forgetRibbon_mk (M : RibbonModel) :
-    forgetRibbon (Quotient.mk ribbonRel M) = Quotient.mk braidedRel M.toBraidedRealization := by
-  apply braided_classification.classesEquiv.injective
-  rw [forgetRibbon,Equiv.trans_apply,Equiv.apply_symm_apply]
-  exact Subtype.ext (braidedInvariant_forget M).symm
+    forgetRibbon (Quotient.mk ribbonRel M) = Quotient.mk braidedRel M.toBraidedRealization := rfl
 
 /-- The map from braided to tensor classes forgets the actual braiding. -/
 abbrev forgetBraiding : Quotient braidedRel → Quotient tensorRel :=

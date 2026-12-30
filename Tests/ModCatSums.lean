@@ -14,18 +14,21 @@ open scoped MonoidalLeftAction
 noncomputable section
 universe u t
 
-variable {k : Type u} [Field k] [IsAlgClosed k]
-  {C : Type t} [Category.{u} C] [MultifusionCategory k C]
+variable {k : Type u} [Field k]
+  {C : Type t} [Category.{u} C] [Abelian C] [Linear k C] [MonoidalCategory C]
+  [RigidCategory C] [EnoughProjectives C]
   {n : ℕ} (D : Fin n → ModCat.{u,u+1} k C)
 
 example : HasFiniteSums (ModCat.{u,u+1} k C) := ModCat.hasFiniteSums
 example : (ModCat.sum D).toTwoVect = TwoVect.sum (ModCat.spaces D) := rfl
+example : TwoVect.rank (ModCat.sum D).toTwoVect = ∑ i, TwoVect.rank (D i).toTwoVect :=
+  TwoVect.rank_sum (ModCat.spaces D)
 example (X : C) (m : ModCat.sum D) (i : Fin n) : (X ⊙ₗ m) i = X ⊙ₗ m i := rfl
 example (i : Fin n) :
     Bicategory.Adjunction ((ModCat.directSum D).ι₀ i) ((ModCat.directSum D).π i) :=
   ModCat.inclusionAdjunction D i
 
-#print axioms ModCat.tupleAction
+#print axioms CatLib.piAction
 #print axioms ModCat.sum
 #print axioms ModCat.tupleProjection
 #print axioms ModCat.productCone

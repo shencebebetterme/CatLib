@@ -28,8 +28,8 @@ variable {k : Type*} [Field k]
   {C D P : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} P]
 
 /-- Separate additivity and linearity identify the map on pure tensors. -/
-theorem TwoCategory.RTDefect.IsBilinear.of_separate [Preadditive C] [Preadditive D]
-    [Preadditive P] [Linear k C] [Linear k D] [Linear k P] (J : C × D ⥤ P)
+theorem TwoCategory.RTDefect.IsBilinear.of_separate {P : Type*} [Category* P]
+    [Preadditive C] [Preadditive D] [Preadditive P] [Linear k C] [Linear k D] [Linear k P] (J : C × D ⥤ P)
     [∀ Y, (Prod.sectL C Y ⋙ J).Additive] [∀ Y, (Prod.sectL C Y ⋙ J).Linear k]
     [∀ X, (Prod.sectR X D ⋙ J).Additive] [∀ X, (Prod.sectR X D ⋙ J).Linear k] :
     IsBilinear k J :=

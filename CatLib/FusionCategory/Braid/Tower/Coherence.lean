@@ -89,7 +89,7 @@ theorem left (h : Covers X) :
   intro f
   obtain ⟨g,t,w,_⟩ := s.maps f
   change F.map f ▷ _ ≫ _ = F.map f ▷ _ ≫ _
-  rw [natL_assoc, w,← assoc]
+  rw [TensorComparison.natL_assoc, w,← assoc]
   change ((u.hom.app X).app X ≫ b) ≫ _ = _
   rw [v,← tensorHom_id,← tensorHom_id,tensorHom_comp_tensorHom,tensorHom_comp_tensorHom,
     id_comp,comp_id,t]
@@ -101,7 +101,7 @@ theorem right (h : Covers X) :
   intro f
   obtain ⟨g,t,_,w⟩ := s.maps f
   change F.obj X ◁ F.map f ≫ _ = F.obj X ◁ F.map f ≫ _
-  rw [natR_assoc,← F.map_comp_assoc,w,← assoc]
+  rw [TensorComparison.natR_assoc,← F.map_comp_assoc,w,← assoc]
   change ((u.hom.app X).app X ≫ b) ≫ _ = _
   rw [v,← id_tensorHom,← id_tensorHom,tensorHom_comp_tensorHom_assoc,tensorHom_comp_tensorHom_assoc,
     id_comp,comp_id,t]
@@ -121,7 +121,7 @@ theorem associativity (h : Covers X) :
 already satisfies associativity. -/
 def core [F.Linear k] (h : Covers X) (e : 𝟙_ D ≅ F.obj (𝟙_ C)) : F.CoreMonoidal :=
   coreMonoidalOfAssociativity F e (fun A B => (u.app A).app B)
-    (ChannelComparison.Labels.natural F u) (h.association u (h.triple u (s.associativity u v h)))
+    (TensorComparison.natural F u) (h.association u (h.triple u (s.associativity u v h)))
 
 omit v [IsAlgClosed k] in
 include s in

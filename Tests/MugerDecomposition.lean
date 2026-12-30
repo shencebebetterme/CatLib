@@ -9,7 +9,7 @@ noncomputable section
 open CategoryTheory MonoidalCategory CatLib
 universe u
 attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory productBraiding
-variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k] {C : Type (u+1)} [Category.{u} C]
+variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
   (nd : IsMugerNondegenerate S.Category)
 

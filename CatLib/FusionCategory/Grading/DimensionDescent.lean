@@ -67,7 +67,8 @@ theorem componentNorm_pullback {I : Type*} [Fintype I] (e : I × SimpleClass C �
     (norm_of_simple_image F label liftIso s t _).trans (congrArg (fun a => squaredNormOfIso k (s a)) (elabel j i))
   unfold componentNorm
   rw [← e.sum_comp, Fintype.sum_prod_type]
-  simp only [pullback, norm, elabel, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+  have deg (a : SimpleClass D) : (γ.pullback F label liftIso).degree a = γ.degree (label a) := rfl
+  simp only [deg, norm, elabel, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 omit [IsAlgClosed k] in
 private theorem categoricalDim_sum {E : Type*} [Category* E] [FusionCategory k E] [Fintype (SimpleClass E)]

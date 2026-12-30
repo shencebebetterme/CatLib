@@ -32,7 +32,7 @@ set_option synthInstance.maxSize 4096
 universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D] [FusionCategory k C] [FusionCategory k D]
-    [BraidedCategory C] [BraidedCategory D] {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    [BraidedCategory C] [BraidedCategory D] {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
 
 /-- Restriction of the right adjoint to the full categories of connected
@@ -50,7 +50,7 @@ def rightAdjoint : CondensableAlgebraClass k D →o CondensableAlgebraClass k C 
 @[simp] theorem rightAdjoint_of {A : D} [MonObj A] (h : IsConnectedEtaleAlgebraObject k A) :
     rightAdjoint a (of h) = of (h.rightAdjoint a) := rfl
 
-variable (ff : F.FullyFaithful)
+variable [F.Additive] (ff : F.FullyFaithful)
 
 /-- The full adjunction, with its bijections on algebra homomorphisms. -/
 def mapAdjunction :

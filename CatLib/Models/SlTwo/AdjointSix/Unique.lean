@@ -5,6 +5,7 @@ Created: 2026-12-30 03:20:07 +08:00
 -/
 module
 
+public import CatLib.Models.RankFour.InvolutionEntries
 public import CatLib.Models.SlTwo.AdjointSix.Propagation
 
 /-! # Rigidity of the normalized level-six symbols
@@ -18,28 +19,7 @@ This also compares the two vacuum channels independently of labeling.
 noncomputable section
 namespace CatLib.RankFour.AdjointSix
 
-open FreeInvolution (Index coeff)
-
-private def entries : List Index :=
-  [(1,1,1,1,0,0),(1,1,2,2,0,3),(1,1,3,3,0,2),(1,2,1,2,3,3),(1,2,2,1,3,0),
-    (1,2,2,2,3,3),(1,2,2,3,3,2),(1,2,3,0,3,1),(1,2,3,2,3,3),(1,2,3,3,3,2),
-    (1,3,1,3,2,2),(1,3,2,0,2,1),(1,3,2,2,2,3),(1,3,2,3,2,2),(1,3,3,1,2,0),
-    (1,3,3,2,2,3),(1,3,3,3,2,2),(2,1,1,2,3,0),(2,1,2,1,3,3),(2,1,2,2,3,3),
-    (2,1,2,3,3,3),(2,1,3,0,3,2),(2,1,3,2,3,2),(2,1,3,3,3,2),(2,2,1,1,0,3),
-    (2,2,1,3,2,3),(2,2,1,2,3,3),(2,2,2,2,0,0),(2,2,2,2,0,2),(2,2,2,2,0,3),
-    (2,2,2,0,2,2),(2,2,2,2,2,0),(2,2,2,2,2,2),(2,2,2,2,2,3),(2,2,2,3,2,2),
-    (2,2,2,3,2,3),(2,2,2,1,3,3),(2,2,2,2,3,0),(2,2,2,2,3,2),(2,2,2,2,3,3),
-    (2,2,2,3,3,2),(2,2,2,3,3,3),(2,3,1,0,1,2),(2,3,1,3,2,2),(2,3,1,2,3,2),
-    (3,1,1,3,2,0),(3,1,2,0,2,3),(3,1,2,2,2,3),(3,1,2,3,2,3),(3,1,3,1,2,2),
-    (3,1,3,2,2,2),(3,1,3,3,2,2),(3,2,1,0,1,3),(3,2,1,3,2,3),(3,2,1,2,3,3),
-    (3,3,1,1,0,2),(3,3,1,3,2,2),(3,3,1,2,3,2)]
-
-set_option maxHeartbeats 1800000 in
-private theorem covers : ∀ a b c d x y,
-    ¬(a = 0 ∨ b = 0 ∨ c = 0) →
-    (a = 1 ∨ b = 1 ∨ c = 1 ∨ (a = 2 ∧ b = 2 ∧ c = 2)) →
-    (allows a b x ∧ allows x c d ∧ allows b c y ∧ allows a y d) →
-    (a,b,c,d,x,y) ∈ entries := by decide +kernel
+open FreeInvolution (coeff)
 
 set_option maxHeartbeats 1200000 in
 /-- In the fixed gauge the vacuum coefficient determines every entry. -/
@@ -49,8 +29,12 @@ theorem Admissible.unique {F G : Symbol} (h : Admissible F) (p : Pivots F)
   have qs := scalarBlocks k qp
   have m := h.solution p
   have qm := k.solution qp
-  have same : ∀ u ∈ entries, coeff F u = coeff G u := by
-    simp only [entries,List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,
+  apply h.ext_generatingEntries k
+  simp (disch := decide +kernel) only [FreeInvolution.generatingEntries,
+    List.flatMap_cons, List.flatMap_nil, ite_eq_left, ite_eq_right,
+    List.filter_cons_of_pos, List.filter_cons_of_neg, List.filter_nil, List.map_cons,
+    List.map_nil, List.cons_append, List.nil_append]
+  simp only [List.forall_mem_cons,List.not_mem_nil,IsEmpty.forall_iff,
       implies_true,and_true,coeff,s.c111100,p.p112203,s.c113302,p.p121233,p.p122130,p.p122233,p.p122332,p.p123031,
     p.p123233,p.p123332,s.c131322,s.c132021,s.c132223,s.c132322,s.c133120,s.c133223,
     s.c133322,s.c211230,p.p212133,p.p212233,p.p212333,s.c213032,s.c213232,m.a,
@@ -66,6 +50,5 @@ theorem Admissible.unique {F G : Symbol} (h : Admissible F) (p : Pivots F)
     qm.h,qm.z,qs.c231012,qm.b,qs.c231232,qs.c311320,qs.c312023,qs.c312223,
     qs.c312323,qs.c313122,qs.c313222,qs.c313322,qs.c321013,qs.c321323,qs.c321233,qs.c331102,
     qs.c331322,qs.c331232,e]
-  exact h.ext_entries k covers same
 
 end CatLib.RankFour.AdjointSix

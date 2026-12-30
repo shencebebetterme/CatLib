@@ -6,7 +6,7 @@ Created: 2026-12-11 17:40:09 +08:00
 module
 
 public import CatLib.CategoryTheory.Abelian.TensorPresentation
-public import Mathlib.CategoryTheory.Linear.LinearFunctor
+public import CatLib.CategoryTheory.Linear.Adjoints
 
 /-! # Changing the coefficient of a tensor presentation
 
@@ -20,15 +20,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory Limits Preadditive
 variable {C D : Type*} [Category* C] [Category* D] [Abelian C] [Abelian D]
-
-/-- A left adjoint inherits linearity from the right adjoint. -/
-theorem linear_of_right_adjoint (k : Type*) [CommRing k] [Linear k C] [Linear k D]
-    {F : C ⥤ D} {G : D ⥤ C} (a : F ⊣ G) [G.Linear k] : F.Linear k := by
-  apply (Functor.linear_iff k F).mpr
-  intro X r
-  apply (a.homEquiv X (F.obj X)).injective
-  rw [← Category.comp_id (F.map _), a.homEquiv_naturality_left]
-  simp [Adjunction.homEquiv_apply, Linear.smul_comp, Linear.comp_smul]
 
 namespace TensorPresentation
 

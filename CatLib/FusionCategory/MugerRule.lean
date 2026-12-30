@@ -42,7 +42,7 @@ end FusionTable
 
 namespace ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts fusionCategory
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type*} [Field k] [IsAlgClosed k]
     {C : Type*} [Category* C] [BraidedFusionCategory k C]
     [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C) (nd : IsMugerNondegenerate S.Category)
 
@@ -55,7 +55,7 @@ theorem multiplication_rule
   let i := S.multiplicationRepIso nd c.1 c.2
   let j := (S.multiplicationRepIso nd a.1 a.2 ⊗ᵢ S.multiplicationRepIso nd b.1 b.2) ≪≫
     Functor.Monoidal.μIso S.multiplication (a.1.rep,a.2.rep) (b.1.rep,b.2.rep)
-  obtain ⟨e,_⟩ := S.multiplication_homEquiv nd (FusionCategory.intrinsicDim_ne_zero k S.Category)
+  obtain ⟨e,_⟩ := S.multiplication_homEquiv nd
     c.1.rep (a.1.rep ⊗ b.1.rep) c.2.rep (a.2.rep ⊗ b.2.rep)
   exact (Linear.homCongr k i j).finrank_eq.trans
     (e.finrank_eq.symm.trans (Module.finrank_tensorProduct ..))

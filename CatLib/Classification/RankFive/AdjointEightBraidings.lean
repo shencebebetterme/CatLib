@@ -7,7 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.AdjointEightTensor
 public import CatLib.FusionCategory.Braid.FixedSimples
-public import CatLib.FusionCategory.Finiteness.PointedRank
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.NumberTheory.PrimitiveRootPairs
 
 /-! # The two braidings on a fixed level-eight adjoint tensor category
@@ -64,16 +64,11 @@ theorem braiding_ne_reverse (b : BraidedCategory C) : b ≠ @reverseBraiding C _
   fun eq => @not_braided_reverse C _ _ e h b ((braided_equiv_iff_eq h _ _).mpr eq)
 
 /-- Cardinality before quotienting by equivalences. -/
-theorem card_braidings : Nat.card (BraidedCategory C) = 2 := by
-  obtain ⟨b⟩ := admits_braiding h
-  refine Nat.card_eq_two_iff.mpr ⟨b,@reverseBraiding C _ _ b,braiding_ne_reverse h b,?_⟩
-  exact Set.eq_univ_of_forall fun c => by simpa using braiding_cases h b c
+theorem card_braidings : Nat.card (BraidedCategory C) = 2 :=
+  card_braidings_of_reverse (admits_braiding h) (braiding_ne_reverse h) (braiding_cases h)
 
 /-- Each orientation has precisely one ribbon enhancement. -/
-theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 := by
-  let : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun _ => (unique_ribbon h).some
-  exact (Nat.card_congr (Equiv.sigmaUnique _ _ : RibbonChoices C ≃ BraidedCategory C)).trans
-    (card_braidings h)
+theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
+  (RibbonChoices.card_eq_braidings (fun _ => unique_ribbon h)).trans (card_braidings h)
 
 end CatLib.RankFive.AdjointEight

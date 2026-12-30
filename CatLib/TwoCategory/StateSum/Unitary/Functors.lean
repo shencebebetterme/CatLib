@@ -4,7 +4,7 @@ Authors: Ce Shen
 Created: 2026-12-12 20:59:58 +08:00
 -/
 module
-public import CatLib.CategoryTheory.Dagger.Iso
+public import CatLib.CategoryTheory.Dagger.Product
 
 public import CatLib.TwoCategory.StateSum.Unitary.Basic
 public import Mathlib.CategoryTheory.Bicategory.Modification.Pseudo
@@ -30,13 +30,8 @@ variable {B C D : Type*} [Bicategory B] [Bicategory C] [Bicategory D]
   [∀ X Y : D, DaggerCategory (X ⟶ Y)]
 
 /-- Two-component reflection on the hom categories of a product bicategory. -/
-instance productDagger (X Y : B × C) : DaggerCategory (X ⟶ Y) where
-  dagger u := (dagger u.1,dagger u.2)
-  dagger_id f := Prod.ext (DaggerCategory.dagger_id f.1) (DaggerCategory.dagger_id f.2)
-  dagger_comp u v := Prod.ext (DaggerCategory.dagger_comp u.1 v.1)
-    (DaggerCategory.dagger_comp u.2 v.2)
-  dagger_dagger u := Prod.ext (DaggerCategory.dagger_dagger u.1)
-    (DaggerCategory.dagger_dagger u.2)
+instance productDagger (X Y : B × C) : DaggerCategory (X ⟶ Y) :=
+  DaggerCategory.prod (C := X.1 ⟶ Y.1) (D := X.2 ⟶ Y.2)
 
 instance productDaggerBicategory [DaggerBicategory B] [DaggerBicategory C] :
     DaggerBicategory (B × C) where

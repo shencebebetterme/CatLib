@@ -6,7 +6,7 @@ Created: 2026-12-30 02:03:02 +08:00
 module
 
 public import CatLib.Models.RepS3.TensorClassification
-public import CatLib.FusionCategory.FSymbol.Restrict
+public import CatLib.FusionCategory.FSymbol.NormalFormBraiding
 public import CatLib.TensorCategory.BraidedAutoequivalence
 
 /-! # Braided S₃ fusion categories
@@ -34,11 +34,10 @@ variable (P : Presentation C)
 theorem braid :
     P.parameter = trivial ∧ P.basis.rSymbol 2 2 2 ^ 3 = 1 ∧
       P.basis.rSymbol = exchange (P.basis.rSymbol 2 2 2) := by
-  have h := P.basis.rSymbol_hexagon
-  have h' := P.basis.rSymbolInv_hexagon
-  rw [P.assoc] at h h'
-  obtain ⟨e,f⟩ := braidedForm P.parameter.property h h' P.basis.isInverseBraiding
-    (fun _ _ _ t => P.basis.rSymbol_eq_zero t) P.unital.rSymbol_left P.unital.rSymbol_right
+  apply P.crossing_rule rfl (fun R =>
+    P.parameter = trivial ∧ R 2 2 2 ^ 3 = 1 ∧ R = exchange (R 2 2 2))
+  intro R T h g i a b c
+  obtain ⟨e,f⟩ := braidedForm P.parameter.property h g i a b c
   exact ⟨Subtype.ext e,f⟩
 
 def exchangeParameter : Phase := ⟨_,P.braid.2.1⟩

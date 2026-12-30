@@ -5,7 +5,8 @@ Created: 2026-12-19 07:14:59 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.CentralSeries
+public import CatLib.FusionCategory.Grading.LiftKernel
+public import CatLib.FusionCategory.Grading.DegreeProjector
 public import CatLib.FusionCategory.Grading.Pullback
 public import CatLib.FusionCategory.ClosedSimpleClasses
 
@@ -35,6 +36,14 @@ def restrictGrading {G : Type*} [Group G] (γ : FusionGrading k C G) :
     FusionGrading k S.Category G :=
   γ.pullback S.property.ι (fun i => (S.simpleEquiv i).1) (fun i => (S.underlyingRepIso i).symm)
 
+/-- The restricted grading records the ambient degree of every object. -/
+theorem restrictGrading_component {G : Type*} [Group G] (γ : FusionGrading k C G)
+    (g : G) (X : S.Category) :
+    (S.restrictGrading γ).component k S.Category g X ↔ γ.component k C g X.obj :=
+  γ.component_iff_map (S.restrictGrading γ) S.property.ι
+    (fun i => (γ.component k C _).prop_of_iso (S.underlyingRepIso i)
+      ((γ.component_simple_rep _ (S.simpleEquiv i).1).mpr rfl)) g X
+
 def universalInclusion : V →* U := (S.restrictGrading (d)).lift _
 
 theorem universalInclusion_degree (i : SimpleClass S.Category) :
@@ -43,45 +52,17 @@ theorem universalInclusion_degree (i : SimpleClass S.Category) :
 
 theorem universalInclusion_component (g : V) (X : S.Category)
     (h : (e).component k S.Category g X) :
-    (d).component k C (S.universalInclusion g) X.obj := by
-  rintro j ⟨f,nz⟩
-  obtain ⟨i,hi⟩ := S.simpleEquiv.surjective ⟨j,X.property j ⟨f,nz⟩⟩
-  have a : (S.simpleEquiv i).1 = j := congrArg Subtype.val hi
-  subst j
-  let b := S.underlyingRepIso i
-  have t : (e).degree i = g := h i ⟨S.property.homMk (b.inv ≫ f),by
-    intro z
-    have eq : b.inv ≫ f = 0 := congrArg (fun u : i.rep ⟶ X => u.hom) z
-    exact nz ((cancel_epi b.inv).mp (by rw [eq,comp_zero]))⟩
-  rw [← t,universalInclusion_degree]
+    (d).component k C (S.universalInclusion g) X.obj :=
+  (S.restrictGrading_component (d) _ X).mp
+    ((S.restrictGrading (d)).component_lift g X h)
 
 /-- Gelaki–Naidu, Lemma 6.1. The map is injective precisely when
 the adjoint subcategory restricts to the intrinsic adjoint. -/
 theorem universalInclusion_injective_iff :
     Function.Injective S.universalInclusion ↔
       ∀ X : S.Category, adjointSubcategory ⊤ X.obj ↔ adjointSubcategory ⊤ X := by
-  rw [← fusionUniversalGrading_neutral k C,← fusionUniversalGrading_neutral k S.Category]
-  constructor
-  · intro inj X
-    constructor
-    · intro h i hi
-      obtain ⟨f,nz⟩ := hi
-      apply inj
-      rw [universalInclusion_degree,map_one]
-      let b := S.underlyingRepIso i
-      apply h
-      refine ⟨b.hom ≫ f.hom,fun z => nz (ObjectProperty.hom_ext _ ?_)⟩
-      change f.hom = 0
-      rw [← cancel_epi b.hom,z,comp_zero]
-    · intro h
-      simpa only [map_one] using S.universalInclusion_component 1 X h
-  · intro h
-    apply (injective_iff_map_eq_one _).mpr
-    intro g hg
-    obtain ⟨i,rfl⟩ := fusionUniversalGrading_faithful k S.Category g
-    have t := S.universalInclusion_component _ i.rep
-      (((e).component_simple_rep _ i).mpr rfl)
-    rw [hg] at t
-    exact ((e).component_simple_rep 1 i).mp ((h _).mp t)
+  rw [← fusionUniversalGrading_neutral k C, universalInclusion, FusionGrading.lift_injective_iff,
+    funext_iff]
+  simp only [eq_iff_iff,restrictGrading_component]
 
 end CatLib.ClosedSimpleClasses

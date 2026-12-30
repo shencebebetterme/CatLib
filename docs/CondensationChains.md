@@ -104,6 +104,65 @@ chooses a single finite group model for an ordinary Tannakian fusion category.
 For each A it chooses a subgroup K before treating all extensions A → B
 by restriction to subgroups of K.
 
+## Realizing a dominant functor as restriction
+
+Over an algebraically closed field of characteristic zero,
+[DMNO, Corollary 3.24](https://arxiv.org/pdf/1009.2117v2#page=14) applies
+to any dominant k-linear braided tensor functor F from C to D. Dominance
+means that every object in D is a subquotient of an image. In CatLib,
+[`exists_restriction_model`](../CatLib/FusionCategory/DominantRestriction.lean)
+chooses a finite group G acting by braided tensor autoequivalences on B
+and a linear braided equivalence E from C to Bᴳ **before** choosing D
+or F. For each F there is a subgroup H ≤ G and a linear braided
+equivalence J from D to Bᴴ with a monoidal natural isomorphism
+
+```text
+J ∘ F ≅ Resᴳ_H ∘ E.
+```
+
+The proof has three steps.
+
+1. Every object mapping nontrivially to an étale algebra in a symmetric
+   fusion category has [nonzero symmetric powers](../CatLib/FusionCategory/Symmetric/EtaleParity.lean)
+   in every degree. This excludes odd simple constituents. Applied in
+   the Müger center, the even part is the
+   [largest Tannakian subcategory](../CatLib/FusionCategory/Symmetric/EtaleCenter.lean)
+   there and contains every transparent étale algebra.
+2. [De-equivariantization](../CatLib/TensorCategory/Deequivariantization/EtaleQuotient.lean)
+   by this subcategory produces B and E. Let R be right adjoint to F.
+   The transparent connected étale algebra R(𝟙) becomes a sum of units
+   after applying E and forgetting equivariance. With equivariance it
+   identifies with functions on G/H.
+3. Evaluation at the identity coset gives a character after restriction.
+   Present D in the Hom universe of C. The
+   [comparison criterion](../CatLib/FusionCategory/DominantAugmentation.lean)
+   for dominant functors F and T out of C asks for a character of T(R(𝟙))
+   and equality of the global dimensions of the targets. These conditions
+   are necessary and sufficient for a linear braided equivalence over C.
+   [Taking T to be restriction after E](../CatLib/TensorCategory/Equivariantization/RestrictionCriterion.lean)
+   yields J and the comparison. The [change of Hom universe](../CatLib/FusionCategory/BraidedHomResize.lean)
+   lets the final theorem use independent object and morphism universes.
+
+The ratio FPdim(C)/FPdim(D) is [G : H]. The same construction can be
+iterated along a chain of dominant braided functors. The key step is that
+the presentation of D still sends each transparent étale algebra to a
+sum of units after forgetting equivariance. To check this, apply R to the
+algebra and use the split epimorphic counit. The next functor then
+corresponds to an inclusion K ≤ H in the original group G. The two
+comparisons compose to give restriction from G to K.
+
+Forgetting G gives a [weakly terminal quotient](../CatLib/FusionCategory/DominantRestriction.lean)
+Q from C to B. For every F there is a dominant linear braided tensor
+functor T from D to B and a monoidal natural isomorphism T ∘ F ≅ Q.
+The theorem asserts existence of T without requiring uniqueness.
+The index of Q is |G|, the largest possible index. The indices of F and
+T multiply to |G|, which is at most FPdim(C).
+
+The [examples](../Tests/DominantRestriction.lean) compute the dimension
+of every object under R, compare quotients of minimal global dimension,
+detect equivalence when FPdim(C) < 2 FPdim(D) and verify the comparison
+for two consecutive restrictions.
+
 ## Reading Davydov–Müger–Nikshych–Ostrik
 
 The [paper reader](../papers/P2010_DavydovEtAl_WittGroup/Main.lean) uses
@@ -114,11 +173,13 @@ the numbering of arXiv:1009.2117v2. The authors work in characteristic zero.
 | [Remark 3.2(ii)](https://arxiv.org/pdf/1009.2117v2#page=7) | Decomposition into connected factors. CatLib also counts the factors and matches the projections. |
 | [§3.6 and Proposition 3.16](https://arxiv.org/pdf/1009.2117v2#page=12) | Testing étaleness of B over A in the local category, with the structure map retained. |
 | [Proposition 3.22](https://arxiv.org/pdf/1009.2117v2#page=13) | Transparency of the algebra induced by a surjective braided tensor functor. The Lean proof of transparency also applies without dominance. |
-| [Remark 3.23](https://arxiv.org/pdf/1009.2117v2#page=14) | For a connected étale algebra in Rep(G), H is determined up to conjugacy. Free modules over functions on G/H give restriction to H. |
-| [Proof of Corollary 3.24](https://arxiv.org/pdf/1009.2117v2#page=14) | The calculation for a given braided action and subgroup. Constructing such a presentation for an arbitrary surjective braided tensor functor is a separate assertion. |
+| [Remark 3.23](https://arxiv.org/pdf/1009.2117v2#page=14) | A transparent étale algebra belongs to the largest Tannakian subcategory of the Müger center. For a connected étale algebra in Rep(G), H is determined up to conjugacy. Free modules over functions on G/H give restriction to H. |
+| [Corollary 3.24](https://arxiv.org/pdf/1009.2117v2#page=14) | Existence of a presentation by subgroup restriction for every dominant linear braided tensor functor, with both braided equivalences and the monoidal comparison. |
 | [Proof of Theorem 5.13](https://arxiv.org/pdf/1009.2117v2#page=24) | The initial maximality criterion extends to arbitrary braidings. The Witt statement concerns nondegenerate categories. |
 
-The index bounds, ordered lists and uniqueness of the comparison in stages
-are additional CatLib results. For the regular algebra and its role in
-de-equivariantization, see
+CatLib additionally proves the uniform choice for every functor out of C,
+the subgroup tower, the existence of the quotient of greatest index,
+the chain bounds, the results on ordered lists and the uniqueness of the
+comparison for condensation in stages. For the regular algebra and its
+role in de-equivariantization, see
 [Tensor Categories, Chapter 8, §8.23](../books/Etingof_Tensor_Categories/Reading/Chapter08.lean).

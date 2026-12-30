@@ -8,6 +8,7 @@ module
 public import CatLib.Classification.RankFour.AdjointE8.Recognition
 public import CatLib.Classification.RankFour.AdjointE8.ParameterClasses
 public import CatLib.FusionCategory.Grothendieck.RealizationResize
+public import CatLib.FusionCategory.Grothendieck.MarkedClasses
 
 /-! # Tensor classification of all complex realizations of the adjoint E₈ fusion rules -/
 
@@ -53,19 +54,16 @@ theorem pivotal_parameter_iff (P Q : Realization ℂ L)
 /-- Each realization matches exactly one of the eight specified conjugates,
 and the equivalence can be required to respect every label. -/
 theorem unique_representative (P : Realization ℂ L) :
-    ∃! p, P.identification.BasedEquivalent (representative p).identification := by
-  simp only [based_parameter_iff,parameter_representative]
-  exact ⟨parameter P,rfl,fun _ h => h.symm⟩
+    ∃! p, P.identification.BasedEquivalent (representative p).identification :=
+  P.existsUnique_based_of_parameter representative parameter_representative
+    (based_parameter_iff P)
 
 /-- The classification without a fixed numbering of simple objects. -/
 theorem unique_form {C : Type*} [Category* C] [FusionCategory ℂ C]
     (h : Model.adjointE8.Represents C) :
-    ∃! p, IsTensorEquivalent ℂ C (representative p).C := by
-  obtain ⟨e,t⟩ := h.numbering
-  let P := Realization.ofTable ℂ L C e t
-  have u := unique_representative P
-  simp only [based_iff] at u
-  exact u
+    ∃! p, IsTensorEquivalent ℂ C (representative p).C :=
+  Realization.existsUnique_tensor_of_based h representative unique_representative
+    (fun P i => based_iff P (representative i))
 
 /-- Complex conjugation exchanges the two orientations and fixes the
 dimension. -/

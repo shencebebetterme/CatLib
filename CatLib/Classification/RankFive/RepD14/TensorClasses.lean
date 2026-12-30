@@ -36,9 +36,8 @@ theorem Marking.ordinary_iff (Q : Marking C) :
   exact h
 
 theorem Marking.braidable_iff (Q : Marking C) :
-    Nonempty (BraidedCategory C) ↔ (Q.parameter : ℂ) = 1 := by
-  refine ⟨fun ⟨_⟩ => Q.untwisted,fun h => ?_⟩
-  exact (Q.ordinary_iff.mpr h).braidable_iff.mpr ⟨inferInstance⟩
+    Nonempty (BraidedCategory C) ↔ (Q.parameter : ℂ) = 1 :=
+  IsTensorEquivalent.braidable_iff_of_recognition Q.ordinary_iff Q.untwisted
 
 theorem tensorModel_braidable_iff (z : Root) :
     Nonempty (BraidedCategory (TensorModel z)) ↔ (z : ℂ) = 1 := by
@@ -75,9 +74,9 @@ def tensorRepresentative (t : Fin 3) : Realization.{1,0} ℂ laws :=
   markedRepresentative (roots (representative t))
 
 theorem marked_classification :
-    ClassifiedBy (Realization.markedSetoid.{1,0} ℂ laws) markedParameter (fun _ => True) where
-  exists_iff z := ⟨fun _ => ⟨markedRepresentative z,parameter_tensorMarking z⟩,fun _ => True.intro⟩
-  equiv_iff P Q := Marking.based_iff_parameter P.identification Q.identification
+    ClassifiedBy (Realization.markedSetoid.{1,0} ℂ laws) markedParameter (fun _ => True) :=
+  ClassifiedBy.ofSection markedRepresentative parameter_tensorMarking
+    (fun P Q => Marking.based_iff_parameter P.identification Q.identification)
 
 @[simp] theorem tensorParameter_representative (t : Fin 3) :
     tensorParameter (tensorRepresentative t) = t := by
@@ -85,12 +84,11 @@ theorem marked_classification :
   rw [parameter_tensorMarking,index_representative]
 
 theorem tensor_classification :
-    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ laws) tensorParameter (fun _ => True) where
-  exists_iff t :=
-    ⟨fun _ => ⟨tensorRepresentative t,tensorParameter_representative t⟩,fun _ => True.intro⟩
-  equiv_iff P Q := (Realization.tensorSetoid_iff P Q).trans
-    ((Marking.tensor_iff_parameter P.identification Q.identification).trans
-      (index_iff _ _).symm)
+    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ laws) tensorParameter (fun _ => True) :=
+  ClassifiedBy.ofSection tensorRepresentative tensorParameter_representative fun P Q =>
+    (Realization.tensorSetoid_iff P Q).trans
+      ((Marking.tensor_iff_parameter P.identification Q.identification).trans
+        (index_iff _ _).symm)
 
 def markedClasses : MarkedClass ≃ Root :=
   marked_classification.labelsEquiv
@@ -164,9 +162,8 @@ theorem card_ribbon_choices (P : Realization.{1,0} ℂ laws) :
 /-- Every table automorphism lifts precisely on the braidable realizations. -/
 theorem labelHom_surjective_iff (P : Realization ℂ laws) :
     Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) :=
-  only_ordinary.labelHom_surjective_iff (braidedClasses.symm 0)
-    (fun z => by rw [card_marked_fiber]; split_ifs <;> simp_all)
-    P (markedRepresentative (markedParameter P)) (Marking.tensor P.identification)
+  only_ordinary.labelHom_surjective_iff_of_counts (braidedClasses.symm 0)
+    card_marked_fiber (fun _ _ => by decide) P
 
 theorem card_nonbraidable :
     Nat.card {x : TensorClass // ¬ ∃ y : BraidedClass, (U) y = x} = 2 :=

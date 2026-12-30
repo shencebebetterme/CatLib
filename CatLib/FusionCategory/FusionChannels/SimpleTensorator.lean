@@ -6,9 +6,10 @@ Created: 2026-12-19 06:10:12 +08:00
 module
 
 public import CatLib.CategoryTheory.Semisimple.TensorComparison
-public import CatLib.CategoryTheory.Semisimple.GradedEquivalence
+public import CatLib.CategoryTheory.Semisimple.LinearLabels
 public import CatLib.FusionCategory.Grothendieck.FusionRing
 public import CatLib.CategoryTheory.Monoidal.UnitComparison
+public import CatLib.CategoryTheory.Monoidal.ComparisonNaturality
 
 /-! # Extending prescribed tensor comparisons on simple representatives -/
 
@@ -21,9 +22,10 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 
-variable {k I : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C]
-    [Category.{0} D] [FusionCategory k D]
+universe v
+variable {k : Type v} {I : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C]
+    [Category* D] [FusionCategory k D]
     {V : I → C} {W : I → D}
 
 /-- An enumeration by actual simple objects, including the isomorphisms
@@ -37,46 +39,23 @@ variable (v : Labels V) (w : Labels W)
 
 /-- Match prescribed simple objects in two split semisimple categories. -/
 theorem equivalence_of_semisimple {A B : Type*}
-    [Category.{0} A] [Abelian A] [Linear k A] [LocallyFinite k A]
-    [Category.{0} B] [Abelian B] [Linear k B] [LocallyFinite k B]
-    {U : I → A} {Z : I → B} (v : Labels U) (w : Labels Z) [Finite I]
+    [Category* A] [Abelian A] [Linear k A] [LocallyFinite k A]
+    [Category* B] [Abelian B] [Linear k B] [LocallyFinite k B]
+    {U : I → A} {Z : I → B} (v : Labels U) (w : Labels Z) [Small.{v} I]
     (ss : ∀ X : A, IsFiniteSemisimple X) (tt : ∀ X : B, IsFiniteSemisimple X) :
     ∃ E : A ≌ B, E.functor.Linear k ∧ Nonempty (∀ i, Z i ≅ E.functor.obj (U i)) := by
   let s := split_of_isAlgClosed A k
   let t := split_of_isAlgClosed B k
-  let A := SimpleClass.gradedEquivalence v.index s ss
-  let B := SimpleClass.gradedEquivalence w.index t tt
-  let : A.functor.Linear k := inferInstanceAs ((SimpleClass.multiplicities (k := k) v.index).Linear k)
-  let : B.functor.Linear k := inferInstanceAs ((SimpleClass.multiplicities (k := k) w.index).Linear k)
-  refine ⟨A.trans B.symm, inferInstanceAs ((A.functor ⋙ B.inverse).Linear k), ⟨fun i => ?_⟩⟩
-  exact w.iso i ≪≫ B.unitIso.app _ ≪≫ B.inverse.mapIso
-    (SimpleClass.multiplicitiesRepIso w.index t i ≪≫
-      (SimpleClass.multiplicitiesRepIso v.index s i).symm ≪≫ A.functor.mapIso (v.iso i).symm)
+  obtain ⟨E,l,⟨m⟩⟩ := SimpleClass.linear_of_numberings v.index w.index s t ss tt
+  exact ⟨E,l,⟨fun i => w.iso i ≪≫ m i ≪≫ E.functor.mapIso (v.iso i).symm⟩⟩
 
 include v w in
-theorem equivalence [Finite I] :
+theorem equivalence [Small.{v} I] :
     ∃ E : C ≌ D, E.functor.Linear k ∧ Nonempty (∀ i, W i ≅ E.functor.obj (V i)) := by
   exact equivalence_of_semisimple v w (IsMultifusionCategory.semisimple (k:=k))
     (IsMultifusionCategory.semisimple (k:=k))
 
 variable (F : C ⥤ D) [F.Additive] [F.Linear k]
-    (μ : curriedTensorPre F ≅ curriedTensorPost F)
-local notation "m" => fun X Y => Iso.app (Iso.app μ X) Y
-
-omit [IsAlgClosed k] [F.Additive] [F.Linear k] in
-@[reassoc] theorem natL {X Y : C} (f : X ⟶ Y) (Z : C) :
-    F.map f ▷ F.obj Z ≫ (m Y Z).hom = (m X Z).hom ≫ F.map (f ▷ Z) :=
-  congrArg (fun a => NatTrans.app a Z) (μ.hom.naturality f)
-
-omit [IsAlgClosed k] [F.Additive] [F.Linear k] in
-@[reassoc] theorem natR (X : C) {Y Z : C} (g : Y ⟶ Z) :
-    F.obj X ◁ F.map g ≫ (m X Z).hom = (m X Y).hom ≫ F.map (X ◁ g) :=
-  (μ.hom.app X).naturality g
-
-omit [IsAlgClosed k] [F.Additive] [F.Linear k] in
-theorem natural {X Y Z T : C} (f : X ⟶ Y) (g : Z ⟶ T) :
-    (F.map f ⊗ₘ F.map g) ≫ (m Y T).hom = (m X Z).hom ≫ F.map (f ⊗ₘ g) := by
-  rw [tensorHom_def,tensorHom_def,F.map_comp,Category.assoc,natR,← Category.assoc,natL,Category.assoc]
 
 include v in
 theorem extend (u : ∀ i j, F.obj (V i) ⊗ F.obj (V j) ≅ F.obj (V i ⊗ V j)) :
@@ -108,7 +87,7 @@ theorem extend (u : ∀ i j, F.obj (V i) ⊗ F.obj (V j) ≅ F.obj (V i ⊗ V j)
     let (X : C) : ((curriedTensorPost F).obj X).Linear k := inferInstanceAs (((tensorLeft X) ⋙ F).Linear k)
     apply Semisimple.bilinearIso_hom_app
   apply (cancel_mono (F.map ((v.iso i).hom ⊗ₘ (v.iso j).hom))).mp
-  refine (natural F η (v.iso i).hom (v.iso j).hom).symm.trans ?_
+  refine (TensorComparison.natural F η (v.iso i).hom (v.iso j).hom).symm.trans ?_
   change _ ≫ (η.hom.app _).app _ = _
   rw [b]
   simpa using ha _ _ i j rfl rfl

@@ -6,7 +6,7 @@ Created: 2026-12-30 00:49:53 +08:00
 module
 
 public import CatLib.Classification.RankTwo.FibonacciModels
-public import CatLib.FusionCategory.Finiteness.PointedRank
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 import CatLib.FusionCategory.Braid.GeneratorComparison
 
 /-! # The two actual braidings on a fixed Fibonacci tensor category
@@ -105,16 +105,12 @@ theorem exists_braiding : Nonempty (BraidedCategory C) := by
     exact ⟨BraidedCategory.ofFullyFaithful F⟩
 
 /-- There are exactly two braidings on this fixed tensor product. -/
-theorem card_braidings : Nat.card (BraidedCategory C) = 2 := by
-  obtain ⟨b⟩ := N.exists_braiding
-  refine Nat.card_eq_two_iff.mpr ⟨b,@reverseBraiding C _ _ b,N.braiding_ne_reverse b,?_⟩
-  exact Set.eq_univ_of_forall fun c => by simpa using N.braiding_cases b c
+theorem card_braidings : Nat.card (BraidedCategory C) = 2 :=
+  card_braidings_of_reverse N.exists_braiding N.braiding_ne_reverse N.braiding_cases
 
 /-- Forgetting the ribbon leaves exactly the underlying braiding. -/
 def ribbonChoicesEquiv (N : Numbering C) : RibbonChoices C ≃ BraidedCategory C :=
-  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun b => letI := b; @uniqueOfSubsingleton _ N.uniqueRibbon N.ribbon.some
-  Equiv.sigmaUnique _ _
+  RibbonChoices.forgetEquivOfUniquePivot (fun _ => N.ribbon) N.uniquePivot
 
 theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
   (Nat.card_congr N.ribbonChoicesEquiv).trans N.card_braidings

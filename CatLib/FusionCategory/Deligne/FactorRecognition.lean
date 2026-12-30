@@ -26,26 +26,20 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {A C : Type*} [Category* A] [Cate
 
 include p ff
 
-theorem tensor_factor [F.Monoidal] : TensorCategory.IsTensorEquivalent k A S.Category := by
-  let h := property_of_labels k F ff S e f p
-  let := throughEquivalence k F ff S h
-  exact ⟨through k F S h,inferInstance,IsFaithfulExactLinear.of_isEquivalence _,inferInstance⟩
+theorem tensor_factor [F.Monoidal] : TensorCategory.IsTensorEquivalent k A S.Category :=
+  tensorEquivalent k F ff S (property_of_labels k F ff S e f p)
 
 variable [BraidedCategory A] [BraidedCategory C] [F.Braided]
 
-theorem braided_factor : TensorCategory.IsBraidedEquivalent k A S.Category := by
-  let h := property_of_labels k F ff S e f p
-  let := throughEquivalence k F ff S h
-  exact ⟨through k F S h,inferInstance,IsFaithfulExactLinear.of_isEquivalence _,inferInstance⟩
+theorem braided_factor : TensorCategory.IsBraidedEquivalent k A S.Category :=
+  braidedEquivalent k F ff S (property_of_labels k F ff S e f p)
 
 theorem ribbon_factor (r : RibbonStructure A) (s : RibbonStructure C)
     (g : ∀ X, F.map (r.θ.hom.app X) = s.θ.hom.app (F.obj X)) :
     RibbonStructure.EquivalentOver k r (s.pullback S.property.ι) := by
   let h := property_of_labels k F ff S e f p
-  let := throughEquivalence k F ff S h
-  apply (RibbonStructure.equivalentOver_iff_isRibbonEquivalent k _ _).mpr
-  refine ⟨r.isRibbonTwist,(s.pullback S.property.ι).isRibbonTwist,through k F S h,
-    inferInstance,IsFaithfulExactLinear.of_isEquivalence _,inferInstance,fun X => ?_⟩
+  let E := FusionImage.equivalence k F ff S h
+  refine ⟨{ equiv := E },fun X => ?_⟩
   apply S.property.ι.map_injective
   rw [s.map_pullback]
   exact g X

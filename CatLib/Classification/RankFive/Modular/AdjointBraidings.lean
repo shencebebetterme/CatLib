@@ -7,6 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.Modular.AdjointClasses
 public import CatLib.FusionCategory.Braid.GeneratorComparison
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.FusionCategory.Grothendieck.RealizationChoices
 
 /-! # The two braidings of a fixed adjoint A₂ tensor category
@@ -117,17 +118,12 @@ theorem braiding_cases (b c : BraidedCategory C) :
   exact .inr (orientation_injective h (a.trans (orientation_reverse h b).symm))
 
 theorem card_braidings : Nat.card (BraidedCategory C) = 2 := by
-  obtain ⟨b⟩ := admits_braiding h
-  refine Nat.card_eq_two_iff.mpr ⟨b,@reverseBraiding C _ _ b,?_,?_⟩
-  · exact fun e => Complex.primitive_ne_inv (by decide : 2 < 7) (orientation_spec h b).1
-      ((congrArg (orientation h) e).trans (orientation_reverse h b))
-  exact Set.eq_univ_of_forall fun c => by simpa using braiding_cases h b c
+  refine card_braidings_of_reverse (admits_braiding h) ?_ (braiding_cases h)
+  exact fun b e => Complex.primitive_ne_inv (by decide : 2 < 7) (orientation_spec h b).1
+    ((congrArg (orientation h) e).trans (orientation_reverse h b))
 
-theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 := by
-  let : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun _ => (unique_ribbon h).some
-  exact (Nat.card_congr (Equiv.sigmaUnique _ _ : RibbonChoices C ≃ BraidedCategory C)).trans
-    (card_braidings h)
+theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
+  (RibbonChoices.card_eq_braidings (fun _ => unique_ribbon h)).trans (card_braidings h)
 
 end
 
@@ -160,10 +156,8 @@ theorem card_braided_fiber (x : Quotient tensorRel) :
     braided_classification.classesEquiv (F) forget_surjective same_tensor x
 
 theorem card_ribbon_fiber (x : Quotient braidedRel) :
-    Nat.card {y : Quotient ribbonRel // (G) y = x} = 1 := by
-  obtain ⟨P,rfl⟩ := Quotient.exists_rep x
-  let := (unique_ribbon P.table_eq).some
-  rw [← Nat.card_congr P.ribbonChoiceClasses]
-  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance,inferInstance⟩
+    Nat.card {y : Quotient ribbonRel // (G) y = x} = 1 :=
+  (RibbonRealization.forgetEquivOfUniquePivot ℂ laws (fun B => ⟨canonicalRibbon B⟩)
+    (fun P => unique_pivot P.table_eq)).bijective.natCard_fiber x
 
 end CatLib.AdjointThreeFour

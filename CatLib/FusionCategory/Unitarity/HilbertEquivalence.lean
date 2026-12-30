@@ -23,28 +23,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1000000
 
-section
-variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
-    [Linear ℂ C] [Linear ℂ D] [MonoidalCategory C] [MonoidalCategory D]
-
-theorem TensorCategory.IsTensorEquivalent.unitaryModel (e : IsTensorEquivalent ℂ C D)
-    (h : Nonempty (UnitaryModel C)) : Nonempty (UnitaryModel D) := by
-  obtain ⟨E,m,a,l⟩ := (isTensorEquivalent_iff ℂ C D).mp e
-  exact ⟨h.some.postcompose E⟩
-
-theorem TensorCategory.IsTensorEquivalent.unitaryModel_iff (e : IsTensorEquivalent ℂ C D) :
-    Nonempty (UnitaryModel C) ↔ Nonempty (UnitaryModel D) :=
-  ⟨e.unitaryModel, e.symm.unitaryModel⟩
-
-end
-
 namespace GradedHilbert.UnitaryModel
-
-/-- A unitary representative in any universe gives a small Hilbert model. -/
-theorem of_tensor_equivalence {E C : Type*} [Category* E] [UnitaryFusionCategory E]
-    [Category* C] [Preadditive C] [Linear ℂ C] [MonoidalCategory C]
-    (e : IsTensorEquivalent ℂ E C) : Nonempty (UnitaryModel C) :=
-  e.unitaryModel ⟨ofUnitary E⟩
 
 variable {C : Type*} [Category* C] [FusionCategory ℂ C]
 

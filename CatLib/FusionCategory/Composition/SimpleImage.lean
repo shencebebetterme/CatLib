@@ -5,6 +5,7 @@ Created: 2026-12-18 22:59:40 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.BraidedRestriction
 public import CatLib.FusionCategory.Composition.SimpleGroup
 public import CatLib.Models.FiniteGroupRepresentations.SymmetricUniqueness
 public import CatLib.CategoryTheory.Monoidal.SumOfUnits
@@ -49,14 +50,7 @@ theorem image_even : (image j).Tannakian := by
 def presentation (S : ClosedSimpleClasses k C) (eq : image j = S) :
     LinearBraidedEquivalence k S.Category (FDRep k G) := by
   subst S
-  let J := j.restrict _ (image_mem j)
-  let := J.ff.full
-  let := J.ff.faithful
-  let : J.F.EssSurj := ⟨fun Y => (j.restrict_essImage _ _ _).mpr
-    ((FusionImage.property k j.F j.ff _).mp Y.property)⟩
-  let : J.F.IsEquivalence := {}
-  exact (show LinearBraidedEquivalence k (FDRep k G) (image j).Category from
-    { equiv := J.F.asEquivalence, braided := J.braided, additive := J.additive, linear := J.linear }).symm
+  exact (j.equivToImage (image j).property (FusionImage.property k j.F j.ff)).symm
 
 theorem same_group (eq : image j = image i) : Nonempty (G ≃* L) :=
   Tannaka.group_unique (presentation j _ eq).equiv (presentation i _ rfl).equiv

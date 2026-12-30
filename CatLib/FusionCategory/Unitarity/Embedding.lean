@@ -32,14 +32,9 @@ theorem of_fullyFaithful {C D : Type*} [Category* C] [Category* D]
     (ff : F.FullyFaithful) : Nonempty (UnitaryModel C) := by
   let := SimpleClass.fintype ℂ D
   let S := FusionImage.classes ℂ F ff
-  let h := FusionImage.property ℂ F ff
-  let G := FusionImage.through ℂ F S h
-  let := FusionImage.throughEquivalence ℂ F ff S h
   let := S.unitaryFusionCategory
-  refine of_tensor_equivalence (E := S.Category) (IsTensorEquivalent.symm ?_)
-  exact (isTensorEquivalent_iff ℂ C S.Category).mpr
-    ⟨G.asEquivalence,inferInstanceAs G.Monoidal,inferInstanceAs G.Additive,
-      inferInstanceAs (G.Linear ℂ)⟩
+  exact of_tensor_equivalence (E := S.Category)
+    (FusionImage.tensorEquivalent ℂ F ff S (FusionImage.property ℂ F ff)).symm
 
 /-- No compatibility between a chosen dagger and the embedding is assumed. -/
 theorem of_embedding {C D : Type*} [Category* C] [Category* D]

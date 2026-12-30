@@ -14,8 +14,8 @@ public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Inverse
 
 /-! # Uniqueness of unitary structure for unitarizable fusion categories
 
-David Reutter, arXiv:1906.09710v2. The finite proofs use powers of
-positive squares and averaging of logarithms of positive cocycles.
+David Reutter, arXiv:1906.09710v2. The tensor argument uses powers
+of positive squares. The module argument averages lineator squares.
 -/
 
 open CatLib CatLib.Unitary
@@ -75,6 +75,10 @@ open CatLib CatLib.Unitary
 #check Modules.defect_power
 #check Modules.boundary_normal
 #check Modules.boundary_commute
+#check TensorCategory.actionMetric_covariant
+#check TensorCategory.actionMetric_isIso
+#check TensorCategory.unitary_lineators_of_dagger
+#check TensorCategory.exists_iso_unitary_leftLinear
 #check Modules.normalize
 #check IsModuleNatTrans.iff_oplax
 #check Modules.replace_equivalence

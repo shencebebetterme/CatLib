@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.NearGroupFour.Channels
 public import CatLib.FusionCategory.FusionMultiplicity.LineDuality
-public import CatLib.FusionCategory.FusionMultiplicity.Numbering
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 public import CatLib.FusionCategory.FusionMultiplicity.Unitary
 public import CatLib.Models.GradedHilbert.MarkedTable
 
@@ -61,10 +61,8 @@ instance fusion : FusionCategory ℂ h.Space := FusionCategory.ofExisting ℂ h.
 
 def labels := h.recoupling.numbering (Equiv.refl Label)
 
-theorem table : categoryTable ℂ h.labels = RankFive.table (row s) := by
-  funext a b c
-  rw [labels,h.recoupling.categoryTable_numbering]
-  exact ((channels s).slots_card a b c).trans (catalog s a b c)
+theorem table : categoryTable ℂ h.labels = RankFive.table (row s) :=
+  (channels s).categoryTable_of_multiplicity h.recoupling (Equiv.refl Label) (catalog s)
 
 def realization : FusionTable.Realization.{1,0} ℂ (RankFive.table_laws (row s)) :=
   .ofTable ℂ _ h.Space _ h.table

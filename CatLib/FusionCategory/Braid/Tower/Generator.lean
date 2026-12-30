@@ -78,8 +78,8 @@ theorem Covers.triple (h : Covers X)
       (α_ _ _ _).hom ≫ F.obj A ◁ (m X X).hom ≫ (m A (X ⊗ X)).hom := by
   apply h.test (F ⋙ tensorRight (F.obj X) ⋙ tensorRight (F.obj X))
   intro f
-  have l := left_natural F u f (𝟙 X) (𝟙 X)
-  have r := right_natural F u f (𝟙 X) (𝟙 X)
+  have l := TensorComparison.left_natural F u f (𝟙 X) (𝟙 X)
+  have r := TensorComparison.right_natural F u f (𝟙 X) (𝟙 X)
   have a := associator_naturality f (𝟙 X) (𝟙 X)
   simp only [F.map_id,tensorHom_id,id_whiskerRight] at l r a
   change (F.map f ▷ F.obj X) ▷ F.obj X ≫ _ = (F.map f ▷ F.obj X) ▷ F.obj X ≫ _

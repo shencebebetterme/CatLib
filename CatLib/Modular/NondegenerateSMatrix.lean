@@ -6,6 +6,7 @@ Created: 2026-12-09 18:51:02 +08:00
 module
 
 public import CatLib.FusionCategory.Center.NondegeneratePairs
+public import CatLib.FusionCategory.Center.NondegenerateFusion
 public import CatLib.FusionCategory.Center.TransferIndependence
 public import CatLib.TensorCategory.Ribbon.SMatrix
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
@@ -126,11 +127,17 @@ theorem RibbonStructure.isModular_of_centerFusion [IsFusionCategory k (Center C)
       transfer p b.rep U f := monodromyLoop_comp_functional p U (F.obj b.rep) f
   simpa only [action] using eval
 
-/-- In characteristic zero the center is automatically fusion. -/
-theorem RibbonStructure.isModular_of_isMugerNondegenerate [CharZero k]
+/-- No characteristic restriction is needed for a nondegenerate category. -/
+theorem RibbonStructure.isModular_of_isMugerNondegenerate
     (nd : IsMugerNondegenerate C) : r.IsModular k := by
-  let := fusionCategory_center k C
+  let := fusionCategory_center_of_nondegenerate k nd
   exact r.isModular_of_centerFusion k nd
 
 end Criterion
+
+/-- Müger's S-matrix criterion in all object and morphism universes. -/
+theorem RibbonStructure.isModular_iff_trivialMuger :
+    r.IsModular k ↔ IsMugerNondegenerate C :=
+  ⟨r.isMugerNondegenerate_of_isModular k, r.isModular_of_isMugerNondegenerate k⟩
+
 end CatLib

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Center.FullCenterClassification
 public import CatLib.FusionCategory.Center.MugerNondegenerate
-public import CatLib.FusionCategory.DominantCondensation
+public import CatLib.FusionCategory.DominantRestriction
 public import CatLib.FusionCategory.EtaleComponents
 public import CatLib.FusionCategory.MaximalCondensation
 public import CatLib.FusionCategory.Witt.Anisotropic
@@ -49,21 +49,27 @@ open CatLib
 #check TensorFunctor.induced_condensable
 #check IsDominant.localModuleEquivalence
 
--- Remark 3.23, the representation calculation. For a connected étale
--- algebra in Rep(G), the subgroup H is determined up to conjugacy.
--- Free modules over functions on G/H recover restriction to H.
+-- Remark 3.23. The largest Tannakian subcategory of the Müger center
+-- contains all transparent étale algebras. For a connected étale algebra
+-- in Rep(G), H is determined up to conjugacy. Free modules over functions
+-- on G/H recover restriction to H.
+#check ClosedSimpleClasses.exists_greatest_transparent_tannakian
 #check FiniteGroupRepresentations.Spectrum.exists_cosetAlgebra
 #check FiniteGroupRepresentations.cosetClass_eq_iff
 #check FiniteGroupRepresentations.cosetModuleEquivalence
 #check FiniteGroupRepresentations.freeCosetCondensation
 #check FiniteGroupRepresentations.freeCosetCondensation_monoidal
 
--- Corollary 3.24, the calculation with a given braided action and
--- subgroup in the proof. These declarations take the presentation
--- by equivariantization as input.
+-- Corollary 3.24. First compute with a given equivariantization.
+-- For an arbitrary dominant linear braided tensor functor, construct
+-- the group and action from the source, then identify the subgroup
+-- and both braided equivalences, with the monoidal comparison.
 #check EquivariantObject.cosetModuleEquivalence
 #check EquivariantObject.freeCosetCondensation
 #check EquivariantObject.freeCosetCondensation_monoidal
+#check Deequivariantization.etale_quotient
+#check IsDominant.restriction_of_isSum
+#check IsDominant.exists_equivariant_restriction
 
 -- Proposition 4.8. Lagrangian algebras in Z(C) classify nonzero
 -- indecomposable semisimple C-module categories.

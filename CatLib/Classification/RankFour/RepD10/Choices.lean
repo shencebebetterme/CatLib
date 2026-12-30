@@ -5,11 +5,10 @@ Created: 2026-12-30 04:31:04 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.Classification.RankFour.RepD10.TensorClasses
 public import CatLib.Models.RepD10.Crossings
-public import CatLib.FusionCategory.FSymbol.TwistOfSymbols
-public import CatLib.FusionCategory.FSymbol.BraidingExt
-public import CatLib.FusionCategory.Grothendieck.MarkedRibbonChoices
+public import CatLib.FusionCategory.FSymbol.BraidingParameters
 
 /-! # Exact choices on a fixed dihedral category
 
@@ -33,23 +32,15 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C] (Q : Marking C)
 
 theorem crossings [BraidedCategory C] :
     Q.presentation.basis.rSymbol 2 2 3 ^ 5 = 1 ∧ Q.presentation.basis.rSymbol =
-      exchange (Q.presentation.basis.rSymbol 2 2 3) := by
-  let P := Q.presentation
-  have h := P.basis.rSymbol_hexagon
-  have k := P.basis.rSymbolInv_hexagon
-  rw [P.assoc,show (P.parameter : ℂ) = 1 from Q.untwisted] at h k
-  exact form h k P.basis.isInverseBraiding (fun _ _ _ n => P.basis.rSymbol_eq_zero n)
-    P.unital.rSymbol_left P.unital.rSymbol_right
+      exchange (Q.presentation.basis.rSymbol 2 2 3) :=
+  Q.presentation.crossing_rule (congrArg symbol Q.untwisted)
+    (fun R => R 2 2 3 ^ 5 = 1 ∧ R = exchange (R 2 2 3)) form
 
 /-- Read the eigenvalue on the doublet channel of the first doublet square. -/
 def braidingParameter (b : BraidedCategory C) : Root := ⟨_,Q.crossings.1⟩
 
-theorem braidingParameter_injective : Function.Injective Q.braidingParameter := by
-  intro b c h
-  have form' (d : BraidedCategory C) :
-      Q.presentation.basis.crossings d = exchange (Q.braidingParameter d) := Q.crossings.2
-  apply Q.presentation.basis.crossings_injective Q.presentation.generates
-  rw [form',form',h]
+theorem braidingParameter_injective : Function.Injective Q.braidingParameter :=
+  Q.presentation.injective_of_crossings (fun z => exchange z) (fun _ => Q.crossings.2)
 
 private theorem fifth_eq {x y : ℂ} (hx : x ^ 5 = 1) (hy : y ^ 5 = 1)
     (h : y⁻¹ = x * x * (y * y)) : x = y := by
@@ -63,29 +54,24 @@ private theorem fifth_eq {x y : ℂ} (hx : x ^ 5 = 1) (hy : y ^ 5 = 1)
 
 theorem braidingParameter_twist [b : BraidedCategory C] (r : RibbonStructure C) :
     (Q.braidingParameter b : ℂ) = twistScalar ℂ r (Q.indices 2) := by
-  let := BraidedFusionCategory.ofExisting ℂ C
   let P := Q.presentation
   let t := r.toBraidingTwist
-  have eq (a) : P.basis.twist t a = twistScalar ℂ r (Q.indices a) :=
-    (twistScalar_of_iso r _ (eqToIso (Q.objects a).symm) (P.basis.twist_app P.generates t a)).symm
+  have eq := P.twist_eq_mark r (i := Q.indices) Q.objects
   have h := P.basis.balanced_twist P.generates t 2 2 3 (by decide)
   rw [eq,eq,RankFour.RepD10.twist_inv Q.table r] at h
   exact fifth_eq (Q.braidingParameter b).property (RankFour.RepD10.twist_pow Q.table r) h
 
 /-- Realize a specified marked twist on the original tensor category. -/
-theorem braidingParameter_surjective (u : (Q.parameter : ℂ) = 1) :
-    Function.Surjective Q.braidingParameter := by
-  intro z
-  obtain ⟨P,h⟩ := (RankFour.RepD10.realizable_iff _).mpr z.property
-  have same : Q.parameter = Marking.parameter P.identification :=
-    Subtype.ext (u.trans (Marking.untwisted P.identification).symm)
-  obtain ⟨⟨b,r⟩,_,_,tw⟩ := ((Q.based_iff_parameter P.identification).mpr same).ribbonChoices P.ribbon
-  refine ⟨b,Subtype.ext ?_⟩
-  exact (Q.braidingParameter_twist r).trans ((tw 2).trans h)
-
 def braidings (u : (Q.parameter : ℂ) = 1) : BraidedCategory C ≃ Root :=
-  Equiv.ofBijective Q.braidingParameter
-    ⟨Q.braidingParameter_injective,Q.braidingParameter_surjective u⟩
+  Q.braidingsEquivOfTwist (l := RankFour.RepD10.laws) Q.braidingParameter_injective 2
+    (fun _ r => Q.braidingParameter_twist r) fun z => by
+      obtain ⟨P,h⟩ := (RankFour.RepD10.realizable_iff _).mpr z.property
+      refine ⟨P,(Q.based_iff_parameter P.identification).mpr ?_,h⟩
+      exact Subtype.ext (u.trans (Marking.untwisted P.identification).symm)
+
+theorem braidingParameter_surjective (u : (Q.parameter : ℂ) = 1) :
+    Function.Surjective Q.braidingParameter :=
+  (Q.braidings u).surjective
 
 theorem card_braidings :
     Nat.card (BraidedCategory C) = if (Q.parameter : ℂ) = 1 then 5 else 0 := by
@@ -95,12 +81,9 @@ theorem card_braidings :
     exact Nat.card_of_isEmpty
 
 /-- Each actual braiding admits a unique ribbon refinement. -/
-def forgetRibbon : RibbonChoices C ≃ BraidedCategory C := by
-  let := RankFour.RepD10.unique_pivot Q.table
-  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun b => letI := b; @uniqueOfSubsingleton _ (RibbonStructure.subsingleton_of_unique_pivot C)
-      (RankFour.RepD10.exists_ribbon Q.table).some
-  exact Equiv.sigmaUnique _ _
+def forgetRibbon : RibbonChoices C ≃ BraidedCategory C :=
+  RibbonChoices.forgetEquivOfUniquePivot
+    (fun _ => RankFour.RepD10.exists_ribbon Q.table) (RankFour.RepD10.unique_pivot Q.table)
 
 theorem card_ribbonChoices :
     Nat.card (RibbonChoices C) = if (Q.parameter : ℂ) = 1 then 5 else 0 :=

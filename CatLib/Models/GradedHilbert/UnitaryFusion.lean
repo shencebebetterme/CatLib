@@ -50,6 +50,22 @@ theorem unitaryMonoidal : letI := U.monoidal; UnitaryMonoidalCategory (GradedHil
 
 end Monoidal
 
+section Multifusion
+
+variable {C : Type*} [CategoryTheory.Category C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
+  [RigidCategory C] [MonoidalPreadditive C] [IsMultifusionCategory ℂ C] (U : UnitaryModel C)
+
+/-- The matrix category of the presentation inherits rigidity and the
+multifusion laws, including when the unit decomposes into several summands. -/
+@[instance_reducible] def multifusionCategory : MultifusionCategory ℂ (GradedHilbert U.Label) := by
+  letI := U.monoidal
+  letI := U.additive
+  letI := U.linear
+  letI := U.strongMonoidal
+  exact MultifusionCategory.ofMonoidalEquivalence ℂ U.equivalence
+
+end Multifusion
+
 section Fusion
 
 variable {C : Type*} [CategoryTheory.Category C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]

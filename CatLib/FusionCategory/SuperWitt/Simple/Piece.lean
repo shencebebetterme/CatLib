@@ -5,12 +5,13 @@ Created: 2026-12-23 00:05:52 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SuperWitt.CenterInterval
 public import CatLib.FusionCategory.SuperWitt.Simple.Orthogonality
 public import CatLib.FusionCategory.SuperWitt.Anisotropic
 public import CatLib.FusionCategory.SuperWitt.TannakianAlternative
 public import CatLib.FusionCategory.EtaleTransport
 
-/-! # Subcategories over sVec in an anisotropic model -/
+/-! # Subcategories over sVec in the absence of Tannakian subcategories -/
 
 @[expose] public section
 noncomputable section
@@ -44,48 +45,28 @@ theorem no_tannakian : ¬ HasNontrivialTannakianSubcategory ℂ X.C := by
   rw [← FusionImage.fpDim ℂ j.F j.ff,e,bottom_eq_trivial,fpDim_trivial] at d
   exact d.false
 
-omit [Fintype (SimpleClass X.C)] in
-theorem center_le_pointed : E ≤ P := by
-  rw [X.transparent_eq]
-  intro i h
-  rcases X.base.simple_iso_unit_or_odd i.rep ((X.base.transparent _).mp h) with u|o
-  · exact isTensorInvertible_unit.of_iso u.some.symm
-  exact ((SVec.oddLine_invertible ℂ).map X.base.F).of_iso o.some.symm
+def pieceBase (h : E ≤ S) (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C) :
+    SuperCenter ℂ S.Category :=
+  X.base.restrictOfNoTannakian S (base_mem_of_le X h) nt
 
-omit [Fintype (SimpleClass X.C)] in
-theorem base_mem_of_le (h : E ≤ S) (V : SVec ℂ) : S.property (X.base.F.obj V) := by
-  rw [X.transparent_eq] at h
-  exact (property_le_iff ..).mpr h _ ((FusionImage.property ..).mpr (X.base.F.obj_mem_essImage V))
-
-def pieceBase (h : E ≤ S) (an : IsCompletelyAnisotropic ℂ X.C) :
-    SuperCenter ℂ S.Category := by
-  let := BraidedFusionCategory.ofExisting ℂ S.Category
-  let j := X.base.toLinearBraidedEmbedding.restrict S.property (base_mem_of_le X h)
-  have tr (V : SVec ℂ) (Y : S.Category) : Centralizes (j.F.obj V) Y :=
-    (centralizes_map_iff S.property.ι _ _).mp
-      ((X.base.transparent _).mp (X.base.F.obj_mem_essImage V) Y.obj)
-  have no : ¬ HasNontrivialTannakianSubcategory ℂ S.Category := fun bad =>
-    no_tannakian X an (bad.map { F := S.property.ι, ff := S.property.fullyFaithfulι })
-  exact { j with transparent := (j.superCenter_or_tannakian tr).resolve_right no }
-
-def piece (S : Sub) (h : E ≤ S) (an : IsCompletelyAnisotropic ℂ X.C) : Model ℂ where
+def piece (S : Sub) (h : E ≤ S) (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C) : Model ℂ where
   C := S.Category
   fusion := BraidedFusionCategory.ofExisting ℂ _
-  base := pieceBase X h an
+  base := pieceBase X h nt
 
-theorem meet (h : E ≤ S) (an : IsCompletelyAnisotropic ℂ X.C) :
+theorem meet (h : E ≤ S) (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C) :
     S ⊓ S.centralizer = E := by
   refine le_antisymm ?_ (le_inf h (centralizer_antitone le_top))
   rw [X.transparent_eq]
   intro i hi
   let V : S.Category := ⟨i.rep,(S.simple_rep _).mpr hi.1⟩
-  have m := ((pieceBase X h an).transparent V).mpr fun Y =>
+  have m := ((pieceBase X h nt).transparent V).mpr fun Y =>
     (centralizes_map_iff S.property.ι _ _).mp (hi.2 _ Y.property)
   exact (LinearBraidedEmbedding.restrict_essImage X.base.toLinearBraidedEmbedding
     S.property (base_mem_of_le X h) V).mp m
 
 theorem piece_anisotropic (h : E ≤ S) (an : IsCompletelyAnisotropic ℂ X.C) :
-    IsCompletelyAnisotropic ℂ (piece X S h an).C :=
+    IsCompletelyAnisotropic ℂ (piece X S h (no_tannakian X an)).C :=
   by
     let := BraidedFusionCategory.ofExisting ℂ S.Category
     exact anisotropic_of_embedding (C:=S.Category)

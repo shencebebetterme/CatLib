@@ -5,6 +5,7 @@ Created: 2026-12-09 19:16:01 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Center.NondegenerateFusion
 public import CatLib.FusionCategory.Center.RelativePairs
 public import CatLib.FusionCategory.Center.NondegeneratePairs
 
@@ -105,12 +106,13 @@ end
 
 /-- Every nonzero object maps nontrivially to a product of a subcategory simple
 and an object in its centralizer. -/
-theorem exists_map_to_centralizer_product [CharZero k] (nd : IsMugerNondegenerate S.Category)
+theorem exists_map_to_centralizer_product (nd : IsMugerNondegenerate S.Category)
     (X : C) (hx : 𝟙 X ≠ 0) :
     ∃ (a : SimpleClass S.Category) (i : SimpleClass C), S.centralizer.mem i ∧
       ∃ f : X ⟶ (ᘁi.rep : C) ⊗ a.rep.obj, f ≠ 0 := by
   let := S.fusionCategory
-  let := fusionCategory_center k S.Category
+  let := BraidedFusionCategory.ofExisting k S.Category
+  let := fusionCategory_center_of_nondegenerate k nd
   exact S.exists_map_to_centralizer_product_of_center nd X hx
 
 end CatLib.ClosedSimpleClasses

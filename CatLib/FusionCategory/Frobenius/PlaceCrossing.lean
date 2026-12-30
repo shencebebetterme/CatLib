@@ -28,7 +28,7 @@ private theorem place_two {X Y : C} {i : X ⟶ T} {j : Y ⟶ T}
     (hi : i ∈ P X) (hj : j ∈ P Y) (m : ℕ) :
     Place P m (.pair (.atom X) (.atom Y)) (m+2)
       (word T m ◁ (i ⊗ₘ j) ≫ (α_ _ _ _).inv) := by
-  rw [← id_tensorHom,associator_inv_naturality,id_tensorHom,tensorHom_def]
+  rw [← id_tensorHom,associator_inv_naturality,id_tensorHom,MonoidalCategory.tensorHom_def]
   exact (Place.atom m X hi).pair (Place.atom _ Y hj)
 
 private theorem last {X Y : C} (i : X ⟶ T) (j : Y ⟶ T) (m : ℕ) :
@@ -54,7 +54,7 @@ theorem atoms (P : Slots T) (X Y : C) :
           refine ⟨_,place_two hi hj m,generator (m+2) ⟨0,by omega⟩,?_⟩
           have h := last i j m
           rw [← id_tensorHom (word T m) (j ⊗ₘ i),associator_inv_naturality,
-            id_tensorHom,tensorHom_def] at h
+            id_tensorHom,MonoidalCategory.tensorHom_def] at h
           exact h
   · intro m n k hk
     cases hk with
@@ -67,7 +67,7 @@ theorem atoms (P : Slots T) (X Y : C) :
           refine ⟨_,place_two hj hi m,b⁻¹,?_⟩
           have h := last i j m
           rw [← id_tensorHom (word T m) (i ⊗ₘ j),associator_inv_naturality,
-            id_tensorHom,tensorHom_def (word T m ◁ i) j] at h
+            id_tensorHom,MonoidalCategory.tensorHom_def (word T m ◁ i) j] at h
           apply (cancel_mono (move T b)).mp
           dsimp only [Word.obj,b]
           erw [Category.assoc,← h,← whiskerLeft_comp_assoc,Iso.inv_hom_id,whiskerLeft_id,

@@ -5,9 +5,8 @@ Created: 2026-12-30 10:21:36 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.DegreeSupport
+public import CatLib.FusionCategory.Grading.NeutralDimension
 public import CatLib.FusionCategory.Grading.CategoricalDimension
-public import CatLib.FusionCategory.Grading.NeutralDescentDimension
 public import CatLib.FusionCategory.ImageEquivalence
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 public import CatLib.TensorCategory.Equivalence.GlobalDimension
@@ -32,15 +31,6 @@ variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
     {C : Type*} [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
     (γ : FusionGrading k C G)
 
-/-- The Frobenius–Perron index of the neutral component is the size of
-the support. Faithfulness of the original grading is unnecessary. -/
-theorem globalFPDim_eq_card_support_mul :
-    fusionGlobalFPDim (C := C) k =
-      Nat.card γ.support * fusionGlobalFPDim (C := γ.Component 1) k := by
-  let := Fintype.ofFinite γ.support
-  rw [Nat.card_eq_fintype_card, γ.globalFPDim_neutral_eq, ← γ.onSupport_neutral]
-  exact γ.onSupport.faithful_iff_fpDim.mp γ.onSupport_faithful
-
 /-- The same index formula for intrinsic dimension, independently of
 any choice of pivotal structure. -/
 theorem globalDim_eq_card_support_mul [NeZero (2 : k)] :
@@ -62,13 +52,8 @@ category. The functor and the component may live in different universes. -/
 theorem tensorEquivalent_neutral {D : Type*} [Category* D] [FusionCategory k D]
     (F : D ⥤ C) [F.Monoidal] [F.Additive] [F.Linear k] (ff : F.FullyFaithful)
     (image : ∀ X : C, F.essImage X ↔ γ.component k C 1 X) :
-    IsTensorEquivalent k D (γ.Component 1) := by
-  have h (X : C) : γ.neutralClasses.property X ↔ F.essImage X := (image X).symm
-  let J := FusionImage.through k F γ.neutralClasses h
-  let := FusionImage.throughEquivalence k F ff γ.neutralClasses h
-  exact (isTensorEquivalent_iff k _ _).mpr
-    ⟨J.asEquivalence, inferInstanceAs J.Monoidal, inferInstanceAs J.Additive,
-      inferInstanceAs (J.Linear k)⟩
+    IsTensorEquivalent k D (γ.Component 1) :=
+  FusionImage.tensorEquivalent k F ff γ.neutralClasses (fun X => (image X).symm)
 
 section Complex
 variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]

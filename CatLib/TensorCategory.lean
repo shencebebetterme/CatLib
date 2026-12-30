@@ -69,5 +69,7 @@ public import CatLib.TensorCategory.Ribbon.SkeinCoefficients
 public import CatLib.TensorCategory.Equivariantization.InvolutionEquivalence
 public import CatLib.TensorCategory.Condensation.QSystemUniqueness
 public import CatLib.TensorCategory.Equivariantization.MaximalCoset
+public import CatLib.TensorCategory.Unitary.BimoduleSections
+public import CatLib.TensorCategory.Unitary.RegularAction
 
 /-! # Tensor categories, module categories and ribbon structures -/

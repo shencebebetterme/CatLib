@@ -39,11 +39,11 @@ structure Generates (k : Type w) [Field k] {I : Type u₀} [Category.{v₀} I] {
 /-- A functor is **linear over** `T` if its values at morphisms extend to a linear map of the
 morphisms between values of `T`. -/
 def IsLinearOver (k : Type w) [Field k] {I : Type u₀} [Category.{v₀} I] {P : Type u₁}
-    [Category.{v} P] [Preadditive P] [Linear k P] {E : Type u₂} [Category.{v} E] [Preadditive E]
+    [Category.{v} P] [Preadditive P] [Linear k P] {E : Type u₂} [Category* E] [Preadditive E]
     [Linear k E] (T : I ⥤ P) (G : I ⥤ E) : Prop :=
   ∀ x y, ∃ e : (T.obj x ⟶ T.obj y) →ₗ[k] (G.obj x ⟶ G.obj y), ∀ f, e (T.map f) = G.map f
 
-variable {E : Type u₂} [Category.{v} E] [Preadditive E] [Linear k E] {T : I ⥤ P}
+variable {E : Type u₂} [Category* E] [Preadditive E] [Linear k E] {T : I ⥤ P}
 
 namespace Generates
 
@@ -127,7 +127,7 @@ end Linear
 section Tensorator
 
 variable {I : Type u₀} [Category.{v₀} I] [MonoidalCategory I] {P : Type u₁} [Category.{v} P]
-  [MonoidalCategory P] {E : Type u₂} [Category.{v} E] [MonoidalCategory E] (T : I ⥤ P)
+  [MonoidalCategory P] {E : Type u₂} [Category* E] [MonoidalCategory E] (T : I ⥤ P)
   [T.Monoidal] (F : P ⥤ E) [(T ⋙ F).Monoidal]
 
 /-- The tensorator at two values of `T` of a functor that is monoidal after `T`. -/
@@ -146,7 +146,7 @@ namespace Generates
 
 variable {k : Type w} [Field k] {I : Type u₀} [Category.{v₀} I]
   {P : Type u₁} [Category.{v} P] [Preadditive P] [Linear k P]
-  {E : Type u₂} [Category.{v} E] [Preadditive E] {T : I ⥤ P} {F : P ⥤ E} [F.Additive]
+  {E : Type u₂} [Category* E] [Preadditive E] {T : I ⥤ P} {F : P ⥤ E} [F.Additive]
 
 /-- A morphism from the value of an additive functor is determined by its composites with
 morphisms from values of `T`. -/

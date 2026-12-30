@@ -9,7 +9,7 @@ public import CatLib.FusionCategory.Center.RestrictionIndex
 public import CatLib.FusionCategory.Center.Fusion
 public import CatLib.FusionCategory.EssentialImage
 public import CatLib.FusionCategory.Dimension.RegularObject
-public import CatLib.FusionRing.Dimension.FPDimIntegrality
+public import CatLib.FusionCategory.Dimension.WeightIntegrality
 
 /-! # Lagrange's theorem for fusion subcategories
 
@@ -28,22 +28,6 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
-
-/-- Every object has algebraic integer dimension `FPdim(X)`. -/
-theorem fusionFPDim_isIntegral (X : C) : IsIntegral ℤ (fusionFPDim k X) := by
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  rw [fusionFPDim_eq_basedRing]
-  let B := fusionBasedRingData (C := C) k
-  have u := (fusionBasedRingData_isFusion (C := C) k).2
-  exact B.toPositiveBasis.fpDim_integral u (B.isTransitive_of_unital u) _
-
-/-- The sum `∑ᵢ FPdim(Xᵢ) * dim Hom(F(Xᵢ),Y)` is an algebraic integer. -/
-theorem regularHomWeight_isIntegral [Fintype (SimpleClass C)]
-    {B : Type*} [Category* B] [Preadditive B] [Linear k B] (F : C ⥤ B) (Y : B) :
-    IsIntegral ℤ (regularHomWeight k F Y) := by
-  exact IsIntegral.sum _ fun i _ =>
-    (fusionFPDim_isIntegral k i.rep).mul (isIntegral_natCast _)
 
 namespace ClosedSimpleClasses
 attribute [local instance] FusionCenter.centerRigid

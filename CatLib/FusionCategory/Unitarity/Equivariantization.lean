@@ -74,7 +74,8 @@ theorem model_forget_unitary :
     Unitary.IsUnitary (L.model.tensorEquivalence.functor ⋙ forget G C) :=
   Unitary.IsUnitary.assoc (GradedHilbert.UnitaryModel.ofUnitary L.Category).tensorEquivalence.functor
     L.objects.ι (forget G C)
-    ((GradedHilbert.UnitaryModel.ofUnitary_isUnitary L.Category).comp L.underlying_unitary)
+    ((show Unitary.IsUnitary (GradedHilbert.UnitaryModel.ofUnitary L.Category).tensorEquivalence.functor
+      from GradedHilbert.UnitaryModel.ofUnitary_isUnitary L.Category).comp L.underlying_unitary)
 
 end EquivariantObject.UnitaryLifts
 

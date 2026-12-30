@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.MugerDoubleCentralizer
 public import CatLib.FusionCategory.MugerIntersection
 public import CatLib.FusionCategory.MugerRibbonSplitting
 public import CatLib.FusionCategory.MugerPrime
+public import CatLib.Modular.NondegenerateSMatrix
 
 /-! # On the Structure of Modular Categories
 

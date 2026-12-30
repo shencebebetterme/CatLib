@@ -6,6 +6,7 @@ Created: 2026-12-09 20:47:25 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.Subcategory
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # FP dimensions of equivalent fusion subcategories
 
@@ -69,8 +70,7 @@ theorem fpDim_eq_of_labelEquiv (F : C ⥤ D) [F.Additive] [F.Monoidal]
   apply Finset.sum_congr rfl
   intro i _
   obtain ⟨e⟩ := rep i
-  rw [fusionFPDim_iso k e, fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-    (Functor.Monoidal.εIso F).symm]
+  rw [fusionFPDim_iso k e, fusionFPDim_monoidal k F]
 
 /-- An additive tensor embedding preserves the FP dimension of a subcategory
 when its essential image is the specified target subcategory. -/

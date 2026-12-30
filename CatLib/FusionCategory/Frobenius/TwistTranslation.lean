@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.Frobenius.OrbitRestrictions
 public import CatLib.FusionCategory.Center.PivotalChargeUniqueness
 public import CatLib.FusionCategory.Grading.FaithfulSimple
-public import CatLib.TensorCategory.Center.EndHalfBraiding
+public import CatLib.FusionCategory.Center.UnitMonodromy
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 
 /-! # Translation of the central spectrum by grading characters
@@ -56,13 +56,8 @@ private theorem translate_monodromy (s : TensorIdentityAut C) (b : J)
   let := s.isTensorInvertible_centralUnit.isEquivalence_tensorLeft
   let : Simple (S ⊗ b.rep) := simple_obj (tensorLeft S) b.rep
   obtain ⟨c,hc⟩ := endomorphism_simple_eq_smul_id ℂ (doubleBraiding S b.rep).hom
-  have eq : ((𝟙_ C) ◁ s.app b.rep.1 ≫ (λ_ b.rep.1).hom ≫ (ρ_ b.rep.1).inv) ≫
-      (b.rep.2.β (𝟙_ C)).hom = c • 𝟙 ((𝟙_ C) ⊗ b.rep.1) :=
-    congrArg Center.Hom.f hc.symm
-  rw [HalfBraiding.β_unit_hom] at eq
-  have act : s.app b.rep.1 = c • 𝟙 b.rep.1 := by
-    simpa [Linear.comp_smul,Linear.smul_comp] using
-      congrArg (fun g => (λ_ b.rep.1).inv ≫ g ≫ (λ_ b.rep.1).hom) eq
+  have act : s.app b.rep.1 = c • 𝟙 b.rep.1 :=
+    (s.centralUnit_monodromy_iff b.rep c).mp hc.symm
   obtain ⟨f,nf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero occurs)
   change i.rep ⟶ b.rep.1 at f
   have nat : f ≫ s.app b.rep.1 = s.app i.rep ≫ f := s.naturality f

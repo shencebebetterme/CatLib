@@ -80,6 +80,6 @@ def negativeCenterFactorization :
   let gb := centerEmbeddingBraided A
   let jb := @Functor.Braided.instComp _ _ mPos d _ _ mNeg dNeg _ _ _ _ e.functor G hb gb
   exact @FusionImage.factorization k _ _ _ _ _ _ _ _ cFusion dFusion ambient
-    F fa fl br J ja jl jb _ ff gg test nd P _ _ _ T
+    F fa fl br J ja jl jb ff gg test nd P _ _ _ T
 
 end CatLib.CentralCondensation

@@ -24,8 +24,8 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1200000
 set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
     {F : C ⥤ D} [F.Additive] [F.Linear k] {I : Type*} {V : I → C} {W : I → D}
 
 /-- Extend the comparison on a family containing all simples as summands. -/
@@ -39,7 +39,7 @@ theorem monoidal_of_spanned (e : 𝟙_ D ≅ F.obj (𝟙_ C))
       (u.hom.app A).app (V i ⊗ V j) = (((L i).mul (L j)).μ e A).hom := by
     apply test_family V cover (F ⋙ tensorLeft (F.obj A))
     intro m f
-    refine (ChannelComparison.Labels.natR F u A f).trans ?_
+    refine (TensorComparison.natR F u A f).trans ?_
     change (u.hom.app A).app (V m) ≫ _ = _
     rw [t]
     exact ((mult i j m f).natural e A).symm
@@ -51,7 +51,7 @@ theorem monoidal_of_spanned (e : 𝟙_ D ≅ F.obj (𝟙_ C))
     erw [tensor]
     exact ((L n).μ_mul e (L m) A).symm)
   exact ⟨(coreMonoidalOfAssociativity F e (fun A B => (u.app A).app B)
-    (ChannelComparison.Labels.natural F u) a).toMonoidal⟩
+    (TensorComparison.natural F u) a).toMonoidal⟩
 
 /-- A Schur family needs only the product test. -/
 theorem monoidal_of_generators (e : 𝟙_ D ≅ F.obj (𝟙_ C)) (d : SchurGenerators k I C)

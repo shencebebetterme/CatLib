@@ -137,7 +137,7 @@ section MatLift
 
 variable {k : Type w} [CommRing k]
   {A : Type u₁} [Category.{v} A] [Preadditive A]
-  {E : Type u₂} [Category.{v} E] [Preadditive E] [HasFiniteBiproducts E]
+  {E : Type u₂} [Category* E] [Preadditive E] [HasFiniteBiproducts E]
 
 /-- The extension of an additive functor to the completion under finite direct sums: Mathlib's
 `Mat_.lift`, for a target whose objects may live in another universe than those of the

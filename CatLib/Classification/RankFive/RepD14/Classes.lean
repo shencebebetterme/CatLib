@@ -9,6 +9,7 @@ public import CatLib.Classification.RankFive.RepD14.Action
 public import CatLib.Classification.RankFive.Integral.RepresentationRows
 public import CatLib.Classification.Pointed.DihedralModel
 import CatLib.FusionCategory.Grading.PrimePowerTransfer
+public import CatLib.TensorCategory.Equivalence.BraidedModels
 
 /-! # Braided and ribbon equivalence classes of the order-fourteen dihedral rule
 
@@ -107,15 +108,13 @@ theorem braided_model :
   exact ⟨t,q⟩
 
 theorem braided_normal_form :
-    ∃! t, Nonempty (LinearBraidedEquivalence ℂ C (action t).Model) := by
-  obtain ⟨t,E⟩ := braided_model h
-  exact ⟨t,E,fun s F => model_separated s t ⟨F.some.symm.trans E.some⟩⟩
+    ∃! t, Nonempty (LinearBraidedEquivalence ℂ C (action t).Model) :=
+  LinearBraidedEquivalence.existsUnique_model (fun i => (action i).Model) model_separated (braided_model h)
 
 theorem ribbon_normal_form (s : RibbonStructure C) :
-    ∃! t, IsRibbonEquivalent ℂ s.θ (action t).ribbon.θ := by
-  let := support.unique_pivot h
-  simpa only [s.ribbon_iff_braided_of_unique_pivot ℂ,isBraidedEquivalent_iff_nonempty]
-    using braided_normal_form h
+    ∃! t, IsRibbonEquivalent ℂ s.θ (action t).ribbon.θ :=
+  (s.existsUnique_model_iff_of_unique_pivot (fun i => (action i).Model) ℂ (fun i => (action i).ribbon)
+    (support.unique_pivot h)).mpr (braided_normal_form h)
 
 theorem tensor : IsTensorEquivalent ℂ C (FDRep ℂ (DihedralGroup 7)) := by
   obtain ⟨t,E⟩ := braided_model h

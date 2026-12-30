@@ -95,10 +95,10 @@ theorem _root_.CatLib.SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCent
 
 omit [CharZero k] in
 open Classical in
-/-- Nonvanishing of the intrinsic dimension suffices for the normalized
-loop criterion in any characteristic. -/
-theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory C]
-    (hnz : globalDim k C ≠ 0) :
+/-- Nonvanishing of the intrinsic dimension is used only in the
+direction from triviality of the Müger center to the normalized loop criterion. -/
+theorem isNondegenerate_iff_hasTrivialMugerCenter_of_nonvanishing [RightRigidCategory C]
+    (dim : HasTrivialMugerCenter C → globalDim k C ≠ 0) :
     IsNondegenerate k C ↔ HasTrivialMugerCenter C := by
   have := AdmitsMultifusion.toHasSimpleBiproducts k (C := C)
   have := AdmitsMultitensor.monoidalPreadditive (k := k) (C := C)
@@ -163,6 +163,7 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory
         CatLib.Centralizes w.rep u.rep) → w = SimpleClass.of (𝟙_ C) :=
       fun w hw => SimpleClass.eq_of_forall_centralize_of_hasTrivialMugerCenter k h e1 hw
     have hD : ∑ a, dL a * dR a ≠ 0 := by
+      have hnz := dim h
       rw [globalDim_eq_finsum, finsum_eq_sum_of_fintype] at hnz
       refine ne_of_eq_of_ne ?_ hnz
       exact Finset.sum_congr rfl fun a _ =>
@@ -181,6 +182,12 @@ theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory
         _ = _ := by
             rw [hrow i j, Matrix.one_apply, mul_ite, mul_zero, inv_mul_cancel₀ hD]
     exact (Matrix.isUnit_iff_isUnit_det _).mp (IsUnit.of_mul_eq_one_right _ hBM)
+
+omit [CharZero k] in
+theorem isNondegenerate_iff_hasTrivialMugerCenter_of_ne_zero [RightRigidCategory C]
+    (hnz : globalDim k C ≠ 0) :
+    IsNondegenerate k C ↔ HasTrivialMugerCenter C :=
+  isNondegenerate_iff_hasTrivialMugerCenter_of_nonvanishing k (fun _ => hnz)
 
 open Classical in
 /-- In a braided fusion category over an algebraically closed field of characteristic zero, the

@@ -7,11 +7,11 @@ module
 
 public import CatLib.FusionCategory.Dimension.Embedding
 public import CatLib.FusionCategory.TensorClosedSimples
-public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
+import CatLib.CategoryTheory.Semisimple.EssentialImage
 
 /-! # Essential images of fully faithful fusion functors
 
-A fully faithful linear tensor functor identifies the source with the
+A fully faithful additive tensor functor identifies the source with the
 fusion subcategory on its simple images. In particular its image has the
 same global Frobenius–Perron dimension as its source.
 -/
@@ -24,28 +24,31 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Category* D]
-  [FusionCategory k C] [FusionCategory k D] (F : C ⥤ D) [F.Additive] [F.Linear k] (ff : F.FullyFaithful)
+  [FusionCategory k C] [FusionCategory k D] (F : C ⥤ D) (ff : F.FullyFaithful)
 
 include ff in
-/-- Full faithfulness identifies endomorphism spaces. Thus a simple `X` has simple image `FX`. -/
+omit [IsAlgClosed k] in
+/-- Full faithfulness preserves simple objects in a semisimple target. -/
 theorem simple (X : C) [Simple X] : Simple (F.obj X) := by
-  let e := LinearEquiv.ofBijective (F.mapLinearMap k (X := X) (Y := X)) (ff.map_bijective X X)
-  exact (IsMultifusionCategory.semisimple (k := k) _).simple_of_end_finrank_one k
-    (e.finrank_eq.symm.trans (finrank_endomorphism_simple_eq_one k X))
+  let := ff.full
+  let := ff.faithful
+  exact HasSimpleBiproduct.simple_obj_of_full F
+    ((hasSimpleBiproduct_iff _).mpr (IsMultifusionCategory.semisimple (k := k) _))
 
 include ff in
-/-- Every simple constituent of `FX` is isomorphic to the image of a simple of `C`. -/
-theorem constituent {X : C} {T : D} [Simple T] (p : T ⟶ F.obj X) (hp : p ≠ 0) : F.essImage T := by
-  classical
-  let := FiniteAbelianCategory.finite_simples (k := k) (C := C)
-  let := Fintype.ofFinite (SimpleClass C)
-  have pos := (Module.finrank_pos_iff_exists_ne_zero (R := k)).mpr ⟨p, hp⟩
-  rw [FusionCenter.hom_finrank_image k F] at pos
-  obtain ⟨i, _, hi⟩ := (Finset.sum_pos_iff_of_nonneg (fun _ _ => Nat.zero_le _)).mp pos
-  obtain ⟨f,hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_mul_pos_left hi)
-  let := simple k F ff i.rep
-  let := isIso_of_hom_simple hf
-  exact ⟨i.rep, ⟨(asIso f).symm⟩⟩
+omit [IsAlgClosed k] in
+/-- Simplicity of the image implies simplicity in the source. -/
+theorem reflect_simple (X : C) [Simple (F.obj X)] : Simple X := by
+  let := ff.full
+  let := ff.faithful
+  exact simple_of_faithful_obj F X
+
+include ff in
+omit [IsAlgClosed k] in
+/-- Every simple constituent of `FX` lies in the essential image. -/
+theorem constituent {X : C} {T : D} [Simple T] (p : T ⟶ F.obj X) (hp : p ≠ 0) : F.essImage T :=
+  (IsMultifusionCategory.semisimple (k := k) (F.obj X)).simple_mem_essImage ff
+    (F.obj_mem_essImage X) hp
 
 variable [F.Monoidal]
 
@@ -60,27 +63,19 @@ def classes : ClosedSimpleClasses k D := ClosedSimpleClasses.ofTensorClosed k
     intro z
     exact hp ((cancel_mono e.hom).mp (z.trans zero_comp.symm)))
 
+variable [F.Additive]
+
 /-- Objects supported on image labels are precisely the essential image of `F`. -/
 theorem property (Z : D) : (classes k F ff).property Z ↔ F.essImage Z := by
-  classical
+  rw [(IsMultifusionCategory.semisimple (k := k) Z).mem_essImage_iff_simple_lifts ff]
   constructor
-  · intro h
-    obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition k Z
-    let V (j : Fin n) := (v j).rep
-    have hj (j : Fin n) : F.essImage (V j) := by
-      apply h (v j)
-      refine ⟨biproduct.ι V j ≫ e.inv, fun z => ?_⟩
-      have zero : biproduct.ι V j = 0 := (cancel_mono e.inv).mp (z.trans zero_comp.symm)
-      exact id_nonzero _ (by simpa [zero] using (biproduct.ι_π_self V j).symm)
-    let W (j : Fin n) := (hj j).witness
-    refine ⟨⨁ W, ⟨F.mapBiproduct W ≪≫ ?_ ≪≫ e.symm⟩⟩
-    exact biproduct.mapIso (fun j => (hj j).getIso)
-  · rintro ⟨X,⟨e⟩⟩ i ⟨p,hp⟩
-    apply constituent k F ff (p ≫ e.inv)
-    intro z
-    exact hp ((cancel_mono e.inv).mp (z.trans zero_comp.symm))
+  · rintro h Y s ⟨f,hf⟩
+    let e := SimpleClass.repOfIso Y
+    exact F.essImage.prop_of_iso e (h (SimpleClass.of Y) ⟨e.hom ≫ f,fun z =>
+      hf ((cancel_epi e.hom).mp (z.trans comp_zero.symm))⟩)
+  · exact fun h i => h i.rep inferInstance
 
-/-- `FPdim(im F) = FPdim(C)` for the full fusion image of a linear tensor embedding. -/
+/-- `FPdim(im F) = FPdim(C)` for the full fusion image of an additive tensor embedding. -/
 theorem fpDim [Fintype (SimpleClass C)] [Fintype (SimpleClass D)] :
     (classes k F ff).fpDim = fusionGlobalFPDim (C := C) k := by
   rw [← ClosedSimpleClasses.fpDim_top]

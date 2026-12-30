@@ -31,7 +31,7 @@ universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
     (dom : IsDominant F)
 
@@ -39,28 +39,13 @@ namespace IsDominant
 
 include dom a
 
-/-- Lift a given algebra extension, with its actual morphism and an
-algebra isomorphism commuting with the extension maps. -/
-theorem lift_algebraMap {B : D} [MonObj B] {Y : C} [MonObj Y]
-    (hb : IsConnectedEtaleAlgebraObject k B) (hy : IsConnectedEtaleAlgebraObject k Y)
-    (g : R.mapMon.obj (Mon.mk B) ⟶ Mon.mk Y) :
-    ∃ (Z : D) (_ : MonObj Z) (_ : IsConnectedEtaleAlgebraObject k Z)
-      (f : Mon.mk B ⟶ Mon.mk Z) (i : R.mapMon.obj (Mon.mk Z) ≅ Mon.mk Y),
-      R.mapMon.map f ≫ i.hom = g := by
-  let := hb.1.1
-  let := hy.1.1
-  let := (induced_condensable (k := k) a).1.1
-  let b : (connectedEtale k D).FullSubcategory := ⟨CommMon.mk B, hb⟩
-  let y : (connectedEtale k C).FullSubcategory := ⟨CommMon.mk Y, hy⟩
-  obtain ⟨z, f, i, e⟩ := lift_under_extension (dom.connectedEtale_under (k := k) a) b y g
-  exact ⟨z.obj.X, z.obj.mon, z.property, f.hom.hom, i, e⟩
-
 /-- The dimension scaling factor also applies to algebra classes. -/
 theorem fpDim_rightAdjoint (x : CondensableAlgebraClass k D) :
     fpDim (rightAdjoint a x) = (fusionGlobalFPDim (C := C) k /
       fusionGlobalFPDim (C := D) k) * fpDim x := by
   refine Quotient.inductionOn x ?_
   intro B
+  let := (adjunction_additive a).1
   exact dom.fusionFPDim_rightAdjoint k a B.obj.X
 
 /-- The dimension scale of a dominant right adjoint cancels in relative indices. -/

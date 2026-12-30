@@ -5,7 +5,7 @@ Created: 2026-12-30 03:51:35 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.FusionMultiplicity.Numbering
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.Models.TwoDTwo.Channels
 public import CatLib.Models.TwoDTwo.Pentagon
@@ -32,10 +32,8 @@ instance fusionStructure : FusionCategory ℂ Category :=
 /-- The homogeneous lines are ordered as 1, α, ρ, αρ. -/
 def labels : Fin 4 ≃ SimpleClass Category := recoupling.numbering (Equiv.refl Label)
 
-theorem table : categoryTable ℂ labels = RankFour.Model.evenPart2D2.table := by
-  funext a b c
-  rw [labels, recoupling.categoryTable_numbering]
-  exact channels.slots_card a b c
+theorem table : categoryTable ℂ labels = RankFour.Model.evenPart2D2.table :=
+  channels.categoryTable_numbering recoupling (Equiv.refl Label)
 
 /-- A categorification with both the numbered simple objects and the
 identification of their based Grothendieck ring. -/

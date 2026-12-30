@@ -6,14 +6,14 @@ Created: 2026-12-21 17:41:03 +08:00
 module
 
 public import CatLib.TensorCategory.Dominance.DefectBound
-public import CatLib.CategoryTheory.Abelian.ProjectiveCoverSums
+public import CatLib.CategoryTheory.Linear.LocalEndomorphisms
 public import CatLib.TensorCategory.FiniteTensor
 
 /-! # Support of projectives with nonprojective image
 
-A nonzero map from a simple cover to an object with projective image
-forces the image of the cover to be projective. Tensor the image
-factorization with a projective covering the unit to split the inclusion.
+A nonzero map from an indecomposable projective to an object with
+projective image forces the source to have projective image as well.
+The argument works without a projective cover of the unit.
 -/
 
 @[expose] public section
@@ -24,7 +24,7 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal]
+    [MultitensorCategory k C] [MultitensorCategory k D] (F : C ⥤ D) [F.Monoidal]
 
 theorem image_tensor (X Q : C) (h : Projective (F.obj Q)) :
     Projective (F.obj (X ⊗ Q)) :=
@@ -40,37 +40,42 @@ theorem tensor_orthogonal {R : C} (h : Orthogonal F R) (X : C) :
 def sectionOfEpi {U V : C} [Projective V] (f : U ⟶ V) [Epi f] : Retract V U :=
   ⟨Projective.factorThru (𝟙 V) f,f,Projective.factorThru_comp _ _⟩
 
-theorem cover_orthogonal (P : SimpleProjectiveCovers C) (i : SimpleClass C)
-    (h : ¬ Projective (F.obj (P.obj i))) : Orthogonal F (P.obj i) := by
+/-- A projective with local endomorphism ring and nonprojective image
+cannot map nontrivially into any object with projective image. -/
+theorem cover_orthogonal {P : C} [Projective P] (ind : Indecomposable P)
+    (h : ¬ Projective (F.obj P)) : Orthogonal F P := by
   intro Q hp a
   by_contra ha
-  have nz : ¬ IsZero (image a) := by
-    intro hz
-    exact ha ((image.fac a).symm.trans (by rw [hz.eq_zero_of_src (image.ι a),comp_zero]))
-  obtain ⟨j,q,hq⟩ := (LocallyFinite.finite_length (k := k) _).exists_epi_simple nz
-  obtain ⟨g,hg⟩ := (P.isCover i).factors_to_simple k (factorThruImage a ≫ q)
-  have ng : g ≠ 0 := by
-    intro z
-    exact Simple.not_isZero _ (IsZero.of_epi_eq_zero _ (hg.symm.trans (by rw [z,comp_zero])))
-  have := isIso_of_hom_simple ng
-  let G := Projective.over (𝟙_ C)
+  let G := P ⊗ (ᘁP)
+  have := projective_tensor_right P (ᘁP)
   have := projective_tensor_right G (image a)
   let s := tensorLeftSplitMono G (image.ι a)
-  let r : Retract (G ⊗ image a) (G ⊗ Q) :=
-    ⟨_,s.retraction,s.id⟩
+  let r : Retract (G ⊗ image a) (G ⊗ Q) := ⟨_,s.retraction,s.id⟩
   have := image_tensor k F G Q hp
-  have := (r.map F).projective
-  let p : G ⊗ image a ⟶ i.rep := (tensorRight (image a)).map (Projective.π (𝟙_ C)) ≫
-    (λ_ _).hom ≫ q ≫ inv g
-  have := (P.isCover i).epi
-  let t := Projective.factorThru p (P.π i)
-  have : Epi (t ≫ P.π i) := by
-    rw [show t ≫ P.π i = p from Projective.factorThru_comp ..]
-    let := (tensorRightAdjunction (image a) (image a)ᘁ).isLeftAdjoint
-    have := (tensorRight (image a)).map_epi (Projective.π (𝟙_ C))
-    exact epi_comp ((tensorRight (image a)).map (Projective.π (𝟙_ C))) ((λ_ _).hom ≫ q ≫ inv g)
-  have := (P.isCover i).epi_of_comp k t
-  have := P.projective i
-  exact h ((sectionOfEpi t).map F).projective
+  let g := factorThruImage a
+  let p : G ⊗ image a ⟶ image a := ε_ (ᘁP) P ▷ image a ≫ (λ_ _).hom
+  let u : P ⟶ G ⊗ image a :=
+    (ρ_ P).inv ≫ P ◁ η_ (ᘁP) P ≫ (α_ _ _ _).inv ≫ G ◁ g
+  have up : u ≫ p = g := by
+    dsimp only [u, p, G]
+    rw [assoc, assoc, assoc, whisker_exchange_assoc]
+    simp
+  let v := Projective.factorThru p g
+  let e := End.of (u ≫ v)
+  have fixed : e.asHom ≫ g = g := by
+    change (u ≫ Projective.factorThru p g) ≫ g = g
+    rw [assoc, Projective.factorThru_comp, up]
+  have : FiniteDimensional k (End P) := End.linearEquiv.symm.finiteDimensional
+  have := local_end_of_indecomposable k ind
+  have he : IsUnit e := by
+    refine (IsLocalRing.isUnit_or_isUnit_of_add_one (show e + (1 - e) = 1 by abel)).resolve_right ?_
+    intro unit
+    have : IsIso (1 - e).asHom := (isUnit_iff_isIso _).mp unit
+    have zero : g = 0 := by
+      apply (cancel_epi (1 - e).asHom).mp
+      simp [fixed]
+    exact ha ((image.fac a).symm.trans (by change g ≫ _ = _; rw [zero,zero_comp]))
+  have : IsIso (u ≫ v) := (isUnit_iff_isIso _).mp he
+  exact h ((((retractOfComposite u v).trans r).map F).projective)
 
 end CatLib.ProjectiveLifting

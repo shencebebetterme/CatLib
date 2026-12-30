@@ -7,7 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Abelian.DeligneProduct.Solvable.Fusion
 public import CatLib.FusionCategory.Morita.BimoduleClosure
-public import CatLib.TensorCategory.Module.BimodulePairEvaluation
+public import CatLib.TensorCategory.Module.EnvelopingPresentation
 public import CatLib.TensorCategory.DeligneProductBox
 
 /-! # Closedness of the central actions on bimodule endofunctors
@@ -34,7 +34,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 4500
 set_option synthInstance.maxSize 2048
-universe u v w
+universe u v w z
 variable {k : Type*} [Field k] {C : Type u} {D : Type v} [Category.{w} C] [Category.{w} D]
     [MultifusionCategory k C] [MultifusionCategory k D]
     (M : FiniteSemisimpleBimoduleCategory.{w,w} k C D)
@@ -47,26 +47,13 @@ variable {E : Type*} [Category.{w} E] [MultifusionCategory k E]
     {J : C × Dᴹᵒᵖ ⥤ E} [mon : J.Monoidal] (p : IsDeligneProduct k J)
 
 include p in
-/-- The joint action on the original module extends to any enveloping
-Deligne product, with a monoidal comparison on the exterior pairs. -/
-theorem exists_envelopingAction :
-    ∃ (G : E ⥤ RightExactLinearFunctor k M.toFinite.carrier M.toFinite.carrier) (_ : G.Monoidal) (_ : G.Additive) (_ : G.Linear k)
-      (e : J ⋙ G ≅ M.toFinite.pureAction), e.hom.IsMonoidal :=
-  TwoCategory.RTDefect.exists_monoidal_extension p
-    (TwoCategory.RTDefect.IsBilinear.of_separate M.toFinite.pureAction)
-
-include p in
 /-- A simultaneous presentation of the two actions over any enveloping
 Deligne product, with their original interchange. -/
-theorem exists_envelopingPresentation :
-    ∃ (_ : MonoidalLeftAction E P) (_ : LinearModuleCategory E P k),
-      Nonempty (PairInterchange.Presentation (BimoduleCategory.pairInterchange C D P)
-        (J ⋙ curriedActionMop E P)) := by
-  obtain ⟨G, _, _, _, e, _⟩ := M.exists_envelopingAction p
-  let (Z : E) : Projective Z := projective_of_semisimple (IsMultifusionCategory.semisimple k) _
-  let : MonoidalLeftAction E P := RightExactLinearFunctor.action k G
-  let : LinearModuleCategory E P k := RightExactLinearFunctor.linearModule_of_projective k G
-  exact ⟨inferInstance, inferInstance, ⟨M.toFinite.purePresentation J G e⟩⟩
+theorem exists_envelopingPresentation (N : FiniteSemisimpleBimoduleCategory.{z,w} k C D) :
+    ∃ (_ : MonoidalLeftAction E N.carrier) (_ : LinearModuleCategory E N.carrier k),
+      Nonempty (PairInterchange.Presentation (BimoduleCategory.pairInterchange C D N.carrier)
+        (J ⋙ curriedActionMop E N.carrier)) :=
+  N.toFinite.exists_envelopingPresentation p (IsMultifusionCategory.semisimple k)
 
 include p in
 /-- The module dual for the enveloping action is monoidally equivalent

@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.NondegenerateImage
 public import CatLib.TensorCategory.BraidedAutoequivalence
-public import CatLib.CategoryTheory.Monoidal.LaxTensorLift
+public import CatLib.CategoryTheory.FullImageLift
 
 /-! # Fully faithful linear braided tensor functors
 
@@ -54,25 +54,15 @@ variable (j : LinearBraidedEmbedding k C D)
   (P : ObjectProperty D) [P.IsMonoidal] (h : ∀ X, P (j.F.obj X))
 
 /-- Restrict the target of a braided embedding to a full monoidal subcategory. -/
-def restrict : LinearBraidedEmbedding k C P.FullSubcategory := by
-  let L := P.lift j.F h
-  letI : L.Monoidal := monoidalLift P j.F h
-  letI : L.Braided := {
-    braided := fun X Y => P.hom_ext (Functor.LaxBraided.braided (F := j.F) X Y) }
-  exact { F := L
-          additive := ⟨fun {_ _ _ _} => P.hom_ext j.F.map_add⟩
-          linear := ⟨fun f c => P.hom_ext (j.F.map_smul c f)⟩
-          ff := { preimage := fun f => j.ff.preimage f.hom
-                  map_preimage := fun f => P.hom_ext (j.ff.map_preimage f.hom)
-                  preimage_map := fun f => j.ff.preimage_map f } }
+def restrict : LinearBraidedEmbedding k C P.FullSubcategory :=
+  { F := P.lift j.F h
+    linear := P.lift_linear j.F h k
+    braided := P.braidedLift j.F h
+    ff := P.fullyFaithfulLift j.F h j.ff }
 
 theorem restrict_essImage (Y : P.FullSubcategory) :
-    (j.restrict P h).F.essImage Y ↔ j.F.essImage Y.obj := by
-  constructor
-  · rintro ⟨X,⟨e⟩⟩
-    exact ⟨X,⟨P.ι.mapIso e⟩⟩
-  · rintro ⟨X,⟨e⟩⟩
-    exact ⟨X,⟨P.isoMk e⟩⟩
+    (j.restrict P h).F.essImage Y ↔ j.F.essImage Y.obj :=
+  P.lift_essImage_iff j.F h Y
 
 /-- A fully faithful braided functor detects the double-braiding identity. -/
 theorem centralizes (X Y : C) :

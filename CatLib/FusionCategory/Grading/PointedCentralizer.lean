@@ -22,8 +22,9 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [Braide
   [Fintype (SimpleClass C)]
 local notation "Sub" => ClosedSimpleClasses k C
 
+omit [Fintype (SimpleClass C)] in
 include k in
-theorem braidedCentralizer_double_of_nondegenerate [CharZero k] (nd : IsMugerNondegenerate C)
+theorem braidedCentralizer_double_of_nondegenerate (nd : IsMugerNondegenerate C)
     {P : ObjectProperty C} (h : IsTensorSubcategory P) : braidedCentralizer (braidedCentralizer P) = P := by
   let S := h.simpleClasses (k := k)
   have dbl := congrArg ClosedSimpleClasses.property (S.doubleCentralizer_of_ambient_nondegenerate nd)
@@ -43,7 +44,7 @@ theorem adjoint_centralizer_le_centralizer_commutator (S : Sub) :
   exact commutator_mono (le_doubleCentralizer S.property)
 
 /-- With trivial Müger center the inclusion becomes equality. -/
-theorem adjoint_centralizer_eq_centralizer_commutator [CharZero k] (nd : IsMugerNondegenerate C) (S : Sub) :
+theorem adjoint_centralizer_eq_centralizer_commutator (nd : IsMugerNondegenerate C) (S : Sub) :
     adjointSubcategory (braidedCentralizer S.property) = braidedCentralizer (commutatorSubcategory S.property) := by
   let P := adjointSubcategory (braidedCentralizer S.property)
   have h : braidedCentralizer P = commutatorSubcategory S.property := by
@@ -93,16 +94,11 @@ theorem commutator_trivial_eq_pointed :
     exact ⟨h.simple, (tensor_dual_trivial_iff_invertible (k := k) X).mpr h⟩
 
 /-- EGNO 8.22.8, both orthogonality relations, without a spherical structure. -/
-theorem adjoint_pointed_centralizers [CharZero k] (nd : IsMugerNondegenerate C) :
+theorem adjoint_pointed_centralizers (nd : IsMugerNondegenerate C) :
     braidedCentralizer (adjointSubcategory (⊤ : ObjectProperty C)) = pointedSubcategory (D := C) ∧
     braidedCentralizer (pointedSubcategory (D := C)) = adjointSubcategory (⊤ : ObjectProperty C) := by
-  have vec : braidedCentralizer (⊤ : ObjectProperty C) = IsSumOfTensorUnits := by
-    have eq := congrArg ClosedSimpleClasses.property ((isMugerNondegenerate_iff_centralizer_top k).mp nd)
-    rw [ClosedSimpleClasses.centralizer, centralizerClasses_property, ClosedSimpleClasses.property_top] at eq
-    exact eq.trans (funext fun X => propext (ClosedSimpleClasses.trivial_property X))
   have first := braidedCentralizer_adjoint_eq_commutator (⊤ : Sub)
-  rw [ClosedSimpleClasses.property_top, vec, commutator_trivial_eq_pointed (k := k)] at first
+  rw [ClosedSimpleClasses.property_top, nd, commutator_trivial_eq_pointed (k := k)] at first
   exact ⟨first, first ▸ braidedCentralizer_double_of_nondegenerate (k := k) nd (tensorSerreClosure_isTensor _)⟩
 
 end CatLib
-

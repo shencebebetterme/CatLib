@@ -9,7 +9,8 @@ public import CatLib.Classification.RankFour.RepA4.ModelTable
 public import CatLib.Classification.RankFour.RepA4.Reduction
 public import CatLib.Classification.RankFour.RepA4.Rigidity
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
-public import CatLib.Modular.MugerCriterion
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.TensorCategory.Equivalence.BraidedModels
 
 /-! # Braided and ribbon recognition for the A₄ representation rule
 
@@ -56,9 +57,9 @@ theorem not_nondegenerate : ¬ IsMugerNondegenerate C := by
   have unit := (RankFour.Model.repA4.table_laws.simple_labels ℂ e h).1
   exact e.injective.ne (by decide : (2 : Fin 4) ≠ 0) (eq.trans unit.symm)
 
-theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ := by
+theorem not_modular (r : RibbonStructure C) : ¬ r.IsModular ℂ :=
   let := BraidedFusionCategory.ofExisting ℂ C
-  exact fun m => not_nondegenerate h (r.isModular_iff_isMugerNondegenerate.mp m)
+  mt (r.isMugerNondegenerate_of_isModular ℂ) (not_nondegenerate h)
 
 section Comparison
 include k
@@ -98,10 +99,9 @@ theorem braided_normal_form :
 
 /-- With a ribbon structure the same sign selects the unique ribbon model. -/
 theorem ribbon_normal_form (r : RibbonStructure C) :
-    ∃! b, IsRibbonEquivalent ℂ r.θ (triality b).ribbon.θ := by
-  obtain ⟨b,_,t⟩ := model_parameter h r
-  simp_rw [ribbon_iff h (table _) r _,triplet_twist,t]
-  exact ⟨b,rfl,fun c e => spin_injective (Units.ext e.symm)⟩
+    ∃! b, IsRibbonEquivalent ℂ r.θ (triality b).ribbon.θ :=
+  (r.existsUnique_model_iff_of_unique_pivot Model ℂ (fun i => (triality i).ribbon)
+    (unique_pivot h)).mpr (braided_normal_form h)
 
 theorem braided_reverse :
     @IsBraidedEquivalent ℂ _ C _ _ _ _ C _ _ _ _ _ (reverseBraiding C) := by

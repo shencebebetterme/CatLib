@@ -5,6 +5,7 @@ Created: 2026-12-30 09:47:13 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.AdditiveAdjunction
 public import CatLib.FusionCategory.Witt.InternalEndSeparability
 public import CatLib.TensorCategory.Condensation.AdjointAlgebra
 public import CatLib.TensorCategory.Module.ModuleSemisimplicity
@@ -66,18 +67,16 @@ tensor functor. -/
 theorem IsEtaleAlgebraObject.rightAdjoint (h : IsEtaleAlgebraObject A) :
     IsEtaleAlgebraObject (R.mapMon.obj (Mon.mk A)).X := by
   let := h.1
-  let := laxBraidedRightAdjoint a
-  exact ⟨(R.mapCommMon.obj (CommMon.mk A)).comm, h.rightAdjoint_separable a⟩
+  exact ⟨TensorFunctor.rightAdjoint_comm a A, h.rightAdjoint_separable a⟩
 
 /-- The dimension of the vacuum channel is unchanged by a linear
 tensor adjunction. -/
-theorem IsConnectedEtaleAlgebraObject.rightAdjoint [F.Additive] [F.Linear k]
+theorem IsConnectedEtaleAlgebraObject.rightAdjoint [F.Linear k]
     (h : IsConnectedEtaleAlgebraObject k A) :
     IsConnectedEtaleAlgebraObject k (R.mapMon.obj (Mon.mk A)).X := by
   refine ⟨h.1.rightAdjoint a, ?_⟩
-  let e := (LinearAdjunction.homEquiv k a (𝟙_ C) A).trans
-    (Linear.homCongr k (Functor.Monoidal.εIso F).symm (Iso.refl _))
-  exact e.finrank_eq.trans h.2
+  let := (adjunction_additive a).1
+  exact (LinearAdjunction.unitHomEquiv k a A).finrank_eq.trans h.2
 
 end Braided
 end CatLib

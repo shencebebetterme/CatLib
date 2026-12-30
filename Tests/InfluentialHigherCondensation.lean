@@ -157,7 +157,7 @@ end HigherCondensationTests
 #print axioms ModCat.forget_full
 #print axioms ModCat.forget_isEquivalence
 #print axioms TwoVect.Resize.pseudofunctor
-#print axioms TwoVect.simpleClassPiEquiv
+#print axioms SimpleClass.piEquiv
 #print axioms TwoVect.card_simpleClass_fin
 #print axioms Comparison.local_toTwoVect
 #print axioms Comparison.twoVectOfGenerator

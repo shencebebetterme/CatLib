@@ -6,12 +6,9 @@ Created: 2026-12-27 12:36:19 +08:00
 module
 
 public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryClasses
-public import CatLib.FusionCategory.ModularExtension.Laws
-public import CatLib.FusionCategory.Unitarity.Spherical.SmallModel
-public import CatLib.FusionCategory.Unitarity.Linear.Comparison
-public import CatLib.FusionCategory.Unitarity.PseudoUnitary
-public import CatLib.Modular.PositiveTwist
-public import CatLib.FusionCategory.Unitarity.Lifting.SemisimpleCStarBridge
+public import CatLib.FusionCategory.ModularExtension.Minimal.BaseChange
+public import CatLib.FusionCategory.Grothendieck.UnitaryResize
+public import CatLib.FusionCategory.Unitarity.DaggerPresentation
 public import CatLib.FusionCategory.Unitarity.Braiding.Inverse
 
 /-! # Changing the base and universes of a unitary modular extension
@@ -24,106 +21,44 @@ We replace this target by a unitary model in the universes of the new base.
 @[expose] public section
 noncomputable section
 
-namespace CatLib
-open CategoryTheory FusionCenter
+namespace CatLib.TensorCategory
+open CategoryTheory
 set_option backward.isDefEq.respectTransparency false
-set_option maxHeartbeats 950000
+set_option maxHeartbeats 1150000
 
 universe u v u' v'
-
-/-- Precomposition preserves a comparison over the marked base. -/
-theorem LinearBraidedEquivalence.Over.precomp
-    {k : Type*} [CommSemiring k] {B D M N : Type*}
-    [Category* B] [Category* D] [Category* M] [Category* N]
-    [MonoidalCategory B] [MonoidalCategory D] [MonoidalCategory M] [MonoidalCategory N]
-    [BraidedCategory B] [BraidedCategory D] [BraidedCategory M] [BraidedCategory N]
-    [Preadditive M] [Preadditive N] [Linear k M] [Linear k N]
-    {i : B ⥤ M} [i.Braided]
-    {j : B ⥤ N} [j.Braided] (h : Over k i j) (F : D ⥤ B) [F.Braided] :
-    Over k (F ⋙ i) (F ⋙ j) := by
-  obtain ⟨e, a, ha⟩ := h
-  exact ⟨e, Functor.associator F i _ ≪≫ Functor.isoWhiskerLeft F a,
-    inferInstanceAs (NatTrans.IsMonoidal ((Functor.associator F i _).hom ≫
-      Functor.whiskerLeft F a.hom))⟩
-
-/-- Transport the marking of the Müger center across an equivalence of ambient categories. -/
-def MugerCenterEmbedding.postcomposeEquivalence {k E B D : Type*} [Field k]
-    [Category* E] [Category* B] [Category* D]
-    [MonoidalCategory E] [MonoidalCategory B] [MonoidalCategory D]
-    [BraidedCategory E] [BraidedCategory B] [BraidedCategory D]
-    [Preadditive E] [Preadditive B] [Preadditive D] [Linear k E] [Linear k B] [Linear k D]
-    (s : MugerCenterEmbedding k E B) (e : LinearBraidedEquivalence k B D) :
-    MugerCenterEmbedding k E D where
-  F := s.F ⋙ e.equiv.functor
-  ff := s.ff.comp e.equiv.fullyFaithfulFunctor
-  transparent W := by
-    let F := e.equiv.functor
-    rw [← mugerCenter_iff]
-    constructor
-    · rintro ⟨X,⟨t⟩⟩
-      exact (mugerCenter D).prop_of_iso t (TensorCategory.mugerCenter_map_of_essSurj F
-        (s.essImage_eq ▸ s.F.obj_mem_essImage X))
-    · intro h
-      let t := F.objObjPreimageIso W
-      have hv := TensorCategory.mugerCenter_of_map F ((mugerCenter D).prop_of_iso t.symm h)
-      rw [← s.essImage_eq] at hv
-      obtain ⟨X,⟨v⟩⟩ := hv
-      exact ⟨X,⟨F.mapIso v ≪≫ t⟩⟩
-
-namespace TensorCategory
 
 variable {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B]
     [MonoidalCategory B] [BraidedCategory B]
     {D : Type u'} [Category.{v'} D] [Preadditive D] [Linear ℂ D]
     [MonoidalCategory D] [BraidedCategory D]
 
-/-- Precomposition by a braided equivalence preserves minimality. -/
-theorem IsMinimalExtension.precomp_equivalence
-    {M : Type*} [Category* M] [Preadditive M] [Linear ℂ M] [MonoidalCategory M]
-    [BraidedCategory M] {i : B ⥤ M} [i.Braided]
-    (h : IsMinimalExtension i) (F : D ⥤ B) [F.Braided] [F.Additive] [F.Linear ℂ]
-    [F.IsEquivalence] : IsMinimalExtension (F ⋙ i) := by
-  have := h.full
-  have := h.faithful
-  have := h.linear
-  have := h.additive
-  refine ⟨h.isFusion,h.hasTrivialMugerCenter,inferInstance,inferInstance,
-    inferInstance,inferInstance,?_⟩
-  have hm : (mugerCenter D).map (F ⋙ i) = (mugerCenter B).map i := by
-    ext W
-    constructor
-    · rintro ⟨V,hV,t⟩
-      exact ⟨F.obj V,mugerCenter_map_of_essSurj F hV,t⟩
-    · rintro ⟨V,hV,⟨t⟩⟩
-      let e := F.objObjPreimageIso V
-      exact ⟨F.objPreimage V,mugerCenter_of_map F ((mugerCenter B).prop_of_iso e.symm hV),
-        ⟨i.mapIso e ≪≫ t⟩⟩
-  rw [hm, h.centralizer_map_mugerCenter]
-  ext W
-  exact ⟨fun ⟨V,⟨t⟩⟩ => ⟨F.objPreimage V,⟨i.mapIso (F.objObjPreimageIso V) ≪≫ t⟩⟩,
-    fun ⟨V,t⟩ => ⟨F.obj V,t⟩⟩
+/-- Resize the unitary fusion datum and pull its braiding back along the
+unitary tensor equivalence. The comparison respects the original dagger. -/
+theorem IsUnitaryFusion.exists_braided_model [AdmitsFusion ℂ D] [DaggerCategory D]
+    [DaggerLinear D] [IsUnitaryFusion D] :
+    ∃ (P : Type u) (_ : Category.{v} P) (_ : UFC P) (_ : BraidedCategory P)
+      (e : LinearBraidedEquivalence ℂ P D), IsUnitaryMonoidalEquivalence e.equiv.functor := by
+  let := (AdmitsMultitensor.hasDuals (k := ℂ) (C := D)).some
+  let := AdmitsFusion.withDuals ℂ D
+  let := IsUnitaryFusion.admitsCStarNorm D
+  let := AdmitsCStarNorm.toCStarCategory D
+  let := UnitaryFusionCategory.ofExisting D
+  obtain ⟨P,c,f,e,m,h⟩ := UnitaryFusionCategory.exists_model_in_universes.{u,v} D
+  let := h.1
+  let := h.2.1
+  let := BraidedCategory.ofFullyFaithful e.functor
+  let : e.functor.Braided := braidedOfFullyFaithful e.functor
+  exact ⟨P,c,f,inferInstance,{ equiv := e },h⟩
 
 /-- A model in arbitrary universes with positive monoidal dagger and unitary braiding. -/
 theorem IsUnitaryBraidedFusion.exists_model [AdmitsFusion ℂ D] [DaggerCategory D]
-    [DaggerLinear D] [IsUnitaryBraidedFusion D] :
+    [DaggerLinear D] [IsUnitaryFusion D] :
     ∃ (P : Type u) (_ : Category.{v} P) (_ : BraidedFusionCategory ℂ P)
       (_ : CStarCategory P) (_ : UnitaryMonoidalCategory P),
       Nonempty (LinearBraidedEquivalence ℂ D P) := by
-  let := IsUnitaryFusion.admitsCStarNorm D
-  let := AdmitsCStarNorm.toCStarCategory D
-  let := (AdmitsMultitensor.hasDuals (k := ℂ) (C := D)).some
-  let := AdmitsFusion.withDuals ℂ D
-  let := BraidedFusionCategory.ofExisting ℂ D
-  let := UnitaryFusionCategory.ofExisting D
-  obtain ⟨r,_⟩ := pseudoUnitary_iff_positiveRibbon.mp (Unitary.pseudoUnitary D)
-  obtain ⟨P, _, _, _, _, _, _, _, _, _, _, F, b, a, l, _, _, _, ⟨U⟩⟩ :=
-    FusionCategory.exists_smallModel_isUnitary.{u,v} (IsUnitaryBraidedFusion.isUnitary D)
-  let := FusionCategory.ofExisting ℂ P
-  let := AdmitsFusion.ofExisting ℂ P
-  obtain ⟨d,dl,m⟩ := UnitaryStructure.exists_isUnitaryBraidedFusion U
-  let := IsUnitaryFusion.admitsCStarNorm P
-  exact ⟨P,inferInstance,BraidedFusionCategory.ofExisting ℂ P,AdmitsCStarNorm.toCStarCategory P,
-    m.toUnitaryMonoidalCategory,⟨{ equiv := F.asEquivalence, braided := b, additive := a, linear := l }⟩⟩
+  obtain ⟨P,c,f,b,e,_⟩ := IsUnitaryFusion.exists_braided_model.{u,v} (D := D)
+  exact ⟨P,c,BraidedFusionCategory.ofExisting ℂ P,inferInstance,inferInstance,⟨e.symm⟩⟩
 
 /-- A unitary minimal extension, presented using the same universes as the base. -/
 def ModularExtension.ofUnitary {C : Type u} [Category.{v} C] [BraidedFusionCategory ℂ C]
@@ -161,48 +96,57 @@ def precomp (e : LinearBraidedEquivalence ℂ D B) : Mext B → Mext D :=
     exact (U.exists_precomp e).choose_spec.symm.trans
       ((h'.precomp e.equiv.functor).trans (V.exists_precomp e).choose_spec))
 
+/-- Forgetting the unitary structure commutes with changing the marked base. -/
+@[simp] theorem forget_precomp (e : LinearBraidedEquivalence ℂ D B) (x : Mext B) :
+    forget (precomp e x) = MinimalMext.precomp e (forget x) := by
+  induction x using Quotient.ind with
+  | _ U =>
+    exact ((MinimalMext.precomp_apply_eq_iff e U.toMinimal
+      (U.exists_precomp e).choose.toMinimal).mpr (U.exists_precomp e).choose_spec).symm
+
 /-- The new class is uniquely determined by the composite marking. -/
 theorem precomp_apply_eq_iff (e : LinearBraidedEquivalence ℂ D B)
     (U : ModularExtension B) (V : ModularExtension D) :
     precomp e U.cls = V.cls ↔ LinearBraidedEquivalence.Over ℂ (e.equiv.functor ⋙ U.ι) V.ι := by
-  have h := (U.exists_precomp e).choose_spec
-  exact (mk_eq_iff (U := (U.exists_precomp e).choose) (V := V)).trans
-    ⟨h.trans, h.symm.trans⟩
+  rw [← forget_injective.eq_iff,forget_precomp]
+  exact MinimalMext.precomp_apply_eq_iff e U.toMinimal V.toMinimal
 
-/-- A monoidal identification of a pair of base changes with the identity suffices
-to cancel them on marked classes. -/
+@[simp] theorem precomp_refl (x : Mext B) : precomp .refl x = x := by
+  apply forget_injective
+  rw [forget_precomp,MinimalMext.precomp_refl]
+
+theorem precomp_congr (e f : LinearBraidedEquivalence ℂ D B)
+    (a : e.equiv.functor ≅ f.equiv.functor) [a.hom.IsMonoidal] (x : Mext B) :
+    precomp e x = precomp f x := by
+  apply forget_injective
+  rw [forget_precomp,forget_precomp,MinimalMext.precomp_congr e f a]
+
+theorem precomp_trans {C : Type*} [Category* C] [Preadditive C] [Linear ℂ C]
+    [MonoidalCategory C] [BraidedCategory C] (e : LinearBraidedEquivalence ℂ D B)
+    (f : LinearBraidedEquivalence ℂ C D) (x : Mext B) :
+    precomp f (precomp e x) = precomp (f.trans e) x := by
+  apply forget_injective
+  rw [forget_precomp,forget_precomp,forget_precomp,MinimalMext.precomp_trans]
+
 theorem precomp_inverse (e : LinearBraidedEquivalence ℂ D B)
     (f : LinearBraidedEquivalence ℂ B D) (u : f.equiv.functor ⋙ e.equiv.functor ≅ 𝟭 B)
     [u.hom.IsMonoidal] (x : Mext B) : precomp f (precomp e x) = x := by
-  induction x using Quotient.ind with
-  | _ U =>
-    obtain ⟨V, h⟩ := U.exists_precomp e
-    change precomp f (precomp e U.cls) = U.cls
-    rw [(precomp_apply_eq_iff e U V).mpr h]
-    apply (precomp_apply_eq_iff f V U).mpr
-    refine (h.symm.precomp f.equiv.functor).trans ?_
-    let a := (Functor.associator f.equiv.functor e.equiv.functor U.ι).symm ≪≫
-      Functor.isoWhiskerRight u U.ι ≪≫ U.ι.leftUnitor
-    have : a.hom.IsMonoidal := inferInstanceAs (NatTrans.IsMonoidal
-      ((Functor.associator f.equiv.functor e.equiv.functor U.ι).inv ≫
-        Functor.whiskerRight u.hom U.ι ≫ U.ι.leftUnitor.hom))
-    exact LinearBraidedEquivalence.Over.of_iso a
+  apply forget_injective
+  rw [forget_precomp,forget_precomp,MinimalMext.precomp_inverse e f u]
 
-/-- Marked unitary extension classes are invariant under braided equivalence of the base,
-including equivalences that change the object and morphism universes. -/
+/-- Pullback on unitary extension classes, with inverse given by the
+quasi-inverse braided equivalence. -/
 def precompEquiv (e : LinearBraidedEquivalence ℂ D B) : Mext B ≃ Mext D where
   toFun := precomp e
   invFun := precomp e.symm
-  left_inv := by
-    let := e.equiv.inverseMonoidal
-    have : e.equiv.counitIso.hom.IsMonoidal := inferInstanceAs e.equiv.counit.IsMonoidal
-    exact precomp_inverse e e.symm e.equiv.counitIso
-  right_inv := by
-    let := e.equiv.inverseMonoidal
-    have : e.equiv.unitIso.hom.IsMonoidal := inferInstanceAs e.equiv.unit.IsMonoidal
-    have : e.equiv.unitIso.symm.hom.IsMonoidal := inferInstanceAs e.equiv.unitIso.inv.IsMonoidal
-    exact precomp_inverse e.symm e e.equiv.unitIso.symm
+  left_inv x := by
+    apply forget_injective
+    rw [forget_precomp,forget_precomp]
+    exact (MinimalMext.precompEquiv e).symm_apply_apply _
+  right_inv x := by
+    apply forget_injective
+    rw [forget_precomp,forget_precomp]
+    exact (MinimalMext.precompEquiv e).apply_symm_apply _
 
 end Mext
-end TensorCategory
-end CatLib
+end CatLib.TensorCategory

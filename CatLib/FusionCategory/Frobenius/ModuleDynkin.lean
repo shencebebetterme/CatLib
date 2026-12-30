@@ -63,7 +63,10 @@ theorem fpDim_lt_two_of_coxeter {X : C} {h : ℕ} (hn : 3 ≤ h)
     rw [dim]
     linarith
 
-include ss irr in
+omit [Nonempty J] in
+include ss in
+/-- Any self-dual action matrix admits the common strictly positive
+eigenvector of the action. Connectedness is not required. -/
 theorem selfdual_action_graph [Fintype J] (X : C) [q : ExactPairing X X]
     (m : J → J → ℕ) (entry : ∀ i j, m i j = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep)) :
     (∀ i j, m i j = m j i) ∧ ∃ w : J → ℝ, (∀ i, 0 < w i) ∧
@@ -74,7 +77,7 @@ theorem selfdual_action_graph [Fintype J] (X : C) [q : ExactPairing X X]
     rw [entry,entry]
     apply Nat.cast_injective (R:=ℤ)
     exact (moduleActionMatrix_symm ℂ ss sd).apply i j
-  obtain ⟨d,⟨hd,_⟩,_⟩ := existsUnique_moduleFPDimension ℂ irr ss
+  obtain ⟨d,hd⟩ := exists_moduleFPDimension (C := C) (M := M) ℂ
   let w (i : J) := d i.rep
   have fp (i : J) : ∑ j, (m i j : ℝ) * w j = fusionFPDim ℂ X * w i := by
     simpa only [w,entry,moduleActionMatrix,Int.cast_natCast] using hd.actionMatrix ℂ ss X i
@@ -95,7 +98,7 @@ theorem IsTensorGenerator.ade_moduleGraph {X : C} [Simple X] [q : ExactPairing X
   let := Fintype.ofFinite (SimpleClass M)
   let sd : Xᘁ ≅ X := rightDualIso (RightRigidCategory.rightDual X).exact q
   let m (i j : J) := Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep)
-  obtain ⟨sym,w,pos,fp⟩ := selfdual_action_graph M ss irr X m (fun _ _ => rfl)
+  obtain ⟨sym,w,pos,fp⟩ := selfdual_action_graph M ss X m (fun _ _ => rfl)
   have small := fpDim_lt_two_of_coxeter hn dim
   let a := actionDualAdjunction M X X
   have unit (i : J) := actionDualAdjunction_loop M loop i.rep

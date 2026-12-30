@@ -5,6 +5,8 @@ Created: 2026-12-22 04:19:02 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.BraidedRestriction
+public import CatLib.TensorCategory.Center.Factorization
 public import CatLib.FusionCategory.Fermionic.Split
 
 /-! # The dimension-four witness for a split sector -/
@@ -28,6 +30,7 @@ def Four : Prop :=
     fusionGlobalFPDim (C := E.C) k = 4 ∧
     j.F.essImage (i.F.obj (B.base.F.obj (SVec.oddLine k)))
 
+omit [IsAlgClosed k] in
 /-- Testing the centralizer on the odd line suffices. -/
 theorem centralizes_sVec (j : LinearBraidedEmbedding k (SVec k) X.C) (W : X.C)
     (h : Centralizes (j.F.obj (SVec.oddLine k)) W) (V : SVec k) :
@@ -42,26 +45,12 @@ theorem centralizes_sVec (j : LinearBraidedEmbedding k (SVec k) X.C) (W : X.C)
       (j.F.mapIso s.some ≪≫ (Functor.Monoidal.εIso j.F).symm).hom
   · exact h.symm.of_mono_right (j.F.mapIso s.some).hom
 
+omit [IsAlgClosed k] in
 /-- Restrict a subcategory of the ambient category to the given sector. -/
 theorem restrict {D : Witt.Model k} (j : LinearBraidedEmbedding k D.C X.C)
     (h : ∀ V, i.F.essImage (j.F.obj V)) : Nonempty (LinearBraidedEmbedding k D.C B.C) := by
-  let := SimpleClass.fintype k X.C
-  let S := FusionImage.classes k i.F i.ff
-  let a := i.restrict S.property (fun V =>
-    (FusionImage.property k i.F i.ff _).mpr (i.F.obj_mem_essImage V))
-  let b := j.restrict S.property (fun V => (FusionImage.property k i.F i.ff _).mpr (h V))
-  let := a.ff.full
-  let := a.ff.faithful
-  let : a.F.EssSurj := ⟨fun W => by
-    apply (i.restrict_essImage _ _ W).mpr
-    exact (FusionImage.property k i.F i.ff _).mp W.property⟩
-  let : a.F.IsEquivalence := {}
-  let e : LinearBraidedEquivalence k B.C S.Category := {
-    equiv := a.F.asEquivalence
-    braided := inferInstanceAs a.F.Braided
-    additive := inferInstanceAs a.F.Additive
-    linear := inferInstanceAs (a.F.Linear k) }
-  exact ⟨b.trans { F := e.symm.equiv.functor, ff := e.symm.equiv.fullyFaithfulFunctor }⟩
+  let := TensorCategory.isMonoidal_essImage i.F
+  exact ⟨i.factorThrough j h⟩
 
 theorem half_iff_four (h : SuperWitt.IsMinimalExtension B X i) : Half B ↔ Four i := by
   have dim := (SuperWitt.isMinimalExtension_iff i).mp h

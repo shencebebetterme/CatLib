@@ -8,7 +8,7 @@ module
 public import CatLib.FusionCategory.GradedComponents
 public import CatLib.FusionCategory.Grading.TensorRelation
 
-/-! # Pulling a grading back along a functor preserving simples -/
+/-! # Pulling a grading back along a functor with homogeneous simple images -/
 
 @[expose] public section
 noncomputable section
@@ -19,26 +19,56 @@ set_option backward.isDefEq.respectTransparency false
 variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
     {C : Type*} [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)]
     (γ : FusionGrading k C G)
+
+/-- Distinct components are orthogonal in the original category. -/
+theorem hom_eq_zero_of_ne {g h : G} {X Y : C} (hx : γ.component k C g X)
+    (hy : γ.component k C h Y) (ne : g ≠ h) (f : X ⟶ Y) : f = 0 := by
+  apply FusionCenter.hom_ext_from_simple k
+  intro i a
+  rw [comp_zero]
+  by_contra hn
+  have ha : a ≠ 0 := fun q => hn (by rw [q,zero_comp])
+  exact ne ((hx i ⟨a,ha⟩).symm.trans (hy i ⟨_,hn⟩))
+
 variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
-    (F : D ⥤ C) [F.Monoidal] [F.Additive] [F.Linear k] [F.Faithful]
-    (label : SimpleClass D → SimpleClass C) (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep)
+    (F : D ⥤ C) [F.Additive] [F.Faithful]
+
+/-- It is enough to test the degree rule on the images of simples and
+their pairwise products. This applies to a bimodule forgetful functor
+whose tensor comparison is only an epimorphism. -/
+def pullbackOfProducts (d : SimpleClass D → G)
+    (h : ∀ i, γ.component k C (d i) (F.obj i.rep))
+    (m : ∀ i j, γ.component k C (d i * d j) (F.obj (i.rep ⊗ j.rep))) : FusionGrading k D G where
+  degree := d
+  mul_degree i j l nz := by
+    obtain ⟨f,hf⟩ := (fusion_coeff_ne_zero_iff k i j l).mp nz
+    by_contra ne
+    apply hf
+    apply F.map_eq_zero_iff.mp
+    exact γ.hom_eq_zero_of_ne (h l) (m i j) ne (F.map f)
+
+variable [F.Monoidal]
+
+/-- Homogeneity of each simple image suffices to transport a grading,
+even when the images have several nonisomorphic simple constituents. -/
+def pullbackOfDegrees (d : SimpleClass D → G)
+    (h : ∀ i, γ.component k C (d i) (F.obj i.rep)) : FusionGrading k D G :=
+  γ.pullbackOfProducts F d h (fun i j =>
+    (γ.component k C _).prop_of_iso (Functor.Monoidal.μIso F i.rep j.rep)
+      (γ.tensor_support (h i) (h j)))
+
+variable (label : SimpleClass D → SimpleClass C)
+    (liftIso : ∀ i : SimpleClass D, F.obj i.rep ≅ (label i).rep)
+
+include liftIso in
+omit [Fintype (SimpleClass D)] [F.Monoidal] [F.Additive] [F.Faithful] in
+theorem component_obj_of_label (i : SimpleClass D) :
+    γ.component k C (γ.degree (label i)) (F.obj i.rep) :=
+  (γ.component k C _).prop_of_iso (liftIso i).symm ((γ.component_simple_rep _ _).mpr rfl)
 
 /-- A tensor functor taking simple objects to labelled simples pulls back any
 grading, even when its map on simple classes is many-to-one. -/
-def pullback : FusionGrading k D G where
-  degree a := γ.degree (label a)
-  mul_degree a b c hc := by
-    obtain ⟨f,hf⟩ := (fusion_coeff_ne_zero_iff k a b c).mp hc
-    let e := Functor.Monoidal.μIso F a.rep b.rep
-    let u := (liftIso c).inv ≫ F.map f ≫ e.inv ≫ ((liftIso a).hom ⊗ₘ (liftIso b).hom)
-    have nu : u ≠ 0 := by
-      intro z
-      have q : F.map f = 0 := by
-        apply (cancel_epi (liftIso c).inv).mp
-        apply (cancel_mono (e.inv ≫ ((liftIso a).hom ⊗ₘ (liftIso b).hom))).mp
-        simpa [u, Category.assoc] using z
-      exact hf (F.map_injective (q.trans (F.map_zero _ _).symm))
-    exact γ.tensor_support ((γ.component_simple_rep _ _).mpr rfl)
-      ((γ.component_simple_rep _ _).mpr rfl) (label c) ⟨u,nu⟩
+def pullback : FusionGrading k D G :=
+  γ.pullbackOfDegrees F (fun i => γ.degree (label i)) (γ.component_obj_of_label F label liftIso)
 
 end CatLib.FusionGrading

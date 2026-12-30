@@ -50,13 +50,22 @@ def etaleEquivalence :
       (condensableAlgebras k (EquivariantObject G C)).FullSubcategory :=
   (exact_sequence k G C).1.etaleEquivalence h
 
+/-- If the carrier becomes a sum of units after forgetting equivariance,
+one can recover the algebra as functions on a transitive group set. -/
+theorem exists_cosetAlgebra_of_isSum (a : IsConnectedEtaleAlgebraObject k A)
+    (t : IsSumOfTensorUnits A.obj) :
+    ∃ H : Subgroup G, Nonempty (Mon.mk A ≅ cosetAlgebra k H C) := by
+  have im : (repInclusion k G C).essImage A := ((RegularRep.frame k G C).essImage_iff A).mpr t
+  obtain ⟨x,hx⟩ := (CondensableAlgebraClass.mapEmbedding_range_iff
+    (repInclusion k G C) (repFullyFaithful k G C) a).mpr im
+  obtain ⟨H,rfl⟩ := FiniteGroupRepresentations.cosetClass_surjective k x
+  exact ⟨H,(CondensableAlgebraClass.of_eq_of_iff a (cosetAlgebra_etale k H C)).mp hx.symm⟩
+
 include h in
 /-- An actual isomorphism with a coset algebra is available for descent. -/
 theorem exists_cosetAlgebra (a : IsConnectedEtaleAlgebraObject k A) :
     ∃ H : Subgroup G, Nonempty (Mon.mk A ≅ cosetAlgebra k H C) := by
-  obtain ⟨M,m,⟨i⟩⟩ := (exact_sequence k G C).1.etale_lift h a
-  obtain ⟨H,⟨e⟩⟩ := FiniteGroupRepresentations.Spectrum.exists_cosetAlgebra M.X m
-  exact ⟨H,⟨i.symm ≪≫ (repInclusion k G C).mapMon.mapIso e⟩⟩
+  exact exists_cosetAlgebra_of_isSum a (h.etale_kernel (forget G C) a.1)
 
 include h in
 /-- Condensing any connected étale algebra on this equivariantization amounts

@@ -18,6 +18,10 @@ namespace GradedTwoVectTests
 universe u w
 variable (k : Type u) [Field k] [IsAlgClosed k] (G : Type w) [Group G] [Finite G]
 
+omit [IsAlgClosed k] [Group G] [Finite G] in
+example (D : Fin 0 → GradedTwoVect k G) (g : G) :
+    rank (GradedTwoVect.sum D) g = 0 := by simp
+
 example : Bicategory.Strict (GradedTwoVect k G) := inferInstance
 example : LocallyFiniteSemisimple k (GradedTwoVect k G) := inferInstance
 example : HasAdjoints (GradedTwoVect k G) := inferInstance
@@ -49,10 +53,12 @@ abbrev S₃ := Equiv.Perm (Fin 3)
 /-- Convolution of the parity profile `(2, 3)` with itself gives `(13, 12)`. -/
 def parityProfile (a : C₂) : ℕ := if a = 1 then 2 else 3
 
+omit [IsAlgClosed k] in
 example : rank (convolution (ofRank k parityProfile) (ofRank k parityProfile)) 1 = 13 := by
   rw [rank_convolution, rank_ofRank]
   decide
 
+omit [IsAlgClosed k] in
 example : rank (convolution (ofRank k parityProfile) (ofRank k parityProfile))
     (Multiplicative.ofAdd 1) = 12 := by
   rw [rank_convolution, rank_ofRank]
@@ -84,6 +90,7 @@ end GradedTwoVectTests
 #print axioms GradedTwoVect.equivalent_iff
 #print axioms GradedTwoVect.rank_hom
 #print axioms GradedTwoVect.directSum
+#print axioms GradedTwoVect.hasFiniteSums
 #print axioms GradedTwoVect.decomposition
 #print axioms GradedTwoVect.components
 #print axioms GradedTwoVect.loopEquivalence
@@ -101,6 +108,7 @@ end GradedTwoVectTests
 #print axioms GradedTwoVect.totalRank_convolution
 #print axioms GradedTwoVect.reverseConvolution
 #print axioms GradedTwoVect.rank_pairing
+#print axioms GradedTwoVect.support_convolution
 #print axioms GradedTwoVect.simple_iff_invertible
 #print axioms GradedTwoVect.simple_inverse
 #print axioms GradedTwoVect.sumRight

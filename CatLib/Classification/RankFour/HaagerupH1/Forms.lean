@@ -8,6 +8,7 @@ module
 public import CatLib.Classification.RankFour.HaagerupH1.Dimension
 public import CatLib.Classification.RankFour.DimensionOrbit
 public import CatLib.Models.Haagerup.FusionRules
+public import CatLib.FusionCategory.Grothendieck.MarkedClasses
 
 /-! # The two Haagerup forms as actual scalar conjugates of the bimodule model -/
 
@@ -40,12 +41,9 @@ theorem based_parameter_iff (Q : Realization ℂ L) :
 
 theorem pivotal_parameter_iff (Q : Realization ℂ L)
     (p : PivotalStructure P.C) (q : PivotalStructure Q.C) :
-    PivotallyEquivalent ℂ p q ↔ parameter P = parameter Q := by
-  rw [parameter_eq_iff]
-  refine ⟨fun t => t.tensor,fun t => ?_⟩
-  obtain ⟨E,m,_,l⟩ := (isTensorEquivalent_iff ℂ P.C Q.C).mp t
-  let := unique_pivot P
-  exact pivotallyEquivalent_of_unique p q E l
+    PivotallyEquivalent ℂ p q ↔ parameter P = parameter Q :=
+  (PivotallyEquivalent.iff_tensor_of_unique ℂ p q (unique_pivot P)).trans
+    (parameter_eq_iff P Q).symm
 
 namespace Parameter
 
@@ -101,17 +99,14 @@ theorem parameter_representative (p : Parameter) : parameter (representative p) 
   (conjugate_form Haagerup.h1Realization p).choose_spec
 
 theorem unique_representative :
-    ∃! p, P.identification.BasedEquivalent (representative p).identification := by
-  simp only [based_parameter_iff,parameter_representative]
-  exact ⟨parameter P,rfl,fun _ h => h.symm⟩
+    ∃! p, P.identification.BasedEquivalent (representative p).identification :=
+  P.existsUnique_based_of_parameter representative parameter_representative
+    (based_parameter_iff P)
 
 theorem unique_form {C : Type*} [Category* C] [FusionCategory ℂ C]
     (h : Model.haagerupH1.Represents C) :
-    ∃! p, IsTensorEquivalent ℂ C (representative p).C := by
-  obtain ⟨e,t⟩ := h.numbering
-  let P := Realization.ofTable ℂ L C e t
-  have u := unique_representative P
-  simp only [based_iff] at u
-  exact u
+    ∃! p, IsTensorEquivalent ℂ C (representative p).C :=
+  Realization.existsUnique_tensor_of_based h representative unique_representative
+    (fun P i => based_iff P (representative i))
 
 end CatLib.RankFour.HaagerupH1

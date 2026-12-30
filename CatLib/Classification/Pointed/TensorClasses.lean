@@ -5,6 +5,7 @@ Created: 2026-12-30 01:03:36 +08:00
 -/
 module
 
+public import CatLib.Classification.ModelClasses
 public import CatLib.Classification.Pointed.Tensor
 public import CatLib.Classification.Modular.Pointed.Catalog
 public import CatLib.FusionCategory.Grothendieck.RealizationClasses
@@ -109,23 +110,16 @@ theorem tensor_realization (P : FusionTable.Realization ℂ s.rule.entry.laws) :
 
 theorem tensor_classified :
     ClassifiedBy (FusionTable.Realization.tensorSetoid.{1,0,0} ℂ s.rule.entry.laws)
-      (fun P => (s.tensor_realization P).choose) (fun _ => True) where
-  exists_iff i := by
-    refine iff_of_true trivial ?_
-    let a : TensorLabel := ⟨s,i⟩
-    exact ⟨a.realization,((s.tensor_realization a.realization).choose_spec.2 i
-        ((a.tensor_iff_eq a).mpr rfl)).symm⟩
-  equiv_iff P Q := by
-    rw [FusionTable.Realization.tensorSetoid_iff, TensorLabel.equiv_iff
-      (s.tensor_realization P).choose_spec.1 (s.tensor_realization Q).choose_spec.1]
-    exact ⟨fun e => eq_of_heq (Sigma.mk.inj e).2, fun e => by rw [e]⟩
+      (fun P => (s.tensor_realization P).choose) (fun _ => True) :=
+  ClassifiedBy.ofModels_iff (fun i => TensorLabel.realization ⟨s,i⟩) s.tensor_realization
+    (fun _ _ => FusionTable.Realization.tensorSetoid_iff _ _)
 
 /-- An actual quotient of all realizations, forgetting the chosen numbering
 when comparing the underlying tensor categories. -/
 def tensorClasses :
     Quotient (FusionTable.Realization.tensorSetoid.{1,0,0} ℂ s.rule.entry.laws) ≃
       Fin s.tensorCount :=
-  s.tensor_classified.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => trivial)
+  s.tensor_classified.labelsEquiv
 
 theorem tensor_card :
     Nat.card (Quotient (FusionTable.Realization.tensorSetoid.{1,0,0} ℂ s.rule.entry.laws)) =

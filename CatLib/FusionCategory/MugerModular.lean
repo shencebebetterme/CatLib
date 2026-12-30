@@ -10,8 +10,6 @@ public import CatLib.FusionCategory.ClosedSimpleRibbon
 import CatLib.TensorCategory.CentralizerModular.Properties
 import CatLib.TensorCategory.Ribbon.RibbonStructures
 public import CatLib.FusionCategory.MugerIntersection
-public import CatLib.FusionCategory.Grading.TensorSupport
-public import CatLib.TensorCategory.Braided.CentralizerDimension
 
 /-! # Modular subcategories and their centralizers in arbitrary characteristic
 
@@ -74,17 +72,10 @@ universe u
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)}
   [CategoryTheory.Category.{u} C] [BraidedFusionCategory k C]
-  [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
+  (S : ClosedSimpleClasses k C)
 
 theorem doubleCentralizerOver (nd : IsMugerNondegenerate C) :
     S.centralizer.centralizer = S := by
-  apply le_antisymm _ S.le_centralizer_centralizer
-  have h : (⊤ : ClosedSimpleClasses k C).centralizer ≤ S := by
-    rw [(isMugerNondegenerate_iff_centralizer_top k).mp nd]
-    exact S.trivial_le
-  rw [← property_le_iff, centralizer, centralizerClasses_property, property_top] at h
-  rw [← property_le_iff, centralizer, centralizerClasses_property, centralizer,
-    centralizerClasses_property, S.isTensor.double_centralizer k]
-  exact IsTensorSubcategory.join_le k S.isTensor le_rfl h
+  exact S.doubleCentralizer_of_ambient_nondegenerate nd
 
 end CatLib.ClosedSimpleClasses

@@ -9,9 +9,9 @@ public import CatLib.TwoCategory.Pointed.Graded.Matrix
 
 /-! # Graded direct sums
 
-Both bicategorical universal properties can be checked one grade at
-a time. This supplies a direct sum of any finite family and detects
-when a given family has a prescribed sum by equality of graded ranks.
+Checking the two bicategorical universal properties grade by grade gives
+a direct sum for every finite family over any field. Over an algebraically
+closed field, equality of graded ranks detects these sums up to equivalence.
 -/
 
 @[expose] public section
@@ -60,7 +60,7 @@ def ofFibreSums (p : ∀ g, DirectSum (fun i => (D i).obj g) (P.obj g)) : Direct
     exact funext fun g => (p g).offDiagonal i j h |>.eq_zero_of_src _
 
 section Finite
-variable [IsAlgClosed k] {I : Type} [Finite I] (E : I → GradedTwoVect k G)
+variable {I : Type} [Finite I] (E : I → GradedTwoVect k G)
 
 /-- The grade `g` of the direct sum is the tuple category in that grade. -/
 def sum : GradedTwoVect k G := ⟨fun g => TwoVect.sum (fun i => (E i).obj g)⟩
@@ -78,7 +78,7 @@ variable [Fintype I]
   TwoVect.rank_sum (fun i => (E i).obj g)
 
 /-- Specifying a direct sum up to equivalence amounts to specifying its rank in every grade. -/
-theorem directSum_iff_rank (X : GradedTwoVect k G) :
+theorem directSum_iff_rank [IsAlgClosed k] (X : GradedTwoVect k G) :
     Nonempty (DirectSum E X) ↔ ∀ g, rank X g = ∑ i, rank (E i) g := by
   have h : (∀ g, rank X g = ∑ i, rank (E i) g) ↔ rank X = rank (sum E) := by
     rw [funext_iff]

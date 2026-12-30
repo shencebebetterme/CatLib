@@ -5,7 +5,9 @@ Created: 2026-12-12 19:02:07 +08:00
 -/
 module
 
-public import CatLib.TwoCategory.Modules.Regular
+public import CatLib.TensorCategory.Module.Tuple
+public import CatLib.TwoCategory.Modules.Pi
+public import CatLib.TwoCategory.Modules.Adjoints
 public import CatLib.TwoCategory.TwoVect.Sums
 
 /-! # Finite direct sums of semisimple module categories
@@ -26,106 +28,25 @@ open scoped MonoidalLeftAction
 set_option backward.isDefEq.respectTransparency false
 universe u t
 
-/-- The action on a dependent product is given pointwise, without a finiteness
-assumption on the index type. -/
-@[instance_reducible] def tupleAction (C : Type*) [Category* C] [MonoidalCategory C]
-    {ι : Type*} (M : ι → Type*) [∀ i, Category* (M i)] [∀ i, MonoidalLeftAction C (M i)] :
-    MonoidalLeftAction C (∀ i, M i) where
-  actionObj X m i := X ⊙ₗ m i
-  actionHomLeft f m i := f ⊵ₗ m i
-  actionHomRight X {_ _} f i := X ⊴ₗ f i
-  actionHom f g i := f ⊙ₗₘ g i
-  actionAssocIso X Y m := Pi.isoMk fun i => αₗ X Y (m i)
-  actionUnitIso m := Pi.isoMk fun i => λₗ[C] (m i)
-  actionHom_def f g := funext fun i => actionHom_def f (g i)
-  actionHomRight_id X m := funext fun i => actionHomRight_id X (m i)
-  id_actionHomLeft X m := funext fun i => id_actionHomLeft X (m i)
-  actionHom_comp f g p q := funext fun i => actionHom_comp f g (p i) (q i)
-  actionAssocIso_hom_naturality f g h := funext fun i =>
-    actionAssocIso_hom_naturality f g (h i)
-  actionUnitIso_hom_naturality f := funext fun i => actionUnitIso_hom_naturality (C := C) (f i)
-  whiskerLeft_actionHomLeft X {_ _} f m := funext fun i => whiskerLeft_actionHomLeft X f (m i)
-  whiskerRight_actionHomLeft X f m := funext fun i => whiskerRight_actionHomLeft X f (m i)
-  associator_actionHom X Y Z m := funext fun i => associator_actionHom X Y Z (m i)
-  leftUnitor_actionHom X m := funext fun i => leftUnitor_actionHom X (m i)
-  rightUnitor_actionHom X m := funext fun i => rightUnitor_actionHom X (m i)
-
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type t} [Category.{u} C]
-  [MultifusionCategory k C] {ι : Type} [Finite ι] (D : ι → ModCat.{u,u+1} k C)
+variable {k : Type u} [Field k] {C : Type t} [Category.{u} C]
+  [Abelian C] [Linear k C] [MonoidalCategory C]
+  {ι : Type} [Finite ι] (D : ι → ModCat.{u,u+1} k C)
 
 /-- The family of underlying 2-vector spaces. -/
 abbrev spaces (i : ι) := (D i).toTwoVect
 
 /-- The tuple category with componentwise linear action. -/
-def sum : ModCat.{u,u+1} k C := by
-  let V := TwoVect.sum (spaces D)
-  letI : MonoidalLeftAction C V.carrier := tupleAction C (fun i => (D i).carrier)
-  letI (X : C) : (actionLeft V.carrier X).Additive :=
-    ⟨fun {_ _ f g} => funext fun i =>
-      (actionLeft (D i).carrier X).map_add (f := f i) (g := g i)⟩
-  letI (m : V.carrier) : (actionRight C m).Additive := by
-    let (i : ι) : (actionRight C (m i)).Additive :=
-      Functor.additive_of_preserves_binary_products _
-    exact ⟨fun {_ _ f g} => funext fun i =>
-      (actionRight C (m i)).map_add (f := f) (g := g)⟩
-  letI (X : C) : Projective X :=
-    projective_of_semisimple (IsMultifusionCategory.semisimple k) X
-  exact {
-    toTwoVect := V
-    linearAction := {
-      additive_left _ := inferInstance
-      linear_left X := ⟨fun f r => funext fun i =>
-        (actionLeft (D i).carrier X).map_smul r (f i)⟩
-      linear_right m := ⟨fun f r => funext fun i => (actionRight C (m i)).map_smul r f⟩
-      leftExact_right m := (exact_of_all_projective (actionRight C m)).1
-      rightExact_right m := (exact_of_all_projective (actionRight C m)).2 } }
+def sum : ModCat.{u,u+1} k C := ModCat.pi D
 
 /-- The projection is a strict module functor. -/
 def projection (i : ι) : sum D ⟶ D i :=
-  ⟨{ toFunctor := (TwoVect.projection (spaces D) i).obj
-     linear := {
-       μₗ := fun _ _ => 𝟙 _
-       δₗ := fun _ _ => 𝟙 _
-       μₗ_naturality_left := by intros; rw [Category.comp_id, Category.id_comp]; rfl
-       μₗ_naturality_right := by intros; rw [Category.comp_id, Category.id_comp]; rfl
-       μₗ_associativity := by
-         intros
-         rw [actionHomRight_id, Category.comp_id, Category.comp_id, Category.id_comp]
-         rfl
-       μₗ_unitality := by intros; rw [Category.id_comp]; rfl
-       δₗ_naturality_left := by intros; rw [Category.comp_id, Category.id_comp]; rfl
-       δₗ_naturality_right := by intros; rw [Category.comp_id, Category.id_comp]; rfl
-       δₗ_associativity := by
-         intros
-         rw [actionHomRight_id, Category.comp_id, Category.comp_id, Category.id_comp]
-         rfl
-       δₗ_unitality_inv := by intros; rw [Category.comp_id]; rfl
-       μₗ_comp_δₗ := by intros; rw [Category.id_comp]; rfl
-       δₗ_comp_μₗ := by intros; rw [Category.id_comp]; rfl } },
-    (TwoVect.projection (spaces D) i).property⟩
+  homOf (ModuleFunctor.eval C (fun j => (D j).carrier) i)
 
 variable {Z : ModCat.{u,u+1} k C}
 
 /-- The tuple of module functors has the tuple of their lineators. -/
 def tupleHom (F : ∀ i, Z ⟶ D i) : Z ⟶ sum D :=
-  let T := TwoVect.tupleHom (spaces D) (Z := Z.toTwoVect) (fun i => (forget Z (D i)).obj (F i))
-  ⟨{ toFunctor := T.obj
-     linear := {
-       μₗ := fun X m i => μₗ (F i).obj.toFunctor X m
-       δₗ := fun X m i => δₗ (F i).obj.toFunctor X m
-       μₗ_naturality_left := fun f m => funext fun i => μₗ_naturality_left (F i).obj.toFunctor f m
-       μₗ_naturality_right := fun X {_ _} f => funext fun i =>
-         μₗ_naturality_right (F i).obj.toFunctor X f
-       μₗ_associativity := fun X Y m => funext fun i => μₗ_associativity (F i).obj.toFunctor X Y m
-       μₗ_unitality := fun m => funext fun i => μₗ_unitality (C := C) (F i).obj.toFunctor m
-       δₗ_naturality_left := fun f m => funext fun i => δₗ_naturality_left (F i).obj.toFunctor f m
-       δₗ_naturality_right := fun X {_ _} f => funext fun i =>
-         δₗ_naturality_right (F i).obj.toFunctor X f
-       δₗ_associativity := fun X Y m => funext fun i => δₗ_associativity (F i).obj.toFunctor X Y m
-       δₗ_unitality_inv := fun m => funext fun i => δₗ_unitality_inv (C := C) (F i).obj.toFunctor m
-       μₗ_comp_δₗ := fun X m => funext fun i => μₗ_comp_δₗ (F i).obj.toFunctor X m
-       δₗ_comp_μₗ := fun X m => funext fun i => δₗ_comp_μₗ (F i).obj.toFunctor X m } },
-    T.property⟩
+  homOf (ModuleFunctor.pi' (M := fun i => (D i).carrier) fun i => (F i).obj)
 
 /-- The lineator of a composite with a projection is the projected lineator. -/
 theorem projection_lineator (F : Z ⟶ sum D) (i : ι) (X : C) (m : Z) :
@@ -173,6 +94,8 @@ def productCone : ProductCone D (sum D) where
 
 open ModuleAdjunction
 
+variable [RigidCategory C]
+
 /-- The chosen inclusion on tuples obtains a strong lineator from its adjunction. -/
 def inclusionData (i : ι) :
     Σ I : D i ⟶ sum D, RightExactModuleFunctor.AdjunctionData I (projection D i) := by
@@ -205,15 +128,13 @@ theorem offDiagonal (i j : ι) (h : i ≠ j) : IsZero (inclusion D i ≫ project
   rw [CategoryTheory.Functor.map_id, Functor.map_zero]
   exact (TwoVect.offDiagonal (spaces D) i j h).eq_of_src _ _
 
+variable [EnoughProjectives C]
+
 /-- The coordinate product and the coproduct from its left adjoints
 form a direct sum in the bicategory of module categories. -/
-def directSum : DirectSum D (sum D) where
-  toProductCone := productCone D
-  ι₀ := inclusion D
-  couniversal :=
-    (productCone D).couniversal_of_adjoints (j := inclusion D) (inclusionAdjunction D)
-  diagonal := inclusionProjection D
-  offDiagonal := offDiagonal D
+def directSum : DirectSum D (sum D) :=
+  (productCone D).directSumOfAdjoints (inclusionAdjunction D)
+    (inclusionProjection D) (offDiagonal D)
 
 /-- All finite sums exist, including the empty tuple. -/
 theorem hasFiniteSums : HasFiniteSums (ModCat.{u,u+1} k C) :=

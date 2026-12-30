@@ -24,9 +24,9 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {M N : Type*} [Category.{0} M] [Abelian M] [Linear k M] [FiniteAbelianCategory k M]
-    [Category.{0} N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {M N : Type*} [Category* M] [Abelian M] [Linear k M] [FiniteAbelianCategory k M]
+    [Category* N] [Abelian N] [Linear k N] [FiniteAbelianCategory k N]
     {F : M ⥤ M} {G : N ⥤ N} [F.Additive] [F.Linear k] [G.Additive] [G.Linear k]
     (ss : ∀ x : M, IsFiniteSemisimple x) (tt : ∀ y : N, IsFiniteSemisimple y)
     (a : F ⊣ F) (b : G ⊣ G) (t : k)
@@ -77,18 +77,16 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 
 variable {C M N : Type*} [Category* C] [FusionCategory ℂ C]
-    [Category.{0} M] [Abelian M] [Linear ℂ M] [FiniteAbelianCategory ℂ M]
-    [Category.{0} N] [Abelian N] [Linear ℂ N] [FiniteAbelianCategory ℂ N]
+    [Category* M] [Abelian M] [Linear ℂ M] [FiniteAbelianCategory ℂ M]
+    [Category* N] [Abelian N] [Linear ℂ N] [FiniteAbelianCategory ℂ N]
     [MonoidalLeftAction C M] [MonoidalLeftAction C N]
     [LinearModuleCategory C M ℂ] [LinearModuleCategory C N ℂ]
-    [Nonempty (SimpleClass M)]
 
 /-- A matching of action graphs for a self-dual object of small dimension
 identifies both the endofunctors and the evaluation of the self-duality. -/
 theorem equivalence_of_action_graph {X : C} [ExactPairing X X] {t : ℂ}
     (small : fusionFPDim ℂ X < 2) (loop : η_ X X ≫ ε_ X X = t • 𝟙 (𝟙_ C))
     (ss : ∀ x : M, IsFiniteSemisimple x) (tt : ∀ y : N, IsFiniteSemisimple y)
-    (irr : IsIndecomposableSemisimpleAction (C:=C) (M:=M))
     (e : SimpleClass M ≃ SimpleClass N)
     (adj : ∀ s u, moduleActionMatrix ℂ X (e u) (e s) = moduleActionMatrix ℂ X u s) :
     ∃ E : M ≌ N, E.functor.Linear ℂ ∧ (∀ i : SimpleClass M, Nonempty (E.functor.obj i.rep ≅ (e i).rep)) ∧
@@ -98,7 +96,7 @@ theorem equivalence_of_action_graph {X : C} [ExactPairing X X] {t : ℂ}
             (actionDualAdjunction N X X).counit.app (E.functor.obj x) := by
   let := SimpleClass.fintype ℂ M
   let m (i j : SimpleClass M) := Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep)
-  obtain ⟨sym,d,pos,fp⟩ := selfdual_action_graph M ss irr X m (fun _ _ => rfl)
+  obtain ⟨sym,d,pos,fp⟩ := selfdual_action_graph M ss X m (fun _ _ => rfl)
   let : (actionLeft M X).Additive := Functor.additive_of_preserves_binary_products _
   let : (actionLeft N X).Additive := Functor.additive_of_preserves_binary_products _
   exact Semisimple.equivalence_of_adjunction_graph ss tt (actionDualAdjunction M X X)

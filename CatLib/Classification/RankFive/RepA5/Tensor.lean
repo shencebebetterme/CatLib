@@ -5,6 +5,7 @@ Created: 2026-12-30 07:40:28 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Functor.Equivalence.Braidability
 public import CatLib.Classification.RankFive.RepA5.SmallDegree
 public import CatLib.FusionCategory.Center.CentralizingGenerators
 public import CatLib.FusionCategory.Dimension.BurnsideSymmetric
@@ -78,10 +79,8 @@ theorem admits_symmetry : Nonempty (SymmetricCategory C) := by
   exact ⟨{ br with symmetry := symmetric h }⟩
 
 /-- Tensor recognition with no chosen braiding or pivotal structure. -/
-theorem tensor_normal_form : IsTensorEquivalent ℂ C (FDRep ℂ (R).group) := by
-  obtain ⟨sym⟩ := admits_symmetry h
-  obtain ⟨E⟩ := braided_normal_form h
-  exact (isTensorEquivalent_iff ℂ _ _).mpr
-    ⟨E.equiv,inferInstance,inferInstance,inferInstance⟩
+theorem tensor_normal_form : IsTensorEquivalent ℂ C (FDRep ℂ (R).group) :=
+  IsTensorEquivalent.of_braided_normal_form ((admits_symmetry h).map fun s => s.toBraidedCategory)
+    (braided_normal_form h)
 
 end CatLib.RankFive.RepA5

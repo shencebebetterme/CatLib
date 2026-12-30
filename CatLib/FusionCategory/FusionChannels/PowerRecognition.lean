@@ -24,34 +24,25 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1200000
 set_option backward.defeqAttrib.useBackward true
 set_option backward.isDefEq.respectTransparency false
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
     {F : C ⥤ D} [F.Additive] [F.Linear k] {X : C} {Y : D} {P : TensorLink F X Y}
 
-theorem Dual.full_pair [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing Y Y]
-    (d : P.Dual) (step : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+theorem Dual.full_pair [Simple X] [ExactPairing X X] [ExactPairing Y Y]
+    (d : P.Dual) (step : ∀ n, Semisimple.OneNew k (tower X (n+2)) (tower X n))
     (apart : ∀ n, ∀ f : tower X n ⟶ tower X (n+1), f = 0)
     (n m : ℕ) : (P.power n).FullPair (P.power m) := by
-  have reduce (i j : ℕ) : (P.power i).FullPair (P.power j) ↔
-      (P.power 0).FullPair (P.power (j+i)) := by
-    have h := d.shift 0 j i
-    rwa [Nat.zero_add] at h
-  rw [reduce]
-  let l := (m+n)/2
-  rcases show m+n=l+l ∨ m+n=(l+1)+l by unfold l; omega with h|h
-  · rw [h]
-    exact (reduce l l).mp (d.full step l)
-  · rw [h]
-    apply (reduce l (l+1)).mp
-    intro f
-    rw [apart l f]
-    exact lift_zero _ _
+  apply all_of_slide (fun i j => (P.power i).FullPair (P.power j))
+    (fun i j => d.slide (P.power i) (P.power j)) (d.full step) _ n m
+  intro i f
+  rw [apart i f]
+  exact lift_zero _ _
 
 /-- The graph of a self-dual generator and compatibility with the duality
 maps suffice for a strong monoidal structure, even with two parities. -/
-theorem Dual.monoidal_of_powers [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing Y Y]
+theorem Dual.monoidal_of_powers [Simple X] [ExactPairing X X] [ExactPairing Y Y]
     (d : P.Dual) (e : 𝟙_ D ≅ F.obj (𝟙_ C))
-    (step : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+    (step : ∀ n, Semisimple.OneNew k (tower X (n+2)) (tower X n))
     (apart : ∀ n, ∀ f : tower X n ⟶ tower X (n+1), f = 0)
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (tower X n))) :
     Nonempty F.Monoidal := by
@@ -62,9 +53,9 @@ theorem Dual.monoidal_of_powers [CharZero k] [Simple X] [ExactPairing X X] [Exac
   exact (gen (n+m)).of_iso p
 
 /-- The equivalent criterion for the right-parenthesized fusion graph. -/
-theorem Dual.monoidal_of_levels [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing Y Y]
+theorem Dual.monoidal_of_levels [Simple X] [ExactPairing X X] [ExactPairing Y Y]
     (d : P.Dual) (e : 𝟙_ D ≅ F.obj (𝟙_ C))
-    (step : ∀ n, OneNew k (ActionLink.level X (n+2)) (ActionLink.level X n))
+    (step : ∀ n, Semisimple.OneNew k (ActionLink.level X (n+2)) (ActionLink.level X n))
     (apart : ∀ n, ∀ f : ActionLink.level X n ⟶ ActionLink.level X (n+1), f = 0)
     (cover : ∀ i : SimpleClass C, ∃ n, Nonempty (Retract i.rep (ActionLink.level X n))) :
     Nonempty F.Monoidal := by

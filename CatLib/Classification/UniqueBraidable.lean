@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grothendieck.RealizationChoices
 public import CatLib.FusionCategory.Grothendieck.MarkingTransport
+public import CatLib.FusionCategory.Grothendieck.RealizationResize
 
 /-! # Counting lifts when all braidings have one underlying tensor class
 
@@ -51,6 +52,28 @@ theorem labelHom_surjective_iff [IsAlgClosed k]
     Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) := by
   rw [P.labelHom_surjective_iff_of_tensor Q e,e.braidable_iff,Q.labelHom_surjective_iff_card_fiber,
     single,Q.braidable_iff,a.image_iff b]
+
+omit a in
+/-- Marking counts in fixed universes can detect braidability and
+lifting of label permutations in *all* universes. Only the exceptional
+class must have a single marking. Other fibers may have any size
+different from one, including a size that varies with the class. -/
+theorem labelHom_surjective_iff_of_counts [IsAlgClosed k]
+    {x' : Quotient (Realization.tensorSetoid.{max u w,max v w} k h)}
+    (only : OnlyBraidable x')
+    (b : Quotient (BraidedRealization.braidedSetoid.{max u w,max v w} k h))
+    {m : Quotient (Realization.tensorSetoid.{max u w,max v w} k h) → ℕ}
+    (size : ∀ z, Nat.card {y // Realization.forgetMarking.{max u w,max v w} k h y = z} =
+      if z = x' then 1 else m z) (other : ∀ z, z ≠ x' → m z ≠ 1)
+    (P : Realization k h) :
+    Function.Surjective P.labelHom ↔ Nonempty (BraidedCategory P.C) := by
+  apply only.labelHom_surjective_iff b _ P (Realization.resize.{u,v} P)
+    (Realization.resize_equivalent.{u,v} P).symm
+  intro z
+  rw [size]
+  split
+  · exact iff_of_true rfl ‹_›
+  · exact iff_of_false (other z ‹_›) ‹_›
 
 theorem card_fiber {A : Type*} (f : A → Quotient (BraidedRealization.braidedSetoid.{u,v} k h))
     {d : ℕ} (size : Nat.card A = d)

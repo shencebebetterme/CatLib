@@ -5,6 +5,7 @@ Created: 2026-12-22 21:50:27 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.IsotypicSpectrum
 public import CatLib.FusionCategory.SmallGlobal.CubicSpectrum
 
 /-! # The cubic skein parameters at global dimension nine -/
@@ -58,59 +59,29 @@ def part : Retract (a 0).rep (X ⊗ X) := ((T.edge 3 0).mpr (by decide)).some
 def vacuumIso : (a 0).rep ≅ 𝟙_ C :=
   eqToIso (congrArg SimpleClass.rep T.unit) ≪≫ fusionUnitClassRepIso ℂ
 
-def vacuum : Retract (𝟙_ C) (X ⊗ X) where
-  i := T.vacuumIso.inv ≫ T.part.i
-  r := T.part.r ≫ T.vacuumIso.hom
-  retract := by simp [T.part.retract_assoc]
+def vacuum : Retract (𝟙_ C) (X ⊗ X) :=
+  (Retract.ofIso T.vacuumIso.symm).trans T.part
 
 private theorem proj : projector T.vacuum = T.part.r ≫ T.part.i := by
-  simp [projector,vacuum]
+  simp [projector,vacuum,Retract.ofIso]
 
 private theorem rank_one : Module.finrank ℂ ((a 0).rep ⟶ X ⊗ X) = 1 :=
   (T.mult 3 0).trans (by decide)
 
-private theorem through {j : L} (f : j.rep ⟶ X ⊗ X) :
-    f ≫ projector T.vacuum = if j = a 0 then f else 0 := by
-  rw [T.proj]
-  split_ifs with e
-  · subst j
-    have ne : T.part.i ≠ 0 := fun h => id_nonzero _ (by rw [← T.part.retract,h,zero_comp])
-    obtain ⟨c,rfl⟩ := (finrank_eq_one_iff_of_nonzero' _ ne).mp T.rank_one f
-    rw [Linear.smul_comp,T.part.retract_assoc]
-  have zero : f ≫ T.part.r = 0 := by
-    by_contra n
-    have := isIso_of_hom_simple n
-    apply e
-    simpa only [SimpleClass.of_rep] using SimpleClass.of_eq_iff.mpr ⟨asIso (f ≫ T.part.r)⟩
-  rw [← assoc,zero,zero_comp]
-
 theorem eigen : w • (projector T.vacuum ≫ (β_ X X).hom) = projector T.vacuum := by
-  have h := T.spectrum.1 T.part.i
-  rw [Linear.comp_smul,one_smul] at h
-  rw [T.proj,assoc,← Linear.comp_smul,h]
+  rw [T.proj]
+  simpa only [one_smul] using (Semisimple.retract_eigen_iff T.part _ w 1).mpr
+    (T.spectrum.1 T.part.i)
 
 theorem quad : (β_ X X).hom ≫ (β_ X X).hom =
     𝟙 (X ⊗ X) + (parameters w).linear • (β_ X X).hom +
       (parameters w).vacuum • projector T.vacuum := by
-  apply Semisimple.map_ext_simple (𝟭 C) (IsMultifusionCategory.semisimple (k:=ℂ) _)
-  intro j f
-  change f ≫ _ = f ≫ _
-  by_cases n : f = 0
-  · rw [n,zero_comp,zero_comp]
   have nz := twist_ne (r:=r) (b 0)
-  suffices ∃ v : ℂ, T.OnLine j (w * v) ∧
-      v^2 = 1 + (parameters w).linear * v + (if j = a 0 then (parameters w).vacuum else 0) by
-    obtain ⟨v,l,hv⟩ := this
-    have ev : f ≫ (β_ X X).hom = v • f := by
-      have h := l f
-      rw [Linear.comp_smul,mul_smul] at h
-      exact smul_right_injective _ nz h
-    rw [Preadditive.comp_add,Preadditive.comp_add,comp_id,Linear.comp_smul,Linear.comp_smul,
-      T.through,← assoc,ev,Linear.smul_comp,ev,smul_smul,smul_smul,← pow_two,hv,add_smul,
-      add_smul,one_smul]
-    split <;> simp
+  rw [T.proj]
+  apply Semisimple.quadratic_of_retract_spectrum ℂ T.part T.rank_one nz
+  intro j n
   obtain ⟨i,rfl⟩ := T.vertex.surjective j
-  have m := (T.edge 3 i).mp (occurs_of_in n)
+  have m := (T.edge 3 i).mp (occurs_iff.mpr n)
   have eq : T.vertex 0 = a 0 := rfl
   rw [← eq,Equiv.apply_eq_iff_eq]
   change i ∈ ([0,2,4] : List (Fin 6)) at m

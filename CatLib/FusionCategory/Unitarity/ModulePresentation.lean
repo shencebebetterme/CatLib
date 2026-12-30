@@ -54,7 +54,7 @@ end QuantumSchur
 
 namespace ModuleInternalHom
 
-variable (C) (M : Type w) [Category.{v} M] [Abelian M] [Linear ℂ M]
+variable (C) (M : Type w) [Category* M] [Abelian M] [Linear ℂ M]
     [MonoidalLeftAction C M] [LinearModuleCategory C M ℂ]
 
 /-- Every nonzero indecomposable semisimple module category over a

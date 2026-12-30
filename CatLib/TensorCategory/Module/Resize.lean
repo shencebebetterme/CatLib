@@ -5,6 +5,7 @@ Created: 2026-12-21 11:05:39 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Abelian.LinearEquivalence
 public import CatLib.TensorCategory.Resize
 public import CatLib.TensorCategory.RelativeSequence.TranslationTransport
 public import CatLib.TensorCategory.Module.RankOneEvaluation
@@ -36,18 +37,12 @@ theorem LinearAction.resize {C : Type*} [Category* C] [MonoidalCategory C]
       (_ : MonoidalLeftAction C U) (_ : LinearModuleCategory C U k)
       (_ : FiniteAbelianCategory k U) (_ : IsExactModuleAction C U)
       (e : ModuleEquivalence C U R), e.toFunctor.Linear k := by
-  let e := (ShrinkHoms.equivalence.{v} R).symm
-  let := Preadditive.ofFullyFaithful e.fullyFaithfulFunctor
-  let := e.fullyFaithfulFunctor.additive_ofFullyFaithful
-  let := linearOfFullyFaithful k e.functor e.fullyFaithfulFunctor
-  let := linearFunctor_ofFullyFaithful k e.functor e.fullyFaithfulFunctor
-  let : HasFiniteProducts (ShrinkHoms R) :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence e.functor⟩
-  let := abelianOfEquivalence e.functor
+  obtain ⟨T,_,_,_,e,l⟩ := Linear.resize.{v} k R
+  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   let := FiniteAbelianCategory.ofLinearEquivalence k e
   let := along C e
   let := linearAlong C e k
-  let a : ModuleEquivalence C (ShrinkHoms R) R :=
+  let a : ModuleEquivalence C T R :=
     { toFunctor := e.functor, linear := alongLinear C e }
   refine ⟨_,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
     inferInstance,?_,a,inferInstanceAs (e.functor.Linear k)⟩

@@ -37,17 +37,14 @@ example (A G R : ModularExtension (SVec ℂ)) (h : IsProductOverSVec A G R)
       Witt.StablyEquivalent R.toMinimal.X W :=
   Mext.witt_deligne h T hd hb
 
--- The action exists on the original unitary quotient. No initial extension is required.
+-- The base has no chosen dagger, rigid structure or positive twist.
 example {B : Type*} [Category.{0} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B]
-    [BraidedCategory B] [AdmitsFusion ℂ B] [DaggerCategory B] [DaggerLinear B]
-    [IsUnitaryBraidedFusion B] [RightRigidCategory B] (θ : 𝟭 B ≅ 𝟭 B)
-    (h : IsSuperModular B θ) :
+    [BraidedCategory B] [AdmitsFusion ℂ B] (s : SuperCenter ℂ B) :
     ∃ _ : MulAction (Mext (SVec ℂ)) (Mext B),
       (∀ (A : ModularExtension B) (G : ModularExtension (SVec ℂ)),
         ∃ R : ModularExtension B, IsProductOverSVec A G R) ∧
       (∀ (A : ModularExtension B) (G : ModularExtension (SVec ℂ)) (R : ModularExtension B),
         G.cls • A.cls = R.cls ↔ IsProductOverSVec A G R) ∧
       ∀ x y : Mext B, ∃! g : Mext (SVec ℂ), g • x = y := by
-  obtain ⟨s⟩ := SuperCenter.slightlyDegenerate_iff.mpr h.2.2
   exact ⟨Mext.relativeAction s, Mext.exists_product_overSVec s, Mext.smul_eq_iff s,
     Mext.existsUnique_smul_eq s⟩

@@ -31,7 +31,8 @@ variable {C M : Type*} [Category* C] [MonoidalCategory C] [Category* M] [Abelian
 include d in
 /-- The images of the component inclusions under any additive functor
 are jointly epic. -/
-theorem map_ext (F : M ⥤ M) [F.Additive] {X Y : M} {a b : F.obj X ⟶ Y}
+theorem map_ext {N : Type*} [Category* N] [Abelian N]
+    (F : M ⥤ N) [F.Additive] {X : M} {Y : N} {a b : F.obj X ⟶ Y}
     (test : ∀ i {Z}, S i Z → ∀ f : Z ⟶ X, F.map f ≫ a = F.map f ≫ b) : a = b := by
   obtain ⟨n, V, hv, ⟨e⟩⟩ := d.decompose X
   apply (cancel_epi (F.map e.inv)).mp
@@ -40,6 +41,17 @@ theorem map_ext (F : M ⥤ M) [F.Additive] {X Y : M} {a b : F.obj X ⟶ Y}
   obtain ⟨i, hi⟩ := hv j
   rw [← Category.assoc, ← Category.assoc, ← F.map_comp]
   exact test i hi _
+
+include d in
+/-- Two transformations out of an additive functor are determined on the
+individual summands, even when the index set is infinite. -/
+theorem natTrans_ext {N : Type*} [Category* N] [Abelian N] {F G : M ⥤ N} [F.Additive]
+    {a b : F ⟶ G} (h : ∀ i {Z}, S i Z → a.app Z = b.app Z) : a = b := by
+  apply NatTrans.ext
+  funext X
+  apply d.map_ext F
+  intro i Z hz f
+  rw [a.naturality, b.naturality, h i hz]
 
 include d in
 /-- To check two arrows agree, test on all maps out of summands. -/

@@ -25,58 +25,41 @@ set_option backward.isDefEq.respectTransparency false
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
   (S : ClosedSimpleClasses k C) {X : C} (p : SupportedPart S.property X)
 
-/-- The projection `X → X_S` splitting the inclusion of the supported part. -/
-def projection : X ⟶ p.obj := by
-  letI := FusionCategory.projective k p.obj
-  letI := injective_of_projective p.obj
-  exact Injective.factorThru (𝟙 p.obj) p.ι
+local notation "ss" => fun X : C => IsMultifusionCategory.semisimple (k := k) X
 
+/-- The projection `X → X_S` splitting the inclusion of the supported part. -/
+def projection : X ⟶ p.obj :=
+  SupportedPart.retraction (ss) (S := S.mem) p
+
+omit [IsAlgClosed k] in
 @[reassoc (attr := simp)]
-theorem ι_projection : p.ι ≫ S.projection p = 𝟙 _ := by
-  let := FusionCategory.projective k p.obj
-  let := injective_of_projective p.obj
-  exact Injective.comp_factorThru (𝟙 p.obj) p.ι
+theorem ι_projection : p.ι ≫ S.projection p = 𝟙 _ :=
+  SupportedPart.ι_retraction (ss) (S := S.mem) p
 
 /-- Every retraction realizes the same natural support idempotent. -/
 theorem projection_eq_projector (π : X ⟶ p.obj) (hπ : p.ι ≫ π = 𝟙 _) :
-    π ≫ p.ι = (simpleSupportProjector k S.mem).app X := by
-  apply FusionCenter.hom_ext_from_simple k
-  intro i f
-  rw [comp_simpleSupportProjector S.mem i f]
-  split
-  next h =>
-    obtain ⟨g,rfl⟩ := p.factors ((S.simple_rep i).mpr h) f
-    rw [Category.assoc, ← Category.assoc p.ι, hπ, Category.id_comp]
-  next h =>
-    have z : f ≫ π = 0 := by
-      by_contra ne
-      exact h (p.supported i ⟨_,ne⟩)
-    rw [← Category.assoc, z, zero_comp]
+    π ≫ p.ι = (simpleSupportProjector k S.mem).app X :=
+  SupportedPart.section_eq_projector (ss) (S := S.mem) p π hπ
 
+omit [IsAlgClosed k] in
 /-- Uniqueness of the projection onto the supported summand. -/
 theorem projection_unique (π : X ⟶ p.obj) (hπ : p.ι ≫ π = 𝟙 _) : π = S.projection p :=
-  (cancel_mono p.ι).mp ((S.projection_eq_projector p π hπ).trans
-    (S.projection_eq_projector p _ (S.ι_projection p)).symm)
+  SupportedPart.retraction_unique (ss) (S := S.mem) p π hπ
 
+omit [IsAlgClosed k] in
 /-- Every map `X → Y` with `Y ∈ S` factors through the projection `X → X_S`. -/
 theorem projection_ι_comp {Y : C} (h : S.property Y) (f : X ⟶ Y) :
-    S.projection p ≫ p.ι ≫ f = f := by
-  have e := (simpleSupportProjector k S.mem).naturality f
-  change f ≫ (simpleSupportProjector k S.mem).app Y =
-    (simpleSupportProjector k S.mem).app X ≫ f at e
-  rw [← Category.assoc, S.projection_eq_projector p _ (S.ι_projection p), ← e,
-    (S.supportProjector_eq_id_iff _).mpr h, Category.comp_id]
+    S.projection p ≫ p.ι ≫ f = f :=
+  SupportedPart.retraction_ι_comp (ss) (S := S.mem) p h f
 
-/-- Bending `n` moves the codomain into `S`, so the supported summand of
-the first tensor factor suffices to compute the whole map. -/
-theorem projection_tensor_right [Fintype (SimpleClass C)] {n q : C}
+/-- The supported part of the first tensor factor suffices for maps into a supported object. -/
+theorem projection_tensor_right {n q : C}
     (hn : S.property n) (hq : S.property q) (f : X ⊗ n ⟶ q) :
     S.projection p ▷ n ≫ p.ι ▷ n ≫ f = f := by
-  let e := tensorRightHomEquiv X n (nᘁ : C) q
-  have h := S.projection_ι_comp p (ObjectProperty.prop_tensor hq (S.rightDual_mem hn)) (e f)
-  have w := congrArg e.symm h
-  unfold e at w
-  rwa [tensorRightHomEquiv_symm_naturality, tensorRightHomEquiv_symm_naturality,
-    Equiv.symm_apply_apply] at w
+  rw [← Category.assoc,← comp_whiskerRight,S.projection_eq_projector p _ (S.ι_projection p),
+    ← S.supportProjector_tensor_right hn]
+  refine ((simpleSupportProjector k S.mem).naturality f).symm.trans ?_
+  rw [(S.supportProjector_eq_id_iff q).mpr hq]
+  exact Category.comp_id _
 
 end CatLib.ClosedSimpleClasses

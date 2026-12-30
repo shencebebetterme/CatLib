@@ -5,6 +5,7 @@ Created: 2026-12-18 23:20:21 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.SubcategoryRestriction
 public import CatLib.FusionCategory.Grading.IntegralCore
 public import CatLib.FusionCategory.Dimension.IntegralSubcategory
 
@@ -47,20 +48,8 @@ theorem Characteristic.mem {S : ClosedSimpleClasses k C} (h : S.Characteristic)
 variable (S : ClosedSimpleClasses k C) (h : S.Characteristic)
 
 def restrictAuto (e : LinearBraidedEquivalence k C C) :
-    LinearBraidedEquivalence k S.Category S.Category := by
-  let p : LinearBraidedEmbedding k S.Category C :=
-    { F := S.property.ι ⋙ e.equiv.functor
-      ff := S.property.fullyFaithfulι.comp e.equiv.fullyFaithfulFunctor }
-  let L := p.restrict S.property (fun X => (h.mem e X.obj).mpr X.property)
-  let := L.ff.full
-  let := L.ff.faithful
-  let : L.F.EssSurj := ⟨fun X => by
-    apply (p.restrict_essImage _ _ _).mpr
-    exact ⟨⟨e.equiv.inverse.obj X.obj,(h.mem e.symm _).mpr X.property⟩,
-      ⟨e.equiv.counitIso.app X.obj⟩⟩⟩
-  let : L.F.IsEquivalence := {}
-  exact { equiv := L.F.asEquivalence, braided := L.braided,
-          additive := L.additive, linear := L.linear }
+    LinearBraidedEquivalence k S.Category S.Category :=
+  e.restrictSubcategory S S (h e)
 
 attribute [local instance] subBraided
 

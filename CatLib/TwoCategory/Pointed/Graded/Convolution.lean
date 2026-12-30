@@ -9,10 +9,12 @@ public import CatLib.TwoCategory.Pointed.Graded.Reindex
 
 /-! # Convolution of graded 2-vector spaces
 
-Take the sum over ordered factorizations `h = g * (g⁻¹ * h)` of the
-Deligne products. The equivalences below concern the actual objects of
-the bicategory. They do not assert naturality or a pentagonator for the
-rank-chosen equivalences. No commutativity of the grading group is used.
+For each ordered factorization `h = g * (g⁻¹ * h)`, take the split category
+on pairs of simple labels. The rank formulas hold over any field.
+Over an algebraically closed field, `pieceDeligne` identifies these
+summands as Deligne products. The equivalences below concern objects
+of the bicategory and make no assertion of higher coherence. The grading
+group need not be commutative.
 -/
 
 @[expose] public section
@@ -27,10 +29,8 @@ variable {k : Type u} [Field k] {G : Type w} [Group G] [Finite G]
 def piece (h : G) (i : Fin (Nat.card G)) : TwoVect.{u,u+1} k :=
   TwoVect.tensor (X.obj (order G i)) (Y.obj ((order G i)⁻¹ * h))
 
-variable [IsAlgClosed k]
-
 /-- The full universal property of the product in each summand. -/
-def pieceDeligne (h : G) (i : Fin (Nat.card G)) :
+def pieceDeligne [IsAlgClosed k] (h : G) (i : Fin (Nat.card G)) :
     DeligneTensorProduct.{u,u+1} k (X.obj (order G i)) (Y.obj ((order G i)⁻¹ * h))
       (piece X Y h i) :=
   TwoVect.deligne _ _
@@ -71,6 +71,8 @@ theorem rank_convolution_right (h : G) :
   rfl
 
 end Arithmetic
+
+variable [IsAlgClosed k]
 
 /-- Convolution by a simple on the left translates the grades by left multiplication. -/
 def translateLeft (a : G) :

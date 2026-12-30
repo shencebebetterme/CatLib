@@ -5,6 +5,7 @@ Created: 2026-12-21 11:49:35 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.ExactSequence.Central.ProjectionNaturality
 public import CatLib.TensorCategory.ExactSequence.Central.Reconstruction
 public import CatLib.TensorCategory.ExactSequence.FiniteKernel
 
@@ -43,16 +44,8 @@ theorem epi_map_image {X Y : C} (p : X ⟶ Y) [Epi p] : Epi (R.map (F.map p)) :=
 include a in
 theorem epi_map_whisker {X Y : D} (q : X ⟶ Y) [Epi (R.map q)] (V : C) :
     Epi (R.map (q ▷ F.obj V)) := by
-  have eq : R.map q ▷ V ≫ (rightFormula a Y V).hom =
-      (rightFormula a X V).hom ≫ R.map (q ▷ F.obj V) := by
-    apply (a.homEquiv _ _).symm.injective
-    rw [Adjunction.homEquiv_naturality_right_symm,Adjunction.homEquiv_counit,
-      Adjunction.homEquiv_counit, F.map_comp,assoc,rightFormula_counit,rightFormula_counit,
-      ← δ_natural_left_assoc,← comp_whiskerRight,assoc,← comp_whiskerRight]
-    erw [a.counit.naturality]
-    rfl
   have : Epi (R.map q ▷ V) := inferInstanceAs (Epi ((tensorRight V).map (R.map q)))
-  exact epi_of_epi_fac eq.symm
+  exact epi_of_epi_fac (rightFormula_natural_left a q V).symm
 
 variable [F.Additive] [IsTensorFunctor k F] [R.Faithful]
 

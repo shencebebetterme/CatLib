@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Grading.InducedDegrees
 public import CatLib.FusionCategory.Grading.AdjointConstituents
 public import CatLib.FusionCategory.Dimension.RegularHom
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Regular weights of the homogeneous components
 
@@ -145,8 +146,7 @@ private theorem saturated_tensor {t : ℝ} {g : G} {Y : D}
     γ.homWeight F (γ.degree a * g) (F.obj a.rep ⊗ Y) =
       t * fusionFPDim k (F.obj a.rep ⊗ Y) := by
   rw [γ.homWeight_tensor,sat,fusionFPDim_tensor,
-    fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-      (Functor.Monoidal.εIso F).symm,mul_left_comm]
+    fusionFPDim_monoidal k F,mul_left_comm]
 
 omit [Fintype (SimpleClass C)] in
 private theorem contains_unit {a : SimpleClass C} {x : SimpleClass D}

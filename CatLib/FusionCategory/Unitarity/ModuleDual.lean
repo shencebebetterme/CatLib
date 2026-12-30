@@ -55,10 +55,19 @@ universe v
 variable (C : Type*) {M : Type*} [Category.{v} C] [Category.{v} M]
   [UFC C] [Abelian M] [Linear ℂ M] [MonoidalLeftAction C M] [LinearModuleCategory C M ℂ]
   [CStarCategory M] [DaggerAction C M] [FiniteAbelianCategory ℂ M]
-  (sM : ∀ m : M, IsFiniteSemisimple m) [Nonempty (SimpleClass M)]
-  (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
+  (sM : ∀ m : M, IsFiniteSemisimple m)
 
 local notation "U" => ObjectProperty.FullSubcategory (unitaryFunctor C M M)
+
+/-- All finite semisimple module categories, including decomposable
+ones, have a multifusion dual on unitary endofunctors. -/
+@[instance_reducible] def multifusionDual : MultifusionCategory ℂ (U)ᴹᵒᵖ := by
+  let d := DualModuleCategory.multifusion (C := C) ℂ sM
+  let := d.rigid
+  exact MultifusionCategory.ofMonoidalEquivalence ℂ (dualEquivalence C sM)
+
+variable [Nonempty (SimpleClass M)]
+  (irr : IsIndecomposableSemisimpleAction (C := C) (M := M))
 
 /-- The unitary module endofunctors of a nonzero indecomposable finite
 semisimple module category form a unitary fusion category. -/

@@ -39,6 +39,7 @@ open CatLib
 -- Its indecomposability criterion also accepts arbitrary product factors.
 #check nonzero_indecomposable_iff_simpleSupport
 #check QuantumSL2.Weyl.Principal.ade_moduleGraph_of_products
-#check QuantumSL2.Weyl.Principal.module_equiv_iff_graph_iso_of_products
+#check QuantumSL2.Weyl.Principal.module_equiv_iff_standard
+#check QuantumSL2.Weyl.Principal.module_equiv_iff_graph_iso
 #check QuantumSL2.Weyl.Principal.module_realization_products
 #check QuantumSL2.Weyl.Principal.exceptional_module_exists_unique

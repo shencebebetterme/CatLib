@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.FaithfulSimple
 public import CatLib.FusionCategory.Grading.UniversalIndex
+public import CatLib.FusionCategory.Grading.LiftKernel
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 
 /-! # Universal fusion gradings and their characters
@@ -108,13 +109,9 @@ theorem equiv_symm_degree (i : SimpleClass C) :
 include h in
 /-- The target may have any universe, and need not be faithful. -/
 theorem lift (δ : FusionGrading k C H) : ∃! f : G →* H, ∀ i, f (γ.degree i) = δ.degree i := by
-  let f := (δ.lift _).comp h.equiv.symm.toMonoidHom
-  have hf (i : SimpleClass C) : f (γ.degree i) = δ.degree i :=
-    (congrArg (δ.lift _) (h.equiv_symm_degree i)).trans (δ.lift_degree _ i)
-  refine ⟨f,hf,fun g hg => ?_⟩
-  ext x
-  obtain ⟨i,rfl⟩ := h.1 x
-  exact (hg i).trans (hf i).symm
+  apply (γ.factor_iff_neutral_le δ h.1).mpr
+  rw [γ.lift_injective_iff.mp h.equiv.injective]
+  exact δ.adjoint_le_neutral k C
 
 include h in
 /-- Universal gradings differ by a unique change of group preserving every component. -/
@@ -134,9 +131,15 @@ theorem unique_equiv (hd : δ.IsUniversal) :
 include h in
 /-- The neutral component is independent of the chosen universal grading. -/
 theorem neutral : γ.component k C 1 = adjointSubcategory ⊤ := by
-  obtain ⟨e,he,_⟩ := h.unique_equiv (fusionUniversalGrading_isUniversal k C)
-  rw [← fusionUniversalGrading_neutral k C, ← map_one e]
-  exact funext fun X => propext (he 1 X)
+  exact γ.lift_injective_iff.mp h.equiv.injective
+
+/-- Among faithful gradings, the neutral subcategory detects universality. -/
+theorem iff_neutral : γ.IsUniversal ↔
+    γ.IsFaithful _ ∧ γ.component k C 1 = adjointSubcategory ⊤ := by
+  refine ⟨fun h => ⟨h.1,h.neutral⟩,fun ⟨hf,hn⟩ => ⟨hf,fun δ _ => ?_⟩⟩
+  apply (γ.factor_iff_neutral_le δ hf).mpr
+  rw [hn]
+  exact δ.adjoint_le_neutral k C
 
 /-- Tensor automorphisms of the identity as characters of any universal grading. -/
 def characterEquiv : TensorIdentityAut C ≃* (G →* kˣ) :=

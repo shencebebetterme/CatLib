@@ -3,6 +3,7 @@ Copyright 2026 Anthropic PBC. Apache-2.0.
 Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.35.
 -/
 module
+public import CatLib.FusionCategory.BraidedRestriction
 public import CatLib.FusionCategory.Dimension.LocalGlobal
 public import CatLib.TensorCategory.CentralizerFunctor
 /-
@@ -41,18 +42,9 @@ theorem exists_isBraidedEquivalent_essImage (k : Type w) [Field k]
   have hic : IsIdempotentComplete B :=
     SemisimpleAbelian.isIdempotentComplete_of_isLocallyFinite (k := k)
   have hK : IsThickMonoidal α.essImage := isThickMonoidal_essImage α
-  refine ⟨hK, ?_⟩
-  let I₀ : B ⥤ α.essImage.FullSubcategory := α.essImage.lift α α.obj_mem_essImage
-  let hI₀m : I₀.Monoidal := SubcategoryLift.monoidal α.essImage α _
-  let hI₀b : I₀.Braided :=
-    { hI₀m with
-      braided := fun X Y => by
-        ext
-        exact Functor.Braided.braided (F := α) X Y }
-  have : I₀.EssSurj :=
-    ⟨fun W => ⟨W.property.witness, ⟨α.essImage.isoMk W.property.getIso⟩⟩⟩
-  exact ⟨I₀, hI₀b, SubcategoryLift.additive α.essImage α _,
-    SubcategoryLift.linear α.essImage α _, { }, rfl⟩
+  let j : LinearBraidedEmbedding k B E := { F := α, ff := Functor.FullyFaithful.ofFullyFaithful α }
+  let e := j.equivToImage α.essImage (fun _ => Iff.rfl)
+  exact ⟨hK, e.equiv.functor, e.braided, e.additive, e.linear, inferInstance, rfl⟩
 
 variable (k : Type w) [Field k] [IsAlgClosed k] [CharZero k]
   {C : Type u} [Category.{v} C] [Preadditive C] [Linear k C] [MonoidalCategory C]

@@ -7,8 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.Integral.RepresentationRows
 public import CatLib.FusionCategory.Grading.DiagonalSupport
-public import CatLib.FusionCategory.Finiteness.PointedRank
-public import CatLib.TensorCategory.Ribbon.UniquePivot
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 
 /-! # Actual ribbon choices on integral rank-five tensor realizations -/
 
@@ -27,10 +26,8 @@ theorem unique_choices (r : IntegralRule) {C : Type*} [Category* C] [FusionCateg
     (sub : Subsingleton (BraidedCategory C)) :
     Nonempty (Unique (BraidedCategory C)) ∧ Nonempty (Unique (RibbonChoices C)) := by
   let : Unique (BraidedCategory C) := @uniqueOfSubsingleton _ sub exists_braiding.some
-  let := a.unique_pivot h
-  let : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun b => letI := b; @uniqueOfSubsingleton _ (RibbonStructure.subsingleton_of_unique_pivot C)
-      (r.exists_positive h).choose
-  exact ⟨⟨inferInstance⟩,⟨(Equiv.sigmaUnique _ _).unique⟩⟩
+  let q := RibbonChoices.forgetEquivOfUniquePivot
+    (fun _ => ⟨(r.exists_positive h).choose⟩) (a.unique_pivot h)
+  exact ⟨⟨inferInstance⟩,⟨q.unique⟩⟩
 
 end CatLib.RankFive.IntegralRule

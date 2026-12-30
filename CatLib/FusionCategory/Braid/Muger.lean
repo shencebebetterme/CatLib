@@ -23,11 +23,10 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
 /-- A nondegenerate fusion subcategory and its Müger centralizer give a
 diagonal tensor decomposition for every multiplicity representation. -/
 def braidMultiplicityEquiv (nd : IsMugerNondegenerate S.Category)
-    (nz : TensorCategory.globalDim k S.Category ≠ 0)
     (X A : S.Category) (Y B : S.centralizer.Category) (n : ℕ) :
     (diagonalAction k X A Y B n).Equiv
       (braidMultiplicityAction k (X.obj ⊗ Y.obj) (A.obj ⊗ B.obj) n) := by
   letI := S.multiplicationBraided
-  exact exteriorEquiv S.multiplication X A Y B n (S.multiplication_factorization nd nz).1
+  exact exteriorEquiv S.multiplication X A Y B n (S.multiplication_factorization nd).1
 
 end CatLib.ClosedSimpleClasses

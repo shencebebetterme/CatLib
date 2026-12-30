@@ -7,6 +7,7 @@ module
 
 public import CatLib.Classification.RankFive.RepS4.Reduction
 public import CatLib.Models.RankFive.GroupRecognition
+public import CatLib.TensorCategory.Equivalence.BraidedModels
 
 /-! # The two braided and ribbon classes of the S₄ table
 
@@ -39,15 +40,13 @@ variable {C : Type*} [Category* C] [BraidedFusionCategory ℂ C]
 include h
 
 theorem braided_normal_form :
-    ∃! b, Nonempty (LinearBraidedEquivalence ℂ C (Model b)) := by
-  obtain ⟨b,E⟩ := braided_model h
-  exact ⟨b,E,fun a F => model_separated a b ⟨F.some.symm.trans E.some⟩⟩
+    ∃! b, Nonempty (LinearBraidedEquivalence ℂ C (Model b)) :=
+  LinearBraidedEquivalence.existsUnique_model Model model_separated (braided_model h)
 
 theorem ribbon_normal_form (s : RibbonStructure C) :
-    ∃! b, IsRibbonEquivalent ℂ s.θ (symmetry b).ribbon.θ := by
-  let := support.unique_pivot h
-  simpa only [s.ribbon_iff_braided_of_unique_pivot ℂ,isBraidedEquivalent_iff_nonempty]
-    using braided_normal_form h
+    ∃! b, IsRibbonEquivalent ℂ s.θ (symmetry b).ribbon.θ :=
+  (s.existsUnique_model_iff_of_unique_pivot Model ℂ (fun i => (symmetry i).ribbon)
+    (support.unique_pivot h)).mpr (braided_normal_form h)
 
 theorem ordinary_iff :
     Nonempty (LinearBraidedEquivalence ℂ C (FDRep ℂ (R).group)) ↔

@@ -5,6 +5,7 @@ Created: 2026-12-30 02:19:07 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.Models.SlTwo.EvenOrientations
 
 /-! # Actual braiding and ribbon choices on the odd adjoint tensor product
@@ -102,17 +103,13 @@ theorem even_braiding_cases (b c : BraidedCategory C) : c = b ∨ c = @reverseBr
   exact s.imp (fun p => evenOrientation_injective odd pos e h p)
     (fun p => evenOrientation_injective odd pos e h p)
 
-theorem even_card_braidings : Nat.card (BraidedCategory C) = 2 := by
-  obtain ⟨b⟩ := even_exists_braiding odd pos e h
-  exact Nat.card_eq_two_iff.mpr ⟨b,@reverseBraiding C _ _ b,even_braiding_ne_reverse odd pos e h b,
-    Set.eq_univ_of_forall fun c => by simpa using even_braiding_cases odd pos e h b c⟩
+theorem even_card_braidings : Nat.card (BraidedCategory C) = 2 :=
+  card_braidings_of_reverse (even_exists_braiding odd pos e h)
+    (even_braiding_ne_reverse odd pos e h) (even_braiding_cases odd pos e h)
 
-def evenRibbonChoicesEquiv : RibbonChoices C ≃ BraidedCategory C := by
-  let := even_unique_pivot odd e h
-  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun b => letI := b; @uniqueOfSubsingleton _ (RibbonStructure.subsingleton_of_unique_pivot C)
-      (even_unique_ribbon odd pos e h).exists.choose
-  exact Equiv.sigmaUnique _ _
+def evenRibbonChoicesEquiv : RibbonChoices C ≃ BraidedCategory C :=
+  RibbonChoices.forgetEquivOfUniquePivot
+    (fun _ => ⟨(even_unique_ribbon odd pos e h).exists.choose⟩) (even_unique_pivot odd e h)
 
 theorem even_card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
   (Nat.card_congr (evenRibbonChoicesEquiv odd pos e h)).trans (even_card_braidings odd pos e h)

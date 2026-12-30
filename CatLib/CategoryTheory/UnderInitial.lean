@@ -55,4 +55,28 @@ theorem underInitial_isEquivalence {F : C ⥤ D} (h : IsInitial I)
     (fun X => Under.isoMk (e.app X) (w X)) (fun {X Y} f => Under.UnderMorphism.ext (e.hom.naturality f))
   exact Functor.isEquivalence_of_iso j.symm
 
+/-- Giving an extension under an arrow is the same as giving an
+extension under its target. -/
+theorem underPost_forget_isEquivalence (B : Under A) :
+    (Under.post (X := B) (Under.forget A)).IsEquivalence where
+  full := ⟨by
+    intro X Y f
+    have e : X.hom.right ≫ f.right = Y.hom.right := Under.w f
+    let g : X.right ⟶ Y.right := Under.homMk f.right (by
+      rw [← Under.w X.hom, ← Under.w Y.hom, Category.assoc, e])
+    exact ⟨Under.homMk g (Under.UnderMorphism.ext e), Under.UnderMorphism.ext rfl⟩⟩
+  essSurj := ⟨fun Y => by
+    let g : B ⟶ Under.mk (B.hom ≫ Y.hom) := Under.homMk Y.hom rfl
+    exact ⟨Under.mk g, ⟨Iso.refl _⟩⟩⟩
+
+/-- If the comparison under the initial object is an equivalence, then the
+functor identifies categories of extensions under every object. -/
+theorem underPost_of_underInitial {F : C ⥤ D} (h : IsInitial I)
+    [(underInitial F h).IsEquivalence] (B : C) :
+    (Under.post (X := B) F).IsEquivalence := by
+  let G := underInitial F h
+  let := underPost_forget_isEquivalence (G.obj B)
+  exact inferInstanceAs
+    ((Under.post (X := B) G ⋙ Under.post (X := G.obj B) (Under.forget (F.obj I))).IsEquivalence)
+
 end CatLib

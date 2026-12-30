@@ -7,31 +7,54 @@ import CatLib.TwoCategory.Modules.Decomposition
 
 /-! Testing the actual orbit summands and the comparison of their direct sum. -/
 
+noncomputable section
 namespace ModCatDecompositionTests
 open CategoryTheory CatLib CatLib.TwoCategory
 open CatLib.TwoCategory.ModCat
 universe u t
 
-variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type t} [Category.{u} C]
-  [MultifusionCategory k C] (M : ModCat.{u,u+1} k C)
-  {n : ℕ} (e : Fin n ≃ ActionOrbit k M.exactAction)
+variable {k : Type u} [Field k] {C : Type t} [Category.{u} C]
 
-example : HasSimpleDecompositions (ModCat.{u,u+1} k C) := ModCat.hasSimpleDecompositions
-example (i : Fin n) : SimpleObject (OrbitSum.family M e i) := simple_component M (e i)
+section Components
+variable [Abelian C] [Linear k C] [MonoidalCategory C] [RigidCategory C]
+  [EnoughProjectives C] (M : ModCat.{u,u+1} k C)
+  {ι : Type} [Finite ι] (e : ι ≃ ActionOrbit k M.exactAction)
+
+example : (OrbitSum.assemble M e).obj.toFunctor.EssSurj := inferInstance
+example : (OrbitSum.split M e).obj.toFunctor.Faithful := inferInstance
+example : OrbitSum.split M e ≫ OrbitSum.assemble M e ≅ 𝟙 M :=
+  OrbitSum.splitAssemble M e
+example (i : ι) :
+    (OrbitSum.decomposition M e).π i ≅ OrbitSum.projection M (e i) :=
+  OrbitSum.splitProjection M e i
+example (i : ι) :
+    (OrbitSum.decomposition M e).ι₀ i ≅ M.componentInclusion (e i) :=
+  OrbitSum.restriction M e i
 example : Nonempty (CatLib.TwoCategory.DirectSum (OrbitSum.family M e) M) :=
   ⟨OrbitSum.decomposition M e⟩
-example (i j : Fin n) (h : i ≠ j) :
+example (i j : ι) (h : i ≠ j) :
     Limits.IsZero ((OrbitSum.decomposition M e).ι₀ i ≫ (OrbitSum.decomposition M e).π j) :=
   (OrbitSum.decomposition M e).offDiagonal i j h
 
+end Components
+
+variable [IsAlgClosed k] [FiniteMultitensorCategory k C] (M : ModCat.{u,u+1} k C)
+  {ι : Type} [Finite ι] (e : ι ≃ ActionOrbit k M.exactAction)
+
+example : HasSimpleDecompositions (ModCat.{u,u+1} k C) := ModCat.hasSimpleDecompositions
+example (i : ι) : SimpleObject (OrbitSum.family M e i) := simple_component M (e i)
 #print axioms ModCat.component
 #print axioms ModCat.simple_of_indecomposable
 #print axioms ModCat.simple_component
 #print axioms OrbitSum.diagonal
 #print axioms OrbitSum.offDiagonal
-#print axioms OrbitSum.split_faithful
+#print axioms OrbitSum.split_isEquivalence
+#print axioms OrbitSum.splitProjection
+#print axioms OrbitSum.splitComparison
 #print axioms OrbitSum.roundTrip
-#print axioms OrbitSum.assemble_essSurj
+#print axioms OrbitSum.assemble_isEquivalence
+#print axioms OrbitSum.restriction
+#print axioms OrbitSum.splitAssemble
 #print axioms OrbitSum.equivalence
 #print axioms OrbitSum.decomposition
 #print axioms ModCat.hasSimpleDecompositions

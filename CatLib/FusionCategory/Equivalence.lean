@@ -5,7 +5,7 @@ Created: 2026-12-08 08:24:32 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Abelian.SimpleEquivalence
+public import CatLib.CategoryTheory.Abelian.LinearEquivalence
 public import CatLib.TensorCategory.Semisimple.Faithful
 import CatLib.CategoryTheory.Abelian.FiniteLength
 public import CatLib.TensorCategory.Semisimple.FusionConstructors
@@ -30,22 +30,6 @@ namespace CatLib
 
 variable (k : Type*) [Field k]
 variable {C D : Type*} [Category* C] [Category* D]
-
-section Abelian
-
-variable [Abelian C] [Abelian D] (e : C ≌ D) [e.functor.Additive]
-include e
-attribute [local instance] Abelian.hasFiniteBiproducts
-
-/-- An additive equivalence preserves finite semisimple decompositions. -/
-theorem isFiniteSemisimple_of_equivalence (h : ∀ Y : D, IsFiniteSemisimple Y) (X : C) :
-    IsFiniteSemisimple X := by
-  obtain ⟨n, V, hV, ⟨a⟩⟩ := h (e.functor.obj X)
-  let (i : Fin n) : Simple (V i) := hV i
-  refine ⟨n, e.inverse.obj ∘ V, fun i => simple_obj e.inverse (V i), ?_⟩
-  exact ⟨e.unitIso.app X ≪≫ e.inverse.mapIso a ≪≫ e.inverse.mapBiproduct V⟩
-
-end Abelian
 
 variable [Preadditive C] [Linear k C] [MonoidalCategory C]
 variable [Abelian D] [Linear k D] [MonoidalCategory D]

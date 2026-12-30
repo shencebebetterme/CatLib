@@ -16,7 +16,7 @@ universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
     (dom : IsDominant F)
 
@@ -29,13 +29,13 @@ example :
       e.hom.IsMonoidal :=
   dom.exists_forgetIso a
 
-omit [F.Additive] in
 example {B : D} [MonObj B] (h : IsEtaleAlgebraObject B) :
     letI := h.1
     letI := (h.rightAdjoint (k := k) a).1
     Nonempty (LinearBraidedEquivalence k (LocalModules B)
       (LocalModules (R.mapMon.obj (Mon.mk B)).X)) :=
-  dom.localModules_rightAdjoint a h
+  letI := h.1
+  dom.localModules_rightAdjoint a B
 
 example {A : C} [MonObj A] (ha : IsConnectedEtaleAlgebraObject k A)
     (le : of (induced_condensable (k := k) a) ≤ of ha) :
@@ -57,7 +57,7 @@ example {A : C} [MonObj A] (ha : IsConnectedEtaleAlgebraObject k A)
     let f : A ⟶ (R.mapMon.obj B.obj).X := i.inv.hom
     have : IsMonHom f := i.inv.isMonHom_hom
     have : IsIso f := (Mon.forget C).map_isIso i.inv
-    let E := dom.localModuleImage (k := k) a hb.1
+    let E := dom.localModuleImage (k := k) a B.obj.X
     refine ⟨B.obj.X, B.obj.mon, hb, ⟨E.trans (LocalModules.restrictionEquivalence k f)⟩, ?_⟩
     rw [← hx]
     exact (dom.isMax_rightAdjoint_iff a (of hb)).symm

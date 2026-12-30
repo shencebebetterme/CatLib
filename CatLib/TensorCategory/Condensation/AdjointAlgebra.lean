@@ -70,6 +70,17 @@ in the lax sense. -/
       Functor.Monoidal.μ_δ_assoc]
     exact _ ≫= BraidedCategory.braiding_naturality (a.counit.app X) (a.counit.app Y)
 
+/-- A commutative algebra remains commutative under the lax right
+adjoint of a braided monoidal functor. -/
+theorem TensorFunctor.rightAdjoint_comm
+    {C D : Type*} [Category* C] [Category* D]
+    [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory C] [BraidedCategory D]
+    {F : C ⥤ D} [F.Braided] {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
+    (B : D) [MonObj B] [IsCommMonObj B] :
+    IsCommMonObj (R.mapMon.obj (Mon.mk B)).X := by
+  let := laxBraidedRightAdjoint a
+  exact (R.mapCommMon.obj (CommMon.mk B)).comm
+
 namespace RightModules
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] [BraidedCategory C]

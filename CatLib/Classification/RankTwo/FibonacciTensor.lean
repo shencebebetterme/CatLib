@@ -98,11 +98,8 @@ include M in
 /-- The same invariant classifies pivotal equivalences for arbitrary choices
 of pivot, since each such pivot is unique. -/
 theorem pivotal_iff (p : PivotalStructure C) (q : PivotalStructure D) :
-    PivotallyEquivalent ℂ p q ↔ globalDim ℂ C = globalDim ℂ D := by
-  refine ⟨fun h => h.tensor.globalDim_eq,fun eq => ?_⟩
-  obtain ⟨E,m,_,l⟩ := (isTensorEquivalent_iff ℂ C D).mp ((N.tensor_iff M).mpr eq)
-  let := N.uniquePivot
-  exact pivotallyEquivalent_of_unique p q E l
+    PivotallyEquivalent ℂ p q ↔ globalDim ℂ C = globalDim ℂ D :=
+  (PivotallyEquivalent.iff_tensor_of_unique ℂ p q N.uniquePivot).trans (N.tensor_iff M)
 
 theorem tensor_standard_iff : IsTensorEquivalent ℂ C Category ↔ globalDim ℂ C = d₊ := by
   rw [N.tensor_iff standard,standard_globalDim]

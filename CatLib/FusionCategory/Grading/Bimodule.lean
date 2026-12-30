@@ -6,10 +6,10 @@ Created: 2026-12-12 13:09:54 +08:00
 module
 
 public import CatLib.FusionCategory.BimoduleMorita
-public import CatLib.FusionCategory.Grading.Adjoint
+public import CatLib.FusionCategory.Grading.Pullback
 public import CatLib.FusionCategory.Grading.BimoduleProjector
 public import CatLib.FusionCategory.Grading.BimoduleSupport
-public import CatLib.TensorCategory.Extension.Homogeneous
+import CatLib.FusionCategory.BimoduleLinear
 
 /-! # Grading the Morita dual by a neutral algebra
 
@@ -51,41 +51,12 @@ theorem exists_bimodule_grading :
   have charge (i : SimpleClass D) := γ.existsUnique_component_of_simple_bimod neutral neutral i.rep
   let d (i : SimpleClass D) := (charge i).exists.choose
   have hd (i : SimpleClass D) : γ.component k C (d i) i.rep.X := (charge i).exists.choose_spec
-  have degree {i : SimpleClass D} {M : D} {g : G} (f : i.rep ⟶ M) (nz : f ≠ 0)
-      (h : γ.component k C g M.X) : d i = g := by
-    by_contra ne
-    apply nz
-    apply Bimod.hom_ext
-    rw [bimod_zero_hom]
-    exact γ.hom_eq_zero_of_ne (hd i) h ne f.hom
-  let δ : FusionGrading k D G := {
-    degree := d
-    mul_degree := fun i j l nz => by
-      obtain ⟨f,hf⟩ := (fusion_coeff_ne_zero_iff k i j l).mp nz
-      exact degree f hf (γ.tensorBimod_support i.rep j.rep (hd i) (hd j)) }
-  refine ⟨δ, fun g M => ⟨fun h => ?_, fun h i ⟨f,hf⟩ => degree f hf h⟩⟩
-  let p := γ.bimodDegreeProjector neutral neutral g
-  have fix : p.app M = 𝟙 M := by
-    apply hom_ext_from_simple k
-    intro i f
-    by_cases zero : f = 0
-    · simp [zero]
-    have dg : d i = g := h i ⟨f,zero⟩
-    have e : p.app i.rep = 𝟙 i.rep := by
-      apply Bimod.hom_ext
-      exact (γ.degreeProjector_of_component (hd i) g).trans (ite_eq_left dg)
-    change i.rep ⟶ M at f
-    refine (p.naturality f).trans ?_
-    change p.app i.rep ≫ f = f ≫ 𝟙 M
-    rw [e]
-    exact (Category.id_comp f).trans (Category.comp_id f).symm
-  have fix' : (γ.degreeProjector g).app M.X = 𝟙 M.X := congrArg Bimod.Hom.hom fix
-  intro i occ
-  obtain ⟨f, nz⟩ := occ
-  by_contra ne
-  have projection := comp_simpleSupportProjector (k := k) (fun j => γ.degree j = g) i f
-  change f ≫ (γ.degreeProjector g).app M.X = _ at projection
-  exact nz (by simpa [fix',ne] using projection)
+  let U := Bimod.forget A (B := A)
+  let : U.Faithful := Bimod.forget_faithful A A
+  let : U.Additive := bimoduleForgetAdditive k A sep irr
+  let δ := γ.pullbackOfProducts U d hd
+    (fun i j => γ.tensorBimod_support i.rep j.rep (hd i) (hd j))
+  exact ⟨δ,γ.component_iff_map δ U hd⟩
 
 include neutral in
 /-- The actual Morita dual determined by a neutral algebra carries a

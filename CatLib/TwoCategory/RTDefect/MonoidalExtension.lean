@@ -23,7 +23,7 @@ tensors. -/
 def IsBilinear (k : Type w) [Field k]
     {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
     {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
-    {E : Type u₃} [Category.{v} E] [Preadditive E] [Linear k E] (G : C × D ⥤ E) : Prop :=
+    {E : Type u₃} [Category* E] [Preadditive E] [Linear k E] (G : C × D ⥤ E) : Prop :=
   ∀ (X X' : C) (Y Y' : D), ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) →ₗ[k]
     (G.obj (X, Y) ⟶ G.obj (X', Y')), ∀ f g, e (f ⊗ₜ[k] g) = G.map (Prod.mkHom f g)
 
@@ -31,7 +31,7 @@ variable {k : Type w} [Field k]
   {C : Type u₁} [Category.{v} C] [Preadditive C] [Linear k C]
   {D : Type u₂} [Category.{v} D] [Preadditive D] [Linear k D]
   {P : Type u₃} [Category.{v} P] [Preadditive P] [Linear k P]
-  {E : Type u₄} [Category.{v} E] [Preadditive E] {T : C × D ⥤ P}
+  {E : Type u₄} [Category* E] [Preadditive E] {T : C × D ⥤ P}
 
 /-- A property of morphisms between pairs that is stable under sums holds if it holds for those
 that come from morphisms of the two factors. -/

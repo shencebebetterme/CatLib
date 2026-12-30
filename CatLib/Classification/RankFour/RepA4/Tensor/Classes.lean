@@ -5,6 +5,7 @@ Created: 2026-12-30 04:45:16 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Functor.Equivalence.Braidability
 public import CatLib.Classification.RankFour.RepA4.Tensor.Forget
 public import CatLib.Classification.RankFour.RepA4.Tensor.Separation
 
@@ -30,13 +31,9 @@ variable {C : Type*} [Category* C] [FusionCategory ℂ C]
     {e : Fin 4 ≃ SimpleClass C} (h : categoryTable ℂ e = RankFour.Model.repA4.table)
 
 include h in
-theorem braidable_iff : Nonempty (BraidedCategory C) ↔ IsTensorEquivalent ℂ C Ordinary := by
-  constructor
-  · rintro ⟨b⟩
-    exact tensor_of_braided h
-  intro t
-  obtain ⟨E,m,_⟩ := (isTensorEquivalent_iff ℂ _ _).mp t
-  exact ⟨BraidedCategory.ofFullyFaithful E.functor⟩
+theorem braidable_iff : Nonempty (BraidedCategory C) ↔ IsTensorEquivalent ℂ C Ordinary :=
+  IsTensorEquivalent.braidable_iff_of_recognition (D := Ordinary) (k := ℂ) Iff.rfl
+    (tensor_of_braided h)
 
 theorem Triality.braidable_iff (i : ZMod 2) :
     Nonempty (BraidedCategory (Triality.Model i)) ↔ i = 0 :=

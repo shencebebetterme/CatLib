@@ -113,7 +113,7 @@ theorem nondegenerate_image (k : Type*) [Field k] [IsAlgClosed k] {C E : Type*}
 
 section
 universe v
-variable (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+variable (k : Type*) [Field k] [IsAlgClosed k]
   {C : Type*} {D : Type*} {E : Type*} [Category.{v} C] [Category.{v} D] [Category.{v} E]
   [BraidedFusionCategory k C] [BraidedFusionCategory k D] [BraidedFusionCategory k E]
   (F : C ⥤ E) [F.Additive] [F.Linear k] [F.Braided]
@@ -143,7 +143,7 @@ theorem isDeligneProduct_pair :
   let : f.functor.Linear k := ⟨by intros; exact S.centralizer.property.hom_ext (G.map_smul (R := k) _ _)⟩
   let := S.fusionCategory
   have hS := nondegenerate_image k F ff nd
-  exact (S.multiplication_factorization hS (FusionCategory.intrinsicDim_ne_zero k S.Category)).1.prod_comp
+  exact (S.multiplication_factorization hS).1.prod_comp
     k e.functor f.functor
 
 /-- The simple labels of two complementary braided images, before any
@@ -173,7 +173,7 @@ def pairBilinear : RightExactBilinearFunctor k C D E := by
     ⟨F, (exact_of_all_projective F).2, inferInstance⟩
     ⟨G, (exact_of_all_projective G).2, inferInstance⟩
 
-variable [CharZero k] (ff : F.FullyFaithful) (gg : G.FullyFaithful)
+variable (ff : F.FullyFaithful) (gg : G.FullyFaithful)
   (test : ∀ W, G.essImage W ↔ ∀ X, Centralizes (F.obj X) W)
   (nd : IsMugerNondegenerate C)
 

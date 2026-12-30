@@ -6,6 +6,8 @@ Created: 2026-12-11 00:56:55 +08:00
 module
 
 public import CatLib.FusionCategory.SuperWitt.Stabilization
+public import CatLib.FusionCategory.SuperWitt.Simple.CompleteFactors
+public import CatLib.FusionCategory.SuperWitt.Simple.UnitaryFactors
 public import CatLib.FusionCategory.Fermionic.FieldKernel
 public import CatLib.FusionCategory.SuperWitt.DeligneSuperization
 
@@ -192,3 +194,68 @@ public import CatLib.FusionCategory.Fermionic.WeakGeneration
 #check CatLib.SuperWitt.card_fiber_over
 #check CatLib.SuperWitt.baseChange_eq_classOf_iff_over
 #check CatLib.SuperWitt.ChangeField.transport_baseChange
+
+/-! ## Relative centers and reduction by a maximal connected étale algebra -/
+
+#check CatLib.SuperWitt.class_eq_iff_commonRelativeCenter
+#check CatLib.SuperWitt.class_eq_iff_braided
+#check CatLib.SuperWitt.condense_anisotropic_iff
+#check CatLib.SuperWitt.class_eq_iff_local
+#check CatLib.SuperWitt.anisotropic_iff_minimal_dimension
+#check CatLib.SuperWitt.isMax_iff_largest_dimension
+
+/-! ## Subcategories and factors
+
+Over ℂ assume the slightly degenerate category has no nontrivial
+Tannakian subcategory. The full lattice also includes subcategories
+that omit the transparent fermion.
+-/
+
+#check CatLib.ClosedSimpleClasses.intervalOrder_fpDim_div
+#check CatLib.ClosedSimpleClasses.nonpointed_atom_le_sup_iff
+#check CatLib.SuperWitt.Model.saturationEquivalence
+#check CatLib.SuperWitt.SSimple
+#check CatLib.SuperWitt.split
+#check CatLib.SuperWitt.generates_iff
+#check CatLib.SuperWitt.decomposition
+#check CatLib.SuperWitt.decomposition_inside
+#check CatLib.SuperWitt.factorOrder
+#check CatLib.SuperWitt.meet_inherited
+#check CatLib.SuperWitt.nondegenerate_iff_not_contains_center
+#check CatLib.SuperWitt.restricted_factor_iff
+#check CatLib.SuperWitt.factorInterval
+#check CatLib.SuperWitt.fpDim_subcategory
+#check CatLib.SuperWitt.decomposition_unique
+#check CatLib.SuperWitt.ordinarySplit
+#check CatLib.SuperWitt.ordinary_decomposition
+#check CatLib.SuperWitt.ordinary_baseChange
+#check CatLib.SuperWitt.SSimple.ordinaryComplement_iff
+#check CatLib.SuperWitt.fullFactorOrder
+#check CatLib.SuperWitt.fullFactorOrder_centralizer
+
+/-! ## Unitarizability and pseudo-unitarity over ℂ -/
+
+#check CatLib.SuperWitt.pseudoUnitarySubgroup
+#check CatLib.SuperWitt.unitarizableSubgroup
+#check CatLib.SuperWitt.baseChange_mem_pseudoUnitary_iff
+#check CatLib.SuperWitt.baseChange_mem_unitarizable_iff
+#check CatLib.SuperWitt.unitaryBaseChange_surjective
+#check CatLib.SuperWitt.unitaryBaseChange_ker
+#check CatLib.SuperWitt.unitaryQuotientEquiv
+#check CatLib.SuperWitt.mem_pseudoUnitary_iff_local
+#check CatLib.SuperWitt.mem_unitarizable_iff_local
+#check CatLib.SuperWitt.mem_pseudoUnitary_iff_local_factors
+#check CatLib.SuperWitt.mem_unitarizable_iff_local_factors
+#check CatLib.SuperWitt.Product.pseudoUnitary_iff
+#check CatLib.SuperWitt.Product.unitaryModel_iff
+#check CatLib.SuperWitt.Over.unitaryModel_iff
+#check CatLib.SuperWitt.isUnitaryRelativeCenter_iff
+#check CatLib.SuperWitt.class_eq_iff_unitary_commonRelativeCenter
+#check CatLib.SuperWitt.pseudoUnitary_subcategory_iff
+#check CatLib.SuperWitt.unitaryModel_subcategory_iff
+
+-- These equivalences isolate the remaining unitarity questions.
+#check CatLib.Witt.unitaryModel_of_pseudoUnitary_iff_centers
+#check CatLib.SuperWitt.unitaryModel_of_pseudoUnitary_iff_centers
+#check CatLib.Witt.unitarizableSubgroup_eq_iff_ssimple
+#check CatLib.SuperWitt.unitarizableSubgroup_eq_iff_ssimple

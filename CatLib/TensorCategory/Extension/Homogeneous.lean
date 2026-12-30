@@ -6,7 +6,7 @@ Created: 2026-12-11 00:06:25 +08:00
 module
 
 public import CatLib.TensorCategory.Extension.FourthObstruction
-public import CatLib.FusionCategory.GradedComponents
+public import CatLib.FusionCategory.Grading.Pullback
 public import CatLib.FusionCategory.Dimension.Epimorphism
 public import CatLib.CategoryTheory.Abelian.SimpleComponents
 
@@ -51,16 +51,6 @@ def homogeneousReassociation : TensorReassociation γ.Homogeneous where
   map_comp f g p q := InducedCategory.hom_ext (tensorHom_comp_tensorHom f.hom g.hom p.hom q.hom)
   α X Y Z := InducedCategory.homMk (α_ X.obj Y.obj Z.obj).hom
   naturality f g h := InducedCategory.hom_ext (associator_naturality f.hom g.hom h.hom)
-
-/-- Distinct components are orthogonal in the original category. -/
-theorem hom_eq_zero_of_ne {g h : G} {X Y : C} (hx : γ.component k C g X)
-    (hy : γ.component k C h Y) (ne : g ≠ h) (f : X ⟶ Y) : f = 0 := by
-  apply FusionCenter.hom_ext_from_simple k
-  intro i a
-  rw [comp_zero]
-  by_contra hn
-  have ha : a ≠ 0 := fun q => hn (by rw [q,zero_comp])
-  exact ne ((hx i ⟨a,ha⟩).symm.trans (hy i ⟨_,hn⟩))
 
 /-- The homogeneous tensor product has the required linearity and
 nonvanishing. Faithfulness supplies a nonzero object of each degree. -/

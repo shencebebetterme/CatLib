@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.AnisotropicQuotient
 public import CatLib.FusionCategory.DominantLifting
+public import CatLib.FusionCategory.DominantRestriction
 public import CatLib.FusionCategory.DominantSequential
 public import CatLib.FusionCategory.EtaleChainTransport
 public import CatLib.FusionCategory.EtaleComponents
@@ -113,3 +114,30 @@ characteristic zero before choosing either algebra of a tower. -/
 #check EquivariantObject.eq_cosetStageComparison
 #check EquivariantObject.cosetChangeStage_comp
 #check IsTannakian.restriction_tower
+
+/-! ## A common action for all dominant braided functors
+
+In characteristic zero the largest Tannakian subcategory of the Müger
+center contains every transparent étale algebra. De-equivariantization
+there gives one presentation of the source as Bᴳ. Each dominant linear
+braided tensor functor out of the source becomes restriction to some
+H ≤ G with a monoidal comparison. The index [G : H] is the ratio of
+global Frobenius–Perron dimensions. Continuing the procedure gives
+nested subgroups of G. Forgetting G gives the common quotient of
+greatest index, with a factorization through every such functor.
+
+[Applications](../Tests/DominantRestriction.lean) ·
+[DMNO, §3.8](../papers/P2010_DavydovEtAl_WittGroup/Main.lean) -/
+
+#check Parity.etale_neutral
+#check ClosedSimpleClasses.exists_greatest_transparent_tannakian
+#check Deequivariantization.etale_quotient
+#check IsDominant.equivalence_iff_augmentation
+#check IsDominant.restriction_of_isSum
+#check IsDominant.exists_equivariant_restriction
+#check exists_restriction_model
+#check IsDominant.trivializes_transparent_etale
+#check IsDominant.restriction_in_stages
+#check IsDominant.restriction_le_in_stages
+#check exists_weakly_terminal_braided_quotient
+#check exists_common_multiple_braided_indices

@@ -6,6 +6,7 @@ Created: 2026-12-30 04:55:08 +08:00
 module
 
 public import CatLib.FusionCategory.FSymbol.Five.Symbols
+public import Mathlib.Algebra.Group.AddChar
 
 /-!
 # Multiplicative elimination in a sparse pentagon system
@@ -92,4 +93,27 @@ theorem propagate (known : List ℕ) (steps : Schedule)
     tauto
 
 end Solution
+
+/-- Propagate an additive character from the free parameters alone.
+The unit and gauge pivots have weight zero. The character law therefore
+supplies their initial values, and the group law supplies nonvanishing
+on every entry. No independence of the parameters is required. -/
+theorem Solution.propagate_character {t : FusionTable 5} (P : Solution t)
+    {A B : Type*} [AddGroup A] [DecidableEq A] {weights : ℕ → A}
+    (χ : AddChar A ℂ) (parameters : List ℕ) (pivots : List (ℕ × B)) (steps : Schedule)
+    (check : valid t weights (1 :: parameters ++ pivots.map Prod.fst) steps = true)
+    (zero : weights 1 = 0 ∧ ∀ p ∈ pivots, weights p.1 = 0)
+    (fixed : ∀ p ∈ pivots, P.val p.1 = 1)
+    (init : ∀ i ∈ parameters, P.val i = χ (weights i))
+    (i : ℕ) (v : A) (w : (1 :: parameters ++ pivots.map Prod.fst ++ steps.map Prod.fst).contains i =
+      true ∧ weights i = v) : P.val i = χ v := by
+  obtain ⟨inside,rfl⟩ := w
+  refine P.propagate (fun x => (χ.val_isUnit x).ne_zero) χ.map_add_eq_mul
+    _ _ check ?_ i (List.contains_iff_mem.mp inside)
+  simp only [List.mem_append,List.mem_cons,List.mem_map]
+  rintro j ((rfl | hj) | ⟨p,hp,rfl⟩)
+  · rw [zero.1,P.val_one,χ.map_zero_eq_one]
+  · exact init j hj
+  · rw [zero.2 p hp,fixed p hp,χ.map_zero_eq_one]
+
 end FSymbol.Five

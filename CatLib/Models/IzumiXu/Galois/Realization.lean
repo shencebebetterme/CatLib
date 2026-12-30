@@ -9,6 +9,7 @@ public import CatLib.Models.IzumiXu.Catalog
 public import CatLib.FusionCategory.FusionMultiplicity.Specialization
 public import CatLib.FusionCategory.FusionMultiplicity.VacuumTrace
 public import CatLib.TensorCategory.Pivotal.SelfPairingTrace
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 
 /-! # Galois specializations of the Izumi–Xu recoupling matrices
 
@@ -50,10 +51,8 @@ abbrev line (a : Label) : Space s σ := GradedVec.line ℂ a
 
 def labels := (coefficients s σ).numbering (Equiv.refl Label)
 
-theorem table : categoryTable ℂ (labels s σ) = rule s := by
-  funext a b c
-  rw [labels,(coefficients s σ).categoryTable_numbering]
-  exact (channels s).slots_card a b c
+theorem table : categoryTable ℂ (labels s σ) = rule s :=
+  (channels s).categoryTable_numbering (coefficients s σ) (Equiv.refl Label)
 
 theorem catalog : categoryTable ℂ (ordering.trans (labels s σ)) = (row s).table := by
   rw [← IzumiXu.catalog s]

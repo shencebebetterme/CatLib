@@ -21,6 +21,6 @@ example (k : Type u) [Field k] (C : Type (u+1)) [Category.{u+1} C]
 
 #print axioms TwoVect.equivalent_of_simpleEquiv
 #print axioms TwoVect.equivalent_of_rank_eq
-#print axioms TwoVect.simpleClassPiEquiv
-#print axioms TwoVect.card_simpleClass_pi
+#print axioms SimpleClass.piEquiv
+#print axioms SimpleClass.card_pi
 #print axioms TwoVect.card_simpleClass_fin

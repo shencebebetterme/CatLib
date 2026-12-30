@@ -11,7 +11,7 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 /-! # Dominant tensor functors preserve projectives over any field
 
 The estimate for iterated tensor products contradicts the uniform lower
-bound on lifting defects unless every simple cover has projective image.
+bound on lifting defects along the tensor orbit of an indecomposable projective.
 The proof uses no scalar endomorphism assumption and no simple unit.
 -/
 
@@ -22,8 +22,9 @@ open CategoryTheory Category Limits MonoidalCategory Functor.Monoidal
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
+section
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal] [F.Additive]
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal]
 
 private theorem growth (m b : ℕ) : ∃ n : ℕ, b * m^n < (m+1)^n := by
   by_cases z : m = 0
@@ -51,22 +52,37 @@ private theorem incompatible {a b m n c : ℕ} (h : b * m^n < (m+1)^n) (p : 0 < 
     _ ≤ b*(m^n*a) := Nat.mul_le_mul_left _ u
     _ = _ := (Nat.mul_assoc ..).symm
 
-theorem projective_cover (dom : IsDominant F) (P : SimpleProjectiveCovers C) (i : SimpleClass C) :
-    Projective (F.obj (P.obj i)) := by
+/-- A uniform defect estimate along one tensor orbit is sufficient for
+projectivity of the image. No finiteness assumption on the source. -/
+theorem projective_of_bound (dom : IsDominant F) {P : C} [Projective P]
+    (ind : Indecomposable P) (Y : D) (r : Retract (F.obj P) Y) (b : ℕ)
+    (hb : ∀ R : C, Projective R → Orthogonal F R → (∃ W : C, Nonempty (R ≅ W ⊗ P)) →
+      size k Y (F.obj R) ≤ b * defect k Y (F.obj R)) :
+    Projective (F.obj P) := by
   by_contra bad
-  have := P.projective i
-  obtain ⟨Y,b,r,hb⟩ := bound k F P
   obtain ⟨G,E,T,⟨u⟩,hp,hs,⟨s⟩⟩ := generator_summand k F dom
   obtain ⟨n,hn⟩ := growth (Module.finrank k (E ⟶ T)) b
-  obtain ⟨R,L,N,pr,ho,⟨a⟩,pl,⟨e⟩,le⟩ :=
-    iterate k F (cover_orthogonal k F P i bad) u s hs Y n
-  have p := (positive k Y (r i).some bad).trans_le
+  obtain ⟨R,L,N,pr,ho,⟨a⟩,w,pl,⟨e⟩,le⟩ :=
+    iterate k F (cover_orthogonal k F ind bad) u s hs Y n
+  have p := (positive k Y r bad).trans_le
     ((le_size k Y _).trans (size_epi k Y (a.map F).r))
-  have lo := hb R pr ho
+  have lo := hb R pr ho w
   rw [defect_iso k Y e,defect_sum,projective,zero_add] at lo
   have hi := le (𝟙_ D)
   rw [size_iso k Y (λ_ N),size_iso k Y (λ_ (F.obj R))] at hi
   exact incompatible hn p (lo.trans (Nat.mul_le_mul_left b (le_size k Y N))) hi
+
+end
+
+variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
+    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal] [F.Additive]
+
+theorem projective_cover (dom : IsDominant F) (P : SimpleProjectiveCovers C) (i : SimpleClass C) :
+    Projective (F.obj (P.obj i)) := by
+  have := P.projective i
+  obtain ⟨Y,b,r,hb⟩ := bound k F P
+  exact projective_of_bound k F dom ((P.isCover i).indecomposable k) Y (r i).some b
+    (fun R hp ho _ => hb R hp ho)
 
 include k in
 /-- Dominance and additivity suffice for a strong monoidal functor between

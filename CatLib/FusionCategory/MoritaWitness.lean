@@ -111,10 +111,8 @@ theorem finiteAbelian [LocallyFinite k M] [∀ m : M, (actionRight C m).Additive
     (ex : IsExactModuleAction C M) : FiniteAbelianCategory k M := by
   let : Projective (𝟙_ C) := projective_of_semisimple (IsMultifusionCategory.semisimple (k := k)) _
   let ss := ex.semisimple k
-  let := e.nonempty_simples ss
   let := FiniteAbelianCategory.finite_simples (C := C) (k := k)
-  let := (e.indecomposable ss).finite_simples ss (IsMultifusionCategory.semisimple (k := k))
-  exact FiniteAbelianCategory.ofSemisimple k M ss
+  exact (e.indecomposable ss).finiteAbelian ss k (IsMultifusionCategory.semisimple (k := k))
 
 end MoritaDualEquivalence
 end CatLib

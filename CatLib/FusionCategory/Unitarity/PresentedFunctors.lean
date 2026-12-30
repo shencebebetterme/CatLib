@@ -6,7 +6,6 @@ Created: 2026-12-30 11:20:58 +08:00
 module
 
 public import CatLib.FusionCategory.Unitarity.ModuleDual
-public import CatLib.FusionCategory.Unitarity.ModulePresentation
 public import CatLib.TensorCategory.Module.MoritaTransport
 
 /-! # Unitary functor categories computed on presentations

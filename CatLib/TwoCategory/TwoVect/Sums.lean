@@ -5,6 +5,8 @@ Created: 2026-12-12 16:11:26 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Abelian.FinitePi
+public import CatLib.CategoryTheory.SimpleClass.Pi
 public import CatLib.TwoCategory.Sums
 public import CatLib.TwoCategory.ObjectEquivalence
 public import CatLib.TwoCategory.Generator
@@ -65,11 +67,23 @@ theorem ProductCone.couniversal_of_adjoints {B : Type*} [Bicategory B] [HasAdjoi
       ((a i).comp (Bicategory.Adjunction.ofIsRightAdjoint (p.lift r)))).symm
         (p.liftπ r i).symm
 
+/-- Left adjoints with the matrix relations realize a product cone as a direct sum. -/
+def ProductCone.directSumOfAdjoints {B : Type*} [Bicategory B] [HasAdjoints B]
+    {ι : Type*} {D : ι → B} {P : B} (p : ProductCone D P) {j : ∀ i, D i ⟶ P}
+    (a : ∀ i, Bicategory.Adjunction (j i) (p.π i))
+    (diagonal : ∀ i, j i ≫ p.π i ≅ 𝟙 (D i))
+    (offDiagonal : ∀ i l, i ≠ l → IsZero (j i ≫ p.π l)) : DirectSum D P where
+  toProductCone := p
+  ι₀ := j
+  couniversal := p.couniversal_of_adjoints a
+  diagonal := diagonal
+  offDiagonal := offDiagonal
+
 end Mates
 
 namespace TwoVect
 open DeligneTensorProduct
-open scoped ZeroObject
+open scoped ZeroObject CategoryTheory.PiAbelian
 universe u
 variable {k : Type u} [Field k] {ι : Type} [Finite ι]
 
@@ -78,16 +92,6 @@ variable (D : ι → TwoVect.{u,u+1} k)
 
 /-- The underlying category of tuples of objects. -/
 abbrev Tuples := ∀ i, (D i).carrier
-
-local instance tuplePreadditive : Preadditive (Tuples D) where
-  homGroup X Y := inferInstanceAs (AddCommGroup (∀ i, X i ⟶ Y i))
-  add_comp _ _ _ f g h := funext fun i => Preadditive.add_comp _ _ _ (f i) (g i) (h i)
-  comp_add _ _ _ f g h := funext fun i => Preadditive.comp_add _ _ _ (f i) (g i) (h i)
-
-local instance tupleLinear : Linear k (Tuples D) where
-  homModule X Y := inferInstanceAs (Module k (∀ i, X i ⟶ Y i))
-  smul_comp _ _ _ r f g := funext fun i => Linear.smul_comp _ _ _ r (f i) (g i)
-  comp_smul _ _ _ f r g := funext fun i => Linear.comp_smul _ _ _ (f i) r (g i)
 
 variable (k) (J : ι → Type u) [∀ i, Finite (J i)]
 
@@ -122,7 +126,10 @@ def sigmaEquivalence : (∀ i, GradedVec k (J i)) ≌ GradedVec k (Σ i, J i) :=
   letI : A.IsEquivalence := {}
   exact A.asEquivalence
 
-variable {k} [IsAlgClosed k]
+variable {k}
+
+section Split
+variable [IsAlgClosed k]
 
 /-- Simple labels of the summands together label the graded model for tuples. -/
 def tupleEquivalence : Tuples D ≌ GradedVec k (Σ i, simpleLabels.{u} (D i)) :=
@@ -135,37 +142,30 @@ local instance tupleAdditive : (tupleEquivalence D).functor.Additive where
 local instance tupleFunctorLinear : (tupleEquivalence D).functor.Linear k where
   map_smul _ _ := by ext i a; exact Linear.comp_smul _ _ _ _ _ _
 
-local instance tupleAbelian : Abelian (Tuples D) := by
-  letI : HasFiniteProducts (Tuples D) :=
-    ⟨fun _ => Adjunction.hasLimitsOfShape_of_equivalence (tupleEquivalence D).functor⟩
-  exact abelianOfEquivalence (tupleEquivalence D).functor
+end Split
 
-/-- A finite tuple of 2-vector spaces is a 2-vector space. -/
-def sum : TwoVect.{u,u+1} k := by
-  letI := FiniteAbelianCategory.ofLinearEquivalence k (tupleEquivalence D)
-  exact of k (Tuples D)
-    (isFiniteSemisimple_of_equivalence (tupleEquivalence D) (GradedVec.semisimple k))
+/-- A finite tuple of 2-vector spaces is a 2-vector space over any field. -/
+def sum : TwoVect.{u,u+1} k :=
+  of k (Tuples D) (PiAbelian.semisimple k (fun i => (D i).semisimple))
 
 /-- The rank of the sum is the sum of the ranks, including the empty family. -/
 @[simp] theorem rank_sum [Fintype ι] : rank (sum D) = ∑ i, rank (D i) := by
-  refine (Nat.card_congr (SimpleClass.equivOfEquivalence (tupleEquivalence D))).trans ?_
-  refine (Nat.card_congr (GradedVec.simpleClassEquiv k).symm).trans ?_
-  rw [Nat.card_sigma]
-  exact Finset.sum_congr rfl fun i _ => Nat.card_congr (labels (D i))
+  let (i : ι) := FiniteAbelianCategory.finite_simples (k := k) (C := (D i).carrier)
+  exact SimpleClass.card_pi (fun i => (D i).carrier)
 
 /-- The coordinate projection is a linear functor. -/
 def projection (i : ι) : sum D ⟶ D i := by
   let P : (sum D).carrier ⥤ (D i).carrier := Pi.eval (fun j => (D j).carrier) i
-  letI : P.Additive := ⟨rfl⟩
-  letI : P.Linear k := ⟨fun _ _ => rfl⟩
+  let : P.Additive := PiAbelian.eval_additive (M := fun j => (D j).carrier) i
+  let : P.Linear k := PiAbelian.eval_linear k (M := fun j => (D j).carrier) i
   exact homOf P
 
 /-- Form the tuple of a family of 1-cells with common domain. -/
 def tupleHom {Z : TwoVect.{u,u+1} k} (F : ∀ i, Z ⟶ D i) : Z ⟶ sum D := by
   let T : Z.carrier ⥤ (sum D).carrier :=
     Functor.pi' (C := fun i => (D i).carrier) fun i => (F i).obj
-  letI : T.Additive := ⟨fun {A B f g} => funext fun i => (F i).obj.map_add⟩
-  letI : T.Linear k := ⟨fun f r => funext fun i => (F i).obj.map_smul r f⟩
+  let : T.Additive := PiAbelian.pi'_additive (M := fun i => (D i).carrier) (fun i => (F i).obj)
+  let : T.Linear k := PiAbelian.pi'_linear k (M := fun i => (D i).carrier) (fun i => (F i).obj)
   exact homOf T
 
 /-- The comparison to a family of hom categories is an equivalence on
@@ -254,16 +254,15 @@ theorem offDiagonal (i j : ι) (h : i ≠ j) :
 
 /-- A direct sum in the sense of the two universal properties and the
 matrix relations on inclusions and projections. -/
-def directSum : DirectSum D (sum D) where
-  toProductCone := productCone D
-  ι₀ := inclusion D
-  couniversal := (productCone D).couniversal_of_adjoints (j := inclusion D) (inclusionAdjunction D)
-  diagonal := inclusionProjection D
-  offDiagonal := offDiagonal D
+def directSum : DirectSum D (sum D) :=
+  (productCone D).directSumOfAdjoints (inclusionAdjunction D)
+    (inclusionProjection D) (offDiagonal D)
 
 /-- In particular, all finite sums required for Cauchy completeness exist. -/
 theorem hasFiniteSums : HasFiniteSums (TwoVect.{u,u+1} k) :=
   fun _ E => ⟨sum E, ⟨directSum E⟩⟩
+
+variable [IsAlgClosed k]
 
 /-- An arbitrary 2-vector space realizes the sum precisely when its rank
 is the total rank. The converse transports the actual tuple cone. -/

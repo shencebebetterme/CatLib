@@ -6,8 +6,7 @@ Created: 2026-12-30 01:08:10 +08:00
 module
 
 public import CatLib.FusionCategory.Dimension.IntrinsicEquivalence
-public import CatLib.FusionCategory.FusionChannels.TensorRecognition
-public import CatLib.TensorCategory.Functor.Equivalence.Laws
+public import CatLib.TensorCategory.Equivalence.Pivotal
 
 /-! # Tensor equivalences preserve global dimension
 
@@ -28,13 +27,6 @@ theorem TensorCategory.IsTensorEquivalent.globalDim_eq (e : TensorCategory.IsTen
     TensorCategory.globalDim k C = TensorCategory.globalDim k D := by
   obtain ⟨E,m,_,l⟩ := (TensorCategory.isTensorEquivalent_iff k C D).mp e
   exact FusionCategory.intrinsicDim_equivalence E
-
-omit [IsAlgClosed k] in
-theorem PivotallyEquivalent.tensor {p : PivotalStructure C} {q : PivotalStructure D}
-    (e : PivotallyEquivalent k p q) : TensorCategory.IsTensorEquivalent k C D := by
-  obtain ⟨E,l,m,_⟩ := e
-  exact (TensorCategory.isTensorEquivalent_iff k C D).mpr
-    ⟨E,m,Functor.additive_of_preserves_binary_products _,l⟩
 
 /-- Pseudo-unitarity can be tested on the intrinsic dimension, independently
 of the simple double-dual comparisons chosen to compute it. -/

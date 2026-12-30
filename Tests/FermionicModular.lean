@@ -5,13 +5,11 @@ Created: 2026-12-19 00:35:44 +08:00
 -/
 module
 
-import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryCount
-import CatLib.FusionCategory.ModularExtension.Minimal.SVecGroup
+import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryGroup
 import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
 import CatLib.FusionCategory.Fermionic.Duality
 import CatLib.FusionCategory.Fermionic.Fiber
-import CatLib.FusionCategory.Fermionic.Torsor
-import CatLib.FusionCategory.Fermionic.Four
+import CatLib.FusionCategory.Fermionic.SplitDetection
 import CatLib.FusionCategory.Unitarity.Deligne
 import CatLib.FusionCategory.Unitarity.Boson
 import CatLib.FusionCategory.Fermionic.HilbertExtension
@@ -25,7 +23,6 @@ import CatLib.FusionCategory.Fermionic.ThetaObstruction
 import CatLib.FusionCategory.Fermionic.Zesting.Phase
 import CatLib.FusionCategory.Fermionic.Zesting.Total
 import CatLib.FusionCategory.Fermionic.Zesting.Closure
-import CatLib.FusionCategory.Fermionic.Zesting.Marked
 import CatLib.FusionCategory.Fermionic.Zesting.Action
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
@@ -124,6 +121,18 @@ open CatLib
 #print axioms Fermionic.restrict
 #print axioms Fermionic.half_iff_four
 #print axioms Fermionic.split_criterion
+
+-- Intrinsic formulations over algebraically closed fields of characteristic zero.
+#print axioms Fermionic.split_of_pointed
+#print axioms Fermionic.split_iff_join_center
+#print axioms Fermionic.split_iff_complement
+
+-- Further consequences over ℂ in the absence of nontrivial Tannakian subcategories.
+#print axioms Fermionic.split_piece_iff
+#print axioms Fermionic.split_subcategory_iff
+#print axioms Fermionic.split_iff_factors
+#print axioms Fermionic.greatest_split
+#print axioms Fermionic.four_iff_factors
 
 -- Unitary Deligne products for Theorem 3.13.
 #print axioms DaggerFrame.matrix_dagger
@@ -456,6 +465,35 @@ end
 
 -- Minimal extension classes and their cyclic and Ising labels.
 #print axioms CatLib.TensorCategory.MinimalExtension.cyclicEquiv
+
+-- The unitary target of a marked extension can be recovered precisely
+-- when its underlying fusion category admits a Hilbert model.
+#print axioms TensorCategory.IsMinimalExtension.exists_modularExtension_iff
+#print axioms TensorCategory.MinimalMext.precompEquiv
+#print axioms TensorCategory.Mext.precompEquiv
+#print axioms TensorCategory.Mext.forget_precomp
+#print axioms TensorCategory.Mext.existsUnique_iff
+#print axioms TensorCategory.Mext.unitarizableEquiv
+
+-- With slight degeneracy this becomes a condition on the base alone.
+-- The base need not be supplied with a chosen dagger or twist.
+#print axioms TensorCategory.IsMinimalExtension.unitaryModel_iff
+#print axioms TensorCategory.MinimalMext.isUnitarizable_iff
+#print axioms TensorCategory.Mext.nonempty_iff
+#print axioms TensorCategory.Mext.forget_bijective_iff
+#print axioms TensorCategory.Mext.forgetEquivOfModel
+#print axioms Fermionic.Zest.Marked.mextEquiv
+#print axioms Fermionic.Zest.Marked.forget_mextEquiv
+#print axioms Fermionic.Zest.Marked.nonempty_iff
+#print axioms Fermionic.Zest.Marked.forget_bijective_iff
+
+-- A chosen pair of unitary extensions determines its unique translation.
+#print axioms TensorCategory.Mext.relativeAction
+#print axioms TensorCategory.Mext.exists_product_overSVec
+#print axioms TensorCategory.Mext.smul_eq_iff
+#print axioms TensorCategory.Mext.existsUnique_smul_eq
+#print axioms TensorCategory.Mext.orbit_eq
+
 #print axioms CatLib.TensorCategory.MinimalExtension.kindEquiv
 #print axioms CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inl_iff
 #print axioms CatLib.TensorCategory.MinimalExtension.mk_eq_kindEquiv_inr_iff

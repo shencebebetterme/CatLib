@@ -51,7 +51,7 @@ omit [F.Additive] in
       F.obj (V i) ◁ (m (V j) (V l)).hom ≫ (m (V i) (V j ⊗ V l)).hom =
     (e b).hom ≫ F.map (P.inc i a b ≫ V i ◁ P.inc j l a) := by
   rw [whiskerLeft_comp_tensorHom_assoc,tensorHom_comp_whiskerLeft_assoc,assoc,h,
-    ← tensorHom_comp_whiskerLeft_assoc,natR,reassoc_of% h,F.map_comp]
+    ← tensorHom_comp_whiskerLeft_assoc,TensorComparison.natR,reassoc_of% h,F.map_comp]
 
 omit [F.Additive] in
 theorem left_tree (i j l b c : I) :
@@ -59,7 +59,7 @@ theorem left_tree (i j l b c : I) :
       (m (V i) (V j)).hom ▷ F.obj (V l) ≫ (m (V i ⊗ V j) (V l)).hom =
     (e b).hom ≫ F.map (P.inc c l b ≫ P.inc i j c ▷ V l) := by
   rw [whiskerRight_comp_tensorHom_assoc,tensorHom_comp_whiskerRight_assoc,assoc,h,
-    ← tensorHom_comp_whiskerRight_assoc,natL,reassoc_of% h,F.map_comp]
+    ← tensorHom_comp_whiskerRight_assoc,TensorComparison.natL,reassoc_of% h,F.map_comp]
 
 variable [F.Linear k]
 theorem associate {A : I → I → I → I → I → I → k}
@@ -99,7 +99,7 @@ theorem recognition [IsAlgClosed k] [BraidedCategory C] [BraidedCategory D]
   let : F.Linear k := lin
   obtain ⟨η,b⟩ := P.tensorator Q F f v
   let c := coreMonoidalOfAssociativity F (t.symm ≪≫ f u ≪≫ F.mapIso s)
-    (fun X Y => (η.app X).app Y) (natural F η)
+    (fun X Y => (η.app X).app Y) (TensorComparison.natural F η)
     (v.association F η (P.associate Q F f η b p q))
   let : F.Braided := { c.toMonoidal with braided := v.crossing F η (P.braid Q F f η b r z) }
   exact ⟨{ equiv := E, braided := inferInstanceAs F.Braided, additive := inferInstanceAs F.Additive, linear := lin }⟩

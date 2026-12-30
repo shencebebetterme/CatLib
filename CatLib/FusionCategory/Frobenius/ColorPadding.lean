@@ -53,8 +53,8 @@ theorem SupportedSpectrum.extend [Simple S] (h : SupportedSpectrum F x a S) (i :
       biproduct.ι_π_self,id_tensorHom_id,Category.comp_id,zero_comp] using e
   · change _ ≫ BraidPadding.move (⨁ F) (BraidPadding.addStrand m b) = _
     rw [BraidPadding.move_addStrand,Category.assoc,tensorHom_comp_whiskerRight,he,
-      tensorHom_def,MonoidalLinear.smul_whiskerRight,Linear.smul_comp,Linear.comp_smul,
-      tensorHom_def]
+      MonoidalCategory.tensorHom_def,MonoidalLinear.smul_whiskerRight,Linear.smul_comp,Linear.comp_smul,
+      MonoidalCategory.tensorHom_def]
   · intro w hw t
     rw [proj,Category.assoc,tensorHom_comp_tensorHom] at hw
     have hi : i = w 0 := by

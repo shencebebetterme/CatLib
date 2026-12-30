@@ -5,8 +5,8 @@ Created: 2026-12-30 03:41:27 +08:00
 -/
 module
 
-public import CatLib.Classification.InvariantEquivalence
-public import CatLib.Classification.Modular.RankClasses
+public import CatLib.Classification.TwistInvariant
+public import CatLib.Classification.Modular.EmptyClasses
 public import CatLib.Classification.RankFour.RepA4.Recognition
 
 /-! # Two braided and two ribbon classes of the A₄ representation rule
@@ -70,34 +70,23 @@ theorem ribbon_classification :
     (RibbonRealization.ribbonSetoid_iff P Q).trans (ribbon_iff P.table_eq Q.table_eq P.ribbon Q.ribbon)
 
 theorem braided_classification :
-    ClassifiedBy braidedRel braidedInvariant (fun z => z ^ 2 = 1) := by
-  apply ribbon_classification.descend RibbonRealization.toBraidedRealization _ braidedInvariant_forget
-  · intro P Q
-    let := unique_pivot P.table_eq
-    exact (BraidedRealization.braidedSetoid_iff P.toBraidedRealization Q.toBraidedRealization).trans
-      ((P.ribbon.ribbon_iff_braided_of_unique_pivot ℂ Q.ribbon).symm.trans
-        (RibbonRealization.ribbonSetoid_iff P Q).symm)
-  intro B
-  exact ⟨⟨B,canonicalRibbon B⟩,rfl⟩
-
-theorem card_braided : Nat.card (Quotient braidedRel) = 2 := by
-  rw [Nat.card_congr braided_classification.classesEquiv,Nat.card_congr signs.symm,
-    Nat.card_eq_fintype_card,Fintype.card_bool]
+    ClassifiedBy braidedRel braidedInvariant (fun z => z ^ 2 = 1) :=
+  ribbon_classification.braided_of_unique_pivot canonicalRibbon (fun P => unique_pivot P.table_eq)
 
 theorem card_ribbon : Nat.card (Quotient ribbonRel) = 2 := by
   rw [Nat.card_congr ribbon_classification.classesEquiv,Nat.card_congr signs.symm,
     Nat.card_eq_fintype_card,Fintype.card_bool]
 
+theorem card_braided : Nat.card (Quotient braidedRel) = 2 :=
+  (Nat.card_congr (braided_classification.classesEquiv.trans
+    ribbon_classification.classesEquiv.symm)).trans card_ribbon
+
 theorem card_nondegenerate :
-    Nat.card (Quotient (BraidedRealization.nondegenerateSetoid.{1,0} laws)) = 0 := by
-  let : IsEmpty (BraidedRealization.Nondegenerate.{1,0} laws) :=
-    ⟨fun P => not_nondegenerate P.val.table_eq P.property⟩
-  exact Nat.card_eq_zero.mpr (.inl inferInstance)
+    Nat.card (Quotient (BraidedRealization.nondegenerateSetoid.{1,0} laws)) = 0 :=
+  BraidedRealization.card_nondegenerate_eq_zero_iff.mpr (fun P => not_nondegenerate P.table_eq)
 
 theorem card_modular :
-    Nat.card (Quotient (RibbonRealization.modularSetoid.{1,0} laws)) = 0 := by
-  let : IsEmpty (RibbonRealization.Modular.{1,0} laws) :=
-    ⟨fun P => not_modular P.val.table_eq P.val.ribbon P.property⟩
-  exact Nat.card_eq_zero.mpr (.inl inferInstance)
+    Nat.card (Quotient (RibbonRealization.modularSetoid.{1,0} laws)) = 0 :=
+  RibbonRealization.card_modular_eq_zero card_nondegenerate
 
 end CatLib.RankFour.RepA4

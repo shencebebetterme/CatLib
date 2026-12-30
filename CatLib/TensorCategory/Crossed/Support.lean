@@ -5,7 +5,7 @@ Created: 2026-12-10 23:22:37 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
+public import CatLib.FusionCategory.SubcategoryPreimage
 public import CatLib.FusionCategory.Grading.Nilpotence
 public import CatLib.FusionCategory.Dimension.Subcategory
 
@@ -30,42 +30,7 @@ variable {k : Type*} [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
 
 namespace ClosedSimpleClasses
 
-variable (S : ClosedSimpleClasses k C) (F : D ⥤ C) [F.Monoidal] [F.PreservesMonomorphisms]
-
-/-- The inverse image `F⁻¹(S)` for a tensor functor preserving monomorphisms. -/
-def comapTensor : ClosedSimpleClasses k D where
-  mem i := S.property (F.obj i.rep)
-  unit := S.property.prop_of_iso (εIso F ≪≫ (F.mapIso (fusionUnitClassRepIso k)).symm)
-    S.property.prop_unit
-  dual i hi := by
-    let := simple_rightDual k i.rep
-    let e := rightDualIso (mapExactPairing F i.rep (i.repᘁ : D))
-      (inferInstance : ExactPairing (F.obj i.rep) ((F.obj i.rep)ᘁ : C))
-    exact S.property.prop_of_iso (e.symm ≪≫ (F.mapIso (SimpleClass.repOfIso (i.repᘁ : D))).symm)
-      (S.rightDual_mem hi)
-  mul i j l hi hj nz := by
-    obtain ⟨f, hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp (Nat.pos_of_ne_zero nz)
-    let := mono_of_nonzero_from_simple hf
-    exact S.property.prop_of_mono (F.map f)
-      (S.property.prop_of_iso (μIso F _ _) (ObjectProperty.prop_tensor hi hj))
-
-/-- Testing `X ∈ F⁻¹(S)` on all its simples is equivalent to testing `F.obj X ∈ S`. -/
-theorem comapTensor_property [F.Additive] (X : D) :
-    (S.comapTensor F).property X ↔ S.property (F.obj X) := by
-  constructor
-  · intro h
-    obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition k X
-    let V (j : Fin n) := (v j).rep
-    apply S.property.prop_of_iso ((F.mapIso e ≪≫ F.mapBiproduct V).symm)
-    apply simpleSupport.biproduct S.mem
-    intro j
-    exact h (v j) ⟨biproduct.ι V j ≫ e.inv, by
-      intro zero
-      have z : biproduct.ι V j = 0 := (cancel_mono e.inv).mp (by simpa using zero)
-      exact id_nonzero _ (by simpa [z] using (biproduct.ι_π_self V j).symm)⟩
-  · rintro h i ⟨f,hf⟩
-    let := mono_of_nonzero_from_simple hf
-    exact S.property.prop_of_mono (F.map f) h
+variable (S : ClosedSimpleClasses k C)
 
 omit [Fintype (SimpleClass C)] in
 theorem trivial_le : trivial k ≤ S := by

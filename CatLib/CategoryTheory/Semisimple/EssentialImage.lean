@@ -6,6 +6,7 @@ Created: 2026-12-29 13:45:06 +08:00
 module
 
 public import CatLib.CategoryTheory.Semisimple.SimpleEmbedding
+import CatLib.CategoryTheory.Semisimple.SimpleSubobjects
 public import CatLib.CategoryTheory.Linear.Semisimple
 public import CatLib.CategoryTheory.RetractImage
 
@@ -52,18 +53,50 @@ theorem IsFiniteSemisimple.of_fullyFaithful (F : C ⥤ D) [F.Additive] [F.Full] 
   have := (Simple.iff_of_iso (u i)).mpr (s i)
   exact simple_of_faithful_obj F (U i)
 
+/-- A finite semisimple object lifts through an additive functor once
+each of its simple constituents lifts. The source need only have finite
+direct sums. -/
+theorem IsFiniteSemisimple.mem_essImage_of_simple_lifts {A : Type*} [Category* A]
+    [Preadditive A] [HasFiniteBiproducts A] (F : A ⥤ D) [F.Additive] {Y : D}
+    (ss : IsFiniteSemisimple Y)
+    (lifts : ∀ Z : D, Simple Z → (∃ f : Z ⟶ Y, f ≠ 0) → F.essImage Z) :
+    F.essImage Y := by
+  classical
+  obtain ⟨n,V,s,⟨e⟩⟩ := ss
+  have m (i : Fin n) : F.essImage (V i) := by
+    let := s i
+    refine lifts _ (s i) ⟨biproduct.ι V i ≫ e.inv, fun z => ?_⟩
+    exact id_nonzero _ (by simpa using congrArg (· ≫ e.hom ≫ biproduct.π V i) z)
+  let U (i : Fin n) := (m i).witness
+  exact ⟨⨁ U,⟨F.mapBiproduct U ≪≫ biproduct.mapIso (fun i => (m i).getIso) ≪≫ e.symm⟩⟩
+
+/-- Every simple constituent of a finite semisimple object in the image
+of a fully faithful functor lifts if the source splits idempotents. -/
+theorem IsFiniteSemisimple.simple_mem_essImage {A : Type*} [Category* A]
+    [IsIdempotentComplete A] {F : A ⥤ D} (ff : F.FullyFaithful) {Y Z : D} [Simple Z]
+    (ss : IsFiniteSemisimple Y) (hy : F.essImage Y) {f : Z ⟶ Y} (hf : f ≠ 0) :
+    F.essImage Z := by
+  obtain ⟨t,ht⟩ := ss.simple_map_retract hf
+  obtain ⟨X,⟨e⟩⟩ := hy
+  exact mem_essImage_of_retract ff (X := X) ⟨f ≫ e.inv,e.hom ≫ t,by simp [ht]⟩
+
+/-- The essential image on a finite semisimple object is determined by
+its simple constituents. Neither exactness nor a linear structure is required. -/
+theorem IsFiniteSemisimple.mem_essImage_iff_simple_lifts {A : Type*} [Category* A]
+    [Preadditive A] [HasFiniteBiproducts A] [IsIdempotentComplete A]
+    {F : A ⥤ D} [F.Additive] (ff : F.FullyFaithful) {Y : D} (ss : IsFiniteSemisimple Y) :
+    F.essImage Y ↔ ∀ Z : D, Simple Z → (∃ f : Z ⟶ Y, f ≠ 0) → F.essImage Z := by
+  refine ⟨?_,ss.mem_essImage_of_simple_lifts F⟩
+  rintro h Z s ⟨f,hf⟩
+  exact ss.simple_mem_essImage ff h hf
+
 /-- In a semisimple abelian target, an additive functor from a category
 with finite sums is essentially surjective once its image contains all
 simple objects. The empty sum accounts for the zero object. -/
 theorem essSurj_of_simple_lifts {A D : Type*} [Category* A] [Category* D]
     [Preadditive A] [HasFiniteBiproducts A] [Abelian D] (F : A ⥤ D) [F.Additive]
     (ss : ∀ Y : D, IsFiniteSemisimple Y) (lifts : ∀ Y : D, Simple Y → F.essImage Y) :
-    F.EssSurj := by
-  constructor
-  intro Y
-  obtain ⟨n,V,s,⟨e⟩⟩ := ss Y
-  let U (i : Fin n) := (lifts (V i) (s i)).witness
-  exact ⟨⨁ U,⟨F.mapBiproduct U ≪≫ biproduct.mapIso (fun i => (lifts (V i) (s i)).getIso)
-    ≪≫ e.symm⟩⟩
+    F.EssSurj :=
+  ⟨fun Y => (ss Y).mem_essImage_of_simple_lifts F (fun Z s _ => lifts Z s)⟩
 
 end CatLib

@@ -22,8 +22,8 @@ set_option synthInstance.maxSize 4096
 
 
 open Category
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
     {F : C ⥤ D} [F.Additive] {B X Y : C} {B' X' Y' : D}
     {P : TensorLink F X X'} {Q : TensorLink F Y Y'}
     {q : F ⋙ tensorLeft B' ≅ tensorLeft B ⋙ F}

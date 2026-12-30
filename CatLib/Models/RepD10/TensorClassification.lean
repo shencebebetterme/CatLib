@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.RepD10.Marking
 public import CatLib.Models.RepD10.Obstruction
-public import CatLib.FusionCategory.FSymbol.Braided
+public import CatLib.FusionCategory.FSymbol.NormalFormBraiding
 public import CatLib.TensorCategory.Functor.Equivalence.Properties
 
 /-! # Tensor equivalence of dihedral categories
@@ -64,11 +64,9 @@ theorem tensor_iff (Q : Marking C) (z : Root) :
 theorem tensor (Q : Marking C) : IsTensorEquivalent ℂ C (TensorModel Q.parameter) :=
   (Q.tensor_iff _).mpr (.inl rfl)
 
-theorem untwisted (Q : Marking C) [BraidedCategory C] : (Q.parameter : ℂ) = 1 := by
-  have a := Q.presentation.basis.rSymbol_hexagon
-  have b := Q.presentation.basis.rSymbolInv_hexagon
-  rw [Q.presentation.assoc] at a b
-  exact Symbols.untwisted Q.parameter.property a b Q.presentation.basis.isInverseBraiding
+theorem untwisted (Q : Marking C) [BraidedCategory C] : (Q.parameter : ℂ) = 1 :=
+  Q.presentation.crossing_rule rfl (fun _ => (Q.parameter : ℂ) = 1)
+    (fun h g i _ _ _ => Symbols.untwisted Q.parameter.property h g i)
 
 end Marking
 

@@ -5,6 +5,7 @@ Created: 2026-12-30 07:05:00 +08:00
 -/
 module
 
+public import CatLib.TensorCategory.Functor.Equivalence.Braidability
 public import CatLib.Classification.RankFive.RepAffine20.Classes
 public import CatLib.Classification.RankFive.NearGroupTwenty.Descent
 public import CatLib.FusionCategory.Grading.PrimeSymmetry
@@ -61,10 +62,8 @@ theorem unique_choices :
 
 /-- Every tensor realization, with no specified braiding or pivotal
 structure, is equivalent to the ordinary representation category. -/
-theorem tensor_normal_form : IsTensorEquivalent ℂ C (FDRep ℂ (R).group) := by
-  obtain ⟨sym⟩ := admits_symmetry h
-  obtain ⟨E⟩ := braided_normal_form h
-  exact (isTensorEquivalent_iff ℂ _ _).mpr
-    ⟨E.equiv,inferInstance,inferInstance,inferInstance⟩
+theorem tensor_normal_form : IsTensorEquivalent ℂ C (FDRep ℂ (R).group) :=
+  IsTensorEquivalent.of_braided_normal_form ((admits_symmetry h).map fun s => s.toBraidedCategory)
+    (braided_normal_form h)
 
 end CatLib.RankFive.RepAffine20

@@ -71,20 +71,20 @@ theorem reversal_simple (a : SSimple S) : SSimple (Q S) := by
   · exact .inl ((congrArg (Q) eq).trans z)
   exact .inr (congrArg (Q) eq)
 
-theorem reversal_neg (an : IsCompletelyAnisotropic ℂ X.C) (a : SSimple S) :
-    pieceClass X an (Q S) = -pieceClass X an S := by
-  rw [pieceClass_eq X an (reversal_simple X e a).center,pieceClass_eq X an a.center,
+theorem reversal_neg (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C) (a : SSimple S) :
+    pieceClass X nt (Q S) = -pieceClass X nt S := by
+  rw [pieceClass_eq X nt (reversal_simple X e a).center,pieceClass_eq X nt a.center,
     ← reverse_class]
   let : Fintype (SimpleClass X.reverse.C) := inferInstanceAs (Fintype (SimpleClass X.C))
   exact of_equivalence (restrict_equiv e S)
 
 theorem reversal_sum (an : IsCompletelyAnisotropic ℂ X.C)
     (r : LinearBraidedEquivalence ℂ X.C X.reverse.C) :
-    (∑ S ∈ factors X ⊤, pieceClass X an S) ∈ orderTwo := by
+    (∑ S ∈ factors X ⊤, pieceClass X (no_tannakian X an) S) ∈ orderTwo := by
   apply sum_mem_of_negation orderTwo _ (comapEquivalence ℂ r.equiv)
     (comapEquivalence ℂ r.equiv).injective
   · exact fun S h => (mem_factors X).mpr ⟨reversal_simple X r ((mem_factors X).mp h).1,le_top⟩
-  · exact fun S h => reversal_neg X r an ((mem_factors X).mp h).1
+  · exact fun S h => reversal_neg X r (no_tannakian X an) ((mem_factors X).mp h).1
   exact fun S h => mem_orderTwo X an ((mem_factors X).mp h).1
 
 end CatLib.SuperWitt

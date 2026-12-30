@@ -5,8 +5,9 @@ Created: 2026-12-12 13:32:36 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.MugerLattice
 public import CatLib.FusionCategory.SubcategoryEquivalence
-public import CatLib.FusionCategory.NondegenerateImage
+public import CatLib.FusionCategory.NondegenerateEquivalence
 
 /-! # Transporting Müger centralizers
 

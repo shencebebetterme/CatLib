@@ -7,7 +7,7 @@ module
 
 public import CatLib.Models.RepS3.RibbonClassification
 public import CatLib.FusionCategory.Grothendieck.ForgetRealization
-public import CatLib.Classification.Invariant
+public import CatLib.Classification.ModelClasses
 
 /-! # The three classification sets for the rank-three representation ring
 
@@ -22,6 +22,7 @@ noncomputable section
 namespace CatLib.RepS3
 open CategoryTheory FusionTable
 open scoped Classical
+attribute [local instance] BraidedFusionCategory.ofExisting
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
@@ -47,38 +48,33 @@ def ribbonRepresentative (z : Phase) : RibbonRealization.{1,0} ℂ I where
   ribbon := modelRibbon z
 
 theorem tensor_classification :
-    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ I) tensorParameter (fun _ => True) where
-  exists_iff z := ⟨fun _ => ⟨tensorRepresentative z,parameter_tensorMarking z⟩,fun _ => True.intro⟩
-  equiv_iff P Q := (Realization.tensorSetoid_iff P Q).trans
+    ClassifiedBy (Realization.tensorSetoid.{1,0} ℂ I) tensorParameter (fun _ => True) :=
+  ClassifiedBy.ofSection tensorRepresentative parameter_tensorMarking fun P Q =>
+    (Realization.tensorSetoid_iff P Q).trans
     (Marking.tensor_iff_parameter P.identification Q.identification)
 
 theorem braided_classification :
-    ClassifiedBy (BraidedRealization.braidedSetoid.{1,0} ℂ I) braidedParameter (fun _ => True) where
-  exists_iff z :=
-    ⟨fun _ => ⟨braidedRepresentative z,exchangeParameter_braidedMarking z⟩,fun _ => True.intro⟩
-  equiv_iff P Q := Marking.braided_iff_parameter P.identification Q.identification
+    ClassifiedBy (BraidedRealization.braidedSetoid.{1,0} ℂ I) braidedParameter (fun _ => True) :=
+  ClassifiedBy.ofSection braidedRepresentative exchangeParameter_braidedMarking fun P Q =>
+    Marking.braided_iff_parameter P.identification Q.identification
 
 theorem ribbon_classification :
-    ClassifiedBy (RibbonRealization.ribbonSetoid.{1,0} ℂ I) ribbonParameter (fun _ => True) where
-  exists_iff z :=
-    ⟨fun _ => ⟨ribbonRepresentative z,exchangeParameter_braidedMarking z⟩,fun _ => True.intro⟩
-  equiv_iff P Q := by
-    let := BraidedFusionCategory.ofExisting ℂ P.C
-    let := BraidedFusionCategory.ofExisting ℂ Q.C
-    exact Marking.ribbon_iff_parameter P.identification Q.identification P.ribbon Q.ribbon
+    ClassifiedBy (RibbonRealization.ribbonSetoid.{1,0} ℂ I) ribbonParameter (fun _ => True) :=
+  ClassifiedBy.ofSection ribbonRepresentative exchangeParameter_braidedMarking fun P Q =>
+    Marking.ribbon_iff_parameter P.identification Q.identification P.ribbon Q.ribbon
 
 abbrev TensorClass := Quotient (Realization.tensorSetoid.{1,0} ℂ I)
 abbrev BraidedClass := Quotient (BraidedRealization.braidedSetoid.{1,0} ℂ I)
 abbrev RibbonClass := Quotient (RibbonRealization.ribbonSetoid.{1,0} ℂ I)
 
 def tensorClasses : TensorClass ≃ Phase :=
-  tensor_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  tensor_classification.labelsEquiv
 
 def braidedClasses : BraidedClass ≃ Phase :=
-  braided_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  braided_classification.labelsEquiv
 
 def ribbonClasses : RibbonClass ≃ Phase :=
-  ribbon_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  ribbon_classification.labelsEquiv
 
 theorem card_classes :
     Nat.card TensorClass = 3 ∧ Nat.card BraidedClass = 3 ∧ Nat.card RibbonClass = 3 := by

@@ -5,9 +5,8 @@ Created: 2026-12-30 10:44:14 +08:00
 -/
 module
 
-import CatLib.FusionCategory.SuperWitt.UnitaryReduction
-import CatLib.FusionCategory.SuperWitt.UnitaryProduct
-import CatLib.FusionCategory.Signature.Product
+import CatLib.FusionCategory.Fermionic.SplitDetection
+import CatLib.FusionCategory.SuperWitt.Simple.UnitaryFactors
 
 /-! # Unitarizability, condensation and common centers -/
 
@@ -74,5 +73,61 @@ example (x : WittGroup ℂ) (e : baseChange ℂ x = classOf X) :
     letI := h.1.1
     Nonempty (UnitaryModel (LocalModules A)) ↔ x ∈ Witt.unitarizableSubgroup :=
   (mem_unitarizable_iff_local X h m).symm.trans (by rw [← e,baseChange_mem_unitarizable_iff])
+
+end
+
+section
+open CatLib.SuperWitt ClosedSimpleClasses
+open scoped Classical
+attribute [local instance] ClosedSimpleClasses.fusionCategory
+variable (X : Model ℂ) [Fintype (SimpleClass X.C)]
+  (nt : ¬ HasNontrivialTannakianSubcategory ℂ X.C)
+local notation "Sub" => ClosedSimpleClasses ℂ X.C
+local notation "E" => centralizer (⊤ : Sub)
+local notation "P" => ClosedSimpleClasses.invertibles ℂ X.C
+
+include nt
+
+-- Compare arbitrary subcategories, allowing either to miss the odd line.
+example (S T : Sub) (a : S ⊓ P ≤ T ⊓ P) (b : factors X (S ⊔ E) ≤ factors X (T ⊔ E)) :
+    S ≤ T := (fullFactorOrder X nt).le_iff_le.mp ⟨a,b⟩
+
+example (S : Sub) (n : ¬ E ≤ S) :
+    Nonempty (LinearBraidedEquivalence ℂ (ordinaryPiece X nt n).tensorSVec.C (S ⊔ E).Category) :=
+  ⟨X.saturationEquivalence ((nondegenerate_iff_not_contains_center X nt S).mpr n)⟩
+
+example (S T : Sub) (n : ¬ E ≤ S) (t : T ∈ factors X (S ⊔ E)) :
+    IsAtom (S ⊓ T) ∧ IsMugerNondegenerate (S ⊓ T).Category ∧
+      factors X (S ⊓ (S ⊓ T).centralizer ⊔ E) = (factors X (S ⊔ E)).erase T :=
+  ⟨restrict_factor_isAtom X n t,
+    (nondegenerate_iff_not_contains_center X nt _).mpr (fun h => n (h.trans inf_le_left)),
+    factors_remove X nt t⟩
+
+example (S : Sub) (p : ∀ T ∈ factors X (S ⊔ E), Nonempty (UnitaryModel (S ⊓ T).Category)) :
+    IsPseudoUnitary S.Category :=
+  ((unitaryModel_subcategory_iff X nt S).mpr p).some.pseudoUnitary
+
+-- Splitting over sVec is preserved by joins, even with overlapping factors.
+example (S T : Sub) (s : E ≤ S) (t : E ≤ T) :
+    Fermionic.Split (piece X (S ⊔ T) (s.trans le_sup_left) nt) ↔
+      Fermionic.Split (piece X S s nt) ∧ Fermionic.Split (piece X T t nt) := by
+  obtain ⟨Q,_,_,test⟩ := Fermionic.greatest_split X nt
+  rw [test,test,test,sup_le_iff]
+
+end
+
+section
+open CatLib.SuperWitt
+attribute [local instance] ClosedSimpleClasses.fusionCategory
+
+-- A single maximal algebra in the base tests every ordinary Witt lift.
+example (X : Model ℂ) {A : X.C} [MonObj A] (h : IsConnectedEtaleAlgebraObject ℂ A)
+    (m : IsMax (of h)) (x : WittGroup ℂ) (e : baseChange ℂ x = classOf X) :
+    let Y := X.condense A h
+    letI := SimpleClass.fintype ℂ Y.C
+    x ∈ Witt.unitarizableSubgroup ↔
+      ∀ T ∈ factors Y ⊤, Nonempty (UnitaryModel T.Category) := by
+  rw [← baseChange_mem_unitarizable_iff,e]
+  exact mem_unitarizable_iff_local_factors X h m
 
 end

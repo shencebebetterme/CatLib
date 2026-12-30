@@ -57,4 +57,22 @@ theorem rescale {K : Type*} [Field K] {A B : S → S → S → S → S → S →
     Coherent N (gauge g A) (gaugeInverse g B) e :=
   ⟨h.1.gauge g, h.2.1.gauge g, h.2.2.1.gauge g, h.2.2.2.1.gauge hg, h.2.2.2.2⟩
 
+/-- To normalize an arbitrary coherent pair, it suffices to identify
+the forward table in one fixed gauge. The parameter is read on the
+original table, and only invariance under the chosen gauges is needed. -/
+theorem normal_form_of_fixed {K I : Type*} [Field K]
+    {A B : S → S → S → S → S → S → K} (h : Coherent N A B e) (valid : I → Prop)
+    {read : (S → S → S → S → S → S → K) → I}
+    {symbol : I → S → S → S → S → S → S → K}
+    {fixed : (S → S → S → S → S → S → K) → Prop}
+    (choose : ∃ g, UnitalGauge e g ∧ fixed (gauge g A))
+    (invariant : ∀ g, UnitalGauge e g → read (gauge g A) = read A)
+    (determine : ∀ {F G}, Coherent N F G e → fixed F →
+      valid (read F) ∧ F = symbol (read F)) :
+    valid (read A) ∧ ∃ g, UnitalGauge e g ∧ gauge g A = symbol (read A) := by
+  obtain ⟨g,u,v⟩ := choose
+  obtain ⟨root,eq⟩ := determine (h.rescale u) v
+  rw [invariant g u] at root eq
+  exact ⟨root,g,u,eq⟩
+
 end FusionMat.Coherent

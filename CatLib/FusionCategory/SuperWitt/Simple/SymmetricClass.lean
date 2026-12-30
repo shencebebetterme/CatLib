@@ -42,9 +42,9 @@ theorem self_reverse_class (Y : Model ℂ) (an : IsCompletelyAnisotropic ℂ Y.C
     (e : LinearBraidedEquivalence ℂ Y.C Y.reverse.C) :
     classOf Y ∈ pointedImage ⊔ orderTwo := by
   let := SimpleClass.fintype ℂ Y.C
-  rw [decomposition Y an]
+  rw [decomposition Y (no_tannakian Y an)]
   apply AddSubgroup.add_mem_sup _ (reversal_sum Y an e)
-  rw [pieceClass_eq Y an (center_le_pointed Y)]
+  rw [pieceClass_eq Y (no_tannakian Y an) (center_le_pointed Y)]
   exact pointed_mem _ (invertibles_pointed ℂ Y.C)
 
 end CatLib.SuperWitt

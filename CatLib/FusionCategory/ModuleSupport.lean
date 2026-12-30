@@ -5,9 +5,10 @@ Created: 2026-12-10 06:03:23 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.Semisimple.SimpleTransformations
+public import CatLib.CategoryTheory.Semisimple.SupportIdempotent
 public import CatLib.FusionCategory.DualUnit
 public import CatLib.TensorCategory.Module.SimpleSupport
+public import CatLib.TensorCategory.Semisimple.FusionConstructors
 
 /-! # Stable simple classes of a semisimple module category
 
@@ -28,21 +29,6 @@ variable {C M : Type*} [Category* C] [Category* M] [MonoidalCategory C] [Abelian
 
 variable (ss : ∀ m : M, IsFiniteSemisimple m)
 
-/-- The natural projection is the identity on simple summands in `S` and
-zero on the others. Its definition uses only semisimplicity. -/
-def Semisimple.supportProjector : 𝟭 M ⟶ 𝟭 M :=
-  Semisimple.extend (𝟭 M) (𝟭 M) ss (fun i => if i ∈ S then 𝟙 _ else 0) (by
-    intro i j f
-    by_cases hf : f = 0
-    · simp [hf]
-    let := isIso_of_hom_simple hf
-    have eq : i = j := by simpa using SimpleClass.of_eq_iff.mpr ⟨asIso f⟩
-    subst j
-    split <;> simp)
-
-theorem Semisimple.supportProjector_rep (i : SimpleClass M) :
-    (supportProjector S ss).app i.rep = if i ∈ S then 𝟙 _ else 0 := extend_rep ..
-
 variable [RightRigidCategory C] [∀ X : C, (actionLeft M X).Additive]
 
 /-- Projection onto a stable set of summands satisfies `p_(X·m) = X · p_m`. -/
@@ -52,28 +38,10 @@ def IsStableSimpleSupport.projector (h : IsStableSimpleSupport (C := C) S) :
   comm X m := by
     let p := Semisimple.supportProjector S ss
     let F := actionLeft M X
-    have onSimple (i : SimpleClass M) : p.app (F.obj i.rep) = F.map (p.app i.rep) := by
-      apply Semisimple.map_ext_simple (𝟭 M) (ss _)
-      intro j f
-      change f ≫ p.app _ = f ≫ F.map (p.app i.rep)
-      rw [show f ≫ p.app _ = p.app j.rep ≫ f from p.naturality f]
-      change (Semisimple.supportProjector S ss).app j.rep ≫ f = f ≫ F.map ((Semisimple.supportProjector S ss).app i.rep)
-      rw [Semisimple.supportProjector_rep, Semisimple.supportProjector_rep]
-      by_cases z : f = 0
-      · simp [z]
-      have eq := h.mem_iff_of_nonzero ss X f z
-      by_cases hi : i ∈ S
-      · simp [hi, eq.mp hi]
-      · have hj : j ∉ S := fun hj => hi (eq.mpr hj)
-        simp [hi, hj]
     change 𝟙 _ ≫ p.app (F.obj m) = F.map (p.app m) ≫ 𝟙 _
     rw [Category.id_comp, Category.comp_id]
-    apply Semisimple.map_ext_simple F (ss m)
-    intro i f
-    change F.map f ≫ p.app (F.obj m) = F.map f ≫ F.map (p.app m)
-    erw [show F.map f ≫ p.app _ = p.app _ ≫ F.map f from p.naturality (F.map f),
-      onSimple, ← F.map_comp, ← F.map_comp]
-    exact congrArg F.map (p.naturality f).symm
+    exact (Semisimple.map_supportProjector_iff ss S ss S F).mpr
+      (fun _ _ ⟨f,hf⟩ => h.mem_iff_of_nonzero ss X f hf) m
 
 section Orbits
 omit [RightRigidCategory C] [∀ X : C, (actionLeft M X).Additive]
@@ -95,14 +63,18 @@ theorem IsIndecomposableSemisimpleAction.exists_translate_epi
 
 include ss in
 /-- Finitely many acting simples imply finitely many module simples in a
-nonzero indecomposable semisimple module category. They all occur in the
-finite family `X_i · s` for a single simple module `s`. -/
+semisimple module category with no proper stable support. When
+nonempty they all occur in the finite family `X_i · s` for a single simple module `s`. -/
 theorem IsIndecomposableSemisimpleAction.finite_simples [Abelian C]
-    [Finite (SimpleClass C)] [Nonempty (SimpleClass M)]
+    [Finite (SimpleClass C)]
     [∀ m : M, (actionRight C m).Additive]
     (h : IsIndecomposableSemisimpleAction (C := C) (M := M)) (sc : ∀ X : C, IsFiniteSemisimple X) :
     Finite (SimpleClass M) := by
-  let s := Classical.choice (inferInstance : Nonempty (SimpleClass M))
+  by_cases hn : Nonempty (SimpleClass M)
+  case neg =>
+    let : IsEmpty (SimpleClass M) := ⟨fun x => hn ⟨x⟩⟩
+    infer_instance
+  let s := Classical.choice hn
   let F := actionRight C s.rep
   choose n v e using fun i : SimpleClass C => (ss (F.obj i.rep)).exists_rep_decomposition
   let label (p : (i : SimpleClass C) × Fin (n i)) := v p.1 p.2
@@ -126,6 +98,18 @@ theorem IsIndecomposableSemisimpleAction.finite_simples [Abelian C]
   apply miss ⟨i,t⟩
   change v i t = j
   simpa using SimpleClass.of_eq_iff.mpr ⟨asIso (biproduct.ι (fun t => (v i t).rep) t ≫ iso.inv ≫ F.map a ≫ f)⟩
+
+include ss in
+/-- Finite support of the acting category suffices for finite
+abelianness of an indecomposable semisimple, locally finite action. -/
+theorem IsIndecomposableSemisimpleAction.finiteAbelian (k : Type*) [Field k]
+    [Abelian C] [Finite (SimpleClass C)] [Linear k M] [LocallyFinite k M]
+    [∀ m : M, (actionRight C m).Additive]
+    (h : IsIndecomposableSemisimpleAction (C := C) (M := M)) (sc : ∀ X : C, IsFiniteSemisimple X) :
+    FiniteAbelianCategory k M := by
+  let := h.finite_simples ss sc
+  exact FiniteAbelianCategory.ofSemisimple k M ss
+
 end Orbits
 
 section Scalars

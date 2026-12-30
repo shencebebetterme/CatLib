@@ -5,7 +5,7 @@ Created: 2026-12-30 08:13:31 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFour.IzumiXu.Double.Certificate
+public import CatLib.Classification.RankFour.IzumiXu.Double.Checks.PairedRotation
 
 /-! # Symmetric pairing with rotation exponents (1, 1)
 
@@ -110,12 +110,7 @@ private def eliminate : Elimination where
      [(58,((-1,1),0,0)),(15,((-3,-3),0,0)),(99,((3,3),0,0)),(38,((4,2),0,0)),(6,((-2,2),0,0)),
       (22,((-2,2),0,0)),(48,((2,2),0,0)),(64,const 2)]⟩]
 
-private def witness : Combination :=
-  ⟨8,
-   [(((0,0),(0,1),(0,0),(1,1)),((0,-1),0,0)),(((0,0),(0,0),(0,0),(0,0)),((-1,-1),0,0)),
-    (((0,0),(0,1),(0,0),(0,1)),((-1,-1),0,0)),(((0,0),(0,0),(0,0),(1,0)),((0,-1),0,0))]⟩
-
-private theorem certificate : Rejects eliminate patternOf false witness := by
+private theorem certificate : Rejects eliminate patternOf false pairedRotation := by
   decide +kernel
 
 theorem exclude {R : Data} {η : ℂ} (h : Positioned R ⟨false,false,1,1⟩ η) : False :=

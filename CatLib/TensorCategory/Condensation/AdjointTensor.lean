@@ -9,12 +9,14 @@ public import CatLib.CategoryTheory.Monoidal.TensoratorRetracts
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 public import CatLib.TensorCategory.Condensation.FreeTensor
 public import CatLib.TensorCategory.Module.AdjointImage
+public import CatLib.TensorCategory.Condensation.TensorRightExact
 
 /-! # The right-adjoint image respects tensor products of modules
 
-For a separable commutative algebra, generation by free modules reduces the
-comparison for balanced tensor products to the projection formula. No
-preservation of coequalizers by the right adjoint is needed.
+Generation by free modules reduces the comparison for balanced tensor
+products to the projection formula. For a separable algebra this uses
+retracts. For any commutative algebra we use coequalizers preserved by
+the right adjoint.
 -/
 
 @[expose] public section
@@ -71,5 +73,32 @@ modules are invertible if image objects generate up to retracts. -/
   letI : IsIso (ε (H)) := (imageUnitIso R B).isIso_hom
   exact monoidalOfRetracts (H) (fun X => (T).free.obj (F.obj X))
     (exists_retract_free_image B.toMon dense sep) (laxImageTensorator_free_isIso a B)
+
+/-- Balanced tensor product by a module preserves coequalizers even when
+the algebra is not separable. -/
+theorem tensorRight_preservesCoequalizers {Z : C} [MonObj Z] [IsCommMonObj Z]
+    (N : RightModules Z) : PreservesColimitsOfShape WalkingParallelPair (tensorRight N) := by
+  let : PreservesColimitsOfShape WalkingParallelPair ((rightModuleMonad Z) : C ⥤ C) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight Z))
+  let : PreservesColimitsOfShape WalkingParallelPair (tensorRight N ⋙ (rightModuleMonad Z).forget) :=
+    preservesCoequalizers_tensorRight (𝟭 (RightModules Z)) N
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ (rightModuleMonad Z).forget
+
+/-- For arbitrary commutative algebras, the canonical tensor comparison is invertible
+if the right adjoint preserves and reflects coequalizers. -/
+@[instance_reducible] def laxImageMonoidalOfPreservesCoequalizers
+    [PreservesColimitsOfShape WalkingParallelPair R]
+    [ReflectsColimitsOfShape WalkingParallelPair R] : (H).Monoidal := by
+  letI : IsIso (ε (H)) := (imageUnitIso R B).isIso_hom
+  letI := preservesColimitsOfShape_laxImage (R := R) B.toMon WalkingParallelPair
+  let : PreservesColimitsOfShape WalkingParallelPair ((T) : D ⥤ D) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight B.toMon.X))
+  let : ReflectsColimitsOfShape WalkingParallelPair ((T).forget ⋙ R) := inferInstance
+  letI (M N : RightModules B.toMon.X) : IsIso (μ (H) M N) := by
+    let := tensorRight_preservesCoequalizers N
+    let := tensorRight_preservesCoequalizers ((H).obj N)
+    exact MonadAlgebras.isIso_app_of_free (a.comp (T).adj) (tensoratorRight (H) N)
+      (fun X => laxImageTensorator_free_isIso a B X N) M
+  exact Functor.Monoidal.ofLaxMonoidal _
 
 end CatLib.RightModules

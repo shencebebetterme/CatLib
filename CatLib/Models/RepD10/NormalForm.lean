@@ -5,6 +5,7 @@ Created: 2026-12-30 04:19:34 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.FSymbol.GaugeInvariant
 public import CatLib.Models.RepD10.Initial
 public import CatLib.Models.RepD10.Plan
 public import CatLib.Models.RepD10.Pentagon
@@ -60,19 +61,11 @@ theorem determined {F G : Table} (h : Coherent N F G 0) (v : Fixed F) :
 
 /-- Complete unital gauge classification of the numerical pentagon. -/
 theorem normalForm {F G : Table} (h : Coherent N F G 0) :
-    phase F ^ 5 = 1 ∧ ∃ g : Gauge, UnitalGauge 0 g ∧ gauge g F = symbol (phase F) := by
-  obtain ⟨g,u,v⟩ := fix h
-  obtain ⟨root,e⟩ := determined (h.rescale u) v
-  rw [phase_gauge] at root e
-  exact ⟨root,g,u,e⟩
+    phase F ^ 5 = 1 ∧ ∃ g : Gauge, UnitalGauge 0 g ∧ gauge g F = symbol (phase F) :=
+  h.normal_form_of_fixed (fun z => z ^ 5 = 1) (fix h) (fun g _ => phase_gauge F g) determined
 
 theorem gauge_iff {z w : ℂ} :
-    (∃ g : Gauge, gauge g (symbol z) = symbol w) ↔ z = w := by
-  constructor
-  · rintro ⟨g,e⟩
-    have h := phase_gauge (symbol z) g
-    rwa [e, phase_symbol, phase_symbol, eq_comm] at h
-  · rintro rfl
-    exact ⟨1,by funext a b c t x y; simp [FSymbol.gauge]⟩
+    (∃ g : Gauge, gauge g (symbol z) = symbol w) ↔ z = w :=
+  FSymbol.gauge_iff_of_invariant (symbol := symbol) (phase := phase) phase_gauge phase_symbol
 
 end CatLib.RepD10.Symbols

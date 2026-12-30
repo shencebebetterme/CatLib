@@ -67,7 +67,7 @@ theorem tensor {f g} (h : Carries P A B f) (l : Carries P D E g) :
     refine ⟨_,hi.pair hu,c*z,?_⟩
     have eh : word T m ◁ (f ⊗ₘ g) ≫ (α_ _ _ _).inv =
         (α_ _ _ _).inv ≫ ((word T m ◁ f) ▷ D.obj) ≫ (word T m ⊗ B.obj) ◁ g := by
-      rw [← id_tensorHom,associator_inv_naturality,id_tensorHom,tensorHom_def]
+      rw [← id_tensorHom,associator_inv_naturality,id_tensorHom,MonoidalCategory.tensorHom_def]
     rw [reassoc_of% eh,whisker_exchange_assoc a,← Category.assoc ((word T m ◁ f) ▷ D.obj),
       ← comp_whiskerRight,hb,comp_whiskerRight,Category.assoc,hc,
       ← Category.assoc (move T b ▷ D.obj),hz]

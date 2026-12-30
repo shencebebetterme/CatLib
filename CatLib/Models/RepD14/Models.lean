@@ -6,8 +6,7 @@ Created: 2026-12-30 05:03:47 +08:00
 module
 
 public import CatLib.Models.RepD14.Pentagon
-public import CatLib.FusionCategory.FSymbol.NormalForm
-public import CatLib.FusionCategory.Matrix.Fusion
+public import CatLib.FusionCategory.Matrix.NormalForm
 
 /-! # Matrix fusion categories of dihedral type
 
@@ -28,6 +27,11 @@ set_option maxHeartbeats 1000000
 abbrev Presentation (C : Type*) [Category* C] [FusionCategory ℂ C] :=
   NormalForm ℂ N 0 (fun z : Root => symbol z) C
 
+theorem weighted : Dihedral.Symbols.Weighted numerator invNumerator := by decide +kernel
+
+theorem vacuum_numerator :
+    ∀ i, numerator i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩ := by decide +kernel
+
 /-- Finite sums of five simples with the marked associator specified by z. -/
 def TensorModel (_z : Root) := FusionMat.Obj ℂ Label
 
@@ -40,9 +44,8 @@ section
 local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
 
-theorem rigid : Nonempty (RigidCategory (TensorModel z)) := by
-  exact Dihedral.Symbols.rigid (A := numerator) (B := invNumerator)
-    (coherent z.property) (by decide) (by decide +kernel) (by decide +kernel)
+theorem rigid : Nonempty (RigidCategory (TensorModel z)) :=
+  weighted.rigid (coherent z.property) vacuum_numerator
 
 instance fusion : FusionCategory ℂ (TensorModel z) :=
   (coherent z.property).fusion (rigid z)
@@ -51,10 +54,7 @@ end
 
 /-- The canonical labelled bases of the matrix realization. -/
 def presentation : Presentation (TensorModel z) :=
-  ⟨FusionMat.realization (coherent z.property),Iso.refl _,
-    FusionMat.realization_isUnital (coherent z.property),
-    FusionMat.realization_generates (coherent z.property),z,
-    FusionMat.realization_fSymbol (coherent z.property)⟩
+  FusionMat.Coherent.normalForm (fun w : Root => symbol w) z (coherent z.property) (rigid z)
 
 end TensorModel
 end CatLib.RepD14

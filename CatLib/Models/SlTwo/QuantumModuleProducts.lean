@@ -49,23 +49,6 @@ theorem ade_moduleGraph_of_products :
   let := (s m).nonempty_simpleClass hm
   exact (ade_moduleGraph s ((isIndecomposableModuleCategory_iff_simpleSupport ℂ s).mp h)).small
 
-/-- The unrooted graph criterion for module equivalence with chosen
-adjacency labels. The two graph tips witness nonvanishing. -/
-theorem module_equiv_iff_graph_iso_of_products
-    {N : Type*} [Category* N] [Abelian N] [Linear ℂ N] [MonoidalLeftAction Q N]
-    [LinearModuleCategory Q N ℂ] [FiniteAbelianCategory ℂ N]
-    (t : ∀ n : N, IsFiniteSemisimple n)
-    (g : IsIndecomposableModuleCategory ℂ Q N)
-    {G : RootedGraph.{u}} {H : RootedGraph.{v}}
-    (a : SimpleClass M ≃ G.V) (b : SimpleClass N ≃ H.V)
-    (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep))
-    (gb : ∀ i j, H.adj (b i) (b j) = Module.finrank ℂ (j.rep ⟶ standard ℓ ⊙ₗ i.rep)) :
-    Nonempty (ModuleEquivalence Q M N) ↔ G.UnrootedIso H := by
-  let : Nonempty (SimpleClass M) := ⟨a.symm G.tip⟩
-  let : Nonempty (SimpleClass N) := ⟨b.symm H.tip⟩
-  exact module_equiv_iff_graph_iso s ((isIndecomposableModuleCategory_iff_simpleSupport ℂ s).mp h)
-    t ((isIndecomposableModuleCategory_iff_simpleSupport ℂ t).mp g) a b ga gb
-
 end
 
 /-- The realization of every ADE graph is nonzero and has a zero factor

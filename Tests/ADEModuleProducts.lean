@@ -51,5 +51,5 @@ end
 #print axioms CatLib.isIndecomposableModuleCategory_iff_simpleSupport
 #print axioms CatLib.nonzero_indecomposable_iff_simpleSupport
 #print axioms CatLib.QuantumSL2.Weyl.Principal.ade_moduleGraph_of_products
-#print axioms CatLib.QuantumSL2.Weyl.Principal.module_equiv_iff_graph_iso_of_products
+#print axioms CatLib.QuantumSL2.Weyl.Principal.module_equiv_iff_standard
 #print axioms CatLib.QuantumSL2.Weyl.Principal.module_realization_products

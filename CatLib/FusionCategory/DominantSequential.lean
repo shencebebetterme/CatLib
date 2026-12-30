@@ -6,18 +6,15 @@ Created: 2026-12-30 10:10:01 +08:00
 module
 
 public import CatLib.FusionCategory.CondensationTransport
-public import CatLib.FusionCategory.DominantComparison
-public import CatLib.FusionCategory.DominantLocalImage
+public import CatLib.TensorCategory.Dominance.LocalImage
 public import CatLib.FusionCategory.FlattenExtension
 
 /-! # Condensation after a dominant braided tensor functor
 
-Let `F : C ⥤ D` be dominant, with right adjoint `R`. For any étale
-algebra `B` in `D`, condensation at `B` agrees with condensation at
-`R(B)` in `C`. The right adjoint gives this equivalence directly. More
-generally, a monoidal comparison with the forgetful functor allows
-one to use base change, sequential condensation and restriction.
-Connectedness of `B` is not required.
+For a dominant braided tensor functor with finite multitensor target, its right adjoint
+`R` identifies local modules at any commutative algebra `B` with those at
+`R(B)`. In the separable case a monoidal comparison with a forgetful functor
+also allows one to use base change, sequential condensation and restriction.
 -/
 
 @[expose] public section
@@ -69,26 +66,18 @@ theorem LocalModules.flatten_of_comparison
 
 end Comparison
 
-universe v
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
-    [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D] [BraidedCategory C] [BraidedCategory D]
     {F : C ⥤ D} [F.Braided] [F.Linear k]
-    {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
-    (dom : IsDominant F)
+    {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
 
-include a dom in
-/-- A dominant braided tensor functor and its right adjoint identify
-condensation at any étale algebra in the target with condensation
-at its right adjoint image in the source. -/
-theorem IsDominant.localModules_rightAdjoint {B : D} [MonObj B]
-    (h : IsEtaleAlgebraObject B) :
-    letI := h.1
-    letI := (h.rightAdjoint (k := k) a).1
+include dom in
+/-- The local module categories for any commutative algebra in the target
+and for its right-adjoint image in the source are braided equivalent. -/
+theorem IsDominant.localModules_rightAdjoint (B : D) [MonObj B] [IsCommMonObj B] :
+    letI := rightAdjoint_comm a B
     Nonempty (LinearBraidedEquivalence k (LocalModules B)
-      (LocalModules (R.mapMon.obj (Mon.mk B)).X)) := by
-  let := h.1
-  let := (h.rightAdjoint (k := k) a).1
-  exact ⟨dom.localModuleImage a h⟩
+      (LocalModules (R.mapMon.obj (Mon.mk B)).X)) :=
+  ⟨dom.localModuleImage a B⟩
 
 end CatLib

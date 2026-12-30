@@ -24,54 +24,47 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxSize 4096
 
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
+
 namespace RepS3
 open Symbols
 
-theorem weighted : Dihedral.Symbols.Weighted numerator invNumerator := by decide +kernel
+theorem Presentation.unitary (P : Presentation C) : Nonempty (UnitaryModel C) :=
+  weighted.unitary coherent vacuum_numerator P
 
-theorem TensorModel.unitary (z : Phase) : Nonempty (UnitaryModel (TensorModel z)) := by
-  let p := TensorModel.presentation z
-  exact Dihedral.Symbols.unitary_of_weighted
-    (A := numerator) (B := invNumerator) p.basis p.unital p.generates p.assoc
-    (coherent z.property) z.property weighted (by decide) (by decide +kernel) (by decide +kernel)
+theorem TensorModel.unitary (z : Phase) : Nonempty (UnitaryModel (TensorModel z)) :=
+  Presentation.unitary (TensorModel.presentation z)
 
-theorem Marking.unitary {C : Type*} [Category* C] [FusionCategory ℂ C] (Q : Marking C) :
-    Nonempty (UnitaryModel C) :=
-  Q.tensor.symm.unitaryModel (TensorModel.unitary Q.parameter)
+theorem Marking.unitary (Q : Marking C) : Nonempty (UnitaryModel C) :=
+  Presentation.unitary Q.presentation
 
 end RepS3
 
 namespace RepD10
 open Symbols
 
-theorem weighted : Dihedral.Symbols.Weighted numerator invNumerator := by decide +kernel
+theorem Presentation.unitary (P : Presentation C) : Nonempty (UnitaryModel C) :=
+  weighted.unitary coherent vacuum_numerator P
 
-theorem TensorModel.unitary (z : Root) : Nonempty (UnitaryModel (TensorModel z)) := by
-  let p := TensorModel.presentation z
-  exact Dihedral.Symbols.unitary_of_weighted
-    (A := numerator) (B := invNumerator) p.basis p.unital p.generates p.assoc
-    (coherent z.property) z.property weighted (by decide) (by decide +kernel) (by decide +kernel)
+theorem TensorModel.unitary (z : Root) : Nonempty (UnitaryModel (TensorModel z)) :=
+  Presentation.unitary (TensorModel.presentation z)
 
-theorem Marking.unitary {C : Type*} [Category* C] [FusionCategory ℂ C] (Q : Marking C) :
-    Nonempty (UnitaryModel C) :=
-  Q.tensor.symm.unitaryModel (TensorModel.unitary Q.parameter)
+theorem Marking.unitary (Q : Marking C) : Nonempty (UnitaryModel C) :=
+  Presentation.unitary Q.presentation
 
 end RepD10
 
 namespace RepD14
 open Symbols
 
-theorem weighted : Dihedral.Symbols.Weighted numerator invNumerator := by decide +kernel
+theorem Presentation.unitary (P : Presentation C) : Nonempty (UnitaryModel C) :=
+  weighted.unitary coherent vacuum_numerator P
 
-theorem TensorModel.unitary (z : Root) : Nonempty (UnitaryModel (TensorModel z)) := by
-  let p := TensorModel.presentation z
-  exact Dihedral.Symbols.unitary_of_weighted
-    (A := numerator) (B := invNumerator) p.basis p.unital p.generates p.assoc
-    (coherent z.property) z.property weighted (by decide) (by decide +kernel) (by decide +kernel)
+theorem TensorModel.unitary (z : Root) : Nonempty (UnitaryModel (TensorModel z)) :=
+  Presentation.unitary (TensorModel.presentation z)
 
-theorem Marking.unitary {C : Type*} [Category* C] [FusionCategory ℂ C] (Q : Marking C) :
-    Nonempty (UnitaryModel C) :=
-  Q.tensor.symm.unitaryModel (TensorModel.unitary Q.parameter)
+theorem Marking.unitary (Q : Marking C) : Nonempty (UnitaryModel C) :=
+  Presentation.unitary Q.presentation
 
 end RepD14
 

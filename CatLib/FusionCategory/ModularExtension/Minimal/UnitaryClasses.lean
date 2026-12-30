@@ -13,6 +13,9 @@ public import Mathlib.Order.Setoid.Basic
 Equivalences preserve the marked braided embedding, but need not preserve the dagger.
 Thus the setoid on unitary representatives comes from the existing minimal extension
 quotient. Over super vector spaces every class has a unitary representative.
+
+The projection to marked minimal extensions was moved from
+`ModularExtension.Minimal.UnitaryGroup`, copyright 2026 shence.
 -/
 
 @[expose] public section
@@ -28,9 +31,13 @@ universe u v
 variable {B : Type u} [Category.{v} B] [Preadditive B] [Linear ℂ B]
     [MonoidalCategory B] [BraidedCategory B]
 
+/-- Keep the original target, marking, and braiding while forgetting unitarity. -/
+def ModularExtension.toMinimal (A : ModularExtension B) : MinimalExtension B :=
+  MinimalExtension.ofFunctor A.ι A.isMinimalExtension
+
 /-- Forget the unitary structure but retain the embedding of the base. -/
 def ModularExtension.minimalClass (U : ModularExtension B) : MinimalMext B :=
-  (MinimalExtension.ofFunctor U.ι U.isMinimalExtension).cls
+  U.toMinimal.cls
 
 /-- Classes of unitary modular extensions up to linear braided equivalence over the base. -/
 abbrev Mext (B : Type u) [Category.{v} B] [Preadditive B] [Linear ℂ B]
@@ -43,8 +50,19 @@ def ModularExtension.cls (U : ModularExtension B) : Mext B := Quotient.mk _ U
 /-- Equality in the unitary quotient is exactly equivalence over the base. -/
 theorem Mext.mk_eq_iff {U V : ModularExtension B} :
     U.cls = V.cls ↔ LinearBraidedEquivalence.Over ℂ U.ι V.ι :=
-  Quotient.eq.trans (MinimalMext.mk_eq_iff
-    (M := .ofFunctor U.ι U.isMinimalExtension) (N := .ofFunctor V.ι V.isMinimalExtension))
+  Quotient.eq.trans (MinimalMext.mk_eq_iff (M := U.toMinimal) (N := V.toMinimal))
+
+/-- Forget the dagger and retain the marked minimal extension class. -/
+def Mext.forget : Mext B → MinimalMext B :=
+  Quotient.lift ModularExtension.minimalClass (fun _ _ h => h)
+
+theorem Mext.forget_injective : Function.Injective (forget (B := B)) := by
+  intro x y
+  exact Quotient.inductionOn₂ x y fun _ _ h => Quotient.sound h
+
+theorem Mext.forget_eq_iff (U : ModularExtension B) (E : MinimalExtension B) :
+    forget U.cls = E.cls ↔ LinearBraidedEquivalence.Over ℂ U.ι E.ι :=
+  MinimalMext.mk_eq_iff (M := U.toMinimal) (N := E)
 
 /-- Every minimal extension of super vector spaces is equivalent, over the base, to
 the standard unitary realization of its braiding invariant. -/
@@ -70,6 +88,6 @@ def Mext.equivMinimalSVec : Mext (SVec ℂ) ≃ MinimalMext (SVec ℂ) :=
 theorem Mext.equivMinimalSVec_apply_eq_iff (U : ModularExtension (SVec ℂ))
     (E : MinimalExtension (SVec ℂ)) :
     equivMinimalSVec U.cls = E.cls ↔ LinearBraidedEquivalence.Over ℂ U.ι E.ι :=
-  MinimalMext.mk_eq_iff (M := .ofFunctor U.ι U.isMinimalExtension) (N := E)
+  forget_eq_iff U E
 
 end CatLib.TensorCategory

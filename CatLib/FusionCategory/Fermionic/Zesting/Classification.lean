@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.Fermionic.Zesting.Marked
 public import CatLib.FusionCategory.Fermionic.Torsor
 public import CatLib.FusionCategory.Fermionic.UnitarySixteen
+public import CatLib.FusionCategory.Fermionic.HilbertExtension
 
 /-! # Central charges and the eight-step action inside the sixteen-fold way
 
@@ -22,19 +23,69 @@ namespace CatLib.Fermionic.Zest.Marked
 open CategoryTheory FusionCenter
 variable {B : SuperWitt.Model ℂ}
 
+open TensorCategory GradedHilbert
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1100000
+
+/-- A unitary modular extension gives a marked target equipped with
+the C*-norms determined by its dagger. -/
+def ofModularExtension (U : ModularExtension B.C) : Marked B := by
+  let := U.isFusion
+  let := U.daggerCategory
+  let := U.daggerLinear
+  let := U.isUnitaryModular
+  let := IsUnitaryFusion.admitsCStarNorm U.carrier
+  let c := AdmitsCStarNorm.toCStarCategory U.carrier
+  let E : Extension B := U.toMinimal
+  exact ⟨E.X,E.i,E.minimal,⟨c,inferInstanceAs (UnitaryMonoidalCategory U.carrier)⟩⟩
+
+/-- Marked targets up to braided equivalence give the usual unitary
+modular extension quotient, even when it is empty. -/
+def mextEquiv (B : SuperWitt.Model ℂ) : Mext B.C ≃ Classes B :=
+  Equiv.ofBijective (Quotient.map (ofModularExtension (B := B)) (fun U V h =>
+    Mext.mk_eq_iff.mp (show U.cls = V.cls from Quotient.sound h))) (by
+    constructor
+    · intro x y
+      refine Quotient.inductionOn₂ x y ?_
+      intro U V h
+      exact Mext.mk_eq_iff.mpr (Quotient.exact h)
+    · intro y
+      induction y using Quotient.ind with
+      | _ M =>
+        obtain ⟨c,u⟩ := M.unitary
+        let U := ModularExtension.ofUnitary M.i.F M.toExtension.isMinimalExtension
+        exact ⟨U.cls,Quotient.sound (LinearBraidedEquivalence.Over.refl _)⟩)
+
+@[simp] theorem forget_mextEquiv (x : Mext B.C) :
+    forget (mextEquiv B x) = Mext.forget x := by
+  induction x using Quotient.ind
+  rfl
+
+theorem nonempty_iff (B : SuperWitt.Model ℂ) :
+    Nonempty (Marked B) ↔ Nonempty (UnitaryModel B.C) := by
+  let := AdmitsFusion.ofExisting ℂ B.C
+  rw [← Mext.nonempty_iff (B := B.C) ⟨B.base⟩]
+  constructor
+  · exact fun ⟨M⟩ => ⟨(mextEquiv B).symm M.cls⟩
+  · rintro ⟨x⟩
+    obtain ⟨U,_⟩ := Quotient.exists_rep x
+    exact ⟨ofModularExtension U⟩
+
+/-- The marked unitary targets cover all algebraic classes precisely
+when the base admits a Hilbert presentation. -/
+theorem forget_bijective_iff (B : SuperWitt.Model ℂ) :
+    Function.Bijective (forget (B := B)) ↔ Nonempty (UnitaryModel B.C) := by
+  let := AdmitsFusion.ofExisting ℂ B.C
+  have e : (forget (B := B)) ∘ mextEquiv B = Mext.forget :=
+    funext fun x => forget_mextEquiv x
+  rw [← (mextEquiv B).bijective_comp, e]
+  exact Mext.forget_bijective_iff ⟨B.base⟩
+
 /-- Every algebraic class has a positive unitary representative as soon as
 one does. No choice of a dagger on the base is required. -/
 theorem forget_surjective (M : Marked B) :
-    Function.Surjective (forget (B := B)) := by
-  intro x
-  let n : ZMod 16 := x -ᵥ forget M.cls
-  obtain ⟨U,⟨i,h⟩,u,e⟩ :=
-    M.toExtension.extendsBase.rotate_positive M.unitary.unitaryModel n.val
-  refine ⟨cls ⟨U,i,h,u⟩, Extension.witt_injective ?_⟩
-  calc
-    Witt.classOf U = _ := e
-    _ = Extension.witt (n +ᵥ forget M.cls) := (Extension.witt_vadd n (forget M.cls)).symm
-    _ = Extension.witt x := congrArg Extension.witt (vsub_vadd _ _)
+    Function.Surjective (forget (B := B)) :=
+  ((forget_bijective_iff B).mpr ((nonempty_iff B).mp ⟨M⟩)).surjective
 
 /-- The unitary structure and positive ribbon add no further labels. -/
 def classesEquiv (M : Marked B) : Classes B ≃ Extension.Classes B :=

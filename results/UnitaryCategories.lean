@@ -14,6 +14,8 @@ public import CatLib.FusionCategory.Dimension.PseudoUnitary
 public import CatLib.FusionCategory.Unitarity.Equivalences
 public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.FusionCategory.Unitarity.ModuleCriterion
+public import CatLib.FusionCategory.Unitarity.DualModel
+public import CatLib.FusionCategory.Unitarity.ModuleNorm
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
 public import CatLib.FusionCategory.Unitarity.Lifting.LatticeExample
 
@@ -94,6 +96,35 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 #check CatLib.Unitary.Modules.DaggerAction.of_assoc
 #check CatLib.TensorCategory.isUnitaryModuleCategory_iff
 #check CatLib.TensorCategory.IsUnitaryModuleCategory.unit_action
+
+-- Positive averaging applies to every strong module functor. Polar
+-- decomposition gives a unique unitary factor for each comparison.
+#check CatLib.TensorCategory.unitary_lineators_of_dagger
+#check CatLib.TensorCategory.exists_iso_unitary_leftLinear
+#check CatLib.Unitary.Modules.existsUnique_unitary_factor
+
+-- A nonzero indecomposable action has a connected normalized Q-system
+-- presentation. Taking products deals with arbitrary finite actions.
+#check CatLib.ModuleInternalHom.indecomposable_iff_dagger_presentation
+#check CatLib.Unitary.Modules.Presentation.nonempty_iff
+#check CatLib.Unitary.Modules.Presentation.change
+#check CatLib.Unitary.Modules.Presentation.functors
+#check CatLib.Unitary.Modules.Presentation.comparison_phase
+#check CatLib.Unitary.Modules.Presentation.lift_equivalence
+
+-- The largest pointwise norm occurs at any separator. Testing on all
+-- simple classes gives the same nonnegative bounds, even in rank zero.
+#check CatLib.Unitary.Modules.norm_app_separator
+#check CatLib.Unitary.Modules.norm_isGreatest
+#check CatLib.Unitary.Modules.norm_le_iff_simple
+
+-- For duals, the tensor order is reversed to realize composition.
+#check CatLib.Unitary.Modules.dualEquivalence
+#check CatLib.Unitary.Modules.multifusionDual
+#check CatLib.Unitary.Modules.unitaryDual
+#check CatLib.Unitary.Modules.dualModelOfFinite
+#check CatLib.Unitary.Modules.dualModel
+#check CatLib.GradedHilbert.UnitaryModel.nonempty_multifusion_iff
 
 /-! ## Unitary replacements and their limits -/
 

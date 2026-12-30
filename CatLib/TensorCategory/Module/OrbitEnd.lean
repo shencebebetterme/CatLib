@@ -40,12 +40,7 @@ theorem idEnd_ext {a b : End I}
     a = b := by
   apply End.ext
   apply Hom.ext
-  apply NatTrans.ext
-  funext X
-  apply (actionComponent.directSum k h).hom_ext
-  intro o Z hz f
-  exact (a.asHom.hom.naturality f).trans
-    ((congrArg (· ≫ f) (eq o hz)).trans (b.asHom.hom.naturality f).symm)
+  exact (actionComponent.directSum k h).natTrans_ext (F := 𝟭 M) (G := 𝟭 M) eq
 
 /-- Acting by specified scalars on the components respects multiplication
 of transformations (in composition order) as well as addition. -/

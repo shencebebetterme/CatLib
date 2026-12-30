@@ -171,5 +171,9 @@ public import CatLib.FusionCategory.Grading.ComposedWeights
 public import CatLib.FusionCategory.Grading.CondensableTower
 public import CatLib.FusionCategory.Pointed.CenterForm
 public import CatLib.FusionCategory.Unitarity.DualModel
+public import CatLib.FusionCategory.Grading.EtaleNeutralFunctor
+public import CatLib.FusionCategory.Grading.EtaleParts
+public import CatLib.FusionCategory.Morita.RestrictLeft
+public import CatLib.FusionCategory.Unitarity.TensorReduction
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

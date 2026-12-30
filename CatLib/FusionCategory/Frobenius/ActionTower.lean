@@ -58,15 +58,15 @@ theorem concat (P : ActionLink E X) (n m : ℕ) :
 
 end
 
-variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
-    {C M N : Type*} [Category.{0} C] [FusionCategory k C]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C M N : Type*} [Category* C] [FusionCategory k C]
     [Category* M] [Abelian M] [Linear k M] [MonoidalLeftAction C M]
     [Category* N] [Abelian N] [Linear k N] [MonoidalLeftAction C N]
     [LinearModuleCategory C M k] [LinearModuleCategory C N k]
     {E : M ⥤ N} [E.Additive] [E.Linear k] {X Y : C}
     {P : ActionLink E X} {Q : ActionLink E Y} {f g : X ⟶ Y}
 
-omit [IsAlgClosed k] [CharZero k] [E.Linear k] in
+omit [IsAlgClosed k] [E.Linear k] in
 theorem lift_zero (P : ActionLink E X) (Q : ActionLink E Y) : P.Lifts Q 0 := by
   intro m
   let : (actionRight C (E.obj m)).Additive := Functor.additive_of_preserves_binary_products _
@@ -75,7 +75,7 @@ theorem lift_zero (P : ActionLink E X) (Q : ActionLink E Y) : P.Lifts Q 0 := by
     _ ≫ E.map ((actionRight C m).map (0 : X ⟶ Y))
   rw [Functor.map_zero,Functor.map_zero,E.map_zero,Limits.zero_comp,Limits.comp_zero]
 
-omit [IsAlgClosed k] [CharZero k] [E.Linear k] in
+omit [IsAlgClosed k] [E.Linear k] in
 theorem Lifts.add (a : P.Lifts Q f) (b : P.Lifts Q g) : P.Lifts Q (f + g) := by
   intro m
   let : (actionRight C (E.obj m)).Additive := Functor.additive_of_preserves_binary_products _
@@ -85,7 +85,7 @@ theorem Lifts.add (a : P.Lifts Q f) (b : P.Lifts Q g) : P.Lifts Q (f + g) := by
   rw [Functor.map_add,Functor.map_add,Preadditive.add_comp,E.map_add,Preadditive.comp_add]
   exact congrArg₂ (· + ·) (a m) (b m)
 
-omit [IsAlgClosed k] [E.Additive] [CharZero k] in
+omit [IsAlgClosed k] [E.Additive] in
 theorem Lifts.smul (a : P.Lifts Q f) (c : k) : P.Lifts Q (c • f) := by
   intro m
   change (actionRight C (E.obj m)).map (c • f) ≫ _ =
@@ -93,57 +93,35 @@ theorem Lifts.smul (a : P.Lifts Q f) (c : k) : P.Lifts Q (c • f) := by
   rw [Functor.map_smul,Functor.map_smul,Linear.smul_comp,E.map_smul,Linear.comp_smul]
   exact congrArg (c • ·) (a m)
 
-omit [E.Additive] [CharZero k] in
+omit [E.Additive] in
 theorem simple_full (P : ActionLink E X) [Simple X] : P.FullPair P := by
   intro f
   obtain ⟨c,rfl⟩ := endomorphism_simple_eq_smul_id k f
   exact P.lift_id.smul c
 
 variable [Simple X] [ExactPairing X X] (d : P.Dual)
-    (step : ∀ n, OneNew k (level X (n+2)) (level X n))
+    (step : ∀ n, Semisimple.OneNew k (level X (n+2)) (level X n))
 include d step
 
 theorem Dual.full (n : ℕ) : (P.power n).FullPair (P.power n) := by
-  induction n with
-  | zero =>
-    let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
+  refine diagonal_of_slide (fun i j => (P.power i).FullPair (P.power j))
+    (fun i j => d.slide (P.power i) (P.power j)) ?_ ?_ ?_ n
+  · let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
     exact simple_full (unit E)
-  | succ n ih =>
-    cases n with
-    | zero =>
-      let : Simple (level X 1) := Simple.of_iso (ρ_ X)
-      exact simple_full _
-    | succ n =>
-      have a := (d.slide (P.power (n+1)) (P.power n)).mpr ih
-      have b := (d.slide (P.power n) (P.power (n+1))).mp ih
-      exact fun f => (step n).induction ((P.power (n+2)).Lifts (P.power (n+2)))
-        (lift_zero _ _) (fun _ _ p q => p.add q)
-        (fun c => (P.power (n+2)).lift_id.smul c) (fun u v => (a u).comp (b v)) f
+  · let : Simple (level X 1) := Simple.of_iso (ρ_ X)
+    exact simple_full _
+  · intro i a b f
+    exact (step i).induction (IsMultifusionCategory.semisimple (k := k) _)
+      (IsMultifusionCategory.semisimple (k := k) _) ((P.power (i+2)).Lifts (P.power (i+2)))
+      (lift_zero _ _) (fun _ _ p q => p.add q) (fun c => (P.power (i+2)).lift_id.smul c)
+      (fun u v => (a u).comp (b v)) f
 
 theorem Dual.full_pair (apart : ∀ n, ∀ f : level X n ⟶ level X (n+1), f = 0) (n m : ℕ) :
     (P.power n).FullPair (P.power m) := by
-  by_cases a : n=m
-  · subst m
-    exact d.full step n
-  by_cases b : n+1=m
-  · subst m
-    exact fun f => (apart _ f).symm ▸ lift_zero _ _
-  by_cases c : m+1=n
-  · subst n
-    apply (d.slide (P.power m) (P.power m)).mpr
-    exact fun f => (apart _ f).symm ▸ lift_zero _ _
-  by_cases less : n<m
-  · cases m with
-    | zero => omega
-    | succ m =>
-      apply (d.slide (P.power n) (P.power m)).mp
-      exact full_pair apart (n+1) m
-  · cases n with
-    | zero => omega
-    | succ n =>
-      apply (d.slide (P.power n) (P.power m)).mpr
-      exact full_pair apart n (m+1)
-termination_by n-m+(m-n)
-decreasing_by all_goals omega
+  apply all_of_slide (fun i j => (P.power i).FullPair (P.power j))
+    (fun i j => d.slide (P.power i) (P.power j)) (d.full step) _ n m
+  intro i f
+  rw [apart i f]
+  exact lift_zero _ _
 
 end CatLib.ActionLink

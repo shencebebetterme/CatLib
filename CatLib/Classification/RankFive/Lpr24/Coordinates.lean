@@ -56,13 +56,6 @@ def monomial (w : Powers) : ℂ :=
   H P ^ w.2.2.2.2.2.2.2.1 *
   K P ^ w.2.2.2.2.2.2.2.2
 
-theorem monomial_ne (w : Powers) : monomial P w ≠ 0 := by
-  unfold monomial
-  repeat' apply mul_ne_zero
-  all_goals apply zpow_ne_zero
-  all_goals first | exact A_ne P | exact B_ne P | exact C_ne P | exact D_ne P | exact E_ne P
-                  | exact F_ne P | exact G_ne P | exact H_ne P | exact K_ne P
-
 theorem monomial_add (v w : Powers) :
     monomial P (v+w) = monomial P v * monomial P w := by
   simp only [monomial,Prod.fst_add,Prod.snd_add,zpow_add₀ (A_ne P),zpow_add₀ (B_ne P),
@@ -70,47 +63,49 @@ theorem monomial_add (v w : Powers) :
     zpow_add₀ (G_ne P),zpow_add₀ (H_ne P),zpow_add₀ (K_ne P)]
   ac_rfl
 
+/-- Evaluation of the Laurent monomials is a character of the exponent lattice. -/
+def monomialCharacter : AddChar Powers ℂ :=
+  ⟨monomial P,by simp [monomial],monomial_add P⟩
+
+theorem monomial_ne (w : Powers) : monomial P w ≠ 0 :=
+  ((monomialCharacter P).val_isUnit w).ne_zero
+
 namespace Fixed
 variable {P} (h : Fixed P)
 include h
 
-private theorem initial : ∀ i ∈ seeds, P.val i = monomial P (powers i) := by
-  have zer : ∀ p ∈ pivots, powers p.1 = (0,0,0,0,0,0,0,0,0) := by decide +kernel
-  simp only [seeds,List.mem_append,List.mem_map]
-  rintro i (hi|⟨p,hp,rfl⟩)
-  · simp only [parameters,List.mem_cons,List.not_mem_nil,or_false] at hi
-    rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
-    · change P.val 1 = monomial P (0,0,0,0,0,0,0,0,0)
-      simp [monomial]
-    · change A P = monomial P (1,0,0,0,0,0,0,0,0)
-      simp [monomial]
-    · change B P = monomial P (0,1,0,0,0,0,0,0,0)
-      simp [monomial]
-    · change C P = monomial P (0,0,1,0,0,0,0,0,0)
-      simp [monomial]
-    · change D P = monomial P (0,0,0,1,0,0,0,0,0)
-      simp [monomial]
-    · change E P = monomial P (0,0,0,0,1,0,0,0,0)
-      simp [monomial]
-    · change F P = monomial P (0,0,0,0,0,1,0,0,0)
-      simp [monomial]
-    · change G P = monomial P (0,0,0,0,0,0,1,0,0)
-      simp [monomial]
-    · change H P = monomial P (0,0,0,0,0,0,0,1,0)
-      simp [monomial]
-    · change K P = monomial P (0,0,0,0,0,0,0,0,1)
-      simp [monomial]
-  · rw [h p hp,zer p hp]
+omit h in
+private theorem initial (Q : Data) : ∀ i ∈ parameters, Q.val i = monomial Q (powers i) := by
+  intro i hi
+  simp only [parameters,List.mem_cons,List.not_mem_nil,or_false] at hi
+  rcases hi with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  · change A Q = monomial Q (1,0,0,0,0,0,0,0,0)
     simp [monomial]
-
-theorem coordinates (i : ℕ) (hi : covered.contains i = true) :
-    P.val i = monomial P (powers i) :=
-  P.propagate (monomial_ne P) (monomial_add P) seeds steps steps_valid
-    h.initial i (List.contains_iff_mem.mp hi)
+  · change B Q = monomial Q (0,1,0,0,0,0,0,0,0)
+    simp [monomial]
+  · change C Q = monomial Q (0,0,1,0,0,0,0,0,0)
+    simp [monomial]
+  · change D Q = monomial Q (0,0,0,1,0,0,0,0,0)
+    simp [monomial]
+  · change E Q = monomial Q (0,0,0,0,1,0,0,0,0)
+    simp [monomial]
+  · change F Q = monomial Q (0,0,0,0,0,1,0,0,0)
+    simp [monomial]
+  · change G Q = monomial Q (0,0,0,0,0,0,1,0,0)
+    simp [monomial]
+  · change H Q = monomial Q (0,0,0,0,0,0,0,1,0)
+    simp [monomial]
+  · change K Q = monomial Q (0,0,0,0,0,0,0,0,1)
+    simp [monomial]
 
 theorem entry (i : ℕ) (v : Powers) (w : covered.contains i = true ∧ powers i = v) :
     P.val i = monomial P v :=
-  (h.coordinates i w.1).trans (congrArg (monomial P) w.2)
+  P.propagate_character (weights := powers) (monomialCharacter P) parameters
+    pivots steps steps_valid (by decide +kernel) h (initial P) i v w
+
+theorem coordinates (i : ℕ) (hi : covered.contains i = true) :
+    P.val i = monomial P (powers i) :=
+  h.entry i _ ⟨hi,rfl⟩
 
 theorem covered_ne : ∀ i ∈ covered, P.val i ≠ 0 := by
   intro i hi

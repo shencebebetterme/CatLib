@@ -13,8 +13,7 @@ public import Mathlib.LinearAlgebra.Matrix.Kronecker
 
 /-! # The categorical S-matrix criterion
 
-Specialize the split criterion using nonvanishing of intrinsic dimension.
-The transfer-operator proof of nonsingularity remains available separately.
+The nondegeneracy criterion applies over every algebraically closed field.
 See EGNO, Theorem 8.20.7.
 -/
 
@@ -27,13 +26,12 @@ open FusionCenter
 attribute [local instance] centerRigid CategoryTheory.Abelian.hasFiniteBiproducts
 variable {C : Type*} [Category* C]
 
-/-- Over an algebraically closed field of characteristic zero, the ribbon S-matrix
+/-- Over an algebraically closed field, the ribbon S-matrix
 is invertible exactly when the Müger center consists of sums of the unit. -/
 theorem RibbonStructure.isModular_iff_isMugerNondegenerate_over (k : Type*) [Field k]
-    [IsAlgClosed k] [CharZero k] [BraidedFusionCategory k C] (r : RibbonStructure C) :
-    r.IsModular k ↔ IsMugerNondegenerate C := by
-  rw [r.isModular_iff_intrinsicDim_and_muger k,
-    and_iff_right (FusionCategory.intrinsicDim_ne_zero k C)]
+    [IsAlgClosed k] [BraidedFusionCategory k C] (r : RibbonStructure C) :
+    r.IsModular k ↔ IsMugerNondegenerate C :=
+  r.isModular_iff_trivialMuger k
 
 /-- The categorical S-matrix criterion for complex ribbon fusion categories. -/
 theorem RibbonStructure.isModular_iff_isMugerNondegenerate [BraidedFusionCategory ℂ C] (r : RibbonStructure C) :

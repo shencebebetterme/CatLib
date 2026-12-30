@@ -6,7 +6,7 @@ Created: 2026-12-10 10:52:46 +08:00
 module
 
 public import Mathlib.CategoryTheory.Monoidal.Transport
-public import Mathlib.CategoryTheory.Monoidal.Multifunctor
+public import CatLib.CategoryTheory.Monoidal.ComparisonNaturality
 
 /-! # Pulling back coherence along a fully faithful functor
 
@@ -49,22 +49,13 @@ set_option backward.isDefEq.respectTransparency false in
 def inducingData :
     letI := categoryStruct F ε μ
     Monoidal.InducingFunctorData F := by
-  have hL (X : C) {Y Z : C} (g : Y ⟶ Z) :
-      F.obj X ◁ F.map g ≫ (m X Z).hom = (m X Y).hom ≫ F.map (X ◁ g) :=
-    (μ.hom.app X).naturality g
-  have hR {X Y : C} (f : X ⟶ Y) (Z : C) :
-      F.map f ▷ F.obj Z ≫ (m Y Z).hom = (m X Z).hom ≫ F.map (f ▷ Z) :=
-    congrArg (fun a => NatTrans.app a Z) (μ.hom.naturality f)
-  have hT {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) :
-      (F.map f ⊗ₘ F.map g) ≫ (m Y W).hom = (m X Z).hom ≫ F.map (f ⊗ₘ g) := by
-    rw [tensorHom_def, tensorHom_def, F.map_comp, Category.assoc, hL, ← Category.assoc, hR, Category.assoc]
   letI := categoryStruct F ε μ
   refine {
     μIso := m
     εIso := ε
-    whiskerLeft_eq := fun X {_ _} f => ((Iso.inv_comp_eq _).mpr (hL X f)).symm
-    whiskerRight_eq := fun f Y => ((Iso.inv_comp_eq _).mpr (hR f Y)).symm
-    tensorHom_eq := fun f g => ((Iso.inv_comp_eq _).mpr (hT f g)).symm
+    whiskerLeft_eq := fun X {_ _} f => ((Iso.inv_comp_eq _).mpr (natR F μ X f)).symm
+    whiskerRight_eq := fun f Y => ((Iso.inv_comp_eq _).mpr (natL F μ f Y)).symm
+    tensorHom_eq := fun f g => ((Iso.inv_comp_eq _).mpr (natural F μ f g)).symm
     associator_eq := fun X Y Z => ?_
     leftUnitor_eq := fun X => ?_
     rightUnitor_eq := fun X => ?_ }

@@ -6,14 +6,15 @@ Created: 2026-12-09 19:22:55 +08:00
 module
 
 public import CatLib.FusionCategory.MugerDecomposition
-public import CatLib.FusionCategory.Dimension.Subcategory
+public import CatLib.FusionCategory.Dimension.ExteriorProduct
+public import CatLib.FusionCategory.Dimension.MugerCentralizer
+public import CatLib.TensorCategory.Crossed.NeutralCenter
 
 /-! # Centralizer dimension and double centralization for a nondegenerate subcategory
 
-Müger decomposition enumerates the ambient simples by products. Summing
-their squared dimensions gives the centralizer dimension identity. A product
-lies in the double centralizer precisely when its centralizer factor is
-transparent in the whole category.
+The intersection with the centralizer detects nondegeneracy. In this case
+the factors generate the category, their dimensions multiply and the
+centralizer has the same transparent objects as the ambient category.
 -/
 
 @[expose] public section
@@ -23,68 +24,85 @@ open scoped Classical
 namespace CatLib.ClosedSimpleClasses
 attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {C : Type*} [Category* C]
+section
+attribute [local instance] Abelian.hasFiniteBiproducts ClosedSimpleClasses.fusionCategory
+open TensorCategory
+variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
+  [BraidedFusionCategory k C] [Fintype (SimpleClass C)]
+
+/-- A nondegenerate factor and its centralizer contribute multiplicatively
+to intrinsic global dimension. -/
+theorem intrinsicDim_mul_centralizer (S : ClosedSimpleClasses k C)
+    (nd : IsMugerNondegenerate S.Category) :
+    globalDim k C = globalDim k S.Category * globalDim k S.centralizer.Category :=
+  (S.multiplication_factorization nd).1.globalDim_eq_mul
+
+end
+
+variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
   (nd : IsMugerNondegenerate S.Category)
 local notation "Sub" => ClosedSimpleClasses k C
+attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- EGNO 8.20.10. The transparent simples of a fusion subcategory are exactly
+its simple classes lying in the ambient centralizer. -/
+theorem nondegenerate_iff_inf_centralizer :
+    IsMugerNondegenerate S.Category ↔ S ⊓ S.centralizer = trivial k := by
+  constructor
+  · intro nd
+    exact le_antisymm (fun i hi => eq_unit_of_mem_centralizer nd i hi.1 hi.2) (trivial_le _)
+  intro h
+  let := S.fusionCategory
+  let := BraidedFusionCategory.ofExisting k S.Category
+  apply (isMugerNondegenerate_iff k).mpr
+  intro i hi
+  apply S.simpleEquiv.injective
+  apply Subtype.ext
+  rw [S.unit_label]
+  have trans := (transparent_iff_simple k i.rep).mpr hi
+  have mem : S.centralizer.mem (S.simpleEquiv i).val := by
+    rw [S.simpleEquiv_val]
+    let := S.simple_underlying i.rep
+    intro Y hy
+    let Z : S.Category := ⟨Y, hy⟩
+    have hc : Centralizes i.rep.obj Y := congrArg S.property.ι.map (trans Z (by trivial))
+    exact (hc.symm.of_mono_right (SimpleClass.repOfIso i.rep.obj).hom).symm
+  exact (show S ⊓ S.centralizer ≤ trivial k from le_of_eq h) ⟨(S.simpleEquiv i).property, mem⟩
+
 include nd
+
+omit [Fintype (SimpleClass C)] in
+/-- The ranks of a nondegenerate factor and its centralizer multiply to
+the ambient rank, independently of a ribbon structure. -/
+theorem rank_mul_centralizer_of_nondegenerate :
+    Nat.card (SimpleClass S.Category) * Nat.card (SimpleClass S.centralizer.Category) =
+      Nat.card (SimpleClass C) := by
+  let := SimpleClass.fintype k C
+  rw [← Nat.card_prod]
+  exact Nat.card_congr (S.multiplicationEquiv nd)
+
+/-- A nondegenerate fusion subcategory and its centralizer generate the ambient category. -/
+theorem sup_centralizer_of_nondegenerate : S ⊔ S.centralizer = ⊤ := by
+  rw [S.sup_centralizer_eq_centralizer_inf,S.nondegenerate_iff_inf_centralizer.mp nd]
+  exact top_unique ((le_centralizer_iff ..).mpr (trivial_le _))
 
 /-- A nondegenerate fusion subcategory times its centralizer has the FP dimension of the ambient category. -/
 theorem fpDim_mul_centralizer_of_nondegenerate :
     S.fpDim * S.centralizer.fpDim = fusionGlobalFPDim (C := C) k := by
-  let := S.fusionCategory
-  let := S.centralizer.fusionCategory
-  let := Fintype.ofEquiv _ S.simpleEquiv.symm
-  let := Fintype.ofEquiv _ S.centralizer.simpleEquiv.symm
-  have dim (a : SimpleClass S.Category) (b : SimpleClass S.centralizer.Category) :
-      fusionFPDim k (S.multiplicationEquiv nd (a,b)).rep = fusionFPDim k a.rep * fusionFPDim k b.rep := by
-    rw [S.fpDim_obj, S.centralizer.fpDim_obj]
-    exact (fusionFPDim_iso k (S.multiplicationRepIso nd a b)).trans (fusionFPDim_tensor k _ _)
-  rw [fpDim, fpDim, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass S.Category)),
-    fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass S.centralizer.Category)),
-    fusionGlobalFPDim_numbering k (S.multiplicationEquiv nd), Fintype.sum_prod_type]
-  simp only [dim, mul_pow, Equiv.refl_apply, Finset.sum_mul, Finset.mul_sum]
-  exact Finset.sum_comm
+  rw [S.fpDim_mul_eq_sup_mul_inf, S.sup_centralizer_of_nondegenerate nd,
+    S.nondegenerate_iff_inf_centralizer.mp nd, fpDim_top, fpDim_trivial, mul_one]
 
-/-- A nondegenerate fusion subcategory and its centralizer generate the ambient category. -/
-theorem sup_centralizer_of_nondegenerate : S ⊔ S.centralizer = ⊤ := by
-  apply top_unique
-  intro i _
-  obtain ⟨⟨a,b⟩,rfl⟩ := (S.multiplicationEquiv nd).surjective i
-  let J := S ⊔ S.centralizer
-  apply (J.simple_rep _).mp
-  apply J.property.prop_of_iso (S.multiplicationRepIso nd a b).symm
-  exact ObjectProperty.prop_tensor
-    ((property_le_iff S J).mpr le_sup_left _ a.rep.property)
-    ((property_le_iff S.centralizer J).mpr le_sup_right _ b.rep.property)
+/-- The transparent simples of the complementary factor are exactly the
+transparent simples of the ambient category, as ambient labels. -/
+theorem centralizer_inf_doubleCentralizer :
+    S.centralizer ⊓ S.centralizer.centralizer = (⊤ : Sub).centralizer := by
+  rw [← S.sup_centralizer_of_nondegenerate nd, centralizer_sup]
 
-/-- The double centralizer of a nondegenerate subcategory is generated by it and
-the ambient Müger center, including when the ambient category is degenerate. -/
-theorem doubleCentralizer_of_nondegenerate :
-    S.centralizer.centralizer = S ⊔ (⊤ : Sub).centralizer := by
-  apply le_antisymm _ S.sup_mugerCenter_le_doubleCentralizer
-  intro i hi
-  obtain ⟨⟨a,b⟩,rfl⟩ := (S.multiplicationEquiv nd).surjective i
-  let K := S.centralizer.centralizer
-  let J := S ⊔ (⊤ : Sub).centralizer
-  have hc : K.property (a.rep.obj ⊗ b.rep.obj) :=
-    K.property.prop_of_iso (S.multiplicationRepIso nd a b) ((K.simple_rep _).mpr hi)
-  have ha := (property_le_iff S K).mpr S.le_centralizer_centralizer _ a.rep.property
-  have hall : K.property ((ᘁa.rep.obj : C) ⊗ (a.rep.obj ⊗ b.rep.obj)) :=
-    ObjectProperty.prop_tensor (K.leftDual_mem ha) hc
-  let e := tensorLeftHomLinearEquiv k b.rep.obj (ᘁa.rep.obj : C) a.rep.obj (a.rep.obj ⊗ b.rep.obj)
-  let := S.simple_multiplication nd a b
-  let := S.centralizer.simple_underlying b.rep
-  have nz : e (𝟙 _) ≠ 0 := fun z => id_nonzero _ (e.map_eq_zero_iff.mp z)
-  let := mono_of_nonzero_from_simple nz
-  have hb := K.property.prop_of_mono (e (𝟙 _)) hall
-  have eq : S.centralizer ⊓ K = (⊤ : Sub).centralizer := by
-    rw [← S.sup_centralizer_of_nondegenerate nd, centralizer_sup]
-  have tr : (⊤ : Sub).centralizer.property b.rep.obj :=
-    (congrFun (congrArg property eq) b.rep.obj).mp (by rw [property_inf]; exact ⟨b.rep.property,hb⟩)
-  apply (J.simple_rep _).mp
-  apply J.property.prop_of_iso (S.multiplicationRepIso nd a b).symm
-  exact ObjectProperty.prop_tensor ((property_le_iff S J).mpr le_sup_left _ a.rep.property)
-    ((property_le_iff _ J).mpr le_sup_right _ tr)
+omit nd [Fintype (SimpleClass C)] in
+/-- The double centralizer formula for the nondegenerate factor. -/
+theorem doubleCentralizer_of_nondegenerate (_nd : IsMugerNondegenerate S.Category) :
+    S.centralizer.centralizer = S ⊔ (⊤ : Sub).centralizer :=
+  S.doubleCentralizer
 
 end CatLib.ClosedSimpleClasses

@@ -6,6 +6,7 @@ Created: 2026-12-30 08:23:22 +08:00
 module
 
 public import CatLib.Models.Dihedral.Symbols
+public import CatLib.FusionCategory.FSymbol.NormalForm
 public import CatLib.FusionCategory.Matrix.HilbertModel
 
 /-! # Unitary bases for dihedral fusion rules
@@ -46,8 +47,6 @@ end FSymbol.RootTerm
 namespace CatLib.Dihedral.Symbols
 variable {r m : ℕ} [NeZero r] [NeZero m]
 
-def weight (a b _ : Fin r) : ℤ := if 2 ≤ a.val ∧ 2 ≤ b.val then 2 else 1
-
 def scale (a b _ : Fin r) : ℂˣ :=
   if 2 ≤ a.val ∧ 2 ≤ b.val then
     Units.mk0 (↑(Real.sqrt 2) : ℂ)
@@ -69,12 +68,6 @@ theorem unital : UnitalGauge (0 : Fin r) scale := by
   simp [scale]
 
 variable {A B : RootTerm.Table r m}
-
-/-- A finite integer test on stored coefficients, including zero extension. -/
-abbrev Weighted (A B : RootTerm.Table r m) :=
-  ∀ a b c t x y, (A a b c t x y).n * weight a b x * weight x c t =
-      (B a b c t y x).n * weight b c y * weight a y t ∧
-    (B a b c t y x).p = -(A a b c t x y).p
 
 omit [NeZero r] in
 theorem weighted {z : ℂ} (hz : z ^ m = 1) (h : Weighted A B)
@@ -108,5 +101,18 @@ theorem unitary_of_weighted {C : Type*} [Category* C] [FusionCategory ℂ C]
     (gaugeInverse_eq_star scale _ scale_sq (weighted hz w))
   exact h.rigid_rescale id (fun _ => rfl) self
     (fun x => if x.val < 2 then 1 else 2) (vacuum z f) (vacuum z g) unital
+
+/-- A normal form with weighted inverse table has a unitary model.
+Only the forward vacuum entries need checking. Their nonvanishing forces
+self-duality by support, and the weights give the inverse entries. -/
+theorem Weighted.unitary (w : Weighted A B)
+    (h : ∀ {z : ℂ}, z ^ m = 1 → FusionMat.Coherent N (evaluate A z) (evaluate B z) 0)
+    (f : ∀ i, A i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩)
+    {C : Type*} [Category* C] [FusionCategory ℂ C]
+    (P : NormalForm ℂ N 0 (fun z : {z : ℂ // z ^ m = 1} => evaluate A z) C) :
+    Nonempty (GradedHilbert.UnitaryModel C) := by
+  have hp := h P.parameter.property
+  obtain ⟨self,g⟩ := w.vacuum_data hp f
+  exact unitary_of_weighted P.basis P.unital P.generates P.assoc hp P.parameter.property w self f g
 
 end CatLib.Dihedral.Symbols

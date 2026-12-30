@@ -89,4 +89,47 @@ theorem rigid {z : ℂ} (h : FusionMat.Coherent N (evaluate A z) (evaluate B z) 
   exact h.rigid id (fun _ => rfl) self (fun x => if x.val < 2 then 1 else 2)
     (vacuum z f) (vacuum z g)
 
+def weight (a b _ : Fin r) : ℤ := if 2 ≤ a.val ∧ 2 ≤ b.val then 2 else 1
+
+/-- A finite integer test on stored coefficients, including zero extension. -/
+abbrev Weighted (A B : RootTerm.Table r m) :=
+  ∀ a b c t x y, (A a b c t x y).n * weight a b x * weight x c t =
+      (B a b c t y x).n * weight b c y * weight a y t ∧
+    (B a b c t y x).p = -(A a b c t x y).p
+
+/-- The weights cancel in the vacuum channel, so its inverse entry is
+the conjugate of its forward entry even before evaluating the root. -/
+theorem Weighted.inverse_vacuum (w : Weighted A B) (i : Fin r) :
+    B i i i i 0 0 = (A i i i i 0 0).bar := by
+  obtain ⟨n,p⟩ := w i i i i 0 0
+  have nz : weight i i 0 ≠ 0 := by unfold weight; split <;> decide
+  have hn : (A i i i i 0 0).n = (B i i i i 0 0).n := by
+    apply mul_right_cancel₀ nz
+    simpa only [show weight 0 i i = 1 by simp [weight],
+      show weight i 0 i = 1 by simp [weight],mul_one] using n
+  change (⟨(B i i i i 0 0).n,(B i i i i 0 0).p⟩ : RootTerm m) = _
+  rw [← hn,p]
+  rfl
+
+/-- Coherence and a weighted inverse turn the single forward vacuum test
+into both self-duality and the inverse vacuum test. -/
+theorem Weighted.vacuum_data (w : Weighted A B) {z : ℂ}
+    (h : FusionMat.Coherent N (evaluate A z) (evaluate B z) 0)
+    (f : ∀ i, A i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩) :
+    (∀ i, N i i 0) ∧ (∀ i, B i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩) := by
+  constructor
+  · intro i
+    exact (h.1 i i i i 0 0 (right_ne_zero_of_mul_eq_one (vacuum z f i))).1
+  · intro i
+    simp [w.inverse_vacuum i,f]
+
+/-- A weighted inverse makes the forward vacuum test sufficient for rigidity. -/
+theorem Weighted.rigid (w : Weighted A B) {z : ℂ}
+    (h : FusionMat.Coherent N (evaluate A z) (evaluate B z) 0)
+    (f : ∀ i, A i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩) :
+    letI := FusionMat.monoidalCategory _ _ _ _ h
+    Nonempty (RigidCategory (FusionMat.Obj ℂ (Fin r))) := by
+  obtain ⟨self,g⟩ := w.vacuum_data h f
+  exact Dihedral.Symbols.rigid h self f g
+
 end CatLib.Dihedral.Symbols

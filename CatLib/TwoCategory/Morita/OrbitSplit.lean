@@ -8,7 +8,7 @@ module
 public import CatLib.TwoCategory.Modules.Regular
 public import CatLib.TwoCategory.Modules.Semisimple
 public import CatLib.TwoCategory.Condensation.Separable
-public import CatLib.CategoryTheory.Abelian.Subquotients
+public import CatLib.FusionCategory.DominantRetracts
 
 /-! # Splitting the counit of an orbit functor
 
@@ -37,15 +37,8 @@ of the ambient object. Thus every target of a dominant `F` is a quotient
 of some `F.obj x`. -/
 theorem epiImage_of_dominant (ss : ∀ y : D, IsFiniteSemisimple y)
     (dom : IsDominant F) (y : D) : ∃ (x : A) (b : F.obj x ⟶ y), Epi b := by
-  obtain ⟨x, s, i, p, hi, hp⟩ := dom y
-  let (z : D) : Projective z := projective_of_semisimple ss z
-  have ex := ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact i)
-    hi (inferInstanceAs (Epi (cokernel.π i)))
-  let sp := ex.splittingOfProjective
-  let r : F.obj x ⟶ s := sp.r
-  have h : i ≫ r = 𝟙 s := sp.f_r
-  exact ⟨x, r ≫ p, epi_of_epi_fac (show i ≫ r ≫ p = p by
-    rw [← Category.assoc, h, Category.id_comp])⟩
+  obtain ⟨x, ⟨r⟩⟩ := (IsDominant.iff_retract ss).mp dom y
+  exact ⟨x, r.r, inferInstance⟩
 
 /-- A dominant left adjoint to a semisimple target has pointwise epic
 counit. An epimorphism `F.obj x ⟶ y` factors through the counit by adjunction. -/

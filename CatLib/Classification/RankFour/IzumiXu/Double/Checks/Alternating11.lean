@@ -5,7 +5,7 @@ Created: 2026-12-30 08:13:31 +08:00
 -/
 module
 
-public import CatLib.Classification.RankFour.IzumiXu.Double.Certificate
+public import CatLib.Classification.RankFour.IzumiXu.Double.Checks.PairedRotation
 
 /-! # Alternating pairing with rotation exponents (1, 1)
 
@@ -99,12 +99,7 @@ private def eliminate : Elimination where
     ⟨47, [(6,((1,1),0,0))], 8,
      [(48,const 1),(38,const 3),(64,const (-1))]⟩]
 
-private def witness : Combination :=
-  ⟨8,
-   [(((0,0),(0,1),(0,0),(1,1)),((0,-1),0,0)),(((0,0),(0,0),(0,0),(0,0)),((-1,-1),0,0)),
-    (((0,0),(0,1),(0,0),(0,1)),((-1,-1),0,0)),(((0,0),(0,0),(0,0),(1,0)),((0,-1),0,0))]⟩
-
-private theorem certificate : Rejects eliminate patternOf false witness := by
+private theorem certificate : Rejects eliminate patternOf false pairedRotation := by
   decide +kernel
 
 theorem exclude {R : Data} {η : ℂ} (h : Positioned R ⟨true,false,1,1⟩ η) : False :=

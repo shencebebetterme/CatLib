@@ -6,12 +6,13 @@ Created: 2026-12-12 05:27:52 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.NeutralDescentFusion
-public import CatLib.TensorCategory.Crossed.Faithful
+public import CatLib.FusionCategory.Grading.NeutralDimension
 public import CatLib.FusionCategory.Dimension.Condensation
 public import CatLib.FusionCategory.Dimension.NondegenerateCentralizer
 public import CatLib.FusionCategory.NondegenerateImage
 public import CatLib.FusionCategory.Dimension.Dominant
 public import CatLib.Models.FiniteGroupRepresentations.Dimension
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Dimensions in the de-equivariantization of the neutral centralizer
 
@@ -26,28 +27,6 @@ namespace CatLib.FusionGrading
 open CategoryTheory MonoidalCategory FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-section
-variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G]
-    {C : Type*} [Category* C] [FusionCategory k C] [Fintype (SimpleClass C)] (γ : FusionGrading k C G)
-attribute [local instance] neutralFusionCategory
-local notation "B" => γ.Component 1
-
-/-- The FP dimension computed inside the neutral component agrees with the
-sum over neutral simple labels in the ambient category. -/
-theorem globalFPDim_neutral_eq : fusionGlobalFPDim (C := B) k = γ.neutralClasses.fpDim := by
-  let := SimpleClass.fintype k B
-  let I := (γ.component k C 1).ι
-  let ff := Functor.FullyFaithful.ofFullyFaithful I
-  have eq : FusionImage.classes k I ff = γ.neutralClasses := by
-    apply SetLike.ext
-    intro i
-    change I.essImage i.rep ↔ γ.degree i = 1
-    rw [← γ.component_simple_rep]
-    exact ⟨fun ⟨Y,⟨e⟩⟩ => (γ.component k C 1).prop_of_iso e Y.property,
-      fun h => ⟨⟨_,h⟩,⟨Iso.refl _⟩⟩⟩
-  rw [← eq, FusionImage.fpDim]
-
-end
 
 universe u
 variable {k G : Type u} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
@@ -91,7 +70,7 @@ theorem neutralFunctionAlgebra_fpDim :
     fusionFPDim k (Deequivariantization.algebra γ.neutralRepresentation).X = Fintype.card G := by
   let F := γ.neutralRepresentation
   change fusionFPDim k (F.obj (FiniteGroupRepresentations.functions k G)) = _
-  rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm) (Functor.Monoidal.εIso F).symm,
+  rw [fusionFPDim_monoidal k F,
     FiniteGroupRepresentations.fusionFPDim_eq_finrank,
     Module.finrank_eq_nat_card_basis (Pi.basisFun k G), Nat.card_eq_fintype_card]
 

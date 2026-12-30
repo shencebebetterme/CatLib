@@ -135,7 +135,7 @@ variable {C : Type*} [Category.{0} C] [FusionCategory ℂ C] {k : ℕ}
 
 include r
 
-theorem oneNew (n : ℕ) : TensorLink.OneNew ℂ (level V (n+2)) (level V n) := by
+theorem oneNew (n : ℕ) : Semisimple.OneNew ℂ (level V (n+2)) (level V n) := by
   let i : Weight k := ⟨min k (n+2),by omega⟩
   refine ⟨d.simpleClassEquiv i, fun j => ?_⟩
   obtain ⟨l,rfl⟩ := d.simpleClassEquiv.surjective j

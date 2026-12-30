@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.NearGroup.Blocks
 public import CatLib.Models.NearGroupFour.Channels
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 
 /-! # Near-group coordinates on the two rows of order four -/
 
@@ -64,9 +65,7 @@ def shape : NearGroup (rules s) (Lines s) where
   xxx := by cases s <;> decide +kernel
 
 theorem solution_table (R : Solution s) :
-    categoryTable ℂ (R.numbering (Equiv.refl Label)) = RankFive.table (row s) := by
-  funext a b c
-  rw [R.categoryTable_numbering]
-  exact ((channels s).slots_card a b c).trans (catalog s a b c)
+    categoryTable ℂ (R.numbering (Equiv.refl Label)) = RankFive.table (row s) :=
+  (channels s).categoryTable_of_multiplicity R (Equiv.refl Label) (catalog s)
 
 end CatLib.NearGroupFour

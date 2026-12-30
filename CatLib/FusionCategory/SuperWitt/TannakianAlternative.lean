@@ -46,6 +46,22 @@ theorem LinearBraidedEmbedding.superCenter_or_tannakian (j : LinearBraidedEmbedd
     have tan := exists_nontrivial_tannakian_of_symmetric (C := Z.Category) gt
     exact tan.map { F := Z.property.ι, ff := Z.property.fullyFaithfulι }
 
+/-- Restrict the specified marking to a fusion subcategory containing
+its image. The absence of nontrivial Tannakian subcategories ensures
+that this is the whole symmetric center of the subcategory. -/
+def SuperCenter.restrictOfNoTannakian [Fintype (SimpleClass C)] (s : SuperCenter ℂ C)
+    (D : ClosedSimpleClasses ℂ C) (inc : ∀ X, D.property (s.F.obj X))
+    (nt : ¬ HasNontrivialTannakianSubcategory ℂ C) :
+    letI := BraidedFusionCategory.ofExisting ℂ D.Category
+    SuperCenter ℂ D.Category := by
+  let := BraidedFusionCategory.ofExisting ℂ D.Category
+  let j := s.toLinearBraidedEmbedding.restrict D.property inc
+  have tr (X : SVec ℂ) (Y : D.Category) : Centralizes (j.F.obj X) Y :=
+    (centralizes_map_iff D.property.ι _ _).mp ((s.transparent _).mp (s.F.obj_mem_essImage X) Y.obj)
+  have no : ¬ HasNontrivialTannakianSubcategory ℂ D.Category := fun bad =>
+    nt (bad.map { F := D.property.ι, ff := D.property.fullyFaithfulι })
+  exact { j with transparent := (j.superCenter_or_tannakian tr).resolve_right no }
+
 /-- The original copy of sVec remains transparent in every intermediate
 fusion subcategory. It either is its center, or there is already a
 nontrivial Tannakian subcategory of the ambient category. -/
@@ -54,12 +70,8 @@ theorem SuperCenter.restrict_or_tannakian [Fintype (SimpleClass C)] (s : SuperCe
     letI := BraidedFusionCategory.ofExisting ℂ D.Category
     IsSlightlyDegenerate ℂ D.Category ∨ HasNontrivialTannakianSubcategory ℂ C := by
   let := BraidedFusionCategory.ofExisting ℂ D.Category
-  let lifted := s.toLinearBraidedEmbedding.restrict D.property (fun X => inc _ (s.F.obj_mem_essImage X))
-  have tr (X : SVec ℂ) (Y : D.Category) : Centralizes (lifted.F.obj X) Y := by
-    apply (centralizes_map_iff D.property.ι _ _).mp
-    exact (s.transparent _).mp (s.F.obj_mem_essImage X) Y.obj
-  rcases lifted.superCenter_or_tannakian tr with eq | tan
-  · exact Or.inl ⟨{ lifted with transparent := eq }⟩
-  · exact Or.inr (tan.map { F := D.property.ι, ff := D.property.fullyFaithfulι })
+  by_cases nt : HasNontrivialTannakianSubcategory ℂ C
+  · exact .inr nt
+  · exact .inl ⟨s.restrictOfNoTannakian D (fun X => inc _ (s.F.obj_mem_essImage X)) nt⟩
 
 end CatLib

@@ -19,15 +19,15 @@ set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 800000
 set_option backward.isDefEq.respectTransparency false
 
-variable {k I : Type} [Field k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C]
-    [Category.{0} D] [FusionCategory k D]
+variable {k I : Type*} [Field k]
+    {C D : Type*} [Category* C] [FusionCategory k C]
+    [Category* D] [FusionCategory k D]
     {V : I → C} {W : I → D}
 
 variable (v : Labels V) (F : C ⥤ D) [F.Additive]
     (μ : curriedTensorPre F ≅ curriedTensorPost F)
 local notation "m" => fun X Y => Iso.app (Iso.app μ X) Y
-open Category
+open Category TensorComparison
 
 include v in
 theorem test (G : C ⥤ D) [G.Additive] {X : C} {Y : D} {f g : G.obj X ⟶ Y}
@@ -37,20 +37,6 @@ theorem test (G : C ⥤ D) [G.Additive] {X : C} {Y : D} {f g : G.obj X ⟶ Y}
   obtain ⟨i,rfl⟩ := v.index.surjective x
   apply (cancel_epi (G.map (v.iso i).hom)).mp
   simpa only [G.map_comp,assoc] using h i ((v.iso i).hom ≫ a)
-
-omit [F.Additive] in
-@[reassoc] theorem left_natural {X Y Z X' Y' Z' : C} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
-    ((F.map f ⊗ₘ F.map g) ⊗ₘ F.map h) ≫ (m X' Y').hom ▷ F.obj Z' ≫ (m (X' ⊗ Y') Z').hom =
-      (m X Y).hom ▷ F.obj Z ≫ (m (X ⊗ Y) Z).hom ≫ F.map ((f ⊗ₘ g) ⊗ₘ h) := by
-  rw [← natural,← tensorHom_id,← tensorHom_id, tensorHom_comp_tensorHom_assoc,
-    tensorHom_comp_tensorHom_assoc,natural,comp_id,id_comp]
-
-omit [F.Additive] in
-@[reassoc] theorem right_natural {X Y Z X' Y' Z' : C} (f : X ⟶ X') (g : Y ⟶ Y') (h : Z ⟶ Z') :
-    (F.map f ⊗ₘ (F.map g ⊗ₘ F.map h)) ≫ F.obj X' ◁ (m Y' Z').hom ≫ (m X' (Y' ⊗ Z')).hom =
-      F.obj X ◁ (m Y Z).hom ≫ (m X (Y ⊗ Z)).hom ≫ F.map (f ⊗ₘ (g ⊗ₘ h)) := by
-  rw [← natural,← id_tensorHom,← id_tensorHom,tensorHom_comp_tensorHom_assoc,
-    tensorHom_comp_tensorHom_assoc,natural,comp_id,id_comp]
 
 include v in
 theorem association (t : ∀ i j l,

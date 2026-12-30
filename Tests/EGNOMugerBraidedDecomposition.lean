@@ -14,27 +14,27 @@ universe u v w
 section
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type w} [Category.{v} C]
   [BraidedFusionCategory k C] [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
-  (nd : IsMugerNondegenerate S.Category) (nz : TensorCategory.globalDim k S.Category ≠ 0)
+  (nd : IsMugerNondegenerate S.Category)
 
 example : TensorCategory.IsProdBraided S.multiplication := S.isProdBraided_multiplication
 
 example : TensorCategory.IsDeligneProduct k S.multiplication :=
-  (S.multiplication_factorization nd nz).1
+  (S.multiplication_factorization nd).1
 
 example : TensorCategory.IsNondegenerate k C ↔ TensorCategory.IsNondegenerate k S.centralizer.Category :=
-  (S.multiplication_factorization nd nz).2
+  (S.multiplication_factorization nd).2
 
 example (r : RibbonStructure C) (h : (S.restrictRibbon r).IsModular k) :
     TensorCategory.IsDeligneProduct k S.multiplication :=
   S.isDeligneProduct_multiplication_of_modular r h
 
 example : SimpleClass S.Category × SimpleClass S.centralizer.Category ≃ SimpleClass C :=
-  S.multiplicationEquivOfNonzero nd nz
+  S.multiplicationEquiv nd
 
 example (X X' : S.Category) (Y Y' : S.centralizer.Category) :
     ∃ e : ((X ⟶ X') ⊗[k] (Y ⟶ Y')) ≃ₗ[k] (X.obj ⊗ Y.obj ⟶ X'.obj ⊗ Y'.obj),
       ∀ (f : X ⟶ X') (g : Y ⟶ Y'), e (f ⊗ₜ[k] g) = f.hom ⊗ₘ g.hom :=
-  S.multiplication_homEquiv nd nz X X' Y Y'
+  S.multiplication_homEquiv nd X X' Y Y'
 end
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {C : Type (u+1)} [Category.{u} C]

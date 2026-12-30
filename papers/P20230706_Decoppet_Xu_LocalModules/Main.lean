@@ -153,7 +153,7 @@ open CategoryTheory CatLib CatLib.TwoCategory
 #check ModCat.forget_full
 #check ModCat.forget_isEquivalence
 #check TwoVect.Resize.pseudofunctor
-#check TwoVect.simpleClassPiEquiv
+#check SimpleClass.piEquiv
 #check TwoVect.card_simpleClass_fin
 #check Comparison.local_toTwoVect
 #check Comparison.twoVectOfGenerator

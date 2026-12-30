@@ -57,7 +57,7 @@ theorem Good.whiskerRight {f} (h : Good A B f) (F : Operator r Z) :
 
 theorem Good.tensor {H : Operator r D} {f g} (h : Good A B f) (l : Good F H g) :
     Good (A.pair F) (B.pair H) (f ⊗ₘ g) := by
-  rw [tensorHom_def]
+  rw [MonoidalCategory.tensorHom_def]
   exact (h.whiskerRight F).comp (l.whiskerLeft B)
 
 variable (A B F)

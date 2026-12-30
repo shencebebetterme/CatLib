@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Dimension.RegularHom
 public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Global FP dimension along a tensor adjunction
 
@@ -72,7 +73,7 @@ theorem fusionGlobalFPDim_regular_sum [Fintype (SimpleClass C)] [Fintype (Simple
       ∑ j : SimpleClass D, fusionFPDim k j.rep * regularHomWeight k F j.rep := by
   rw [← regularHomWeight_pairing k F, fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass C))]
   exact Finset.sum_congr rfl fun i _ => by
-    rw [fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm) (Functor.Monoidal.εIso F).symm]
+    rw [fusionFPDim_monoidal k F]
     exact sq _
 
 /-- A linear adjunction transposes multiplicities. Pairing its two matrices
@@ -100,8 +101,7 @@ theorem fusionGlobalFPDim_equivalence (E : C ≌ D) [E.functor.Monoidal]
     fusionGlobalFPDim_numbering k (Equiv.refl (SimpleClass D))]
   apply Finset.sum_congr rfl
   intro j _
-  have e := fusionFPDim_map k E.functor (fun X Y => (Functor.Monoidal.μIso E.functor X Y).symm)
-    (Functor.Monoidal.εIso E.functor).symm (E.inverse.obj j.rep)
+  have e := fusionFPDim_monoidal k E.functor (E.inverse.obj j.rep)
   have c : E.functor.obj (E.inverse.obj j.rep) ≅ j.rep := E.counitIso.app _
   rw [← e, fusionFPDim_iso k c]
   exact (sq _).symm

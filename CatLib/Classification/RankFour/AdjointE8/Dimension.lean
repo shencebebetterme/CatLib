@@ -57,11 +57,8 @@ theorem spherical (h : Model.adjointE8.Represents C) :
 
 theorem pivotal_iff_tensor (h : Model.adjointE8.Represents C)
     (p : PivotalStructure C) (q : PivotalStructure D) :
-    PivotallyEquivalent ℂ p q ↔ TensorCategory.IsTensorEquivalent ℂ C D := by
-  refine ⟨fun t => t.tensor,fun t => ?_⟩
-  obtain ⟨E,m,_,l⟩ := (TensorCategory.isTensorEquivalent_iff ℂ C D).mp t
-  let := unique_pivot h
-  exact pivotallyEquivalent_of_unique p q E l
+    PivotallyEquivalent ℂ p q ↔ TensorCategory.IsTensorEquivalent ℂ C D :=
+  PivotallyEquivalent.iff_tensor_of_unique ℂ p q (unique_pivot h)
 
 /-- The Perron root of the principal quartic. -/
 def perron : ℂ := Model.adjointE8.table.globalFPDim

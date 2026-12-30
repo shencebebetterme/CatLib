@@ -6,6 +6,7 @@ Created: 2026-12-11 00:46:18 +08:00
 module
 
 public import CatLib.FusionCategory.SuperWitt.Decomposition
+public import CatLib.FusionCategory.BraidedRestriction
 public import CatLib.FusionCategory.RelativeProduct.Join
 public import CatLib.TensorCategory.Module.RelativeDeligneTarget
 
@@ -24,25 +25,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory
 set_option backward.isDefEq.respectTransparency false
-
-namespace LinearBraidedEmbedding
-variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
-  [MonoidalCategory C] [MonoidalCategory D] [BraidedCategory C] [BraidedCategory D]
-  [Preadditive C] [Preadditive D] [Linear k C] [Linear k D]
-
-/-- A braided tensor embedding is a linear braided equivalence onto any
-full monoidal subcategory whose objects are precisely its essential image. -/
-def equivToImage (j : LinearBraidedEmbedding k C D) (P : ObjectProperty D) [P.IsMonoidal]
-    (h : ∀ W, P W ↔ j.F.essImage W) : LinearBraidedEquivalence k C P.FullSubcategory := by
-  let m := fun V => (h _).mpr (j.F.obj_mem_essImage V)
-  let f := j.restrict P m
-  letI : f.F.IsEquivalence := {
-    full := f.ff.full
-    faithful := f.ff.faithful
-    essSurj := ⟨fun W => (j.restrict_essImage P m W).mpr ((h _).mp W.property)⟩ }
-  exact { equiv := f.F.asEquivalence, braided := f.braided, additive := f.additive, linear := f.linear }
-
-end LinearBraidedEmbedding
 
 namespace SuperWitt.Product
 universe u vT uT

@@ -5,7 +5,7 @@ Created: 2026-12-27 15:56:32 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Unitarity.HilbertModel
+public import CatLib.Models.GradedHilbert.LinearModel
 public import CatLib.FusionCategory.Unitarity.PositiveTrace
 public import CatLib.TensorCategory.Pivotal.KaroubianIdeal
 
@@ -67,7 +67,8 @@ theorem exists_positivePairing_iff (p : PivotalStructure C) :
     simpa only [DaggerCategory.dagger_id, Category.id_comp, Functor.id_map] using
       (h i.rep i.rep).2 (𝟙 i.rep) (id_nonzero _)
   · intro h
-    obtain ⟨c⟩ := FusionCategory.nonempty_cstar C
+    let := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
+    obtain ⟨c⟩ := Semisimple.nonempty_cstar C (IsMultifusionCategory.semisimple (k := ℂ))
     exact ⟨c.toDaggerCategory, p.positivePairing_of_simple h (𝟭 C) (fun _ => rfl)⟩
 
 end PivotalStructure

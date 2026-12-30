@@ -10,6 +10,7 @@ public import CatLib.CategoryTheory.Semisimple.DominantConstituents
 public import CatLib.CategoryTheory.Monoidal.Duality.MapPairing
 public import CatLib.FusionCategory.Dimension.RegularHom
 public import CatLib.CategoryTheory.Monoidal.Duality.RigidLinear
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Constituents in the image of a tensor functor
 
@@ -147,8 +148,7 @@ theorem exists_target (i : SimpleClass C) :
   let := SimpleClass.fintype k D
   by_contra! z
   apply (fusionFPDim_rep_pos k i).ne'
-  rw [← fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-    (Functor.Monoidal.εIso F).symm, fusionFPDim_sum_simples]
+  rw [← fusionFPDim_monoidal k F, fusionFPDim_sum_simples]
   exact Finset.sum_eq_zero fun x _ => by
     have m : Module.finrank k (x.rep ⟶ F.obj i.rep) = 0 :=
       Nat.eq_zero_of_not_pos fun t => z x (show ∃ f : x.rep ⟶ F.obj i.rep, f ≠ 0 from

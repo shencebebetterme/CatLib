@@ -5,7 +5,7 @@ Created: 2026-12-26 11:16:27 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Center.NondegenerateFusion
+public import CatLib.Modular.NondegenerateSMatrix
 public import CatLib.TensorCategory.Center.CoendPairing
 public import CatLib.TensorCategory.Center.FiniteProducts
 public import CatLib.TensorCategory.Distinguished.FactorizableUnimodular

@@ -56,12 +56,10 @@ variable {k : ℕ} (hk : 1 ≤ k)
     {M : Type*} [Category* M] [Abelian M] [Linear ℂ M] [MonoidalLeftAction (SU2 k) M]
     [LinearModuleCategory (SU2 k) M ℂ] [FiniteAbelianCategory ℂ M]
     (ss : ∀ m : M, IsFiniteSemisimple m)
-    (irr : IsIndecomposableSemisimpleAction (C:=SU2 k) (M:=M))
     (A : Mon (SU2 k)) (sep : IsSeparableAlgebraObject A.X)
-    (dim : Module.finrank ℂ (𝟙_ (SU2 k) ⟶ A.X) = 1)
 
 local notation "X" => line k (Fin.mk 1 (Nat.lt_succ_of_le hk))
-include ss irr sep dim in
+include ss sep in
 theorem module_equiv_of_action
     (e : SimpleClass M ≃ SimpleClass (RightModules A.X))
     (adj : ∀ s t, moduleActionMatrix ℂ (X) (e t) (e s) = moduleActionMatrix ℂ (X) t s) :
@@ -69,10 +67,7 @@ theorem module_equiv_of_action
   let := RightModules.linearModuleCategory ℂ A.X
   let := RightModules.finiteAbelian_of_separable ℂ A.X sep
   let tt := RightModules.semisimple_of_fusion ℂ sep
-  let := RightModules.simple_regular_of_finrank_one ℂ A.X (tt _) dim
-  let : Nonempty (SimpleClass M) := ⟨e.symm (SimpleClass.of (RightModules.regular A.X))⟩
-  obtain ⟨E,_⟩ := (data k).spinHalf_recognition hk ss tt irr
-    (RightModules.indecomposable_of_separable_of_finrank_one ℂ A.X sep dim) e adj
+  obtain ⟨E,_⟩ := (data k).spinHalf_recognition hk ss tt e adj
   exact ⟨E⟩
 
 end SlTwo.SU2

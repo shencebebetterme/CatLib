@@ -12,6 +12,9 @@ public import CatLib.FusionCategory.Finiteness.GrothendieckMaps
 public import CatLib.FusionCategory.Finiteness.Pivotal
 public import CatLib.FusionCategory.Finiteness.FiberFunctors
 public import CatLib.FusionCategory.Finiteness.ModuleCategories
+public import CatLib.FusionCategory.Grothendieck.MarkingTransport
+public import CatLib.FusionCategory.Grothendieck.ModularFiber
+public import CatLib.FusionCategory.Grothendieck.ModularChoices
 
 /-! # Ocneanu finiteness of tensor categories, functors and module categories -/
 
@@ -56,6 +59,42 @@ open CatLib CatLib.FusionMultiplicity CatLib.FusionMultiplicity.Rules
 #check Categorification.finite_based_classes
 #check Categorification.realizationSetoid
 #check Categorification.finite_categorifications
+
+-- For a fixed fusion table, changing the numbering of simples acts on
+-- marked realizations. The stabilizer is the image on labels of the
+-- tensor autoequivalence group. See docs/MarkingActions.md.
+#check FusionTable.Realization.forgetMarking_eq_iff
+#check FusionTable.Realization.labelHom_range
+#check FusionTable.Realization.quotientKerEquivStabilizer
+#check FusionTable.Realization.card_fiber_eq_labelHom_index
+#check FusionTable.Realization.Carries.labelHom_range
+#check ClassifiedBy.withMarkings_iff
+#check ClassifiedBy.tensor_iff_changeMarking
+
+-- In a commuting square of orbit projections, fixing a point upstairs
+-- leaves its stabilizer acting on the lifts. The two prescribed images
+-- have a common fiber described by cosets.
+#check IsOrbitProjection.Square.fiberProjection
+#check IsOrbitProjection.Square.jointFiberEquivCosets
+#check IsOrbitProjection.Square.bijective_onFiber_iff
+#check FusionTable.Realization.braidingOrbits
+#check FusionTable.Realization.ribbonChoiceOrbits
+#check FusionTable.BraidedRealization.ribbonChoiceOrbits
+
+-- Over a marked braided class, its actual ribbons form the marked fiber.
+-- For a nondegenerate class in characteristic zero every ribbon is modular.
+#check FusionTable.BraidedRealization.ribbonFiberEquiv
+#check FusionTable.BraidedRealization.ribbonChoice_iff
+#check FusionTable.BraidedRealization.modularFiberEquiv
+#check FusionTable.BraidedRealization.ribbonClassesOverNondegenerate
+
+-- For invertible S in characteristic zero, compare the permutations
+-- coming from braided autoequivalences with those preserving S and T.
+-- The two relative indices have opposite directions.
+#check FusionTable.RibbonRealization.labelHom_range_eq_inf_data
+#check FusionTable.RibbonRealization.index_ribbon_of_modular
+#check FusionTable.RibbonRealization.index_autoToData
+#check FusionTable.RibbonRealization.label_ranges_eq_iff
 
 -- A positive map on K₀ fixes the underlying functor up to ordinary
 -- isomorphism. Counting tensorators then gives monoidal isomorphism classes.

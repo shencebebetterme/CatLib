@@ -7,7 +7,6 @@ module
 
 public import CatLib.FusionCategory.Grading.Pullback
 public import CatLib.FusionCategory.Grading.HomogeneousPart
-public import CatLib.FusionCategory.Center.AdjunctionMultiplicities
 
 /-! # Homogeneous parts under a simple-preserving functor
 
@@ -78,19 +77,8 @@ variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)
 
 theorem homogeneousPart_fpDim_pullback (g : G) (X : D) :
     fusionFPDim k (γ.homogeneousPart g (F.obj X)).obj =
-      fusionFPDim k ((γ.pullback F label liftIso).homogeneousPart g X).obj := by
-  rw [γ.homogeneousPart_fpDim,← Finset.sum_filter]
-  simp_rw [fun x : SimpleClass C => hom_finrank_image k F x.rep X,
-    Nat.cast_sum,Nat.cast_mul,Finset.sum_mul]
-  rw [Finset.sum_comm,(γ.pullback F label liftIso).homogeneousPart_fpDim]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have a (x : SimpleClass C) : Module.finrank k (x.rep ⟶ F.obj i.rep) =
-      if x = label i then 1 else 0 := by
-    rw [(Linear.homCongr k (Iso.refl _) (liftIso i)).finrank_eq,simpleClass_hom_finrank]
-  have d : fusionFPDim k (label i).rep = fusionFPDim k i.rep :=
-    (fusionFPDim_iso k (liftIso i).symm).trans
-      (fusionFPDim_map k F (fun X Y => (Functor.Monoidal.μIso F X Y).symm)
-        (Functor.Monoidal.εIso F).symm _)
-  simp [a,mul_ite,ite_mul,pullback,d]
+      fusionFPDim k ((γ.pullback F label liftIso).homogeneousPart g X).obj :=
+  γ.homogeneousPart_fpDim_map (γ.pullback F label liftIso) F
+    (γ.component_obj_of_label F label liftIso) g X
 
 end CatLib.FusionGrading

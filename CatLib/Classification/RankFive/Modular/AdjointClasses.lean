@@ -5,7 +5,7 @@ Created: 2026-12-30 01:18:41 +08:00
 -/
 module
 
-public import CatLib.Classification.InvariantEquivalence
+public import CatLib.Classification.TwistInvariant
 public import CatLib.Classification.Modular.PrimeModelClasses
 public import CatLib.Classification.Modular.RankClasses
 public import CatLib.Classification.RankFive.Modular.AdjointTensor
@@ -43,15 +43,8 @@ theorem ribbon_classification :
     exact (RibbonRealization.ribbonSetoid_iff P Q).trans (ribbon_invariant_iff P.table_eq P.ribbon Q)
 
 theorem braided_classification :
-    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 7) := by
-  apply ribbon_classification.descend RibbonRealization.toBraidedRealization _ braidedInvariant_forget
-  · intro P Q
-    let := unique_pivot P.table_eq
-    exact (BraidedRealization.braidedSetoid_iff P.toBraidedRealization Q.toBraidedRealization).trans
-      ((P.ribbon.ribbon_iff_braided_of_unique_pivot ℂ Q.ribbon).symm.trans
-        (RibbonRealization.ribbonSetoid_iff P Q).symm)
-  intro B
-  exact ⟨⟨B,canonicalRibbon B⟩,rfl⟩
+    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 7) :=
+  ribbon_classification.braided_of_unique_pivot canonicalRibbon (fun P => unique_pivot P.table_eq)
 
 abbrev TensorModel := Realization.{1,0,0} ℂ laws
 abbrev tensorRel : Setoid TensorModel := Realization.tensorSetoid ℂ _
@@ -98,12 +91,10 @@ theorem card_tensor : Nat.card (Quotient tensorRel) = 3 :=
       pairDimension_eq_iff).trans (by decide))
 
 theorem card_braided : Nat.card (Quotient braidedRel) = 6 :=
-  (Nat.card_congr braided_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 7).trans (by decide))
+  braided_classification.card_primitiveRoots.trans (by decide)
 
 theorem card_ribbon : Nat.card (Quotient ribbonRel) = 6 :=
-  (Nat.card_congr ribbon_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 7).trans (by decide))
+  ribbon_classification.card_primitiveRoots.trans (by decide)
 
 theorem exists_ribbon (P : BraidedRealization.Nondegenerate.{1,0} (entry .adjointThreeFour).laws) :
     Nonempty (RibbonStructure P.val.C) :=

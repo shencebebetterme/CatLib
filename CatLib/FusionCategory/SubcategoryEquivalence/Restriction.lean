@@ -43,10 +43,9 @@ theorem comap_essImage (Y : D) : S.property Y ↔ (F).essImage Y := by
     exact S.property.prop_of_iso e ((comapEquivalence_property k E S X.obj).mp X.property)
 
 /-- The equivalence on the full inverse image of a subcategory. -/
-def restrictEquivalence : (T).Category ≌ S.Category := by
-  let ff := (T).property.fullyFaithfulι.comp E.fullyFaithfulFunctor
-  let := throughEquivalence k (F) ff S (comap_essImage k E S)
-  exact (through k (F) S (comap_essImage k E S)).asEquivalence
+def restrictEquivalence : (T).Category ≌ S.Category :=
+  FusionImage.equivalence k (F) ((T).property.fullyFaithfulι.comp E.fullyFaithfulFunctor) S
+    (comap_essImage k E S)
 
 local notation "R" => restrictEquivalence k E S
 local notation "P" => through k (F) S (comap_essImage k E S)

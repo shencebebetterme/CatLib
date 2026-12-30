@@ -152,17 +152,6 @@ theorem witt_index (A : ModularExtension (SVec ℂ)) :
   rw [← SuperWitt.isingEquiv_val]
   exact congrArg Subtype.val (SuperWitt.isingEquiv.apply_symm_apply (wittEquiv A.cls).toAdd).symm
 
-/-- Every unitary representative has a positive ribbon structure. -/
-theorem pseudoUnitary (A : ModularExtension (SVec ℂ)) : IsPseudoUnitary A.toMinimal.X.C := by
-  let := A.daggerCategory
-  let := A.daggerLinear
-  let := A.isFusion
-  let := A.isUnitaryModular
-  obtain ⟨D, c, b, d, u, ⟨e⟩⟩ :=
-    IsUnitaryBraidedFusion.exists_model.{1,0} (D := A.carrier)
-  let := UnitaryFusionCategory.ofExisting D
-  exact IsPseudoUnitary.of_equivalence (C := A.toMinimal.X.C) e.equiv (Unitary.pseudoUnitary D)
-
 /-- The classification phase is computed by the normalized Gauss sum of the
 positive ribbon on the given unitary representative. -/
 theorem chargePhase_cls (A : ModularExtension (SVec ℂ)) [Fintype (SimpleClass A.toMinimal.X.C)]

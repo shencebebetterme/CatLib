@@ -6,8 +6,8 @@ Created: 2026-12-30 03:52:28 +08:00
 module
 
 public import CatLib.Classification.RankFour.RepD10.Symmetry
-public import CatLib.Classification.Invariant
-public import CatLib.Classification.Modular.RankClasses
+public import CatLib.Classification.ModelClasses
+public import CatLib.Classification.Modular.EmptyClasses
 public import CatLib.Classification.UniqueBraidable
 
 /-! # Actual equivalence classes and forgetful maps for dihedral categories
@@ -41,24 +41,21 @@ def ribbonParameter (P : RibbonRealization ℂ laws) : Fin 3 := braidedParameter
 
 theorem braided_classification :
     ClassifiedBy (BraidedRealization.braidedSetoid.{1,0} ℂ laws)
-      braidedParameter (fun _ => True) where
-  exists_iff t :=
-    ⟨fun _ => ⟨(realization t).toBraidedRealization,parameter_model t⟩,fun _ => True.intro⟩
-  equiv_iff P Q :=
+      braidedParameter (fun _ => True) :=
+  ClassifiedBy.ofSection (fun t => (realization t).toBraidedRealization) parameter_model fun P Q =>
     (BraidedRealization.braidedSetoid_iff P Q).trans (braided_iff P.table_eq Q.table_eq)
 
 theorem ribbon_classification :
     ClassifiedBy (RibbonRealization.ribbonSetoid.{1,0} ℂ laws)
-      ribbonParameter (fun _ => True) where
-  exists_iff t := ⟨fun _ => ⟨realization t,parameter_model t⟩,fun _ => True.intro⟩
-  equiv_iff P Q :=
+      ribbonParameter (fun _ => True) :=
+  ClassifiedBy.ofSection realization parameter_model fun P Q =>
     (RibbonRealization.ribbonSetoid_iff P Q).trans (ribbon_iff P.table_eq Q.table_eq P.ribbon Q.ribbon)
 
 def braidedClasses : BraidedClass ≃ Fin 3 :=
-  braided_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  braided_classification.labelsEquiv
 
 def ribbonClasses : RibbonClass ≃ Fin 3 :=
-  ribbon_classification.classesEquiv.trans (Equiv.subtypeUnivEquiv fun _ => True.intro)
+  ribbon_classification.labelsEquiv
 
 theorem card_braided : Nat.card BraidedClass = 3 :=
   (Nat.card_congr braidedClasses).trans (Nat.card_fin _)
@@ -67,18 +64,14 @@ theorem card_ribbon : Nat.card RibbonClass = 3 :=
   (Nat.card_congr ribbonClasses).trans (Nat.card_fin _)
 
 theorem card_nondegenerate :
-    Nat.card (Quotient (BraidedRealization.nondegenerateSetoid.{1,0} laws)) = 0 := by
-  let : IsEmpty (BraidedRealization.Nondegenerate.{1,0} laws) :=
-    ⟨fun P => by
-      let := BraidedFusionCategory.ofExisting ℂ P.val.C
-      exact not_nondegenerate P.val.table_eq P.property⟩
-  exact Nat.card_eq_zero.mpr (.inl inferInstance)
+    Nat.card (Quotient (BraidedRealization.nondegenerateSetoid.{1,0} laws)) = 0 :=
+  BraidedRealization.card_nondegenerate_eq_zero_iff.mpr (fun P => by
+    let := BraidedFusionCategory.ofExisting ℂ P.C
+    exact not_nondegenerate P.table_eq)
 
 theorem card_modular :
-    Nat.card (Quotient (RibbonRealization.modularSetoid.{1,0} laws)) = 0 := by
-  let : IsEmpty (RibbonRealization.Modular.{1,0} laws) :=
-    ⟨fun P => not_modular P.val.table_eq P.val.ribbon P.property⟩
-  exact Nat.card_eq_zero.mpr (.inl inferInstance)
+    Nat.card (Quotient (RibbonRealization.modularSetoid.{1,0} laws)) = 0 :=
+  RibbonRealization.card_modular_eq_zero card_nondegenerate
 
 theorem ribbon_forget (x : RibbonClass) : braidedClasses ((V) x) = ribbonClasses x := by
   induction x using Quotient.inductionOn

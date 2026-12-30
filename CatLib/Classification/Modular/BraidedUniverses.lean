@@ -7,7 +7,6 @@ module
 
 public import CatLib.Classification.Modular.BraidedAdmission
 public import CatLib.FusionCategory.BraidedResize
-public import CatLib.FusionCategory.ResizeUniverses
 
 /-! # Arbitrary object and morphism universes for braided classes
 
@@ -33,14 +32,10 @@ include rc in
 /-- Choose the two universes independently while preserving the braiding. -/
 theorem exists_model_in :
     ∃ P : BraidedRankModel.{u,v} n, Nonempty (LinearBraidedEquivalence ℂ P.carrier C) := by
-  obtain ⟨B,c,b,e,l,⟨m⟩⟩ := FusionCategory.exists_model_in_universes.{u,v} ℂ C
-  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  let := BraidedCategory.ofFullyFaithful e.functor
-  let : e.functor.Braided := braidedOfFullyFaithful e.functor
-  let := BraidedFusionCategory.ofExisting ℂ B
-  let := BraidedFusionCategory.ofExisting ℂ C
-  have r : Nat.card (SimpleClass B) = n := (Nat.card_congr (SimpleClass.equivOfEquivalence e)).trans rc
-  exact ⟨{ carrier := B, rank := r },⟨{ equiv := e }⟩⟩
+  obtain ⟨B,c,b,⟨e⟩⟩ := BraidedFusionCategory.exists_model_in_universes.{u,v} ℂ C
+  have r : Nat.card (SimpleClass B) = n :=
+    (Nat.card_congr (SimpleClass.equivOfEquivalence e.equiv)).trans rc
+  exact ⟨{ carrier := B, rank := r },⟨e⟩⟩
 
 namespace Nondegenerate
 

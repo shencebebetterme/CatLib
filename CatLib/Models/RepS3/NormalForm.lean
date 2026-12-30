@@ -5,6 +5,7 @@ Created: 2026-12-30 01:50:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.FSymbol.GaugeInvariant
 public import CatLib.Models.RepS3.Gauge
 
 /-! # Solving the pentagon in a fixed gauge
@@ -125,20 +126,11 @@ theorem determined (h : Coherent N F G 0) (v : Fixed F) :
 
 /-- Complete unital gauge classification of the numerical pentagon. -/
 theorem normalForm (h : Coherent N F G 0) :
-    phase F ^ 3 = 1 ∧ ∃ g : Gauge, UnitalGauge 0 g ∧ FSymbol.gauge g F = symbol (phase F) := by
-  obtain ⟨g,u,v⟩ := fix h
-  obtain ⟨root,e⟩ := determined (rescale h u) v
-  rw [phase_gauge] at root e
-  exact ⟨root,g,u,e⟩
+    phase F ^ 3 = 1 ∧ ∃ g : Gauge, UnitalGauge 0 g ∧ FSymbol.gauge g F = symbol (phase F) :=
+  h.normal_form_of_fixed (fun z => z ^ 3 = 1) (fix h) (fun g _ => phase_gauge F g) determined
 
 theorem gauge_iff {z w : ℂ} :
-    (∃ g : Gauge, FSymbol.gauge g (symbol z) = symbol w) ↔ z = w := by
-  constructor
-  · rintro ⟨g,e⟩
-    have h := phase_gauge (symbol z) g
-    rw [e] at h
-    simpa only [phase,symbol_phase] using h.symm
-  · rintro rfl
-    exact ⟨1,by funext a b c t x y; simp [FSymbol.gauge]⟩
+    (∃ g : Gauge, FSymbol.gauge g (symbol z) = symbol w) ↔ z = w :=
+  FSymbol.gauge_iff_of_invariant (symbol := symbol) (phase := phase) phase_gauge symbol_phase
 
 end CatLib.RepS3.Symbols

@@ -86,29 +86,26 @@ variable {N : Type*} [Category* N] [Abelian N] [Linear ℂ N] [MonoidalLeftActio
     (jrr : IsIndecomposableSemisimpleAction (C:=SU2 k) (M:=N))
 
 section
-include hk ss irr tt jrr
+include hk ss tt
 
-omit [Nonempty (SimpleClass N)] in
+omit [Nonempty (SimpleClass M)] [Nonempty (SimpleClass N)] in
 /-- The comparison works with any choice of vertex labels. -/
 theorem module_equiv_iff_graph_iso {G : RootedGraph.{u}} {H : RootedGraph.{v}}
     (a : SimpleClass M ≃ G.V) (b : SimpleClass N ≃ H.V)
     (ga : ∀ i j, G.adj (a i) (a j) = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep))
     (gb : ∀ i j, H.adj (b i) (b j) = Module.finrank ℂ (j.rep ⟶ X ⊙ₗ i.rep)) :
     Nonempty (ModuleEquivalence (SU2 k) M N) ↔ G.UnrootedIso H := by
-  constructor
-  · rintro ⟨F⟩
-    exact RootedGraph.unrootedIso_of_moduleEquivalence ℂ a b X ga gb F
-  · intro g
-    obtain ⟨u,h⟩ := (RootedGraph.unrootedIso_iff_action ℂ a b X ga gb).mp g
-    obtain ⟨E,_⟩ := (data k).spinHalf_recognition hk ss tt irr jrr u h
-    exact ⟨E⟩
+  exact ((data k).module_equiv_iff_spinHalf hk ss tt).trans
+    (RootedGraph.unrootedIso_iff_action ℂ a b X ga gb).symm
+
+include irr jrr
 
 theorem module_equiv_iff_rank :
     Nonempty (ModuleEquivalence (SU2 k) M N) ↔
       Nat.card (SimpleClass M) = Nat.card (SimpleClass N) := by
   obtain ⟨G,e,shape,adj⟩ := ade_moduleGraph hk M ss irr
   obtain ⟨H,f,shape',adj'⟩ := ade_moduleGraph hk N tt jrr
-  rw [module_equiv_iff_graph_iso hk ss irr tt jrr e f adj adj',
+  rw [module_equiv_iff_graph_iso hk ss tt e f adj adj',
     RootedGraph.unrootedIso_iff_card (by omega) shape shape',Nat.card_congr e,
     Nat.card_congr f,Nat.card_eq_fintype_card,Nat.card_eq_fintype_card]
 

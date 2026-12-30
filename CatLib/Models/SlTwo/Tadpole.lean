@@ -101,7 +101,7 @@ theorem Graph.covers : Covers (tower X (r+r)) := by
   exact ⟨⟨f,g,hg⟩⟩
 
 include G in
-theorem Graph.oneNew (n : ℕ) : OneNew k (tower X (n+2)) (tower X n) := by
+theorem Graph.oneNew (n : ℕ) : Semisimple.OneNew k (tower X (n+2)) (tower X n) := by
   have p (i : J) (a : height (n+2) i ≤ n+2) (b : ¬ height n i ≤ n) :
       height (n+2) i = n+2 := by
     unfold height at *

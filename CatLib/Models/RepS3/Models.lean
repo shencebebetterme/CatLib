@@ -31,6 +31,11 @@ set_option maxHeartbeats 1100000
 /-- The untwisted phase. -/
 def trivial : Phase := ⟨1,one_pow _⟩
 
+theorem weighted : Dihedral.Symbols.Weighted numerator invNumerator := by decide +kernel
+
+theorem vacuum_numerator :
+    ∀ i, numerator i i i i 0 0 = ⟨if i.val < 2 then 2 else 1,0⟩ := by decide +kernel
+
 /-- Finite sums of the three simple objects with associator specified by z. -/
 def TensorModel (_z : Phase) := FusionMat.Obj ℂ (Fin 3)
 
@@ -44,8 +49,7 @@ local instance : MonoidalCategory (TensorModel z) :=
   FusionMat.monoidalCategory _ _ _ _ (coherent z.property)
 
 theorem rigid : Nonempty (RigidCategory (TensorModel z)) :=
-  Dihedral.Symbols.rigid (A := numerator) (B := invNumerator)
-    (coherent z.property) (by decide) (by decide) (by decide)
+  weighted.rigid (coherent z.property) vacuum_numerator
 
 instance fusion : FusionCategory ℂ (TensorModel z) :=
   (coherent z.property).fusion (rigid z)

@@ -5,6 +5,10 @@ Created: 2026-12-09 19:53:38 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.BraidedResize
+public import CatLib.FusionCategory.CentralizerTransport
+public import CatLib.FusionCategory.Grading.TensorSupport
+public import CatLib.TensorCategory.Braided.CentralizerDimension
 public import CatLib.FusionCategory.Center.SubcategoryTest
 public import CatLib.FusionCategory.Center.RelativePairs
 public import CatLib.FusionCategory.Center.NondegeneratePairs
@@ -12,12 +16,15 @@ public import CatLib.FusionCategory.Center.MugerNondegenerate
 public import CatLib.FusionCategory.Center.Subcategory
 public import CatLib.FusionCategory.SubcategoryJoin
 
-/-! # Double centralization inside a nondegenerate braided fusion category
+/-! # Double centralization in a braided fusion category
 
-The support projector detects a fusion subcategory by a map into central
-induction. Factoring the simple constituents of induction into the two
-braided sections shows that its double centralizer passes the same test.
-See EGNO, *Tensor Categories*, §8.21.
+The finite tensor category theorem applies to the full tensor
+subcategory on a closed set of simples. A change of universes commutes
+with centralizers and joins. The resulting formula works also when
+the center of the ambient category is not semisimple.
+
+The support projector gives a direct test using the central induction
+of the unit for the relative unit maps between pairs of simple lifts.
 -/
 
 @[expose] public section
@@ -64,7 +71,7 @@ open FusionCenter
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [BraidedFusionCategory k C]
-  [Fintype (SimpleClass C)] (S : ClosedSimpleClasses k C)
+  (S : ClosedSimpleClasses k C)
 
 /-- A nonzero relative unit map into a pair of simple central lifts forces the
 negative factor to belong to the centralizer. -/
@@ -97,106 +104,43 @@ theorem negative_mem_of_relative_pair_map (a b : C) [Simple a] [Simple b]
     exact fun U hU => RelativeCenter.centralizes_of_sectionMono F g ⟨U,hU⟩
   exact S.centralizer.property.prop_of_epi g.f ha
 
-variable [CharZero k]
+universe u
 
-/-- In a nondegenerate braided ambient category, the double centralizer of every
-fusion subcategory is the subcategory itself. -/
-theorem doubleCentralizer_of_ambient_nondegenerate (nd : IsMugerNondegenerate C) :
-    S.centralizer.centralizer = S := by
-  classical
-  let := fusionCategory_center k C
-  let := FusionCategory.ofExisting k (Center C)
-  let := FiniteAbelianCategory.finite_simples (C := Center C) (k := k)
-  let := Fintype.ofFinite (SimpleClass (Center C))
-  apply le_antisymm _ S.le_centralizer_centralizer
-  rw [← property_le_iff]
-  intro T hT
-  let Z := centralInductionObj k (𝟙_ C)
-  let f := unitEndMap k (simpleSupportProjector k S.mem)
-  apply (support_intertwines_iff k S T).mp
-  have original (U : C) (hU : S.property U) : IntertwinesUnitAt Z f U :=
-    (support_intertwines_iff k S U).mpr hU
-  have onPairs (a b : SimpleClass C) (g : Z ⟶ (Center.ofBraided C).obj a.rep ⊗ reverseBraided.obj b.rep) :
-      IntertwinesUnitAt _ (f ≫ g.f) T := by
-    by_cases zero : f ≫ g.f = 0
-    · rw [zero]
-      simp [IntertwinesUnitAt]
-    have hb := S.negative_mem_of_relative_pair_map a.rep b.rep (f ≫ g.f) zero (fun U h => (original U h).comp g)
-    rw [centralizer, centralizerClasses_property] at hT
-    exact intertwines_pair_of_centralizes _ _ _ (hT b.rep hb).symm
-  have onSimple (i : SimpleClass (Center C)) (g : Z ⟶ i.rep) : IntertwinesUnitAt i.rep (f ≫ g.f) T := by
-    obtain ⟨⟨a,b⟩, rfl⟩ := (Nondegenerate.braidedPairEquiv k nd).surjective i
-    simp only [Nondegenerate.braidedPairEquiv_apply] at g ⊢
-    let e := Nondegenerate.braidedPairLabelRepIso (K := k) nd a b
-    have h := (onPairs a b (g ≫ e.hom)).comp e.inv
-    simpa only [Center.comp_f, Category.assoc, ← Center.comp_f, Iso.hom_inv_id, Center.id_f, Category.comp_id] using h
-  obtain ⟨n,v,⟨e⟩⟩ := exists_rep_decomposition k Z
-  let F := Center.forget C ⋙ tensorLeft T
-  let w := F.mapIso e ≪≫ F.mapBiproduct (fun j => (v j).rep)
-  apply (cancel_mono w.hom).mp
-  apply biproduct.hom_ext
-  intro j
-  let g := e.hom ≫ biproduct.π (fun j => (v j).rep) j
-  have proj : w.hom ≫ biproduct.π _ j = F.map g := by
-    change (F.map e.hom ≫ F.biproductComparison _) ≫ _ = _
-    rw [Category.assoc, F.biproductComparison_π, Functor.map_comp]
-  have fmap : F.map g = T ◁ g.f := rfl
-  simp only [Category.assoc, proj, fmap]
-  simpa only [Category.assoc, f] using (intertwinesUnitAt_comp_iff f T g).mp (onSimple _ g)
+private theorem doubleCentralizer_standard {K : Type u} [Field K] [IsAlgClosed K]
+    {B : Type (u+1)} [CategoryTheory.Category.{u} B] [BraidedFusionCategory K B]
+    [Fintype (SimpleClass B)] (T : ClosedSimpleClasses K B) :
+    T.centralizer.centralizer = T ⊔ (⊤ : ClosedSimpleClasses K B).centralizer := by
+  let Z := (⊤ : ClosedSimpleClasses K B).centralizer
+  apply le_antisymm _ T.sup_mugerCenter_le_doubleCentralizer
+  rw [← property_le_iff,centralizer,centralizerClasses_property,centralizer,
+    centralizerClasses_property,T.isTensor.double_centralizer K]
+  apply IsTensorSubcategory.join_le K (T ⊔ Z).isTensor
+  · exact (property_le_iff T _).mpr le_sup_left
+  · have t : Z.property = braidedCentralizer (⊤ : ObjectProperty B) := by
+      unfold Z
+      rw [centralizer,centralizerClasses_property,property_top]
+    rw [← t]
+    exact (property_le_iff Z _).mpr le_sup_right
 
 /-- Müger's double centralizer theorem in an arbitrary braided fusion category.
 The additional generators are exactly the transparent objects of the ambient category. -/
 theorem doubleCentralizer :
     S.centralizer.centralizer = S ⊔ (⊤ : ClosedSimpleClasses k C).centralizer := by
-  classical
-  let := FusionCategory.center k C
-  let := BraidedFusionCategory.ofExisting k (Center C)
-  let := FiniteAbelianCategory.finite_simples (C := Center C) (k := k)
-  let := Fintype.ofFinite (SimpleClass (Center C))
-  let H := positiveClasses k C
-  let N := negativeClasses k C
-  let A := H ⊓ underlyingClasses S
-  let J := A ⊔ N
-  let K := S ⊔ (⊤ : ClosedSimpleClasses k C).centralizer
-  let P := Center.ofBraided C
-  have pos (X : C) : H.property (P.obj X) := (positiveClasses_property _).mpr (fun _ => rfl)
-  have neg (X : C) : N.property (reverseBraided.obj X) := (negativeClasses_property _).mpr (fun _ => rfl)
-  have inJ {X : C} (hx : S.property X) : J.property (P.obj X) := by
-    apply (property_le_iff A J).mpr le_sup_left
-    rw [show A = _ from rfl, property_inf]
-    exact ⟨pos X,(underlyingClasses_property S _).mpr hx⟩
-  have negJ (X : C) : J.property (reverseBraided.obj X) :=
-    (property_le_iff N J).mpr le_sup_right _ (neg X)
-  have meet : H ⊓ J ≤ underlyingClasses K := by
-    rw [show J = _ from rfl, inf_sup_of_le A N H (show A ≤ H from inf_le_left)]
-    apply sup_le
-    · intro i hi
-      exact (property_le_iff S K).mpr le_sup_left _ hi.2
-    · intro i hi
-      have hp := (positiveClasses_property i.rep).mp ((H.simple_rep i).mpr hi.1)
-      have hn := (negativeClasses_property i.rep).mp ((N.simple_rep i).mpr hi.2)
-      apply (property_le_iff (⊤ : ClosedSimpleClasses k C).centralizer K).mpr le_sup_right
-      rw [centralizer, centralizerClasses_property]
-      exact fun X _ => (centralizes_iff_braiding ..).mpr ((hp X).symm.trans (hn X))
-  apply le_antisymm _ S.sup_mugerCenter_le_doubleCentralizer
-  rw [← property_le_iff]
-  intro T ht
-  apply (underlyingClasses_property K (P.obj T)).mp
-  apply (property_le_iff (H ⊓ J) _).mpr meet
-  rw [property_inf]
-  refine ⟨pos T, ?_⟩
-  rw [← J.doubleCentralizer_of_ambient_nondegenerate (isMugerNondegenerate_center k), centralizer,
-    centralizerClasses_property]
-  intro Z hz
-  rw [centralizer, centralizerClasses_property] at hz
-  have hp (X : C) := (centralizes_negative_iff Z X).mp (hz _ (negJ X))
-  have base : S.centralizer.property Z.1 := by
-    rw [centralizer, centralizerClasses_property]
-    exact fun X hx => (centralizes_iff_braiding ..).mpr ((hp X).symm.trans
-      ((centralizes_positive_iff Z X).mp (hz _ (inJ hx))))
-  rw [centralizer, centralizerClasses_property] at ht
-  apply Centralizes.symm
-  apply (centralizes_positive_iff Z T).mpr
-  exact (hp T).trans ((centralizes_iff_braiding ..).mp (ht _ base).symm)
+  obtain ⟨B,c,b,⟨E⟩⟩ := BraidedFusionCategory.exists_standard_model k C
+  let := SimpleClass.fintype k B
+  apply (comapEquivalence k E.equiv).injective
+  rw [← centralizer_comapEquivalence, ← centralizer_comapEquivalence, map_sup,
+    ← centralizer_comapEquivalence, map_top, doubleCentralizer_standard]
+
+/-- In a nondegenerate braided ambient category, the double centralizer of every
+fusion subcategory is the subcategory itself, in arbitrary characteristic. -/
+theorem doubleCentralizer_of_ambient_nondegenerate (nd : IsMugerNondegenerate C) :
+    S.centralizer.centralizer = S := by
+  rw [S.doubleCentralizer]
+  apply sup_eq_left.mpr
+  rw [← property_le_iff,centralizer,centralizerClasses_property,property_top,nd]
+  let := SimpleClass.fintype k C
+  rintro X ⟨m,⟨e⟩⟩
+  exact S.isTensor.of_iso e.symm (S.isTensor.sum _ (fun _ => S.isTensor.unit))
 
 end CatLib.ClosedSimpleClasses

@@ -6,12 +6,13 @@ Created: 2026-12-19 00:35:43 +08:00
 module
 
 public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryCount
+public import CatLib.FusionCategory.ModularExtension.Minimal.UnitaryGroup
 public import CatLib.FusionCategory.ModularExtension.Minimal.SVecGroup
 public import CatLib.FusionCategory.ModularExtension.Minimal.Kinds
 
 public import CatLib.FusionCategory.Fermionic.Duality
 public import CatLib.FusionCategory.Fermionic.Fiber
-public import CatLib.FusionCategory.Fermionic.Four
+public import CatLib.FusionCategory.Fermionic.SplitDetection
 public import CatLib.FusionCategory.Unitarity.Deligne
 public import CatLib.FusionCategory.Unitarity.Boson
 public import CatLib.FusionCategory.Fermionic.HilbertExtension
@@ -27,6 +28,7 @@ public import CatLib.FusionCategory.Fermionic.Zesting.Total
 public import CatLib.FusionCategory.Fermionic.Zesting.Closure
 public import CatLib.FusionCategory.Fermionic.Zesting.Marked
 public import CatLib.FusionCategory.Fermionic.Zesting.Action
+public import CatLib.FusionCategory.Fermionic.Zesting.Classification
 
 /-! # Bruillard et al., Fermionic Modular Categories and the 16-fold Way -/
 
@@ -124,6 +126,18 @@ open CatLib
 #check Fermionic.restrict
 #check Fermionic.half_iff_four
 #check Fermionic.split_criterion
+
+-- Intrinsic formulations over algebraically closed fields of characteristic zero.
+#check Fermionic.split_of_pointed
+#check Fermionic.split_iff_join_center
+#check Fermionic.split_iff_complement
+
+-- Further consequences over ℂ in the absence of nontrivial Tannakian subcategories.
+#check Fermionic.split_piece_iff
+#check Fermionic.split_subcategory_iff
+#check Fermionic.split_iff_factors
+#check Fermionic.greatest_split
+#check Fermionic.four_iff_factors
 
 -- Unitary Deligne products for Theorem 3.13.
 #check DaggerFrame.matrix_dagger
@@ -353,6 +367,34 @@ open CatLib
 #check Fermionic.UnitaryClosure.exists_relativeProduct
 
 #check CatLib.TensorCategory.MinimalExtension.cyclicEquiv
+
+-- The unitary target of a marked extension can be recovered precisely
+-- when its underlying fusion category admits a Hilbert model.
+#check TensorCategory.IsMinimalExtension.exists_modularExtension_iff
+#check TensorCategory.MinimalMext.precompEquiv
+#check TensorCategory.Mext.precompEquiv
+#check TensorCategory.Mext.forget_precomp
+#check TensorCategory.Mext.existsUnique_iff
+#check TensorCategory.Mext.unitarizableEquiv
+
+-- With slight degeneracy this becomes a condition on the base alone.
+-- The base need not be supplied with a chosen dagger or twist.
+#check TensorCategory.IsMinimalExtension.unitaryModel_iff
+#check TensorCategory.MinimalMext.isUnitarizable_iff
+#check TensorCategory.Mext.nonempty_iff
+#check TensorCategory.Mext.forget_bijective_iff
+#check TensorCategory.Mext.forgetEquivOfModel
+#check Fermionic.Zest.Marked.mextEquiv
+#check Fermionic.Zest.Marked.forget_mextEquiv
+#check Fermionic.Zest.Marked.nonempty_iff
+#check Fermionic.Zest.Marked.forget_bijective_iff
+
+-- A chosen pair of unitary extensions determines its unique translation.
+#check TensorCategory.Mext.relativeAction
+#check TensorCategory.Mext.exists_product_overSVec
+#check TensorCategory.Mext.smul_eq_iff
+#check TensorCategory.Mext.existsUnique_smul_eq
+#check TensorCategory.Mext.orbit_eq
 
 -- The two families and the count for a unitary slightly degenerate base.
 #check CatLib.TensorCategory.MinimalExtension.kindEquiv

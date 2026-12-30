@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.Monoidal.AdjunctionMates
 public import CatLib.FusionCategory.DominantCondensation
+public import CatLib.TensorCategory.Dominance.Vacuum
 public import CatLib.FusionCategory.TransparentComparison
 
 /-! # Monoidal comparison for dominant braided tensor functors
@@ -29,7 +30,7 @@ universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
 
 local notation "A₀" => R.mapMon.obj (Mon.trivial D)
@@ -47,17 +48,20 @@ theorem freeIso_monoidal :
     letI := RightModules.braidedOfTransparent (A₀).X (tr)
     NatTrans.IsMonoidal (dom.freeIso (k := k) a).hom := by
   let := (ha).1.1
+  let := (adjunction_additive a).1
   exact RightModules.augmentedEquivalence_free_monoidal F (A := (A₀).X) (tr) (ha) dom (χ)
     (dom.fusionGlobalFPDim_div_induced k a)
 
-include dom in
-/-- The right adjoint is the forgetful functor from local modules after
-a linear braided equivalence. The monoidal comparison also identifies
-their effects on algebra objects. -/
-theorem exists_forgetIso :
+/-- For the specific equivalence obtained by augmentation, the mate of
+the free comparison identifies the right adjoint with the forgetful
+functor on local modules. -/
+theorem augmented_forgetIso :
     letI := (ha).1.1
-    ∃ (E : LinearBraidedEquivalence k D (LocalModules (A₀).X))
-      (e : R ≅ E.equiv.functor ⋙ LocalModules.forget (A₀).X), e.hom.IsMonoidal := by
+    letI := RightModules.braidedOfTransparent (A₀).X (tr)
+    let H := dom.rightModuleEquivalence (k := k) a
+    let I := LocalModules.transparentEquivalence (k := k) (A := (A₀).X) (tr)
+    ∃ (e : R ≅ (H.symm.trans I.symm).equiv.functor ⋙ LocalModules.forget (A₀).X),
+      e.hom.IsMonoidal := by
   let := (ha).1.1
   let := RightModules.braidedOfTransparent (A₀).X (tr)
   let H := dom.rightModuleEquivalence (k := k) a
@@ -68,7 +72,7 @@ theorem exists_forgetIso :
   let := H.equiv.inverseMonoidal
   let := I.equiv.inverseMonoidal
   let d := (rightModuleMonad (A₀).X).adj
-  exact ⟨H.symm.trans I.symm, rightMateFactor a d H.equiv I.equiv u,
+  exact ⟨rightMateFactor a d H.equiv I.equiv u,
     rightMateFactor_monoidal a d H.equiv I.equiv u⟩
 
 end IsDominant

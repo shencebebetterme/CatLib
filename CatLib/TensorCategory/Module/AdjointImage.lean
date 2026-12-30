@@ -5,7 +5,7 @@ Created: 2026-12-30 10:42:14 +08:00
 -/
 module
 
-public import CatLib.CategoryTheory.AdjunctionRetracts
+public import CatLib.CategoryTheory.MonadPresentation
 public import CatLib.TensorCategory.Module.ModuleBaseChange
 public import CatLib.TensorCategory.Module.SeparableAlgebra
 public import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
@@ -13,9 +13,9 @@ public import CatLib.TensorCategory.ExactSequence.Central.MonoidalAlgebras
 /-! # Modules over the right-adjoint image of an algebra
 
 The transpose of the unit of the composite adjunction identifies free
-modules by the projection formula.  For separable algebras, a tensor
-functor whose image generates by retracts therefore induces an equivalence
-of module categories through its lax monoidal right adjoint.
+modules by the projection formula. For separable algebras we use
+generation by retracts. For arbitrary algebras it suffices that the right
+adjoint preserve and reflect coequalizers.
 -/
 
 @[expose] public section
@@ -72,5 +72,42 @@ theorem laxImage_isEquivalence [IsIdempotentComplete (RightModules B.X)]
   let := freeComparison_isIso a B
   exact equivalenceOfFreeComparison (H) (S).adj (a.comp (T).adj)
     (exists_retract_free_image B dense src) (fun M => ⟨_, nonempty_freeRetract tgt M⟩)
+
+section Colimits
+
+open CategoryTheory.Limits
+
+/-- Creating colimits in the underlying category makes preservation by a lax
+image functor immediate. -/
+theorem preservesColimitsOfShape_laxImage (J : Type*) [Category* J] [HasColimitsOfShape J D]
+    [PreservesColimitsOfShape J (tensorRight B.X)] [PreservesColimitsOfShape J (tensorRight (A))]
+    [PreservesColimitsOfShape J R] : PreservesColimitsOfShape J (H) := by
+  let : PreservesColimitsOfShape J ((T) : D ⥤ D) :=
+    inferInstanceAs (PreservesColimitsOfShape J (tensorRight B.X))
+  let : PreservesColimitsOfShape J ((S) : C ⥤ C) :=
+    inferInstanceAs (PreservesColimitsOfShape J (tensorRight (A)))
+  let : PreservesColimitsOfShape J ((H) ⋙ (S).forget) :=
+    inferInstanceAs (PreservesColimitsOfShape J ((T).forget ⋙ R))
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ (S).forget
+
+include a in
+/-- A right adjoint preserving and reflecting coequalizers gives the
+module equivalence for arbitrary algebras. -/
+theorem laxImage_isEquivalence_of_preservesCoequalizers [HasCoequalizers D]
+    [PreservesColimitsOfShape WalkingParallelPair (tensorRight B.X)]
+    [PreservesColimitsOfShape WalkingParallelPair (tensorRight (A))]
+    [PreservesColimitsOfShape WalkingParallelPair R]
+    [ReflectsColimitsOfShape WalkingParallelPair R] : (H).IsEquivalence := by
+  let : PreservesColimitsOfShape WalkingParallelPair ((T) : D ⥤ D) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight B.X))
+  let : HasCoequalizers (RightModules B.X) :=
+    hasColimitsOfShape_of_hasColimitsOfShape_createsColimitsOfShape (T).forget
+  let := freeComparison_isIso a B
+  let := preservesColimitsOfShape_laxImage (R := R) B WalkingParallelPair
+  let : ReflectsColimitsOfShape WalkingParallelPair ((H) ⋙ (S).forget) :=
+    inferInstanceAs (ReflectsColimitsOfShape WalkingParallelPair ((T).forget ⋙ R))
+  exact MonadAlgebras.equivalence_of_freeComparison (H) (a.comp (T).adj)
+
+end Colimits
 
 end CatLib.RightModules

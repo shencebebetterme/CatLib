@@ -31,7 +31,7 @@ universe v
 variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
     {C D : Type*} [Category.{v} C] [Category.{v} D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
 
 local notation "A₀" => R.mapMon.obj (Mon.trivial D)
@@ -56,6 +56,7 @@ def rightModuleEquivalence :
     letI := RightModules.braidedOfTransparent (A₀).X (tr)
     LinearBraidedEquivalence k (RightModules (A₀).X) D := by
   letI := (ha).1.1
+  letI := (adjunction_additive a).1
   exact RightModules.augmentedEquivalence F (A := (A₀).X) (tr) (ha) dom (χ)
     (dom.fusionGlobalFPDim_div_induced k a)
 
@@ -64,6 +65,7 @@ def localModuleEquivalence :
     letI := (ha).1.1
     LinearBraidedEquivalence k (LocalModules (A₀).X) D := by
   letI := (ha).1.1
+  letI := (adjunction_additive a).1
   exact LocalModules.augmentedEquivalence F (A := (A₀).X) (tr) (ha) dom (χ)
     (dom.fusionGlobalFPDim_div_induced k a)
 

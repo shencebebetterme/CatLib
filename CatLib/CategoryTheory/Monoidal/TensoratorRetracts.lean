@@ -31,18 +31,27 @@ theorem isIso_of_tensor_generators (U : D ⥤ C) [U.LaxMonoidal] [U.ReflectsIsom
   have := IsIso.of_isIso_comp_left (U.map (g.hom ▷ T)) (U.map f)
   exact isIso_of_reflects_iso f U
 
+/-- The tensorator of a lax monoidal functor as a transformation in its
+first variable. -/
+def tensoratorRight (H : C ⥤ D) [H.LaxMonoidal] (Y : C) :
+    H ⋙ tensorRight (H.obj Y) ⟶ tensorRight Y ⋙ H where
+  app X := μ H X Y
+  naturality _ _ f := μ_natural_left H f Y
+
+theorem isIso_tensorator_of_retract (H : C ⥤ D) [H.LaxMonoidal]
+    {X X' : C} (r : Retract X X') (Y : C) (h : IsIso (μ H X' Y)) :
+    IsIso (μ H X Y) :=
+  MorphismProperty.of_retract (P := MorphismProperty.isomorphisms _)
+    ((tensoratorRight H Y).retractArrowApp r) h
+
 /-- Invertibility of the tensorator in the first argument can be checked
 on any collection of objects generating the source under retracts. -/
 @[instance_reducible] def monoidalOfRetracts (H : C ⥤ D) [H.LaxMonoidal] [IsIso (ε H)]
     {ι : Type*} (family : ι → C) (dense : ∀ X, ∃ i, Nonempty (Retract X (family i)))
     (test : ∀ i Y, IsIso (μ H (family i) Y)) : H.Monoidal := by
   letI (X Y : C) : IsIso (μ H X Y) := by
-    let t : H ⋙ tensorRight (H.obj Y) ⟶ tensorRight Y ⋙ H := {
-      app W := μ H W Y
-      naturality _ _ f := μ_natural_left H f Y }
     obtain ⟨i, ⟨r⟩⟩ := dense X
-    exact MorphismProperty.of_retract (P := MorphismProperty.isomorphisms _) (t.retractArrowApp r)
-      (test i Y)
+    exact isIso_tensorator_of_retract H r Y (test i Y)
   exact Functor.Monoidal.ofLaxMonoidal _
 
 end CatLib

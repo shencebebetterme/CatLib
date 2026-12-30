@@ -11,6 +11,7 @@ public import CatLib.CategoryTheory.Abelian.Subquotients
 public import CatLib.CategoryTheory.Semisimple.RightAdjoint
 public import CatLib.TensorCategory.Module.ExactModuleConverse
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Recognizing tensor equivalences by dominance and FP dimension
 
@@ -50,8 +51,7 @@ theorem faithful_of_fusionTensorFunctor : F.Faithful := by
   intro X z
   by_contra h
   have pos := fusionFPDim_pos_of_nonzero k X h
-  have eq := fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-    (Functor.Monoidal.εIso F).symm X
+  have eq := fusionFPDim_monoidal k F X
   rw [fusionFPDim_of_isZero k z] at eq
   exact pos.ne' eq.symm
 
@@ -64,8 +64,7 @@ theorem fusionFPDim_le_adjoint_of_dominant {U : D ⥤ C} (dom : IsDominant F)
   let := dom.epi_counit a Y
   have eq := fusionFPDim_kernel_add_of_epi k (a.counit.app Y)
   change fusionFPDim k (F.obj (U.obj Y)) = _ + fusionFPDim k Y at eq
-  rw [fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-    (Functor.Monoidal.εIso F).symm] at eq
+  rw [fusionFPDim_monoidal k F] at eq
   rw [eq]
   exact le_add_of_nonneg_left (TensorCategory.FrobeniusPerron.FPdim_nonneg _)
 
@@ -97,8 +96,7 @@ theorem isEquivalence_iff_globalFPDim_of_dominant [F.Linear k] (dom : IsDominant
     apply isIso_of_epi_of_fusionFPDim k
     change fusionFPDim k (F.obj (U.obj Y)) = fusionFPDim k Y
     have pos := lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k D)
-    rw [fusionFPDim_map k F (fun A B => (Functor.Monoidal.μIso F A B).symm)
-      (Functor.Monoidal.εIso F).symm, dom.fusionFPDim_rightAdjoint k a,
+    rw [fusionFPDim_monoidal k F, dom.fusionFPDim_rightAdjoint k a,
       dim, div_self pos.ne', one_mul]
   let := faithful_of_fusionTensorFunctor k F
   let (X : C) : IsIso (a.unit.app X) := by

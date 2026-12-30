@@ -6,9 +6,7 @@ Created: 2026-12-30 09:52:23 +08:00
 module
 
 public import CatLib.TensorCategory.Center.Semisimple.UnitaryModel
-public import CatLib.FusionCategory.Unitarity.Linear.Comparison
-public import CatLib.FusionCategory.Unitarity.Lifting.SemisimpleCStarBridge
-public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
+public import CatLib.FusionCategory.Unitarity.DaggerPresentation
 public import CatLib.FusionCategory.Sphericalization.PositivePivot
 
 /-! # Hilbert presentations of Drinfeld centers
@@ -50,19 +48,6 @@ theorem PivotalStructure.hasPositiveDimensions {C : Type*} [Category* C] [Fusion
   rw [← e]
   exact congrArg (fun f : End (𝟙_ C) => f.asHom)
     ((TensorCategory.unitEndEquiv (k := ℂ) (C := C)).apply_symm_apply (p.dim X)).symm
-
-/-- A proper braided monoidal dagger yields a unitary fusion model after
-sign correction and a compatible choice of norms. -/
-theorem FusionCategory.IsUnitary.unitaryModel {P : Type*} [Category* P]
-    [FusionCategory ℂ P] [BraidedCategory P]
-    (h : FusionCategory.IsUnitary P) : Nonempty (UnitaryModel P) := by
-  obtain ⟨U⟩ := h
-  let := AdmitsFusion.ofExisting ℂ P
-  obtain ⟨d, dl, m⟩ := TensorCategory.UnitaryStructure.exists_isUnitaryBraidedFusion U
-  let := TensorCategory.IsUnitaryFusion.admitsCStarNorm P
-  let c := AdmitsCStarNorm.toCStarCategory P
-  let := UnitaryFusionCategory.ofExisting P
-  exact ⟨UnitaryModel.ofUnitary P⟩
 
 /-- The Drinfeld center of a unitary fusion category admits a Hilbert presentation. -/
 theorem FusionCenter.unitaryModel_of_unitary (C : Type*) [Category* C] [UFC C] :

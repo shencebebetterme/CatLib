@@ -5,9 +5,10 @@ Created: 2026-12-30 10:20:12 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grading.BimoduleProjector
+public import CatLib.FusionCategory.Grading.DegreeProjector
 public import CatLib.FusionCategory.SubcategoryProjection
 public import CatLib.FusionCategory.Dimension.RegularHom
+import CatLib.FusionCategory.Dimension.TensorFunctor
 
 /-! # Maximal homogeneous subobjects
 
@@ -64,33 +65,44 @@ namespace FusionGrading
 variable {G : Type*} [Group G] (γ : FusionGrading k C G)
 
 /-- The image of the natural projection onto degree `g`. -/
-def homogeneousPart (g : G) (X : C) : SupportedPart (γ.component k C g) X := by
-  let e : X ⟶ X := (γ.degreeProjector g).app X
-  have fixed : image.ι e ≫ e = image.ι e := by
-    apply (cancel_epi (factorThruImage e)).mp
-    rw [← Category.assoc,image.fac]
-    exact NatTrans.congr_app (simpleSupportProjector_idempotent (k := k)
-      (fun i => γ.degree i = g)) X
-  refine ⟨image e,?_,image.ι e,inferInstance,?_⟩
-  · rintro i ⟨f,hf⟩
-    by_contra h
-    apply hf
-    apply (cancel_mono (image.ι e)).mp
-    rw [zero_comp,← fixed,← Category.assoc]
-    exact (comp_simpleSupportProjector (k := k) (fun j => γ.degree j = g) i
-      (f ≫ image.ι e)).trans (ite_eq_right h)
-  · intro A h f
-    refine ⟨f ≫ factorThruImage e,?_⟩
-    rw [Category.assoc,image.fac]
-    change f ≫ (γ.degreeProjector g).app X = _
-    refine ((γ.degreeProjector g).naturality f).trans ?_
-    rw [γ.degreeProjector_of_component h]
-    simp
+def homogeneousPart (g : G) (X : C) : SupportedPart (γ.component k C g) X :=
+  SupportedPart.ofProjector (fun Y => IsMultifusionCategory.semisimple (k := k) Y)
+    {i | γ.degree i = g} X
 
 theorem homogeneousPart_fpDim (g : G) (X : C) :
     fusionFPDim k (γ.homogeneousPart g X).obj = ∑ i : SimpleClass C, if γ.degree i = g then
       (Module.finrank k (i.rep ⟶ X) : ℝ) * fusionFPDim k i.rep else 0 :=
   SupportedPart.fpDim_eq_sum (S := {i | γ.degree i = g}) (γ.homogeneousPart g X)
+
+variable {D : Type*} [Category* D] [FusionCategory k D] [Fintype (SimpleClass D)]
+    (δ : FusionGrading k D G) (F : D ⥤ C) [F.Additive]
+    (h : ∀ i : SimpleClass D, γ.component k C (δ.degree i) (F.obj i.rep))
+
+/-- Any graded additive functor preserves the actual homogeneous parts,
+naturally and compatibly with their inclusions. -/
+def homogeneousPartIso (g : G) :
+    SupportedPart.projection (δ.homogeneousPart g) ⋙ F ≅
+      F ⋙ SupportedPart.projection (γ.homogeneousPart g) :=
+  SupportedPart.projectionIso
+    (fun X => IsMultifusionCategory.semisimple (k := k) X)
+    (fun Y => IsMultifusionCategory.semisimple (k := k) Y)
+    (S := {i | δ.degree i = g}) (T := {j | γ.degree j = g})
+    F ((γ.degreeProjector_map_iff δ F).mpr h g) (δ.homogeneousPart g) (γ.homogeneousPart g)
+
+@[reassoc (attr := simp)]
+theorem homogeneousPartIso_hom_ι (g : G) (X : D) :
+    (γ.homogeneousPartIso δ F h g).hom.app X ≫ (γ.homogeneousPart g (F.obj X)).ι =
+      F.map (δ.homogeneousPart g X).ι :=
+  SupportedPart.projectionIso_hom_app_ι (S := {i | δ.degree i = g}) (T := {j | γ.degree j = g})
+    _ _ F _ _ _ _
+
+include h in
+/-- A graded tensor functor preserves the dimension in every degree. -/
+theorem homogeneousPart_fpDim_map [F.Monoidal] (g : G) (X : D) :
+    fusionFPDim k (γ.homogeneousPart g (F.obj X)).obj =
+      fusionFPDim k (δ.homogeneousPart g X).obj :=
+  (fusionFPDim_iso k ((γ.homogeneousPartIso δ F h g).app X).symm).trans
+    (fusionFPDim_monoidal k F _)
 
 end FusionGrading
 end CatLib

@@ -5,6 +5,7 @@ Created: 2026-12-30 01:54:48 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.Classification.RankFour.FibonacciSquareBraided
 public import CatLib.FusionCategory.Deligne.BraidingChoices
 public import CatLib.FusionCategory.Fibonacci.BraidingRestriction
@@ -91,9 +92,7 @@ theorem braided_equiv_iff (b c : BraidedCategory C) :
   simp only [twists,Sym2.eq_iff,Subtype.mk.injEq,Prod.mk.injEq,Prod.swap_prod_mk]
 
 def ribbonChoicesEquiv (P : SquareFactors C) : RibbonChoices C ≃ BraidedCategory C :=
-  letI : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun b => letI := b; @uniqueOfSubsingleton _ P.uniqueRibbon P.ribbon.some
-  Equiv.sigmaUnique _ _
+  RibbonChoices.forgetEquivOfUniquePivot (fun _ => P.ribbon) P.uniquePivot
 
 include P in
 theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 4 :=

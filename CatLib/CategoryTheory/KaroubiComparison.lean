@@ -66,6 +66,20 @@ theorem equivalenceOfRetracts [IsIdempotentComplete C] (ff : F.FullyFaithful)
   obtain ⟨_,⟨p⟩⟩ := dense Y
   exact mem_essImage_of_retract ff p
 
+/-- Bijectivity on a Hom set descends along retracts of either variable. -/
+theorem map_bijective_of_retracts {X Y A B : C} (u : Retract X A) (v : Retract Y B)
+    (h : Function.Bijective (F.map (X := A) (Y := B))) :
+    Function.Bijective (F.map (X := X) (Y := Y)) := by
+  constructor
+  · intro f g e
+    have w : u.r ≫ f ≫ v.i = u.r ≫ g ≫ v.i := h.injective (by simp [e])
+    simpa using congrArg (fun t => u.i ≫ t ≫ v.r) w
+  · intro f
+    obtain ⟨t,e⟩ := h.surjective (F.map u.r ≫ f ≫ F.map v.i)
+    refine ⟨u.i ≫ t ≫ v.r,?_⟩
+    rw [F.map_comp,F.map_comp,e,Category.assoc,← Category.assoc (F.map u.i),← F.map_comp]
+    simp [Category.assoc,← F.map_comp]
+
 /-- Chen, Lemma 3.4(1) on Hom sets. The objects satisfying P form
 a full subcategory generating C under retracts. -/
 theorem bijective_on_retracts (P : C → Prop)
@@ -75,15 +89,7 @@ theorem bijective_on_retracts (P : C → Prop)
   refine ⟨fun h X Y _ _ => h X Y,fun h X Y => ?_⟩
   obtain ⟨A,p,⟨u⟩⟩ := dense X
   obtain ⟨B,q,⟨v⟩⟩ := dense Y
-  constructor
-  · intro f g e
-    have w : u.r ≫ f ≫ v.i = u.r ≫ g ≫ v.i := (h A B p q).injective (by simp [e])
-    simpa using congrArg (fun t => u.i ≫ t ≫ v.r) w
-  · intro f
-    obtain ⟨t,e⟩ := (h A B p q).surjective (F.map u.r ≫ f ≫ F.map v.i)
-    refine ⟨u.i ≫ t ≫ v.r,?_⟩
-    rw [F.map_comp,F.map_comp,e,Category.assoc,← Category.assoc (F.map u.i),← F.map_comp]
-    simp [Category.assoc,← F.map_comp]
+  exact map_bijective_of_retracts F u v (h A B p q)
 
 /-- Retract density is also necessary for equivalence after completion. -/
 theorem retractsOfKaroubi (eq : (karoubiMap F).IsEquivalence) (Y : D) :

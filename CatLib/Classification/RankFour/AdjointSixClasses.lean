@@ -9,7 +9,7 @@ public import CatLib.Models.SlTwo.AdjointSix.Center
 public import CatLib.Models.SlTwo.AdjointSix.Choices
 public import CatLib.Classification.Invariant
 public import CatLib.Classification.ForgetEquivalence
-public import CatLib.Classification.Modular.RankClasses
+public import CatLib.Classification.Modular.EmptyClasses
 
 /-! # Equivalence classes of the rank-four level-six even rule
 
@@ -121,7 +121,7 @@ theorem no_nondegenerate : IsEmpty (BraidedRealization.Nondegenerate.{u,v} laws)
   ⟨fun P => degenerate P.val.labels P.val.table_eq P.property⟩
 
 theorem no_modular : IsEmpty (RibbonRealization.Modular.{u,v} laws) :=
-  ⟨fun P => not_modular P.val.labels P.val.table_eq P.val.ribbon P.property⟩
+  RibbonRealization.no_modular_of_no_nondegenerate no_nondegenerate
 
 theorem nondegenerate_count :
     Nat.card (Quotient (BraidedRealization.nondegenerateSetoid.{u,v} laws)) = 0 := by
@@ -129,8 +129,7 @@ theorem nondegenerate_count :
   exact Nat.card_of_isEmpty
 
 theorem modular_count :
-    Nat.card (Quotient (RibbonRealization.modularSetoid.{u,v} laws)) = 0 := by
-  have := no_modular.{u,v}
-  exact Nat.card_of_isEmpty
+    Nat.card (Quotient (RibbonRealization.modularSetoid.{u,v} laws)) = 0 :=
+  RibbonRealization.card_modular_eq_zero nondegenerate_count
 
 end CatLib.RankFour.AdjointSix

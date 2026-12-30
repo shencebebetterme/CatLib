@@ -5,11 +5,10 @@ Created: 2026-12-30 05:19:53 +08:00
 -/
 module
 
-public import CatLib.Classification.InvariantEquivalence
+public import CatLib.Classification.TwistInvariant
 public import CatLib.Classification.RankFive.AdjointEightComparison
 public import CatLib.FusionCategory.Grothendieck.ConjugateRealization
 public import CatLib.NumberTheory.PrimitiveAutomorphism
-public import CatLib.NumberTheory.PrimitiveRootCount
 
 /-! # The four braided and ribbon classes of the adjoint level-eight rule
 
@@ -76,22 +75,13 @@ theorem ribbon_classification :
     (ribbon_iff P.table_eq Q.table_eq P.ribbon Q.ribbon)
 
 theorem braided_classification :
-    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 5) := by
-  apply ribbon_classification.descend RibbonRealization.toBraidedRealization _ braidedInvariant_forget
-  · intro P Q
-    let := unique_pivot P.table_eq
-    exact (BraidedRealization.braidedSetoid_iff P.toBraidedRealization Q.toBraidedRealization).trans
-      ((P.ribbon.ribbon_iff_braided_of_unique_pivot ℂ Q.ribbon).symm.trans
-        (RibbonRealization.ribbonSetoid_iff P Q).symm)
-  intro B
-  exact ⟨⟨B,canonicalRibbon B⟩,rfl⟩
+    ClassifiedBy braidedRel braidedInvariant (fun z => IsPrimitiveRoot z 5) :=
+  ribbon_classification.braided_of_unique_pivot canonicalRibbon (fun P => unique_pivot P.table_eq)
 
 theorem card_braided : Nat.card (Quotient braidedRel) = 4 :=
-  (Nat.card_congr braided_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 5).trans (by decide))
+  braided_classification.card_primitiveRoots.trans (by decide)
 
 theorem card_ribbon : Nat.card (Quotient ribbonRel) = 4 :=
-  (Nat.card_congr ribbon_classification.classesEquiv).trans
-    ((Complex.natCard_isPrimitiveRoot 5).trans (by decide))
+  ribbon_classification.card_primitiveRoots.trans (by decide)
 
 end CatLib.RankFive.AdjointEight

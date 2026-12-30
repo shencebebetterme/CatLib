@@ -108,14 +108,9 @@ def ofEquivalence (L : C ≌ D) [L.functor.Additive] [L.functor.Linear k] [L.fun
 
 
 /-- Identify the rules of the source of an embedding with those of its full image. -/
-def ofImage [Fintype (SimpleClass D)] : FusionRulesEquiv k C (FusionImage.classes k F ff).Category := by
-  let S := FusionImage.classes k F ff
-  let L := FusionImage.through k F S (FusionImage.property k F ff)
-  let : L.IsEquivalence := FusionImage.throughEquivalence k F ff S (FusionImage.property k F ff)
-  let : L.asEquivalence.functor.Additive := (inferInstance : L.Additive)
-  let : L.asEquivalence.functor.Linear k := (inferInstance : L.Linear k)
-  let : L.asEquivalence.functor.Monoidal := (inferInstance : L.Monoidal)
-  exact ofEquivalence k L.asEquivalence
+def ofImage [Fintype (SimpleClass D)] : FusionRulesEquiv k C (FusionImage.classes k F ff).Category :=
+  ofEquivalence k
+    (FusionImage.equivalence k F ff (FusionImage.classes k F ff) (FusionImage.property k F ff))
 
 end FusionRulesEquiv
 end CatLib

@@ -70,7 +70,7 @@ end CatLib.TensorCategory
 
 namespace CategoryTheory.SemisimpleModuleCat
 
-open MonoidalCategory MonoidalRightAction Bicategory
+open MonoidalCategory MonoidalRightAction CategoryTheory.Bicategory
 open Functor.LaxRightLinear Functor.OplaxRightLinear Functor.RightLinear
 
 variable {k : Type w} [Field k] {A : Type u₁} [Category.{v₁} A] [Preadditive A] [Linear k A]
@@ -112,7 +112,7 @@ theorem hasAdjoints (F : M ⟶ N) : HasBothAdjoints F := by
   let adj' := Adjunction.ofIsRightAdjoint F.functor
   let L := F.functor.leftAdjoint
   have hLadd : L.Additive := adj'.left_adjoint_additive
-  have hLlin : L.Linear k := CatLib.TensorCategory.linear_leftAdjoint adj'
+  have hLlin : L.Linear k := CatLib.linear_of_right_adjoint k adj'
   let _ : G.RightLinear A := CatLib.TensorCategory.rightAdjointRightLinear adj
   let _ : L.RightLinear A := CatLib.TensorCategory.leftAdjointRightLinear adj'
   let G' : N ⟶ M := { functor := G, isRightExactLinear := ⟨hG.1, hG.2.1, hG.2.2⟩ }

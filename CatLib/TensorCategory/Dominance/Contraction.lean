@@ -23,18 +23,30 @@ open CategoryTheory Category Limits MonoidalCategory Functor.Monoidal
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
+
+/-- Projective objects are summands of actual images under a dominant
+functor, because they are also injective in the rigid target. -/
+theorem _root_.CatLib.IsDominant.projective_retract {C D : Type*} [Category* C] [Category* D]
+    [Abelian D] [MonoidalCategory D] [RigidCategory D] [MonoidalPreadditive D]
+    {F : C ⥤ D} (dom : IsDominant F) (P : D) [Projective P] :
+    ∃ X : C, Nonempty (Retract P (F.obj X)) := by
+  obtain ⟨X, S, i, p, hi, he⟩ := dom P
+  let j := (sectionOfEpi p).i ≫ i
+  have : Mono j := by unfold j; infer_instance
+  have := injective_of_projective P
+  exact ⟨X, ⟨⟨j, Injective.factorThru (𝟙 P) j, Injective.comp_factorThru ..⟩⟩⟩
+
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D)
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D)
 
 theorem generator_summand (dom : IsDominant F) :
     ∃ (G : C) (E T : D), Nonempty (Retract (𝟙_ C) G) ∧
       Projective E ∧ IsSeparator E ∧ Nonempty (F.obj G ≅ E ⊞ T) := by
   obtain ⟨E,hp,hs⟩ := FiniteAbelianCategory.exists_projective_separator (C := D) k
-  obtain ⟨U,S,i,p,hi,he⟩ := dom E
-  let a := sectionOfEpi p
+  obtain ⟨U,⟨a⟩⟩ := dom.projective_retract E
   let G := U ⊞ 𝟙_ C
   let r : Retract U G := ⟨biprod.inl,biprod.fst,by simp⟩
-  let j := a.i ≫ i ≫ (r.map F).i
+  let j := a.i ≫ (r.map F).i
   have hj : Mono j := by unfold j; infer_instance
   have h := ShortComplex.ShortExact.mk' (ShortComplex.cokernelSequence_exact j)
     hj (inferInstanceAs (Epi (cokernel.π j)))

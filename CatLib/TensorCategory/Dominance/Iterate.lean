@@ -22,7 +22,7 @@ open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 attribute [local instance] Abelian.hasFiniteBiproducts
 variable (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FiniteMultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal]
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D] (F : C ⥤ D) [F.Monoidal]
 open scoped ZeroObject
 attribute [local instance] preservesBinaryBiproducts_of_preservesBiproducts
 set_option maxHeartbeats 800000
@@ -45,21 +45,21 @@ theorem iterate {G P : C} [Projective P] (h : Orthogonal F P)
     (r : Retract (𝟙_ C) G) {E T : D} [Projective E] (s : F.obj G ≅ E ⊞ T)
     (hs : IsSeparator E) (Y : D) (n : ℕ) :
     ∃ (R : C) (L N : D), Projective R ∧ Orthogonal F R ∧ Nonempty (Retract P R) ∧
-      Projective L ∧ Nonempty (F.obj R ≅ L ⊞ N) ∧
+      (∃ W : C, Nonempty (R ≅ W ⊗ P)) ∧ Projective L ∧ Nonempty (F.obj R ≅ L ⊞ N) ∧
       ∀ X : D, (Module.finrank k (E ⟶ T) + 1)^n * size k Y (X ⊗ N) ≤
         (Module.finrank k (E ⟶ T))^n * size k Y (X ⊗ F.obj R) := by
   induction n with
   | zero =>
-    exact ⟨P,0,F.obj P,inferInstance,h,⟨Retract.refl _⟩,inferInstance,
+    exact ⟨P,0,F.obj P,inferInstance,h,⟨Retract.refl _⟩,⟨_,⟨(λ_ P).symm⟩⟩,inferInstance,
       ⟨isoZeroBiprod (isZero_zero _)⟩,fun X => by simp⟩
   | succ n ih =>
-    obtain ⟨R,L,N,hR,ho,⟨a⟩,hL,⟨e⟩,le⟩ := ih
+    obtain ⟨R,L,N,hR,ho,⟨a⟩,⟨W,⟨j⟩⟩,hL,⟨e⟩,le⟩ := ih
     have := projective_tensor_right E (F.obj R)
     have := projective_tensor_left T L
     refine ⟨G ⊗ R,(E ⊗ F.obj R) ⊞ (T ⊗ L),T ⊗ N,projective_tensor_left _ _,
       tensor_orthogonal k F ho G,
       ⟨a.trans ((Retract.ofIso (λ_ R).symm).trans (r.map (tensorRight R)))⟩,
-      inferInstance,step_iso k F s e,?_⟩
+      ⟨G ⊗ W,⟨(G ◁ᵢ j) ≪≫ (α_ _ _ _).symm⟩⟩,inferInstance,step_iso k F s e,?_⟩
     intro X
     have t := le (X ⊗ F.obj G)
     rw [size_iso k Y (α_ X _ N),size_iso k Y ((α_ X _ (F.obj R)) ≪≫

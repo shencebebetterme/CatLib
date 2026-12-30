@@ -12,10 +12,11 @@ public import CatLib.FusionCategory.Fermionic.RelativeAction
 /-!
 # The relative product on unitary modular extensions
 
-For a slightly degenerate unitary category, forgetting the dagger on the target gives a
-bijection on marked classes. The relative action on these classes is independent of
-the marking of the Müger center by super vector spaces. In particular it classifies
-actual diagonal condensations, with every representative of the output class allowed.
+Given a unitary extension of a slightly degenerate category, its marking
+provides a Hilbert model of the base. This suffices for the relative action,
+which is independent of the marking of the Müger center by super vector
+spaces. The action describes actual diagonal condensations, with every
+representative of the output class allowed.
 
 Lan–Kong–Wen, Theorems 1.1, 4.26 and 5.4. The formulation follows quantum-topology
 4934c65, R0492, copyright 2026 Anthropic PBC, Apache-2.0.
@@ -31,10 +32,6 @@ set_option maxHeartbeats 900000
 
 variable {B : Type*} [Category.{0} B] [Preadditive B] [Linear ℂ B] [MonoidalCategory B]
     [BraidedCategory B]
-
-/-- Keep the original target, marking, and braiding while forgetting unitarity. -/
-def ModularExtension.toMinimal (A : ModularExtension B) : MinimalExtension B :=
-  ofFunctor A.ι A.isMinimalExtension
 
 /-- The product on unitary representatives is diagonal condensation of their fermions. -/
 abbrev IsProductOverSVec (A : ModularExtension B) (G : ModularExtension (SVec ℂ))
@@ -90,28 +87,15 @@ theorem exists_product (A G : ModularExtension (SVec ℂ)) :
   obtain ⟨R, e⟩ := Quotient.exists_rep (A.cls * G.cls)
   exact ⟨R, (mul_eq_iff A G R).mp e.symm⟩
 
-variable [DaggerCategory B] [DaggerLinear B] [IsUnitaryBraidedFusion B]
-
-/-- Forgetting unitarity over a super-modular base in any object universe. -/
-def forgetUnitary (s : SuperCenter ℂ B) : Mext B ≃ MinimalMext B := by
-  let f : Mext B → MinimalMext B := Quotient.lift ModularExtension.minimalClass (fun _ _ h => h)
-  have h := card_mext_eq_sixteen_of_isSlightlyDegenerate (B := B) ⟨s⟩
-  let x := Classical.choice (Nat.card_pos_iff.mp (show 0 < Nat.card (Mext B) by rw [h]; decide)).1
-  have e : Nat.card (MinimalMext B) = 16 :=
-    (Nat.card_congr (productEquiv s (f x))).symm.trans card_minimalMext_sVec
-  have := Nat.finite_of_card_ne_zero (show Nat.card (MinimalMext B) ≠ 0 by rw [e]; decide)
-  refine Equiv.ofBijective f ((Nat.bijective_iff_injective_and_card f).mpr ⟨?_, h.trans e.symm⟩)
-  intro y z
-  refine Quotient.inductionOn₂ y z ?_
-  exact fun _ _ h => Quotient.sound h
-
-/-- The orbit map at a given extension is an equivalence. -/
+/-- A single unitary extension supplies all lifts needed for its orbit.
+The base is allowed to have no specified dagger. -/
 def orbit (x : Mext B) : Mext (SVec ℂ) ≃ Mext B :=
-  equivMinimalSVec.trans ((productEquiv s (forgetUnitary s x)).trans (forgetUnitary s).symm)
+  equivMinimalSVec.trans ((productEquiv s (forget x)).trans
+    (forgetEquivOfModel ⟨s⟩ ((nonempty_iff (B := B) ⟨s⟩).mp ⟨x⟩)).symm)
 
 theorem forget_orbit (x : Mext B) (g : Mext (SVec ℂ)) :
-    forgetUnitary s (orbit s x g) = productEquiv s (forgetUnitary s x) (forgetEquiv g) :=
-  (forgetUnitary s).apply_symm_apply _
+    forget (orbit s x g) = productEquiv s (forget x) (forgetEquiv g) :=
+  (forgetEquivOfModel ⟨s⟩ ((nonempty_iff (B := B) ⟨s⟩).mp ⟨x⟩)).apply_symm_apply _
 
 /-- The action of the group of modular extensions of the symmetric center. -/
 @[instance_reducible] def relativeAction (s : SuperCenter ℂ B) :
@@ -119,11 +103,11 @@ theorem forget_orbit (x : Mext B) (g : Mext (SVec ℂ)) :
   smul g x := orbit s x g
   one_smul x := by
     change orbit s x 1 = x
-    apply (forgetUnitary s).injective
+    apply forget_injective
     rw [forget_orbit, map_one, productEquiv_one]
   mul_smul g h x := by
     change orbit s x (g * h) = orbit s (orbit s x h) g
-    apply (forgetUnitary s).injective
+    apply forget_injective
     rw [forget_orbit, map_mul, productEquiv_mul, forget_orbit, forget_orbit]
 
 /-- The action computes the product for exactly the specified three extensions. -/
@@ -132,7 +116,7 @@ theorem smul_eq_iff (A : ModularExtension B) (G : ModularExtension (SVec ℂ))
     letI := relativeAction s
     G.cls • A.cls = R.cls ↔ IsProductOverSVec A G R := by
   change orbit s A.cls G.cls = R.cls ↔ _
-  rw [← (forgetUnitary s).injective.eq_iff, forget_orbit]
+  rw [← forget_injective.eq_iff, forget_orbit]
   exact productEquiv_cls_iff_overSVec s A.toMinimal G.toMinimal R.toMinimal
 
 /-- Every pair has a unitary relative product, even for a large base. -/
@@ -142,7 +126,7 @@ theorem exists_product_overSVec (s : SuperCenter ℂ B) (A : ModularExtension B)
   obtain ⟨R, e⟩ := Quotient.exists_rep (orbit s A.cls G.cls)
   exact ⟨R, (smul_eq_iff s A G R).mp e.symm⟩
 
-/-- The unitary action is free and transitive. -/
+/-- Any two unitary marked classes differ by a unique group element. -/
 theorem existsUnique_smul_eq (x y : Mext B) :
     letI := relativeAction s
     ∃! g : Mext (SVec ℂ), g • x = y :=

@@ -59,12 +59,9 @@ theorem parameter_eq_iff (P : Realization ℂ L) (Q : Realization ℂ L) :
 
 theorem pivotal_parameter_iff (P : Realization ℂ L) (Q : Realization ℂ L)
     (p : PivotalStructure P.C) (q : PivotalStructure Q.C) :
-    PivotallyEquivalent ℂ p q ↔ parameter P = parameter Q := by
-  rw [parameter_eq_iff]
-  refine ⟨fun e => e.tensor,fun e => ?_⟩
-  obtain ⟨E,l,⟨m⟩,_⟩ := (based_iff P Q).mpr e
-  let := unique_pivot P
-  exact pivotallyEquivalent_of_unique p q E l
+    PivotallyEquivalent ℂ p q ↔ parameter P = parameter Q :=
+  (PivotallyEquivalent.iff_tensor_of_unique ℂ p q (unique_pivot P)).trans
+    (parameter_eq_iff P Q).symm
 
 theorem dimension_classification :
     ClassifiedBy (Realization.tensorSetoid.{u,v} ℂ L)

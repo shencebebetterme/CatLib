@@ -79,8 +79,7 @@ theorem Marking.based_iff_parameter (Q : Marking C) (R : Marking D) :
   classification.based_iff Q R
 
 theorem Marking.existsUnique_based (Q : Marking C) :
-    ∃! z : Root, Q.BasedEquivalent (tensorMarking z) := by
-  simp only [based_iff_parameter, parameter_tensorMarking]
-  exact ⟨Q.parameter,rfl,fun _ h => h.symm⟩
+    ∃! z : Root, Q.BasedEquivalent (tensorMarking z) :=
+  classification.existsUnique_based Q (M := TensorModel) TensorModel.presentation (fun _ => rfl)
 
 end CatLib.RepD14

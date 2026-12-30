@@ -4,9 +4,9 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 module
 
+public import CatLib.FusionCategory.BraidedRestriction
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Subcategory
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
-public import CatLib.FusionCategory.BraidedEmbedding
 
 /-! # Markings of the Müger center
 
@@ -43,19 +43,8 @@ theorem essImage_eq (s : MugerCenterEmbedding k E C) : s.F.essImage = mugerCente
 /-- A specified embedding identifies its domain with the whole
 Müger center, including the zero object and nonsimple sums. -/
 def equivalence (s : MugerCenterEmbedding k E C) :
-    LinearBraidedEquivalence k E (CatLib.mugerCenter C).FullSubcategory := by
-  let P := CatLib.mugerCenter C
-  have h (X) : P (s.F.obj X) :=
-    mugerCenter_iff.mpr ((s.transparent _).mp (s.F.obj_mem_essImage X))
-  let j := s.toLinearBraidedEmbedding.restrict P h
-  let := j.ff.full
-  let := j.ff.faithful
-  have : j.F.EssSurj := ⟨fun W =>
-    (s.toLinearBraidedEmbedding.restrict_essImage P h W).mpr
-      ((s.transparent W.obj).mpr (mugerCenter_iff.mp W.property))⟩
-  let : j.F.IsEquivalence := {}
-  exact { equiv := j.F.asEquivalence, additive := j.additive, linear := j.linear,
-          braided := j.braided }
+    LinearBraidedEquivalence k E (CatLib.mugerCenter C).FullSubcategory :=
+  s.toLinearBraidedEmbedding.equivToImage _ fun W => mugerCenter_iff.trans (s.transparent W).symm
 
 /-- Compose the equivalence with the full inclusion, retaining the marking. -/
 def ofEquivalence (a : LinearBraidedEquivalence k E (mugerCenter C).FullSubcategory) :

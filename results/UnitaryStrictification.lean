@@ -27,8 +27,8 @@ and checking the relevant dimensions.
 
 open CatLib
 
-#check FusionCategory.exists_hilbert_model
-#check FusionCategory.nonempty_cstar
+#check Semisimple.exists_hilbert_model
+#check Semisimple.nonempty_cstar
 #check CyclicTrace.hermitian_of_simple
 #check CyclicTrace.positive_of_simple
 #check PivotalStructure.exists_positivePairing_iff

@@ -6,8 +6,7 @@ Created: 2026-12-21 13:16:46 +08:00
 module
 
 public import CatLib.FusionCategory.Center.Transversality
-public import CatLib.FusionCategory.SubcategoryEquivalence
-public import CatLib.FusionCategory.EssentialImage
+public import CatLib.FusionCategory.Dimension.SubcategoryEquivalence
 
 /-! # Testing the induced unit after a change of center presentation -/
 
@@ -17,18 +16,6 @@ open CategoryTheory MonoidalCategory Limits FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
-
-theorem ClosedSimpleClasses.fpDim_comapEquivalence (k : Type*) [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
-    [Fintype (SimpleClass C)] [Fintype (SimpleClass D)]
-    (E : C ≌ D) [E.functor.Additive] [E.functor.Linear k] [E.functor.Monoidal]
-    (S : ClosedSimpleClasses k D) :
-    (comapEquivalence k E S).fpDim = S.fpDim := by
-  let j := Functor.FullyFaithful.ofFullyFaithful E.functor
-  symm
-  exact fpDim_eq_of_embedding _ _ E.functor j (fun i => FusionImage.simple k E.functor j i.rep)
-    (fun X => (comapEquivalence_property k E S X).symm)
-    (fun Z _ => ⟨E.inverse.obj Z,⟨E.counitIso.app Z⟩⟩)
 
 namespace FusionCenter
 attribute [local instance] centerRigid Abelian.hasFiniteBiproducts FusionCategory.center

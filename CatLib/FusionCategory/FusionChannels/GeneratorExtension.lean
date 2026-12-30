@@ -19,8 +19,8 @@ open scoped Classical
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 set_option backward.defeqAttrib.useBackward true
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
     {F : C ⥤ D} [F.Additive] [F.Linear k] {X Y : C} {X' Y' : D}
     {P : TensorLink F X X'} {Q : TensorLink F Y Y'}
 open ChannelComparison.Labels
@@ -137,7 +137,7 @@ theorem compatible (c : Covers X) (h : P.FullPair Q)
     (u.hom.app A).app Y = (Q.μ e A).hom := by
   apply c.test (F ⋙ tensorLeft (F.obj A))
   intro f
-  refine (natR F u A f).trans ?_
+  refine (TensorComparison.natR F u A f).trans ?_
   change (u.hom.app A).app X ≫ _ = _
   rw [t]
   exact ((h f).natural e A).symm

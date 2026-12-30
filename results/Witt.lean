@@ -7,6 +7,13 @@ module
 
 public import CatLib.Witt
 public import CatLib.FusionCategory.BosonAlgebra
+public import CatLib.FusionCategory.Signature.Minimal
+public import CatLib.FusionCategory.Signature.Product
+public import CatLib.FusionCategory.Unitarity.CentralizingPair
+public import CatLib.FusionCategory.Unitarity.Morita
+public import CatLib.FusionCategory.Witt.UnitaryCenter
+public import CatLib.FusionCategory.Witt.UnitaryCondensation
+public import CatLib.FusionCategory.Witt.UnitaryGenerators
 
 /-! # Witt classes, Lagrangian algebras and anisotropic reduction -/
 
@@ -77,6 +84,49 @@ public import CatLib.FusionCategory.BosonAlgebra
 #check CatLib.Witt.class_eq_zero_iff_isCenter
 #check CatLib.Witt.anisotropic_unique
 #check CatLib.Witt.exists_unique_anisotropic
+
+/-! ## Unitarizability, Morita equivalence and maximal condensations over ℂ
+
+A Hilbert model consists of a unitary fusion category and a linear tensor
+equivalence. The pseudo-unitary subgroup is named `Signature.unitary`.
+See [Unitarizability and Witt classes](../docs/UnitaryWitt.md).
+-/
+
+-- Full tensor embeddings, dominant central functors and generating pairs.
+#check CatLib.GradedHilbert.UnitaryModel.of_embedding
+#check CatLib.GradedHilbert.UnitaryModel.deligneProduct_iff
+#check CatLib.TensorFunctor.UnitCrossing.unitaryImage
+#check CatLib.TensorFunctor.UnitCrossing.unitaryModel
+#check CatLib.TensorFunctor.unitaryModel_of_braided
+#check CatLib.FusionImage.unitaryModel_iff_of_generating_pair
+
+-- Connected étale algebras in unitarizable braided fusion categories.
+#check CatLib.RightModules.unitaryModel
+#check CatLib.RightModules.negativeUnitaryModel
+#check CatLib.LocalModules.unitaryModel
+#check CatLib.GradedHilbert.UnitaryModel.center_iff
+#check CatLib.HaveEquivalentCenters.unitaryModel_iff
+#check CatLib.AreCategoricallyMoritaEquivalent.unitaryModel_iff
+
+-- Distinguish membership of a Witt class from a model of a given representative.
+#check CatLib.Witt.unitarizableSubgroup
+#check CatLib.Witt.mem_unitarizableSubgroup_iff
+#check CatLib.Witt.unitarizableSubgroup_le
+#check CatLib.Witt.weak_mem_unitarizable
+#check CatLib.NondegenerateBraidedFusion.wittClass_eq_iff_local_anisotropic
+#check CatLib.NondegenerateBraidedFusion.wittClass_mem_unitarizable_iff
+#check CatLib.NondegenerateBraidedFusion.wittClass_mem_unitarizable_iff_local
+#check CatLib.NondegenerateBraidedFusion.wittClass_mem_unitarizable_iff_exists_local
+#check CatLib.NondegenerateBraidedFusion.wittClass_mem_unitary_iff_local
+#check CatLib.NondegenerateBraidedFusion.wittClass_mem_unitary_iff_local_ribbon
+
+-- Complementary embeddings in the center of a unitary fusion category.
+#check CatLib.Witt.Product.pseudoUnitary_iff
+#check CatLib.Witt.Product.unitaryModel_iff
+#check CatLib.Witt.IsUnitaryCenter
+#check CatLib.Witt.isUnitaryCenter_iff
+#check CatLib.Witt.Product.isUnitaryCenter_iff
+#check CatLib.Witt.class_eq_iff_unitary_commonCenter
 
 /-! ## Multiplicative central charge over the complex numbers -/
 

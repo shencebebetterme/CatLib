@@ -43,4 +43,36 @@ theorem forgetMarking_surjective : Function.Surjective (forgetMarking.{u,v} k h)
   induction x using Quotient.inductionOn with
   | _ P => exact ⟨Quotient.mk _ P,rfl⟩
 
+section Recognition
+
+variable {k h} {I : Type*}
+
+/-- A complete invariant at a single marked realization determines its
+unique representative in every section. The models and the realization
+may have independent object and morphism universes. -/
+theorem existsUnique_based_of_parameter (P : Realization k h)
+    (model : I → Realization.{u,v,w} k h)
+    {read : Realization.{u,v,w} k h → I} {a : I}
+    (section_eq : ∀ i, read (model i) = i)
+    (detect : ∀ Q : Realization.{u,v,w} k h, P.identification.BasedEquivalent Q.identification ↔ a = read Q) :
+    ∃! i, P.identification.BasedEquivalent (model i).identification := by
+  simp only [detect,section_eq]
+  exact ⟨a,rfl,fun _ e => e.symm⟩
+
+/-- Forgetting the marking gives a unique tensor representative whenever
+tensor equivalences can be chosen to preserve the labels. -/
+theorem existsUnique_tensor_of_based {C : Type u} [Category.{v} C] [FusionCategory k C]
+    (rep : Nonempty (Categorification h.basedRingData k C))
+    (model : I → Realization k h)
+    (unique : ∀ P : Realization.{u,v,w} k h,
+      ∃! i, P.identification.BasedEquivalent (model i).identification)
+    (erase : ∀ (P : Realization.{u,v,w} k h) (i : I),
+      P.identification.BasedEquivalent (model i).identification ↔
+        TensorCategory.IsTensorEquivalent k P.C (model i).C) :
+    ∃! i, TensorCategory.IsTensorEquivalent k C (model i).C := by
+  obtain ⟨p⟩ := rep
+  exact (existsUnique_congr (erase ⟨C,p⟩)).mp (unique ⟨C,p⟩)
+
+end Recognition
+
 end CatLib.FusionTable.Realization

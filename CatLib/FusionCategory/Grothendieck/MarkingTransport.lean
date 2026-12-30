@@ -6,6 +6,7 @@ Created: 2026-12-30 10:53:59 +08:00
 module
 
 public import CatLib.FusionCategory.Grothendieck.MarkingInvariant
+public import CatLib.TensorCategory.Functor.Equivalence.Braidability
 
 /-! # Changing the tensor model of a labeled realization
 
@@ -21,21 +22,6 @@ namespace CatLib
 open CategoryTheory TensorCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
-
-/-- Braidability can also be tested after replacing the underlying
-tensor category, without choosing a braiding on either model. -/
-theorem TensorCategory.IsTensorEquivalent.braidable_iff {k : Type*} [Semiring k]
-    {C D : Type*} [Category* C] [Preadditive C] [Linear k C] [MonoidalCategory C]
-    [Category* D] [Preadditive D] [Linear k D] [MonoidalCategory D]
-    (e : IsTensorEquivalent k C D) :
-    Nonempty (BraidedCategory C) ↔ Nonempty (BraidedCategory D) := by
-  constructor
-  · rintro ⟨_⟩
-    obtain ⟨F,m,_,eq⟩ := e.symm
-    exact ⟨BraidedCategory.ofFullyFaithful F⟩
-  · rintro ⟨_⟩
-    obtain ⟨F,m,_,eq⟩ := e
-    exact ⟨BraidedCategory.ofFullyFaithful F⟩
 
 namespace FusionTable.Realization
 universe u v u' v' u'' v'' w

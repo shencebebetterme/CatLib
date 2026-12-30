@@ -40,7 +40,7 @@ theorem MultifusionCategory.essentiallySmall (C : Type*) [Category* C] [Multifus
   let obj (a : Σ n : ℕ, Fin n → SimpleClass C) : Skeleton C :=
     toSkeleton (⨁ fun j => (a.2 j).rep)
   refine (essentiallySmall_iff C).mpr ⟨small_of_surjective (f := obj) ?_,
-    ⟨fun x y => ⟨_, ⟨(Module.finBasis k (x ⟶ y)).equivFun.toEquiv⟩⟩⟩⟩
+    LocallyFinite.locallySmall.{u} k C⟩
   intro X
   obtain ⟨n, V, ⟨iso⟩⟩ :=
     (IsMultifusionCategory.semisimple (k := k) ((fromSkeleton C).obj X)).exists_rep_decomposition

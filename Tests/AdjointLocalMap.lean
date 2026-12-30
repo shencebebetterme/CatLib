@@ -3,7 +3,8 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 11:07:57 +08:00
 -/
-import CatLib.FusionCategory.DominantLocalImage
+import CatLib.TensorCategory.Dominance.LocalImage
+import CatLib.FusionCategory.DominantRetracts
 import CatLib.FusionCategory.Witt.GluingTransport
 
 /-! # The right-adjoint comparison on local modules and their carriers -/
@@ -12,32 +13,34 @@ open CatLib CatLib.TensorFunctor CategoryTheory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 
-universe v
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
-    {C D : Type*} [Category.{v} C] [Category.{v} D]
-    [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
+example {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [MultitensorCategory k C] [MultifusionCategory k D] {F : C ⥤ D} [F.Monoidal]
+    {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F) (X Y : D) :
+    IsSplitEpi (Functor.LaxMonoidal.μ R X Y) :=
+  splitEpi_tensorator_of_retracts a (dom.exists_retract k) X Y
+
+variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
+    [MultitensorCategory k C] [FiniteMultitensorCategory k D] [BraidedCategory C] [BraidedCategory D]
     {F : C ⥤ D} [F.Braided] [F.Linear k] {R : D ⥤ C} [R.LaxMonoidal]
     (a : F ⊣ R) [a.IsMonoidal] (dom : IsDominant F)
-    {B : D} [MonObj B] (h : IsEtaleAlgebraObject B)
+    {B : D} [MonObj B] [IsCommMonObj B]
 
 section
 include a dom
 
-example (X Y : D) : IsSplitEpi (Functor.LaxMonoidal.μ R X Y) :=
-  splitEpi_tensorator_of_retracts a (dom.exists_retract k) X Y
+example (X Y : D) : Epi (Functor.LaxMonoidal.μ R X Y) :=
+  dom.epi_tensorator (k := k) a X Y
 
 example :
-    letI := h.1
-    letI := (h.rightAdjoint (k := k) a).1
+    letI := rightAdjoint_comm a B
     ∃ (E : LinearBraidedEquivalence k (LocalModules B)
         (LocalModules (R.mapMon.obj (Mon.mk B)).X))
       (u : LocalModules.forget B ⋙ R ≅
         E.equiv.functor ⋙ LocalModules.forget (R.mapMon.obj (Mon.mk B)).X),
       u.hom.IsMonoidal ∧ ∀ M, (E.equiv.functor.obj M).obj.A = R.obj M.obj.A := by
-  let := h.1
-  let := (h.rightAdjoint (k := k) a).1
-  exact ⟨dom.localModuleImage a h, dom.localModuleImageForgetIso a h,
-    dom.localModuleImageForgetIso_monoidal a h, fun _ => rfl⟩
+  let := rightAdjoint_comm a B
+  exact ⟨dom.localModuleImage a B, dom.localModuleImageForgetIso a B,
+    dom.localModuleImageForgetIso_monoidal a B, fun _ => rfl⟩
 
 end
 

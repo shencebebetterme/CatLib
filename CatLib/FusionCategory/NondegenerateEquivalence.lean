@@ -5,7 +5,8 @@ Created: 2026-12-30 04:52:39 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.NondegenerateImage
+public import CatLib.Modular.MugerNondegeneracy
+public import CatLib.CategoryTheory.Monoidal.Centralizer.Image
 
 /-! # Detecting the Müger center along a braided equivalence
 
@@ -26,6 +27,12 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
     (F : C ⥤ D)
+
+/-- A faithful braided tensor functor detects trivial monodromy. -/
+theorem centralizes_map_iff [BraidedCategory C] [BraidedCategory D]
+    [F.Braided] [F.Faithful] (X Y : C) :
+    Centralizes (F.obj X) (F.obj Y) ↔ Centralizes X Y :=
+  ⟨Centralizes.of_map F, Centralizes.map F⟩
 
 /-- Essential surjectivity lets one test transparency against images of objects. -/
 theorem mugerCenter_map_iff [BraidedCategory C] [BraidedCategory D] [F.Braided] [F.Faithful]

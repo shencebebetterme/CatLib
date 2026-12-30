@@ -5,6 +5,7 @@ Created: 2026-12-30 05:15:33 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.FSymbol.GaugeInvariant
 public import CatLib.FusionCategory.FSymbol.NormalForm
 public import CatLib.TensorCategory.Recoupling.Pentagon
 public import CatLib.FusionCategory.FSymbol.Numbering
@@ -133,13 +134,27 @@ theorem based_iff (Q : Categorification l.basedRingData k C) (R : Categorificati
         (i a).some ≪≫ eqToIso (h.objects R a).symm)
     rw [(h.presentation Q).assoc,(h.presentation R).assoc] at w
     apply Subtype.ext
-    simpa only [h.recover,h.invariant] using congrArg read w
+    exact (gauge_iff_of_invariant h.invariant h.recover).mp ⟨g,w.symm⟩ |>.symm
   · intro p
     obtain ⟨E,lin,m,i⟩ := (h.presentation Q).tensor_equivalence (h.presentation R) p
     refine ⟨E,lin,m,?_⟩
     intro a
     rw [← h.objects Q,← h.objects R]
     exact i a
+
+/-- Any section by actual normal forms gives a unique marked representative.
+The model categories need not lie in the universe of the category being recognized. -/
+theorem existsUnique_based (Q : Categorification l.basedRingData k C)
+    {M : Subtype valid → Type*} [∀ z, Category* (M z)] [∀ z, FusionCategory k (M z)]
+    (model : ∀ z, NormalForm k N e (fun w : Subtype valid => symbol w) (M z))
+    (section_eq : ∀ z, (model z).parameter = z) :
+    ∃! z, Q.BasedEquivalent (h.marking (model z)) :=
+  FusionTable.Realization.existsUnique_based_of_parameter (h := l) (k := k) ⟨C,Q⟩
+    (fun z => ⟨M z,h.marking (model z)⟩)
+    (read := fun P => (h.presentation P.identification).parameter)
+    (a := (h.presentation Q).parameter)
+    (fun z => (h.parameter_marking (model z)).trans (section_eq z))
+    (fun P => h.based_iff Q P.identification)
 
 /-- Relabel along any permutation preserving the trivalent support. -/
 def reindex (Q : Categorification l.basedRingData k C) (f : Equiv.Perm (Fin n))

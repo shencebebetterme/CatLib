@@ -5,10 +5,11 @@ Created: 2026-12-19 11:28:53 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.ComparisonNaturality
 public import CatLib.FusionCategory.FusionChannels.BraidedRecognition
 public import CatLib.TensorCategory.Semisimple.GradingCharacter
 public import CatLib.FusionCategory.Finiteness.Pivotal
-public import CatLib.TensorCategory.Pivotal.Cover.Universal
+public import CatLib.TensorCategory.Equivalence.Pivotal
 
 /-! # Tensor recognition by recoupling and uniqueness of a pivot -/
 
@@ -40,7 +41,7 @@ theorem ChannelComparison.Basis.tensorRecognition {I : Type} [Fintype I]
   let : F.Linear k := lin
   obtain ⟨η,b⟩ := P.tensorator Q F f v
   let c := coreMonoidalOfAssociativity F (t.symm ≪≫ f u ≪≫ F.mapIso s)
-    (fun X Y => (η.app X).app Y) (natural F η)
+    (fun X Y => (η.app X).app Y) (TensorComparison.natural F η)
     (v.association F η (P.associate Q F f η b p q))
   exact ⟨E,lin,⟨c.toMonoidal⟩⟩
 
@@ -88,19 +89,5 @@ theorem subsingleton_pivotal_of_full_square (k : Type*) [Field k] [IsAlgClosed k
     exact s.simpleScalar_tensor k j j l hf
   have one : s.simpleScalar k j = 1 := mul_left_cancel ((eq j).symm.trans (mul_one _).symm)
   rw [eq i,one,one_mul]
-
-/-- A linear tensor equivalence identifying the two pivotal structures. -/
-def PivotallyEquivalent (k : Type*) [Field k] {C D : Type*} [Category* C] [Category* D]
-    [FusionCategory k C] [FusionCategory k D] (p : PivotalStructure C) (q : PivotalStructure D) : Prop :=
-  ∃ e : C ≌ D, e.functor.Linear k ∧ ∃ _ : e.functor.Monoidal, PivotalPair.Preserves e.functor p q
-
-theorem pivotallyEquivalent_of_unique {k : Type*} [Field k] {C D : Type*}
-    [Category* C] [Category* D] [FusionCategory k C] [FusionCategory k D]
-    (p : PivotalStructure C) (q : PivotalStructure D) [Subsingleton (PivotalStructure C)]
-    (e : C ≌ D) (lin : e.functor.Linear k) [e.functor.Monoidal] :
-    PivotallyEquivalent k p q := by
-  refine ⟨e,lin,inferInstance,?_⟩
-  rw [Subsingleton.elim p (q.restrict e.functor)]
-  exact q.restrict_component e.functor
 
 end CatLib

@@ -5,6 +5,7 @@ Created: 2026-12-24 17:07:48 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.DominantRetracts
 public import CatLib.TensorCategory.Center.RelativeDominance
 public import CatLib.FusionCategory.Center.Fusion
 
@@ -39,17 +40,6 @@ theorem IsDominant.isFusionCategory [IsAlgClosed k] {A B : Type*} [Category* A]
   let := FusionCategory.projective k (𝟙_ A)
   have p := Projective.of_iso (Functor.Monoidal.εIso F).symm (F.projective_obj (𝟙_ A))
   exact { semisimple := (projective_unit_iff_semisimple k).mp p }
-
-/-- In a fusion category, every subquotient is a retract. -/
-theorem IsDominant.exists_retract {A B : Type*} [Category* A] [Category* B]
-    [FusionCategory k B] {F : A ⥤ B} (dom : IsDominant F) (Y : B) :
-    ∃ X, Nonempty (Retract Y (F.obj X)) := by
-  obtain ⟨X,S,i,p,hi,hp⟩ := dom Y
-  let := FusionCategory.projective k Y
-  let := FusionCategory.projective k S
-  let := injective_of_projective S
-  let r : Retract Y S := ⟨Projective.factorThru (𝟙 _) p,p,Projective.factorThru_comp ..⟩
-  exact ⟨X,⟨r.trans ⟨i,Injective.factorThru (𝟙 _) i,Injective.comp_factorThru ..⟩⟩⟩
 
 namespace RelativeCenter
 

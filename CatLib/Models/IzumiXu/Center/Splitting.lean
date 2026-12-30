@@ -74,13 +74,11 @@ def splitting :
 theorem rank_formula : Nat.card (SimpleClass (Z)) =
     3 * Nat.card (SimpleClass (Q).Category) := by
   rw [← card_units s σ]
-  exact (pointed_factor_dimensions ℂ (pointed_nondegenerate s σ)
-    (by rw [card_units]; norm_num)).1
+  exact (pointed_factor_dimensions ℂ (pointed_nondegenerate s σ)).1
 
 theorem complement_intrinsicDim :
     TensorCategory.globalDim ℂ (Q).Category = TensorCategory.globalDim ℂ (V) ^ 2 / 3 := by
-  have h := (pointed_factor_dimensions ℂ (pointed_nondegenerate s σ)
-    (by rw [card_units]; norm_num)).2
+  have h := (pointed_factor_dimensions ℂ (pointed_nondegenerate s σ)).2
   rw [FusionCategory.intrinsicDim_center ℂ (V),card_units] at h
   rw [h]
   push_cast

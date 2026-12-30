@@ -7,6 +7,7 @@ module
 
 public import CatLib.CategoryTheory.CStarSubcategory
 public import CatLib.TensorCategory.Module.EvaluationFaithful
+public import CatLib.TensorCategory.Unitary.ModuleEvaluation
 public import CatLib.FusionCategory.Unitarity.ModuleFunctors
 public import CatLib.FusionCategory.Unitarity.Linear.ModuleEquivalence
 public import CatLib.TwoCategory.Modules.Semisimple
@@ -82,20 +83,26 @@ variable (C : Type*) {M : Type*} (N : Type*) [Category* C] [Category* M] [Catego
   [LinearModuleCategory C N ℂ] [CStarCategory M] [CStarCategory N]
   [DaggerAction C N] (sM : ∀ m : M, IsFiniteSemisimple m)
 
+omit [DaggerAction C N] in
+include sM in
+/-- A separator detects all equivariant natural transformations. -/
+theorem evaluate_faithful {P : M} (sep : IsSeparator P) :
+    (evaluate C N P).Faithful := by
+  let T := ObjectProperty.ιOfLE (unitary_le_rightExact C (N := N) sM)
+  let V := RightExactModuleFunctor.evaluation ℂ C N P
+  have : V.Faithful := RightExactModuleFunctor.faithful_evaluation ℂ N sep
+  exact inferInstanceAs (T ⋙ V).Faithful
+
 /-- Evaluation at a separator gives compatible C*-norms on all equivariant
 transformations. The three Hom universes are independent. -/
 @[instance_reducible] def evaluationCStar
     {P : M} (sep : IsSeparator P) :
     CStarCategory (unitaryFunctor C M N).FullSubcategory := by
-  let T := ObjectProperty.ιOfLE (unitary_le_rightExact C (N := N) sM)
-  have : T.Additive := ⟨by intros; rfl⟩
-  have : T.Linear ℂ := ⟨by intros; rfl⟩
-  let V := RightExactModuleFunctor.evaluation ℂ C N P
-  have : V.Faithful := RightExactModuleFunctor.faithful_evaluation ℂ N sep
-  let E := T ⋙ V
+  let E := evaluate C N P
+  let : E.Faithful := evaluate_faithful C N sM sep
   let (X Y : (unitaryFunctor C M N).FullSubcategory) : FiniteDimensional ℂ (X ⟶ Y) :=
     FiniteDimensional.of_injective (E.mapLinearMap ℂ) E.map_injective
-  exact CStarCategory.ofFaithful E (fun _ => rfl)
+  exact CStarCategory.ofFaithful E (evaluate_dagger C N P)
 
 /-- A finite semisimple source has a separator. No finiteness of the
 number of simple objects of the target is needed. -/

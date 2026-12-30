@@ -91,7 +91,7 @@ theorem comp {f g} (h : Traced r A B f) (l : Traced r B D g) :
 
 theorem tensor {f g} (h : Traced r A B f) (l : Traced r D E g) :
     Traced r (.pair A D) (.pair B E) (f ⊗ₘ g) := by
-  rw [tensorHom_def]
+  rw [MonoidalCategory.tensorHom_def]
   exact (h.whiskerRight D).comp (l.whiskerLeft B)
 
 theorem integral (hc : MonochromaticBraidSpectrum ℂ C) {f} (h : Traced r A A f) :

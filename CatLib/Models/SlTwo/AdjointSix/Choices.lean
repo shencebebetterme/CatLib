@@ -5,6 +5,7 @@ Created: 2026-12-30 03:38:14 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.Finiteness.RibbonChoices
 public import CatLib.Models.SlTwo.AdjointSix.Classification
 public import CatLib.FusionCategory.Grothendieck.RealizationChoices
 public import CatLib.Modular.ReverseRibbonData
@@ -87,18 +88,15 @@ include h
 
 theorem card_braidings : Nat.card (BraidedCategory C) = 2 := by
   obtain ⟨P⟩ := frame e h
-  obtain ⟨b⟩ := exists_braiding e h
-  exact Nat.card_eq_two_iff.mpr ⟨b,@reverseBraiding C _ _ b,Ne.symm (P.reverse_ne h b),
-    Set.eq_univ_of_forall fun c => by simpa using P.dichotomy h b c⟩
+  exact card_braidings_of_reverse (exists_braiding e h)
+    (fun b => Ne.symm (P.reverse_ne h b)) (P.dichotomy h)
 
 theorem card_ribbon [BraidedCategory C] : Nat.card (RibbonStructure C) = 1 := by
   let := uniqueRibbon e h
   exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance,inferInstance⟩
 
-def ribbonChoicesEquiv : RibbonChoices C ≃ BraidedCategory C := by
-  let : ∀ b : BraidedCategory C, letI := b; Unique (RibbonStructure C) :=
-    fun _ => uniqueRibbon e h
-  exact Equiv.sigmaUnique _ _
+def ribbonChoicesEquiv : RibbonChoices C ≃ BraidedCategory C :=
+  RibbonChoices.forgetEquiv (fun _ => ⟨uniqueRibbon e h⟩)
 
 theorem card_ribbonChoices : Nat.card (RibbonChoices C) = 2 :=
   (Nat.card_congr (ribbonChoicesEquiv e h)).trans (card_braidings e h)

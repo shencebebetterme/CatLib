@@ -43,20 +43,22 @@ def centralUnitPowIso (t : TensorIdentityAut C) (n : ℕ) :
     simpa only [tensorPowerObject, pow_succ'] using
       (whiskerLeftIso t.centralUnit ih ≪≫ centralUnitMulIso t (t ^ n))
 
-/-- An isomorphism between central lifts of the tensor unit has scalar
-underlying map. Cancelling it identifies the tensor automorphisms. -/
-theorem eq_of_centralUnit_iso {k C : Type*} [Field k] [Category* C] [MonoidalCategory C]
-    [Preadditive C] [Linear k C] [MonoidalPreadditive C] [MonoidalLinear k C]
-    [scalar : HasScalarEnd k (𝟙_ C)]
-    (s t : TensorIdentityAut C) (e : s.centralUnit ≅ t.centralUnit) : s = t := by
-  let u := (Center.forget C).mapIso e
-  let v : 𝟙_ C ⟶ 𝟙_ C := e.hom.f
-  let : IsIso v := u.isIso_hom
-  have nz := endScalar_ne_zero_of_isIso scalar.bijective_algebraMap v
+section Scalars
+
+variable {k : Type*} [Field k] [Preadditive C] [Linear k C]
+  [MonoidalPreadditive C] [MonoidalLinear k C] [scalar : HasScalarEnd k (𝟙_ C)]
+include k
+
+/-- A nonzero intertwiner of central lifts of the unit forces equality
+of the corresponding tensor automorphisms. -/
+theorem eq_of_centralUnit_hom {s t : TensorIdentityAut C}
+    (f : s.centralUnit ⟶ t.centralUnit) (hf : f.f ≠ 0) : s = t := by
+  let v : 𝟙_ C ⟶ 𝟙_ C := f.f
+  have nz := mt (scalar.coeff_eq_zero_iff v).mp hf
   apply TensorIdentityAut.ext
   intro X
   let cross (r : TensorIdentityAut C) := ((𝟙_ C) ◁ r.app X) ≫ (λ_ X).hom ≫ (ρ_ X).inv
-  have h : v ▷ X ≫ cross t = cross s ≫ X ◁ v := e.hom.comm X
+  have h : v ▷ X ≫ cross t = cross s ≫ X ◁ v := f.comm X
   rw [scalar.eq_smul v] at h
   simp only [MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
     id_whiskerRight, whiskerLeft_id, Linear.smul_comp, Linear.comp_smul,
@@ -67,4 +69,14 @@ theorem eq_of_centralUnit_iso {k C : Type*} [Field k] [Category* C] [MonoidalCat
   let := (isTensorInvertible_unit (C := C)).isEquivalence_tensorLeft
   exact (tensorLeft (𝟙_ C)).map_injective ((cancel_mono ((λ_ X).hom ≫ (ρ_ X).inv)).mp equal)
 
+theorem eq_of_centralUnit_iso (s t : TensorIdentityAut C)
+    (e : s.centralUnit ≅ t.centralUnit) : s = t := by
+  apply eq_of_centralUnit_hom (k := k) e.hom
+  intro eq
+  apply scalar.id_ne_zero
+  have t := congrArg Center.Hom.f e.hom_inv_id
+  rw [Center.comp_f,eq,Limits.zero_comp] at t
+  exact t.symm
+
+end Scalars
 end CatLib.TensorIdentityAut

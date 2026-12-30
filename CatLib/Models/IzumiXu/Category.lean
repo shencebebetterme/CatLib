@@ -9,7 +9,7 @@ public import CatLib.Models.IzumiXu.Channels
 public import CatLib.Models.IzumiXu.Inverses
 public import CatLib.Models.IzumiXu.Pentagon
 public import CatLib.FusionCategory.FusionMultiplicity.LineDuality
-public import CatLib.FusionCategory.FusionMultiplicity.Numbering
+public import CatLib.FusionCategory.FusionMultiplicity.VariableNumbering
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 
 /-! # Two near-group fusion categories on C₃ -/
@@ -62,8 +62,8 @@ instance fusionStructure : FusionCategory ℂ (Category s) :=
 def labels := (recoupling s).numbering (Equiv.refl Label)
 
 theorem table (a b c : Label) : categoryTable ℂ (labels s) a b c = rule s a b c := by
-  rw [labels,(recoupling s).categoryTable_numbering]
-  exact (channels s).slots_card a b c
+  rw [labels,(channels s).categoryTable_numbering (recoupling s)]
+  rfl
 
 def dimension (i : Label) : ℝ := if i = 3 then s.mult + t s else 1
 

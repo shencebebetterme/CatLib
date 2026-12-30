@@ -310,10 +310,7 @@ theorem exists_bounded_module_table [Fintype ι]
         (T.2 i (e t) (e s)).val := by
   let := Fintype.ofEquiv ι Q.indices
   let (m : M) : (actionRight C m).Additive := Functor.additive_of_preserves_binary_products _
-  let : Finite L := by
-    cases isEmpty_or_nonempty L with
-    | inl h => exact inferInstance
-    | inr h => exact irr.finite_simples semisimple (IsMultifusionCategory.semisimple (k := k))
+  let : Finite L := irr.finite_simples semisimple (IsMultifusionCategory.semisimple (k := k))
   let := Fintype.ofFinite L
   let := actionOnSimples k semisimple Q
   obtain ⟨T,e,h⟩ := (positiveActionBasis k semisimple Q).exists_bounded_action_table

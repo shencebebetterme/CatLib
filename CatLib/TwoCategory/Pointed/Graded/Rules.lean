@@ -10,11 +10,11 @@ public import CatLib.TwoCategory.Pointed.Graded.Condensation
 
 /-! # Fusion and duality rules for graded 2-vector spaces
 
-These computations on graded equivalence classes use the categorical
-rank formulas. The coefficient of the identity in a product with the
-reversed grading is the rank of the hom category. This is the duality
-pairing on classes. The invertible classes for convolution are exactly
-the simple ones.
+The support and regular convolution formulas hold over any field.
+Over an algebraically closed field, the rank of the hom category is the
+coefficient of the identity in a product with the grading reversed in the
+first factor. This gives the duality pairing on classes. The invertible
+classes for convolution are exactly the simple ones.
 -/
 
 @[expose] public section
@@ -35,6 +35,7 @@ theorem rank_pairing :
   change rank X ((1 * g⁻¹)⁻¹) * rank Y g = _
   simp
 
+omit [IsAlgClosed k] in
 /-- Nonvanishing exactly tracks ordered products of supports. -/
 theorem support_convolution (h : G) :
     0 < rank (convolution X Y) h ↔ ∃ a b, 0 < rank X a ∧ 0 < rank Y b ∧ a * b = h := by
@@ -94,11 +95,13 @@ theorem regular_generates : Generates (regular k G) :=
 
 variable {k G} [Fintype G]
 
+omit [IsAlgClosed k] in
 /-- The product with the regular object has constant rank given by total rank. -/
 theorem rank_convolution_regular (h : G) :
     rank (convolution X (regular k G)) h = totalRank X := by
   simp [totalRank, rank_convolution]
 
+omit [IsAlgClosed k] in
 theorem rank_regular_convolution (h : G) :
     rank (convolution (regular k G) X) h = totalRank X := by
   simp [totalRank, rank_convolution_right]

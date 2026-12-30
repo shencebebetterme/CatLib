@@ -17,8 +17,8 @@ open scoped Classical
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 1100000
 set_option backward.defeqAttrib.useBackward true
-variable {k : Type} [Field k] [IsAlgClosed k]
-    {C D : Type*} [Category.{0} C] [FusionCategory k C] [Category.{0} D] [FusionCategory k D]
+variable {k : Type*} [Field k] [IsAlgClosed k]
+    {C D : Type*} [Category* C] [FusionCategory k C] [Category* D] [FusionCategory k D]
     {F : C ⥤ D} [F.Additive] [F.Linear k] {X Y : C} {X' Y' : D}
     {P : TensorLink F X X'} {Q : TensorLink F Y Y'}
 open ChannelComparison.Labels
@@ -41,8 +41,8 @@ theorem association_of_family {I : Type*} (V : I → C)
   intro n g
   apply test_family V cover (F ⋙ tensorLeft (F.obj A ⊗ F.obj (V n)))
   intro j h
-  have l := left_natural F u (𝟙 A) g h
-  have r := right_natural F u (𝟙 A) g h
+  have l := TensorComparison.left_natural F u (𝟙 A) g h
+  have r := TensorComparison.right_natural F u (𝟙 A) g h
   have a := associator_naturality (𝟙 A) g h
   simp only [F.map_id,id_tensorHom] at l r a
   change (F.obj A ⊗ F.obj (V n)) ◁ F.map h ≫ (F.obj A ◁ F.map g) ▷ F.obj T ≫ _ =
@@ -77,14 +77,14 @@ private theorem extend_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (
     rw [t,t,t]
     erw [a]
     exact (P.μ_mul e P A).symm)
-  let z := coreMonoidalOfAssociativity F e (fun A B => (v.app A).app B) (ChannelComparison.Labels.natural F v) s
+  let z := coreMonoidalOfAssociativity F e (fun A B => (v.app A).app B) (TensorComparison.natural F v) s
   exact ⟨v,t,z.toMonoidal,fun _ _ => rfl⟩
 
 include e in
 /-- A self-dual link determines the tensor structure if its even powers
 cover the simple objects and at most one new summand enters at a time. -/
-theorem Dual.monoidal_of_even [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing X' X']
-    (d : P.Dual) (h : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+theorem Dual.monoidal_of_even [Simple X] [ExactPairing X X] [ExactPairing X' X']
+    (d : P.Dual) (h : ∀ n, Semisimple.OneNew k (tower X (n+2)) (tower X n))
     (n : ℕ) (c : Covers (tower X (n+n))) : Nonempty F.Monoidal := by
   obtain ⟨_,_,z,_⟩ := extend_cover e c (d.full h _) (d.square n (d.full h _))
   exact ⟨z⟩
@@ -102,8 +102,8 @@ theorem Covers.crossing (c : Covers X) (t :
   intro g
   change F.obj X ◁ F.map g ≫ F.map f ▷ _ ≫ _ =
     F.obj X ◁ F.map g ≫ F.map f ▷ _ ≫ _
-  rw [← tensorHom_def'_assoc,← tensorHom_def'_assoc,← assoc,ChannelComparison.Labels.natural,assoc,← F.map_comp,
-    braiding_naturality,F.map_comp,← assoc,t,assoc,braiding_naturality_assoc,ChannelComparison.Labels.natural]
+  rw [← tensorHom_def'_assoc,← tensorHom_def'_assoc,← assoc,TensorComparison.natural,assoc,← F.map_comp,
+    braiding_naturality,F.map_comp,← assoc,t,assoc,braiding_naturality_assoc,TensorComparison.natural]
 
 include e in
 theorem of_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (P.mul P))
@@ -118,8 +118,8 @@ theorem of_cover (c : Covers X) (h : P.FullPair P) (w : P.FullPair (P.mul P))
 
 include e in
 /-- A test involving only translations by X, its duality and its self-crossing. -/
-theorem recognition [CharZero k] [Simple X] [ExactPairing X X] [ExactPairing X' X']
-    (d : P.Dual) (b : P.Cross P) (h : ∀ n, OneNew k (tower X (n+2)) (tower X n))
+theorem recognition [Simple X] [ExactPairing X X] [ExactPairing X' X']
+    (d : P.Dual) (b : P.Cross P) (h : ∀ n, Semisimple.OneNew k (tower X (n+2)) (tower X n))
     (n : ℕ) (c : Covers (tower X (n+n))) : Nonempty F.Braided :=
   of_cover e c (d.full h _) (d.square n (d.full h _)) (b.powers _ _)
 
