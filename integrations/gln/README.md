@@ -213,6 +213,16 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [degree calculation and local Frobenius relation](InertiaRelations.lean)
   allow [a wild error](../../CatLib/FusionCategory/Frobenius/WildResidues.lean)
   in the action on inertia.
+* [ChartSystems](ChartSystems.lean) and [OrderedSystems](OrderedSystems.lean)
+  give the companion and rigidity tests for the power quotient of the
+  [geometric chart group](../../CatLib/FusionCategory/Frobenius/OpenChart.lean).
+  Its relations use [inertia along curves](../../CatLib/FusionCategory/Frobenius/CurveInertia.lean)
+  over arbitrary finite extensions of the field of constants. The
+  [residue calculation](CurveSpecialization.lean) also gives the degree
+  at a puncture. Every generator [has a puncture test](CurvePunctures.lean).
+  The [resulting tests](ChartCurves.lean) need no separate comparisons
+  of local inertia. The two towers and comparison on covers are still
+  needed to apply this method to braid groups.
 * [GeometricTests](GeometricTests.lean) gives
   `theorem11_of_geometric_tests`. It derives the [chart tests](GeometricCharts.lean)
   from a geometric comparison compatible with Frobenius up to
@@ -250,35 +260,14 @@ later. Run these commands at the CatLib root. The gln clone only has to
 contain the pinned commit. Its working tree can be on another revision.
 
 ```sh
-lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
-  CatLib.FusionCategory.Frobenius.SimpleAdjoint \
-  CatLib.FusionCategory.Frobenius.CocycleDescent \
-  CatLib.FusionCategory.Frobenius.VectorPlace \
-  CatLib.FusionCategory.Frobenius.ArithmeticCover \
-  CatLib.FusionCategory.Frobenius.PrimeToInclusion \
-  CatLib.FusionCategory.Frobenius.FiniteCurveGluing \
-  CatLib.FusionCategory.Frobenius.FiniteConjugacy \
-  CatLib.FusionCategory.Frobenius.ColoredCoordinates \
-  CatLib.FusionCategory.Frobenius.AffineRamification \
-  CatLib.FusionCategory.Frobenius.InertiaWeights \
-  CatLib.FusionCategory.Frobenius.TorsionCover \
-  CatLib.FusionCategory.Frobenius.CurveExpansion \
-  CatLib.FusionCategory.Frobenius.GeometricQuotient \
-  CatLib.FusionCategory.Frobenius.CompactCoefficients \
-  CatLib.FusionCategory.Frobenius.FrobeniusLifts \
-  CatLib.FusionCategory.Frobenius.ShrinkComparison \
-  CatLib.FusionCategory.Frobenius.PowerRigidity \
-  CatLib.FusionCategory.Frobenius.CoverDuality \
-  CatLib.FusionCategory.Frobenius.FiniteDetection \
-  CatLib.FusionCategory.Frobenius.BraidQuotient \
-  Mathlib.Topology.Algebra.Group.OpenMapping \
-  Mathlib.Topology.Algebra.Group.SubmonoidClosure \
-  CatLib.FusionCategory.Frobenius.CompletedPlace \
-  CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
+lake build $(python integrations/gln/check.py --targets)
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/constantterm/gln.git "$work/gln"
 python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 4
 ```
+
+The `--targets` command lists the imports to build with Lake. It accepts
+the same `--stage` choices as the checker.
 
 The default stage `full` builds 19,373 upstream modules and the local
 proofs. It is a large build. Allow several hours and ample space for

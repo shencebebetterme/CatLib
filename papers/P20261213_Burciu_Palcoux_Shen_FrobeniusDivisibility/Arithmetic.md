@@ -802,6 +802,36 @@ without imposing a prime-to-t restriction on every finite quotient of
 the open group. The cohomology tower and the detecting curves enter
 only the rigidity argument.
 
+### Defining the quotient by inertia on curves
+
+The [open chart](../../CatLib/FusionCategory/Frobenius/OpenChart.lean)
+gives another choice of group for the comparison. Take the kernel
+of the degree homomorphism on the arithmetic group of the open.
+For every [curve](../../CatLib/FusionCategory/Frobenius/CurveInertia.lean)
+mapping generically to this open, take every inertia element that
+preserves the ordering. Impose its r-th power as a relation. This
+includes points at infinity and curves defined over finite extensions.
+Given the induced action of Frobenius, the
+[arithmetic projection](../../CatLib/FusionCategory/Frobenius/ChartAction.lean)
+is surjective. The bound on inertia is n! r, since taking an n!-th
+power first removes the permutation.
+
+A [curve specialization](../../integrations/gln/CurveSpecialization.lean)
+is good away from finitely many places. The functions giving the
+coordinates are regular there and the divisor has valuation zero.
+At any other place the [absolute degree](../../CatLib/FusionCategory/Frobenius/ResidueDegrees.lean)
+still follows from the residual action on algebraic constants.
+This supplies the [puncture tests](../../integrations/gln/CurvePunctures.lean)
+for every generator. The [curve tests](../../integrations/gln/ChartCurves.lean)
+include both interpolation and detection. On the ordered cover,
+the [restricted map](../../CatLib/FusionCategory/Frobenius/OrderedCurves.lean)
+factors through the fixed quotient by
+[r-th powers along curves](../../CatLib/FusionCategory/Frobenius/CurvePowers.lean).
+Thus a single congruence tower there and a cohomology tower on the
+colored chart suffice for [the two tests](../../integrations/gln/OrderedSystems.lean).
+The cohomology tower may use any lift of arithmetic Frobenius.
+The comparison on finite covers of this quotient remains to be proved.
+
 ## Remaining arithmetic input
 
 The [optional gln build](../../integrations/gln/README.md) proves the
@@ -884,5 +914,7 @@ checks prime-to-t quotients, cyclotomic powers and arithmetic squares.
 The [affine client](../../Tests/FrobeniusAffine.lean) includes a nonsplit
 quadratic configuration over the field with three elements. The
 [ordering client](../../Tests/FrobeniusOrdering.lean) checks the Galois
-action, ordered subgroups, collision lines and Kummer descent. These clients
+action, ordered subgroups, collision lines and Kummer descent. The
+[chart client](../../Tests/FrobeniusCharts.lean) checks the arithmetic
+projection and ordered power relations. These clients
 reject axioms outside the usual Lean foundations.

@@ -28,6 +28,9 @@ inductive TangentialTower {J : Type} [Group J] (p ℓ : ℕ) :
     {P : ProfiniteGrp.{0}} → (P →* J) → Set P → Prop where
   | ordinary {P : ProfiniteGrp} {j : P →* J} {D : Set P}
       (tower : CurveTower (A := P) p ℓ D) : TangentialTower p ℓ j D
+  | quotient {P Q : ProfiniteGrp.{0}} {j : Q →* J} {D : Set P}
+      (f : P →* Q) (c : Continuous f) (onto : Function.Surjective f)
+      (tower : TangentialTower p ℓ j (f '' D)) : TangentialTower p ℓ (j.comp f) D
   | cover {P Q : ProfiniteGrp.{0}} {j : P →* J} {D : Set P}
       (f : Q →* P) (c : Continuous f) (o : IsOpenMap f)
       (tower : TangentialTower p ℓ (j.comp f) (f ⁻¹' D)) : TangentialTower p ℓ j D
@@ -44,6 +47,21 @@ inductive TangentialTower {J : Type} [Group J] (p ℓ : ℕ) :
           m t = σ (π x) ∧ m (i (coord x)*t) = x)
       (base : TangentialTower p ℓ (j.comp σ) T) : TangentialTower p ℓ j D
 
+theorem TangentialTower.post {J K : Type} [Group J] [Group K] {j : P →* J}
+    (tower : TangentialTower p ℓ j D) (g : J →* K) :
+    TangentialTower p ℓ (g.comp j) D := by
+  induction tower with
+  | ordinary T => exact .ordinary T
+  | quotient f c o _ ih => exact .quotient f c o ih
+  | cover f c o _ ih => exact .cover f c o ih
+  | step s d π c tests σ cs coord one fibers _ ih =>
+    refine .step s d π c tests σ cs coord one ?_ ih
+    intro x hx
+    obtain ⟨L,U,C,m,i,t,cm,mt,⟨r,pos,kill⟩,a,b⟩ := fibers x hx
+    refine ⟨L,U,C,m,i,t,cm,mt,⟨r,pos,?_⟩,a,b⟩
+    intro v z hz
+    exact (congrArg g (kill v z hz)).trans (map_one g)
+
 variable {G B : Type} [Group G] [Group.FG G] [Group B] [TopologicalSpace B]
   {φ : B ≃ₜ* B} {A : ArithmeticAction φ} {s : G →* B}
   [Fact p.Prime] [Fact ℓ.Prime]
@@ -59,6 +77,18 @@ theorem TangentialTower.near_of_bounded (tower : TangentialTower p ℓ j D)
   | ordinary tower =>
     have l := tower.lifts th dense c _ cj (fun _ h => (a _ h).unit) (fun _ h => (a _ h).pure)
     exact l.near_of_bounded b (fun _ h => (a _ h).trace)
+  | @quotient P Q j D f cf onto _ ih =>
+    have h := ih ((cf.isClosedMap.isQuotientMap cf onto).continuous_iff.mpr cj) (by
+      rintro _ ⟨x,hx,rfl⟩
+      exact ⟨(a _ hx).unit,(a _ hx).pure,(a _ hx).trace⟩)
+    apply NearIdentity.of_eventually
+    intro ε pos
+    have tend : Tendsto f (𝓝 1) (𝓝 1) := by simpa using cf.tendsto 1
+    filter_upwards [tend.eventually (h.eventually pos)] with x hx hd
+    have m := hx (mem_image_of_mem _ hd)
+    change dist (ι.toRingHom (character (pull ρ j) (f x)))
+      (ι.toRingHom (character (pull ρ j) (f 1))) ≤ ε
+    rwa [map_one f]
   | cover f cf o _ ih =>
     exact NearIdentity.of_open f o (ih (cj.comp cf) fun x hx => (a _ hx).pullback)
   | @step P Q F Γ _ _ D T j s d π cp tests σ cs coord one fibers _ ih =>
@@ -99,7 +129,7 @@ theorem TangentialTower.near (tower : TangentialTower p ℓ j D) (th : CurveTheo
 
 open Lean in
 run_cmd do
-  for name in [``TangentialTower.near] do
+  for name in [``TangentialTower.post, ``TangentialTower.near] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

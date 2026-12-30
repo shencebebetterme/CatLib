@@ -48,17 +48,17 @@ private theorem relation_closed (y : P.S →+* L) :
   have e := ((u.prodMk v).comp fun z => z.1 - z.2).isClosed_fiber 0
   simpa only [Function.comp_def,sub_eq_zero] using e
 
-theorem Unramified.specialize (h : P.Unramified D π) (c : Continuous π)
-    (x : R →+* K) (nz : x D ≠ 0) (L : Type) [Field L] [Algebra K L]
-    [Algebra.IsIntegral K L] [IsAlgClosed L] : Nonempty (Specialization π x L) := by
-  obtain ⟨y,hy⟩ := P.extend_point ((algebraMap K L).comp x)
+theorem Unramified.specialize_at (h : P.Unramified D π) (c : Continuous π)
+    (x : R →+* K) (nz : x D ≠ 0) (y : P.S →+* L)
+    (hy : ∀ r, y (algebraMap R _ r) = algebraMap K L (x r)) :
+    ∃ T : Specialization π x L, T.point = y := by
   have n : y (algebraMap R _ D) ≠ 0 := by
-    rw [hy,RingHom.comp_apply]
+    rw [hy]
     exact (map_ne_zero_iff _ (algebraMap K L).injective).mpr nz
   have moves (g : Gal(L/K)) : ∃ a : P.G, ∀ s, y (a • s) = g (y s) := by
     exact P.transitive (g.toRingEquiv.toRingHom.comp y) y fun r => by
       change g (y (algebraMap R _ r)) = y (algebraMap R _ r)
-      rw [hy,RingHom.comp_apply,g.commutes]
+      rw [hy,g.commutes]
   choose a act using moves
   let t : Gal(L/K) →* A :=
     { toFun := fun g => π (a g)
@@ -66,7 +66,7 @@ theorem Unramified.specialize (h : P.Unramified D π) (c : Continuous π)
         (fun s => by rw [act,one_smul]; rfl)).trans (map_one _)
       map_mul' := fun g k => (h.eq n (a := a (g*k)) (b := a g * a k)
         (fun s => by rw [act,mul_smul,act,act]; rfl)).trans (map_mul _ _ _) }
-  refine ⟨⟨y,hy,t,?_,fun g => ⟨a g,rfl,act _⟩⟩⟩
+  refine ⟨⟨y,hy,t,?_,fun g => ⟨a g,rfl,act _⟩⟩,rfl⟩
   rw [continuous_iff_isClosed]
   intro C cl
   let I := {b : Gal(L/K) × P.G | ∀ s, y (b.2 • s) = b.1 (y s)}
@@ -82,6 +82,13 @@ theorem Unramified.specialize (h : P.Unramified D π) (c : Continuous π)
   rw [e]
   exact isClosedMap_fst_of_compactSpace _
     ((relation_closed y).inter (cl.preimage (c.comp continuous_snd)))
+
+theorem Unramified.specialize (h : P.Unramified D π) (c : Continuous π)
+    (x : R →+* K) (nz : x D ≠ 0) (L : Type) [Field L] [Algebra K L]
+    [Algebra.IsIntegral K L] [IsAlgClosed L] : Nonempty (Specialization π x L) := by
+  obtain ⟨y,hy⟩ := P.extend_point ((algebraMap K L).comp x)
+  obtain ⟨T,_⟩ := h.specialize_at c x nz y hy
+  exact ⟨T⟩
 
 end NormalExtension
 

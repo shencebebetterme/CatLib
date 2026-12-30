@@ -61,7 +61,8 @@ STAGES = {
         "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
         "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
         "GeometricTests", "AffineChebotarev", "AffineSystems",
-        "InertiaRelations", "CurveKernels",
+        "InertiaRelations", "CurveKernels", "CurveSpecialization", "CurvePunctures",
+        "ChartCurves", "ChartSystems", "OrderedSystems",
     ]),
 }
 FLAGS = [
@@ -223,13 +224,26 @@ def build(upstream, compile_one, lib, jobs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--checkout", required=True, type=Path, help="gln clone containing the pin")
-    parser.add_argument("--work", required=True, type=Path, help="private build directory")
+    parser.add_argument("--checkout", type=Path, help="gln clone containing the pin")
+    parser.add_argument("--work", type=Path, help="private build directory")
     parser.add_argument("--stage", choices=STAGES, default="full")
     parser.add_argument("-j", "--jobs", type=int, default=4, help="parallel Lean processes")
     parser.add_argument("--pack", action=argparse.BooleanOptionalAction, default=None,
                         help="compact Mathlib for legacy imports on Linux")
+    parser.add_argument("--targets", action="store_true",
+                        help="print the Lake imports of the selected clients and exit")
     args = parser.parse_args()
+    roots, clients = STAGES[args.stage]
+    if args.targets:
+        targets = set()
+        for client in clients:
+            source = (HERE / f"{client}.lean").read_text(encoding="utf-8")
+            targets.update(re.findall(
+                r"^import ((?:CatLib|Mathlib|papers|results)\.[\w.]+)$", source, re.MULTILINE))
+        print(*sorted(targets), sep="\n")
+        return
+    if not args.checkout or not args.work:
+        parser.error("--checkout and --work are required to build the integration")
     if args.jobs < 1:
         parser.error("--jobs must be positive")
     work = args.work.resolve()
@@ -238,7 +252,6 @@ def main():
     if args.pack is None:
         limit = Path("/proc/sys/vm/max_map_count")
         args.pack = limit.exists() and int(limit.read_text()) < 100_000
-    roots, clients = STAGES[args.stage]
     search = output("lake", "env", "printenv", "LEAN_PATH")
     paths = [(ROOT / p).resolve() for p in search.split(os.pathsep) if p]
     lean = Path(output("lean", "--print-prefix")) / "bin" / "lean"

@@ -60,15 +60,14 @@ variable [Fact p.Prime] [Fact ℓ.Prime] [Fact t.Prime]
   {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
 
 include F e h in
-theorem rigidity (hp : p ≠ t) (hl : ℓ ≠ t) (hq : 1 < q)
+theorem rigidity_of_comparison (hp : p ≠ t) (hl : ℓ ≠ t) (hq : 1 < q)
     {a : A} (ha : j a = U.lift)
-    {E : Set (A × ℕ)} (tower : CohomologyTower t q i E a)
+    {E : Set (A × ℕ)}
+    (comp : F.source.ComparesFirst κ.toRingHom ι.toRingHom E a (middleRadius q))
     (pts : ∀ x d, (x,d) ∈ E → x⁻¹ ∈ D)
     (detect : DetectingCurves U.embed (j '' D) t q U.lift) :
     CarriesRigidity V U.embed (j '' D) κ ι := by
   intro ρ τ c d eq rigid
-  have comp : F.source.ComparesFirst κ.toRingHom ι.toRingHom E a (middleRadius q) :=
-    tower.compares (κ := κ) (ι := ι) hp hl hq F.source
   have tests (x n) (m : (x,n) ∈ E) : (j x)⁻¹ ∈ j '' D :=
     ⟨_,pts x n m,map_inv _ _⟩
   have := F.finite_target tests comp c d eq
@@ -87,6 +86,16 @@ theorem rigidity (hp : p ≠ t) (hl : ℓ ≠ t) (hq : 1 < q)
   have u := (pt.pure hp c.cont c.det c.pure).inv
   rw [inv_inv] at u
   exact ⟨b,n,hn,err,u⟩
+
+include F e h in
+theorem rigidity (hp : p ≠ t) (hl : ℓ ≠ t) (hq : 1 < q)
+    {a : A} (ha : j a = U.lift)
+    {E : Set (A × ℕ)} (tower : CohomologyTower t q i E a)
+    (pts : ∀ x d, (x,d) ∈ E → x⁻¹ ∈ D)
+    (detect : DetectingCurves U.embed (j '' D) t q U.lift) :
+    CarriesRigidity V U.embed (j '' D) κ ι := by
+  exact h.rigidity_of_comparison F e hp hl hq ha
+    (tower.compares (κ := κ) (ι := ι) hp hl hq F.source) pts detect
 
 end CurveKernel
 

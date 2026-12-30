@@ -127,7 +127,7 @@ theorem classes (u : M.Unramified D π) {d : A →* ProInt} (e : ∀ g, d (π g)
   change d (π (M.atPoint (evalPoint x)).g)⁻¹ = _
   rw [map_inv,e,H.at_point _ (FiniteField.natCard_extension k t n.val)]
 
-private theorem value_of_constant [Field L] (y : AlgebraicClosure k →+* L)
+theorem value_of_constant [Field L] (y : AlgebraicClosure k →+* L)
     (w : ValuationSubring L) (x : AlgebraicClosure k) (nz : x ≠ 0) : w.valuation (y x) = 1 := by
   let E := IntermediateField.adjoin k {x}
   have : FiniteDimensional k E := IntermediateField.adjoin.finiteDimensional
