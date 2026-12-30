@@ -1,0 +1,259 @@
+"""Check the optional gln proof in a separate directory. See README.md."""
+
+import argparse
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from graphlib import TopologicalSorter
+import hashlib
+import heapq
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tarfile
+from tempfile import TemporaryDirectory
+from time import monotonic
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+REVISION = "9924a353b78b2920c20fdf585ae0e302d6206451"
+PATCH = HERE / "lean435.patch"
+PACK = HERE / "PackMathlib.lean"
+PREFIX = "AnabelianGeometry.Foundations."
+INTERFACES = [
+    PREFIX + "Statements.PurityGLn.GaloisSide",
+    PREFIX + "FundamentalGroups.LevelZeroDatum.AutomorphismGroupCompact",
+]
+DENSITY = PREFIX + "GaloisRepresentations.TraceUniqueness.Chebotarev"
+LANGLANDS = PREFIX + "GaloisRepresentations.Purity.MainTheorems"
+STAGES = {
+    "curves": (INTERFACES, ["CurveTransfer", "FunctionFields"]),
+    "density": ([DENSITY, *INTERFACES], ["CurveTransfer", "FunctionFields", "Density"]),
+    "full": ([LANGLANDS], [
+        "CurveTransfer", "FunctionFields", "Density", "Rankin", "CurvePoints",
+        "Euler", "RankinBounds", "DegreeCurves", "Main",
+        "Blocks", "Twist", "Reducible", "Vertical", "CurveTower", "Irreducible", "Geometry",
+        "CurveCocycles", "CurveTrace", "TraceFormula", "CurveComparison", "CurveRigidity",
+        "ConstantField", "CurveSeries", "OpenWeights", "CurveZeta", "BlockFields",
+        "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
+    ]),
+}
+FLAGS = [
+    "-j2", "-DautoImplicit=false", "-DmaxHeartbeats=2000000",
+    "-DmaxSynthPendingDepth=3", "-DsynthInstance.maxHeartbeats=400000",
+    "-DsynthInstance.maxSize=512",
+]
+# The pinned sources use one import per line. Reject missing local modules.
+IMPORT = re.compile(r"^(?:public )?import ([A-Z][^\s]*)", re.MULTILINE)
+
+
+def output(*args):
+    return subprocess.check_output(args, text=True, cwd=ROOT).strip()
+
+
+def prepare(checkout, src):
+    """Read committed objects only. Never patch the user's working tree."""
+    if src.is_dir():
+        return
+    with TemporaryDirectory(dir=src.parent) as temp:
+        stage = Path(temp) / "src"
+        stage.mkdir()
+        cmd = ["git", "-C", checkout, "archive", REVISION, "AnabelianGeometry", "ForMathlib"]
+        with subprocess.Popen(cmd, stdout=subprocess.PIPE) as archive:
+            with tarfile.open(fileobj=archive.stdout, mode="r|") as files:
+                files.extractall(stage, filter="data")
+            if archive.wait():
+                raise RuntimeError(f"git archive failed. Check that {checkout} contains {REVISION}")
+        subprocess.run(["git", "apply", "--unidiff-zero", PATCH], check=True, cwd=stage)
+        stage.rename(src)
+
+
+def module_path(name, ext):
+    return Path(*name.split(".")).with_suffix(ext)
+
+
+def graph(src, roots):
+    deps = {}
+    frontier = list(roots)
+    while frontier:
+        name = frontier.pop()
+        if name in deps:
+            continue
+        path = src / module_path(name, ".lean")
+        imports = IMPORT.findall(path.read_text(encoding="utf-8"))
+        local = {m for m in imports if m.startswith(("AnabelianGeometry.", "ForMathlib."))}
+        unknown = {m for m in imports if m not in local and m.split(".")[0] not in
+                   {"Mathlib", "Lean", "Batteries", "Std", "Qq", "Aesop"}}
+        if unknown:
+            raise RuntimeError(f"unexpected imports in {name}: {unknown}")
+        deps[name] = local
+        frontier.extend(local)
+    return deps
+
+
+def pack_mathlib(lean, path, dest, jobs):
+    """Reduce the mapping count when running a legacy client on Linux."""
+    if dest.is_dir():
+        return
+    mathlib = next(p for p in path if (p / "Mathlib.olean.private").is_file())
+    modules = ["Mathlib"]
+    for f in sorted((mathlib / "Mathlib").rglob("*.olean.private")):
+        modules.append(".".join(f.relative_to(mathlib).parts).removesuffix(".olean.private"))
+    print(f"Checking {len(modules)} compacted Mathlib modules", flush=True)
+    with TemporaryDirectory(dir=dest.parent) as temp:
+        out = Path(temp) / "mathlib"
+
+        def batch(i):
+            subprocess.run([lean, "-j2", "--run", PACK, mathlib, out, *modules[i:i+500]],
+                           check=True, cwd=ROOT)
+
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            list(pool.map(batch, range(0, len(modules), 500)))
+        out.rename(dest)
+
+
+def compile_module(lean, env, base, lib, logs, name, legacy):
+    source = module_path(name, ".lean")
+    obj = lib / module_path(name, ".olean")
+    obj.parent.mkdir(parents=True, exist_ok=True)
+    marker = obj.with_suffix(".ok")
+    marker.unlink(missing_ok=True)
+    log = logs / (name + ".txt")
+    flags = FLAGS + (["-Dlinter.all=false"] if legacy else [])
+    with log.open("w", encoding="utf-8") as handle:
+        result = subprocess.run([lean, *flags, "-o", obj, source], cwd=base, env=env,
+                                stdout=handle, stderr=subprocess.STDOUT)
+    if result.returncode:
+        obj.unlink(missing_ok=True)
+        raise RuntimeError(f"Lean exited {result.returncode} in {name}. See {log}\n" +
+                           log.read_text(errors="replace")[:2000])
+    if legacy:
+        marker.touch()
+    else:
+        print(log.read_text(), end="", flush=True)
+
+
+def build(upstream, compile_one, lib, jobs):
+    """Topological build. A missing output forces a rebuild of its dependents."""
+    children = {name: [] for name in upstream}
+    missing = {name: len(parents) for name, parents in upstream.items()}
+    for name, parents in upstream.items():
+        for parent in parents:
+            children[parent].append(name)
+
+    # Start long dependency chains early.
+    depth = {}
+    for name in TopologicalSorter(children).static_order():
+        depth[name] = 1 + max((depth[t] for t in children[name]), default=0)
+
+    def enqueue(module):
+        heapq.heappush(ready, (-depth[module], -len(children[module]), module))
+
+    ready = []
+    for name, n in missing.items():
+        if not n:
+            enqueue(name)
+    count = 0
+    fresh = set()
+    built_at = {}
+    last = monotonic()
+
+    def complete(module):
+        nonlocal count
+        count += 1
+        built_at[module] = (lib / module_path(module, ".ok")).stat().st_mtime_ns
+        for child in children[module]:
+            missing[child] -= 1
+            if missing[child] == 0:
+                enqueue(child)
+
+    running = {}
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        while ready or running:
+            while ready and len(running) < jobs:
+                _, _, name = heapq.heappop(ready)
+                artifact = lib / module_path(name, ".olean")
+                marker = artifact.with_suffix(".ok")
+                if (artifact.is_file() and marker.is_file() and fresh.isdisjoint(upstream[name])
+                        and marker.stat().st_mtime_ns >= max(
+                            (built_at[parent] for parent in upstream[name]), default=0)):
+                    complete(name)
+                    continue
+                fresh.add(name)
+                running[pool.submit(compile_one, name)] = name
+            if not running:
+                break
+            done, _ = wait(running, return_when=FIRST_COMPLETED)
+            for task in done:
+                task.result()
+                complete(running.pop(task))
+            if monotonic() - last > 60:
+                print(f"Checked {count}/{len(upstream)} gln modules", flush=True)
+                last = monotonic()
+    if count != len(upstream):
+        raise RuntimeError("cycle in gln imports")
+    print(f"Checked {count} gln modules, compiled {len(fresh)}", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--checkout", required=True, type=Path, help="gln clone containing the pin")
+    parser.add_argument("--work", required=True, type=Path, help="private build directory")
+    parser.add_argument("--stage", choices=STAGES, default="full")
+    parser.add_argument("-j", "--jobs", type=int, default=4, help="parallel Lean processes")
+    parser.add_argument("--pack", action=argparse.BooleanOptionalAction, default=None,
+                        help="compact Mathlib for legacy imports on Linux")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    work = args.work.resolve()
+    if work.is_relative_to(ROOT) or work.is_relative_to(args.checkout.resolve()):
+        parser.error("choose a work directory outside both checkouts")
+    if args.pack is None:
+        limit = Path("/proc/sys/vm/max_map_count")
+        args.pack = limit.exists() and int(limit.read_text()) < 100_000
+    roots, clients = STAGES[args.stage]
+    search = output("lake", "env", "printenv", "LEAN_PATH")
+    paths = [(ROOT / p).resolve() for p in search.split(os.pathsep) if p]
+    lean = Path(output("lean", "--print-prefix")) / "bin" / "lean"
+    key = hashlib.sha256()
+    for file in (ROOT / "lake-manifest.json", ROOT / "lean-toolchain", PACK):
+        key.update(file.read_bytes())
+    key.update(output(lean, "--version").encode())
+    packed = work / ("mathlib-" + key.hexdigest()[:20])
+    key.update(REVISION.encode())
+    key.update(PATCH.read_bytes())
+    key.update(repr((FLAGS, args.pack)).encode())
+    base = work / ("gln-" + key.hexdigest()[:20])
+    src, lib, logs = (base / d for d in ("src", "lib", "logs"))
+    for d in (lib, logs):
+        d.mkdir(parents=True, exist_ok=True)
+    prepare(args.checkout.resolve(), src)
+    deps = graph(src, roots)
+    print(f"{len(deps)} modules in the {args.stage} build at {base}", flush=True)
+    if args.pack:
+        pack_mathlib(lean, paths, packed, args.jobs)
+
+    def environment(modular):
+        cache = [] if modular or not args.pack else [packed]
+        imports = os.pathsep.join(map(str, [lib, *cache, *paths]))
+        return dict(os.environ, LEAN_PATH=imports)
+
+    classic, modular = environment(False), environment(True)
+
+    def upstream(name):
+        env = modular if name.startswith("ForMathlib.") else classic
+        compile_module(lean, env, src, lib, logs, name, True)
+
+    build(deps, upstream, lib, args.jobs)
+    for client in clients:
+        name = f"integrations.gln.{client}"
+        compile_module(lean, classic, ROOT, lib, logs, name, False)
+        print(f"Checked {name}", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

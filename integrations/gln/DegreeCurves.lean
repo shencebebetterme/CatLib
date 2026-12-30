@@ -1,0 +1,72 @@
+/-
+Copyright (c) 2026 shence.
+Authors: shence
+Created: 2026-12-30 20:49:05 +08:00
+-/
+import integrations.gln.RankinBounds
+import integrations.gln.Density
+
+/-! # Trace fields and congruences on the special fiber -/
+
+noncomputable section
+namespace CatLib.Frobenius.Gln
+open External.Companion Module Filter Rankin
+open PadicSections.G PadicSections.G.FunctionFieldLanglands
+
+variable {G B V : Type} [Group G] [Group.FG G] [Group B] [TopologicalSpace B]
+  {φ : B ≃ₜ* B} {A : ArithmeticAction φ} {s : G →* B}
+  [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {X : FrobeniusPoints A.Total} {π : Representation ℂ A.Total V}
+  {p ℓ : ℕ} [Fact p.Prime] [Fact ℓ.Prime]
+  {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
+
+theorem DegreeCurves.estimates (th : CurveTheorems) (curves : DegreeCurves X p)
+    (d : DenseRange s) (dense : Dense X.forward) (cover : X.Exhaustive)
+    (c : PlaceContinuous κ.toRingHom π) (ir : π.IsIrreducible) (det : determinantFinite π) :
+    X.RankinTests (character π) := by
+  obtain ⟨q,hq,through⟩ := curves
+  obtain ⟨b,hb,w,hW,hw⟩ := nonzero_point dense cover c ir
+  obtain ⟨C,hC⟩ := through b hb w hW
+  refine ⟨q,finrank ℂ V * finrank ℂ V * C + b,b,by exact_mod_cast hq,hb,?_⟩
+  filter_upwards [hC,eventually_ge_atTop 1] with m curves hm
+  intro g small a ha nz
+  obtain ⟨L,⟨y,hy⟩,⟨x,hx⟩⟩ := curves a ha
+  obtain ⟨σ,hσ,u,mat⟩ := L.system d c ir det
+  obtain ⟨sq,e⟩ := IsAlgClosed.exists_pow_nat_eq (Nat.card L.k : PadicAlgCl p)
+    (show 0 < 2 by decide)
+  obtain ⟨F,T,f,t,r,equiv⟩ := th.conjugate L.global L.hp e κ g L.nonempty σ hσ u
+  let io := κ.symm.toRingHom
+  have wy : value io F y = character π w := Rankin.Point.trace hy hb mat (r y.v)
+  have ax : value io F x = character π a := Rankin.Point.trace hx (by omega) mat (r x.v)
+  have ny : value io F y ≠ 0 := wy.symm ▸ hw
+  have ey : value io T y = value io F y := by
+    rw [equiv y,wy,small b hb (by omega) w hW]
+  have eq : ∀ z : Point L.k L.K (B2.sS L.omitPlaces) m, value io T z = value io F z := by
+    intro z
+    obtain ⟨i,hi,rep⟩ := L.images m hm z
+    rw [equiv z,Rankin.Point.trace rep hm mat (r z.v),small m hm (by omega) i hi]
+  obtain ⟨diag⟩ := th.estimate L.global L.hp e L.complexity f f hb hm y ny rfl
+  obtain ⟨mixed⟩ := th.estimate L.global L.hp e L.complexity f t hb hm y ny ey
+  have sqn : sq^2 ≠ 0 := e ▸ Nat.cast_ne_zero.mpr Nat.card_pos.ne'
+  have esq : io (sq^2) = ((Nat.card L.k : ℝ) : ℂ) := by simp [e]
+  have cmp := Rankin.comparison diag mixed hm esq sqn y ny ey x
+    (ax.symm ▸ nz : value io F x ≠ 0) eq
+  rw [equiv x,ax,L.card] at cmp
+  exact cmp
+
+variable [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
+
+theorem CurveTheorems.tests (th : CurveTheorems) (d : DenseRange s)
+    (curves : ThroughCurves X.forward p ℓ) (cover : X.Exhaustive)
+    (bounded : DegreeCurves X p)
+    (towers : ∀ ρ : Representation ℂ A.Total V, PlaceContinuous κ.toRingHom ρ →
+      ρ.IsIrreducible → determinantFinite ρ →
+      FiberTower (A := ProfiniteGrp.of A.Total) ι.toRingHom X.forward ρ)
+    (source : X.Weights V A.embed κ) (target : X.Weights V A.embed ι) :
+    Tests V κ ι A X := by
+  have cc := curves.enough th.langlands X.powers
+  have h := FiberTests.of_estimates d cc cover (fun ρ c ir det =>
+    ⟨towers ρ c ir det,bounded.estimates th d cc.dense cover c ir det⟩) source target
+  exact ⟨curves,h.near,source,target⟩
+
+end CatLib.Frobenius.Gln

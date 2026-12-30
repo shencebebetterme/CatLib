@@ -1,0 +1,730 @@
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/AbelRelationChowForm/FormalCoordinates/SecondDerivativeHolomorphic.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/AbelRelationChowForm/FormalCoordinates/SecondDerivativeHolomorphic.lean
+@@ -66 +66,2 @@
+-      · rw [norm_div]
++      · change ‖(x k : ℚ_[p]) / x j‖ ≤ 1
++        rw [norm_div]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/AlmostOrthogonalBases/InvariantBasis/TriangularBases.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/AlmostOrthogonalBases/InvariantBasis/TriangularBases.lean
+@@ -62,3 +61,0 @@
+-  ext j
+-  simp only [Finset.mem_filter, Finset.mem_univ, true_and, Fin.le_def]
+-  omega
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/ClassGroupTorsion/RiemannInequality/GenusExistence.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/ClassGroupTorsion/RiemannInequality/GenusExistence.lean
+@@ -36 +36 @@
+-  set E : Dv k F := Finsupp.ofSupportFinite (fun V => max 0 (D V)) (D.finite_support.subset
++  set E : Dv k F := Finsupp.ofSupportFinite (fun V => max 0 (D V)) ((show (Function.support D).Finite from D.hasFiniteSupport).subset
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/ConstantClasses/LeafRestriction/GroupLikeElements.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/ConstantClasses/LeafRestriction/GroupLikeElements.lean
+@@ -72 +72,2 @@
+-  · rw [norm_mul, norm_pow, Padic.norm_p]
++  · change ‖(p : ℚ_[p]) ^ n * a (Fin.cast s.O.hh.symm j)‖ ≤ 1
++    rw [norm_mul, norm_pow, Padic.norm_p]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/CuspSections/Logarithm/AffineRepresentation.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/CuspSections/Logarithm/AffineRepresentation.lean
+@@ -40 +40 @@
+-    ext i j
++    ext i j : 1
+@@ -59 +59 @@
+-    ext i j
++    ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/DepthTwo/MagnusExpansion/ActionOnCoordinates.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/DepthTwo/MagnusExpansion/ActionOnCoordinates.lean
+@@ -203 +203 @@
+-    · ext w w'
++    · ext w w' : 1
+@@ -208 +208 @@
+-      show ∑ u ∈ wordsLengthLe (g * 2) w.1.length, _ * _ = _
++      unfold wordSeriesSubst
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/DepthsAndLogarithms/LogarithmOperator/Defs.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/DepthsAndLogarithms/LogarithmOperator/Defs.lean
+@@ -88 +88 @@
+-  ext d
++  ext d : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/CocycleSupports/CocycleRule.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/CocycleSupports/CocycleRule.lean
+@@ -13 +13 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/Factorization/Normalization.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/Factorization/Normalization.lean
+@@ -54 +54 @@
+-        ext i k
++        ext i k : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/SenWeights/WeightExistence.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/DeterminantFactorization/SenWeights/WeightExistence.lean
+@@ -47 +47 @@
+-    · rw [norm_zero]; exact zero_le_one⟩
++    · exact zero_mem _⟩
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/FiniteLevelDuality/KoszulComplex/Exactness/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/FiniteLevelDuality/KoszulComplex/Exactness/Main.lean
+@@ -14 +14 @@
+-      1 - initialProjectionProduct koszulCoordinateProjection t :=
++      1 - initialProjectionProduct (koszulCoordinateProjection (p := p) (k := k) (t := t)) t :=
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/FunctionFields/Clifford/GenusZero.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/FunctionFields/Clifford/GenusZero.lean
+@@ -38 +38 @@
+-  refine finsum_le_finsum' ?_ D.finite_support fun V => ?_
++  refine finsum_le_finsum' ?_ D.hasFiniteSupport fun V => ?_
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/FunctionFields/PrincipalDivisors/RiemannInequality.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/FunctionFields/PrincipalDivisors/RiemannInequality.lean
+@@ -34 +34 @@
+-  set E : Dv k F := Finsupp.ofSupportFinite (fun V => max 0 (D V)) (D.finite_support.subset
++  set E : Dv k F := Finsupp.ofSupportFinite (fun V => max 0 (D V)) ((show (Function.support D).Finite from D.hasFiniteSupport).subset
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/GaloisRestriction/FixedField.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/GaussFieldsAbelConverse/GaloisRestriction/FixedField.lean
+@@ -67 +67 @@
+-  obtain ⟨a, ha⟩ := Int.subgroup_cyclic Γ
++  obtain ⟨a, ha⟩ := Γ.isAddCyclic_iff_exists_zmultiples_eq_top.mp Γ.isAddCyclic
+@@ -69 +69 @@
+-    intro j; rw [ha, AddSubgroup.mem_closure_singleton]
++    intro j; rw [← ha, AddSubgroup.mem_zmultiples_iff]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/GaussPointSenTheory/SenOperator/DerivationEquivariance.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/GaussPointSenTheory/SenOperator/DerivationEquivariance.lean
+@@ -35 +35 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/GenusBound/FirstPointClasses/MultiplicityBound.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/GenusBound/FirstPointClasses/MultiplicityBound.lean
+@@ -28 +28 @@
+-      ext i
++      ext i : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/RelatorNormalForm/Lemmas.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/GenusZeroAndOpenSubgroups/RelatorNormalForm/Lemmas.lean
+@@ -69 +69,3 @@
+-  letI : CommGroup (Subgroup.closure S) := Subgroup.closureCommGroupOfComm (fun a_ ha_ b_ hb_ _ => (hcomm) a_ ha_ b_ hb_)
++  have := Subgroup.isMulCommutative_closure (k := S) (fun a ha b hb _ => hcomm a ha b hb)
++  letI : CommGroup (Subgroup.closure S) := { (inferInstance : Group (Subgroup.closure S)) with
++    mul_comm := fun a b => Subtype.ext (setLike_mul_comm a.2 b.2) }
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/FreeProPGroups/MaximalIdealPowers.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/FreeProPGroups/MaximalIdealPowers.lean
+@@ -183 +183 @@
+-  ext M
++  ext M : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/RankOne/PadicIntegerLimits.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/RankOne/PadicIntegerLimits.lean
+@@ -47 +47 @@
+-  ext ζ
++  ext ζ : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/Weights/HomFiniteDimensional.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/HodgeTateWeightsFreeProP/Weights/HomFiniteDimensional.lean
+@@ -47 +47 @@
+-    rw [Group.fg_iff_subgroup_fg]
++    apply (Subgroup.isMulFG_iff (H := D)).mpr
+@@ -52 +52 @@
+-  obtain ⟨S, hS⟩ := hfg.out
++  obtain ⟨S, hS⟩ := Group.isMulFG_iff.mp hfg
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/PowerSeriesDivision/AdicSeparation.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/IwasawaAlgebraModules/PowerSeriesDivision/AdicSeparation.lean
+@@ -49 +49 @@
+-    ext K
++    ext K : 1
+@@ -73 +73 @@
+-    ext K
++    ext K : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/KummerClasses/FrobeniusDensity/GaloisStabilizers.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/KummerClasses/FrobeniusDensity/GaloisStabilizers.lean
+@@ -42 +41,0 @@
+-  rfl
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/KummerClasses/ResidueCongruences/PrimeBelow.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/KummerClasses/ResidueCongruences/PrimeBelow.lean
+@@ -24,0 +25 @@
++  rw [Ideal.ramificationIdx'_eq_ramificationIdx _ _ (primeBelowAlong σ R).ne_bot]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/FoxCalculus/ModuleStructure.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/FoxCalculus/ModuleStructure.lean
+@@ -34 +34 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusDegreeThree/MagnusAction.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusDegreeThree/MagnusAction.lean
+@@ -104 +104 @@
+-    ext w w'
++    ext w w' : 1
+@@ -109 +109 @@
+-    show ∑ u ∈ wordsLengthLe (g * 2) w.1.length, _ * _ = _
++    unfold wordSeriesSubst
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionCoefficients.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/MarkedGroupsManyCusps/MagnusSeriesIdentities/ActionCoefficients.lean
+@@ -121 +121 @@
+-    · ext w w'
++    · ext w w' : 1
+@@ -126 +126 @@
+-      show ∑ u ∈ wordsLengthLe R w.1.length, _ * _ = _
++      unfold wordSeriesSubst
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/ClassChains/Decomposition.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/NonsplitLocalTheorem/Towers/ClassChains/Decomposition.lean
+@@ -78,0 +79 @@
++        change ‖(p : ℚ_[p]) ^ n * a i‖ ≤ 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenGroupSplitting/FoxCalculus/ActionMatrixMultiplicative.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenGroupSplitting/FoxCalculus/ActionMatrixMultiplicative.lean
+@@ -24 +24 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenGroupSplitting/SenOperator/PowerSeries/DerivationEquivariance.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenGroupSplitting/SenOperator/PowerSeries/DerivationEquivariance.lean
+@@ -22 +22 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenSubgroups/CrossedMapSemisimplicity/FreeSystemGenerates.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/OpenSubgroups/CrossedMapSemisimplicity/FreeSystemGenerates.lean
+@@ -66 +66 @@
+-    Subgroup.NormalizerCondition.normal_of_coatom M (hnc := normalizerCondition_of_isNilpotent) (hmax := hM)
++    Subgroup.NormalizerCondition.normal_of_coatom M (hnc := Group.normalizerCondition_of_isNilpotent) (hmax := hM)
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicTowerBound/TowerCoefficients.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/PadicGaloisTowers/CyclotomicTowerBound/TowerCoefficients.lean
+@@ -139 +139 @@
+-    have := Nat.Coprime.dvd_of_dvd_mul_left hcop (by rwa [mul_comm] at hd)
++    have := Nat.Coprime.dvd_of_dvd_mul_left hcop hd
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/PadicPeriodAnalysis/ComponentDecomposition/SmallCharacters/PowersNearOne.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/PadicPeriodAnalysis/ComponentDecomposition/SmallCharacters/PowersNearOne.lean
+@@ -110 +110 @@
+-  rw [dif_pos z.2]
++  rw [dif_pos (show ‖(z : ℚ_[p])‖ ≤ 1 from z.2)]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/ProPCurveGroup/DivisorClasses/GenericPointDimension.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/ProPCurveGroup/DivisorClasses/GenericPointDimension.lean
+@@ -42 +42 @@
+-      (((ord_finite f).union E.finite_support).subset (Function.support_add _ _)) fun τ hτ => ?_
++      (((ord_finite f).union E.hasFiniteSupport).subset (Function.support_add _ _)) fun τ hτ => ?_
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/PuncturedLine/HodgeTateDescent/ContinuousHomomorphisms.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/PuncturedLine/HodgeTateDescent/ContinuousHomomorphisms.lean
+@@ -22 +22 @@
+-  haveI : Group.FG Γ := (Group.fg_iff_subgroup_fg Γ).mpr ⟨S, rfl⟩
++  haveI : Group.FG Γ := (Subgroup.isMulFG_iff (H := Γ)).mpr ⟨S, rfl⟩
+@@ -33 +33 @@
+-  obtain ⟨T, hT⟩ := (Group.FG.out : (⊤ : Subgroup Δ).FG)
++  obtain ⟨T, hT⟩ := Group.exists_of_isMulFG (G := Δ)
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Examples/Coboundary.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Examples/Coboundary.lean
+@@ -32 +32 @@
+-      ext I
++      ext I : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Defs.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Defs.lean
+@@ -58 +58 @@
+-  ext I
++  ext I : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Series.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Logarithm/Series.lean
+@@ -93 +93 @@
+-  ext I
++  ext I : 1
+@@ -102 +102 @@
+-  ext I
++  ext I : 1
+@@ -152 +152 @@
+-  ext I
++  ext I : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Shapiro/IdentityTheorem.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Shapiro/IdentityTheorem.lean
+@@ -117 +117 @@
+-  · ext J
++  · ext J : 1
+@@ -129 +129 @@
+-    exact hg0 (by ext J; rw [map_zero]; exact hc _ J rfl)
++    exact hg0 (by ext J : 1; rw [map_zero]; exact hc _ J rfl)
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Shapiro/IdentityTheoremOneVariable.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/RankOneSenTheory/AbelRelation/Shapiro/IdentityTheoremOneVariable.lean
+@@ -147 +147 @@
+-  ext m
++  ext m : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/ResiduesAndForms/Foundations/AlmostPurity/CharacteristicTwoExample.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/ResiduesAndForms/Foundations/AlmostPurity/CharacteristicTwoExample.lean
+@@ -58,0 +59,2 @@
++  change 0 < WithZeroMulInt.toNNReal (e := 2) two_ne_zero (WithZero.exp (-1 : ℤ)) ∧
++    WithZeroMulInt.toNNReal (e := 2) two_ne_zero (WithZero.exp (-1 : ℤ)) < 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/ResiduesAndForms/Foundations/AlmostPurity/PerfectClosureValuation.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/ResiduesAndForms/Foundations/AlmostPurity/PerfectClosureValuation.lean
+@@ -16,2 +16,2 @@
+-  (RatFunc.inftyValuation (ZMod 2)).map (WithZeroMulInt.toNNReal (e := 2) two_ne_zero)
+-    (WithZeroMulInt.toNNReal_strictMono one_lt_two).monotone
++  (RatFunc.inftyValuation (ZMod 2)).map ⟨WithZeroMulInt.toNNReal (e := 2) two_ne_zero,
++    (WithZeroMulInt.toNNReal_strictMono one_lt_two).monotone⟩
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SecondMomentCircles/ThreeFormsVanishing/LocalPushforward.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SecondMomentCircles/ThreeFormsVanishing/LocalPushforward.lean
+@@ -13 +13 @@
+-    · rw [norm_zero]; exact zero_le_one⟩
++    · exact (PadicInt.subring p).zero_mem⟩
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/MatrixPower/ScalarDerivative.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataFromTilt/DifferentiableBasis/MatrixPower/ScalarDerivative.lean
+@@ -50 +50 @@
+-    rw [nullColScalarMatrix_val_apply]; simp [infiniteIdentityMatrix]; rfl
++    rw [nullColScalarMatrix_val_apply]; simp [infiniteIdentityMatrix]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataFromTilt/FormalGroupOperator/Leibniz/Coordinate.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataFromTilt/FormalGroupOperator/Leibniz/Coordinate.lean
+@@ -82 +82,5 @@
+-    refine AbsoluteGrothendieck.SenOperatorRankOne.DifferenceQuotients.vectorGaussNorm_le_of_forall_le r _ (by positivity) _ fun i => ?_
++    refine AbsoluteGrothendieck.SenOperatorRankOne.DifferenceQuotients.vectorGaussNorm_le_of_forall_le r _ (by
++      have hd := mul_nonneg (norm_nonneg ((rankOneBaseCp p).ι
++        (inertiaCyclotomicCharVal p σ - 1))) (add_nonneg hE0 hWn)
++      exact add_nonneg (add_nonneg (mul_nonneg hβ0 (add_nonneg hVn hd)) (mul_nonneg hS0 hd))
++        (mul_nonneg hr0.le hE0)) _ fun i => ?_
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionClasses/PointMapFoxDerivatives.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/EigensectionClasses/PointMapFoxDerivatives.lean
+@@ -55,0 +56 @@
++    change ‖(a l : ℚ_[p]) / a j‖ ≤ 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/HodgeTateQuotient/QuotientMapLattices.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/HodgeTateQuotient/QuotientMapLattices.lean
+@@ -22 +22 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/RestrictionSplitting/CurveConvergence.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenDataSplitting/RestrictionSplitting/CurveConvergence.lean
+@@ -50,0 +51 @@
++    change ‖(p : ℚ_[p]) ^ n * a i‖ ≤ 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/AugmentationNilpotence/AbelianQuotientVanishing.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/AugmentationNilpotence/AbelianQuotientVanishing.lean
+@@ -32 +32,4 @@
+-  let _ : CommRing S := Algebra.adjoinCommRingOfComm (ZMod p) (fun a_ ha_ b_ hb_ _ => (hcomm) a_ ha_ b_ hb_)
++  have : IsMulCommutative S :=
++    Algebra.isMulCommutative_adjoin (ZMod p) (fun a ha b hb _ => hcomm a ha b hb)
++  let _ : CommRing S := { (inferInstance : Ring S) with
++    mul_comm := fun a b => Subtype.ext (setLike_mul_comm a.2 b.2) }
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/MagnusExpansion/SubgroupGenerators.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/MagnusExpansion/SubgroupGenerators.lean
+@@ -67 +67 @@
+-  have : Group.FG Γ := (Group.fg_iff_subgroup_fg Γ).2
++  have : Group.FG Γ := (Subgroup.isMulFG_iff (H := Γ)).mpr
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/PrimitiveElements/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorBound/PrimitiveElements/Main.lean
+@@ -18 +18 @@
+-  · ext q q'
++  · ext q q' : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/SenOperatorExistence/Representation.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/SenOperatorExistence/Representation.lean
+@@ -49 +49 @@
+-    ext i i'
++    ext i i' : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/WeightVectorSpan/DualRepresentation.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorOnFunctions/WeightVectorSpan/DualRepresentation.lean
+@@ -17 +17 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorRankOne/KummerModule/BinomialSeries.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SenOperatorRankOne/KummerModule/BinomialSeries.lean
+@@ -104 +104 @@
+-    ext I
++    ext I : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/BinomialSeries.lean
+@@ -269 +269 @@
+-  ext I
++  ext I : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/Main.lean
+@@ -132 +132 @@
+-      ext i j
++      ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/VariableRenaming.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/MultiplicativeLeafOperator/VariableRenaming.lean
+@@ -57 +57 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/TateBound/RepresentationAction.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SingleWeightOne/TateBound/RepresentationAction.lean
+@@ -69 +69 @@
+-  ext s s''
++  ext s s'' : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/SurfaceGroupDuality/ExtensionSections/CompactSpan.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/SurfaceGroupDuality/ExtensionSections/CompactSpan.lean
+@@ -26 +26 @@
+-    (AddGroup.fg_iff_addSubgroup_fg F).mpr ⟨(htf.image q).toFinset, by simp [hF]⟩
++    (AddSubgroup.isAddFG_iff (H := F)).mpr ⟨(htf.image q).toFinset, by simp [hF]⟩
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/EtaBound/StabiliserIndex.lean
+@@ -20 +20 @@
+-  simp [GaussFieldAbelConverse.zc]; rfl
++  simp [GaussFieldAbelConverse.zc]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/SplittingComparison/SeparatedSystems.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TorsionTranslateInvariance/SplittingComparison/SeparatedSystems.lean
+@@ -13 +13 @@
+-  simp [GaussFieldAbelConverse.zc]; rfl
++  simp [GaussFieldAbelConverse.zc]
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/ProcyclicLine.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/ProcyclicLine.lean
+@@ -66 +66 @@
+-  obtain ⟨d, hd⟩ := Int.subgroup_cyclic H
++  obtain ⟨d, hd⟩ := H.isAddCyclic_iff_exists_zmultiples_eq_top.mp H.isAddCyclic
+@@ -68 +68 @@
+-    have : d ∈ H := by rw [hd]; exact AddSubgroup.subset_closure rfl
++    have : d ∈ H := by rw [← hd]; exact AddSubgroup.mem_zmultiples _
+@@ -84 +84 @@
+-    rw [hd, AddSubgroup.mem_closure_singleton] at hk
++    rw [← hd, AddSubgroup.mem_zmultiples_iff] at hk
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/ProcyclicLine02.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/ChainCounting/ProcyclicLine02.lean
+@@ -66 +66 @@
+-  obtain ⟨d, hd⟩ := Int.subgroup_cyclic H
++  obtain ⟨d, hd⟩ := H.isAddCyclic_iff_exists_zmultiples_eq_top.mp H.isAddCyclic
+@@ -68 +68 @@
+-    have : d ∈ H := by rw [hd]; exact AddSubgroup.subset_closure rfl
++    have : d ∈ H := by rw [← hd]; exact AddSubgroup.mem_zmultiples _
+@@ -84 +84 @@
+-    rw [hd, AddSubgroup.mem_closure_singleton] at hk
++    rw [← hd, AddSubgroup.mem_zmultiples_iff] at hk
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/FormDecomposition/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/FormDecomposition/Main.lean
+@@ -105,0 +106 @@
++        change ‖(p : ℚ_[p]) ^ n * a i‖ ≤ 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/WeightDecomposition/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowerOfLevels/WeightDecomposition/Main.lean
+@@ -105,0 +106 @@
++        change ‖(p : ℚ_[p]) ^ n * a i‖ ≤ 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspsOfOpenSubgroups/FreeBasisCriterion.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TowersAndLogarithmicForms/CuspsOfOpenSubgroups/FreeBasisCriterion.lean
+@@ -33 +33 @@
+-    have hn : M.Normal := Subgroup.NormalizerCondition.normal_of_coatom M normalizerCondition_of_isNilpotent hM
++    have hn : M.Normal := Subgroup.NormalizerCondition.normal_of_coatom M Group.normalizerCondition_of_isNilpotent hM
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/IdentityCoefficient.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/IdentityCoefficient.lean
+@@ -142 +142 @@
+-  · ext t
++  · ext t : 2
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/LevelReduction.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/LevelReduction.lean
+@@ -85 +85 @@
+-  ext q'
++  ext q' : 1
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/SurfaceSystem.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TraceDistribution/CrossedHomomorphisms/SurfaceSystem.lean
+@@ -161 +161 @@
+-  ext q
++  ext q : 2
+--- a/AnabelianGeometry/AbsoluteGrothendieckConjecture/TransportRankOne/FlatConnection/Main.lean
++++ b/AnabelianGeometry/AbsoluteGrothendieckConjecture/TransportRankOne/FlatConnection/Main.lean
+@@ -39 +39 @@
+-    ext I
++    ext I : 1
+--- a/AnabelianGeometry/Foundations/Adeles/FunctionFieldIdeles/HeckeCharacters.lean
++++ b/AnabelianGeometry/Foundations/Adeles/FunctionFieldIdeles/HeckeCharacters.lean
+@@ -43 +43 @@
+-  ⟨fun v => pi v ^ E v, E.finite_support.subset fun v hv => by
++  ⟨fun v => pi v ^ E v, E.hasFiniteSupport.subset fun v hv => by
+--- a/AnabelianGeometry/Foundations/Adeles/RayClassFiniteness/IdeleQuotient.lean
++++ b/AnabelianGeometry/Foundations/Adeles/RayClassFiniteness/IdeleQuotient.lean
+@@ -16 +16 @@
+-  ⟨fun _ => a, Da.finite_support.subset fun v hv h0 => by
++  ⟨fun _ => a, Da.hasFiniteSupport.subset fun v hv h0 => by
+--- a/AnabelianGeometry/Foundations/Algebra/GroupRingUnits/ContinuousCharacters.lean
++++ b/AnabelianGeometry/Foundations/Algebra/GroupRingUnits/ContinuousCharacters.lean
+@@ -22 +22 @@
+-  ext g
++  ext g : 1
+--- a/AnabelianGeometry/Foundations/ClassFieldTheory/FunctionFieldReciprocity/CharactersOfPrimeOrder.lean
++++ b/AnabelianGeometry/Foundations/ClassFieldTheory/FunctionFieldReciprocity/CharactersOfPrimeOrder.lean
+@@ -15 +15 @@
+-  let x : Ide ka K := ⟨fun _ => Units.mk0 a a0, D.finite_support.subset fun v hv e => hv (by simp [hD v _ (hpi v), e])⟩
++  let x : Ide ka K := ⟨fun _ => Units.mk0 a a0, D.hasFiniteSupport.subset fun v hv e => hv (by simp [hD v _ (hpi v), e])⟩
+--- a/AnabelianGeometry/Foundations/ClassFieldTheory/HeckeCharacterPullback/DiagonalIdele.lean
++++ b/AnabelianGeometry/Foundations/ClassFieldTheory/HeckeCharacterPullback/DiagonalIdele.lean
+@@ -16 +16 @@
+-  ⟨fun _ => Units.mk0 c hc, D.finite_support.subset fun v hv => by
++  ⟨fun _ => Units.mk0 c hc, D.hasFiniteSupport.subset fun v hv => by
+--- a/AnabelianGeometry/Foundations/ClassFieldTheory/HeckeCharacters/Main.lean
++++ b/AnabelianGeometry/Foundations/ClassFieldTheory/HeckeCharacters/Main.lean
+@@ -18 +18 @@
+-    refine (Finsupp.finite_support Da).subset fun v hv => ?_
++    refine (Finsupp.hasFiniteSupport Da).subset fun v hv => ?_
+--- a/AnabelianGeometry/Foundations/Curves/Curves/MultiplicationTable/RegularRepresentation.lean
++++ b/AnabelianGeometry/Foundations/Curves/Curves/MultiplicationTable/RegularRepresentation.lean
+@@ -53,0 +54 @@
++open scoped IsMulCommutative in
+@@ -62 +63 @@
+-  let _ : CommRing (Algebra.adjoin K s) := Algebra.adjoinCommRingOfComm K (fun a_ ha_ b_ hb_ _ => ((tableLeftMulMatrix_mul_comm c hC hA)) a_ ha_ b_ hb_)
++  letI : IsMulCommutative (Algebra.adjoin K s) := Algebra.isMulCommutative_adjoin K (fun a_ ha_ b_ hb_ _ => ((tableLeftMulMatrix_mul_comm c hC hA)) a_ ha_ b_ hb_)
+--- a/AnabelianGeometry/Foundations/Curves/LinearEquivalence/VanishingRiemannRochSpace.lean
++++ b/AnabelianGeometry/Foundations/Curves/LinearEquivalence/VanishingRiemannRochSpace.lean
+@@ -108,2 +108,4 @@
+-          have h0 : x ∈ LSp E := Submodule.span_mono (fun y hy V s hs =>
+-            (hy V s hs).trans ((PadicSections.V.valuation_uniformizer_zpow_le_iff₃ V hs _ _).2 (by
++          have h0 : x ∈ LSp E := by
++            refine Submodule.span_mono ?_ hx
++            intro y hy V s hs
++            exact (hy V s hs).trans ((PadicSections.V.valuation_uniformizer_zpow_le_iff₃ V hs _ _).2 (by
+@@ -111 +113 @@
+-              simp only [Finsupp.coe_sub, Pi.sub_apply]; omega))) hx
++              simp only [Finsupp.coe_sub, Pi.sub_apply]; omega))
+--- a/AnabelianGeometry/Foundations/Curves/NormDeterminant/CommutingMatrices.lean
++++ b/AnabelianGeometry/Foundations/Curves/NormDeterminant/CommutingMatrices.lean
+@@ -18,0 +19 @@
++open scoped IsMulCommutative in
+@@ -24 +25 @@
+-  letI : CommRing S := Algebra.adjoinCommRingOfComm O (by
++  letI : IsMulCommutative S := Algebra.isMulCommutative_adjoin O (by
+--- a/AnabelianGeometry/Foundations/Curves/ProjectiveLine/Places.lean
++++ b/AnabelianGeometry/Foundations/Curves/ProjectiveLine/Places.lean
+@@ -34 +34,2 @@
+-      rw [MonoidWithZeroHom.coe_ofClass, hka, hkb] at hab
++      change v a * (γ : Γ) = v b at hab
++      rw [hka, hkb] at hab
+--- a/AnabelianGeometry/Foundations/Curves/ResidueUnramified/LayerResidueImage.lean
++++ b/AnabelianGeometry/Foundations/Curves/ResidueUnramified/LayerResidueImage.lean
+@@ -30 +30 @@
+-    (p := fun z _ => ∃ a : W, (a : twT k₁ L A l (Set.range S)) ∈ N ∧ grdOneRed W a = z)
++    (motive := fun z _ => ∃ a : W, (a : twT k₁ L A l (Set.range S)) ∈ N ∧ grdOneRed W a = z)
+--- a/AnabelianGeometry/Foundations/Curves/UnramifiedExtensions/RamificationIndexOne.lean
++++ b/AnabelianGeometry/Foundations/Curves/UnramifiedExtensions/RamificationIndexOne.lean
+@@ -38 +38 @@
+-    Ideal.ramificationIdx'_eq_ramificationIdx _ _ (maximalIdealHeightOne V).ne_bot, ← WithZero.exp_nsmul]
++    ← WithZero.exp_nsmul]
+--- a/AnabelianGeometry/Foundations/FinitenessOfRationalPoints/GaloisModule/MatrixLogarithm.lean
++++ b/AnabelianGeometry/Foundations/FinitenessOfRationalPoints/GaloisModule/MatrixLogarithm.lean
+@@ -96 +96 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/Foundations/FundamentalGroups/FourPuncturedLine/GroupMain.lean
++++ b/AnabelianGeometry/Foundations/FundamentalGroups/FourPuncturedLine/GroupMain.lean
+@@ -58 +58 @@
+-  have hd := Subgroup.card_dvd_of_surjective ψ hψs
++  have hd := Subgroup.card_dvd_of_surjective hψs
+--- a/AnabelianGeometry/Foundations/FundamentalGroups/HondaTateConverse/WeilPolynomialAlgebra.lean
++++ b/AnabelianGeometry/Foundations/FundamentalGroups/HondaTateConverse/WeilPolynomialAlgebra.lean
+@@ -182 +182 @@
+-  ext i
++  ext i : 1
+--- a/AnabelianGeometry/Foundations/FundamentalGroups/InertiaGenerator/PlacesAbove.lean
++++ b/AnabelianGeometry/Foundations/FundamentalGroups/InertiaGenerator/PlacesAbove.lean
+@@ -181 +181 @@
+-  rw [intValuation_uniformizer_place P hy, show (placeMaximalHeightOnePrime P).asIdeal = IsLocalRing.maximalIdeal P.1 from rfl] at h1
++  rw [intValuation_uniformizer_place P hy, ← Ideal.ramificationIdx'_eq_ramificationIdx _ w.asIdeal (placeMaximalHeightOnePrime P).ne_bot, show (placeMaximalHeightOnePrime P).asIdeal = IsLocalRing.maximalIdeal P.1 from rfl] at h1
+--- a/AnabelianGeometry/Foundations/FundamentalGroups/TowerEmbedding/AdjoinAutomorphismExtensionality.lean
++++ b/AnabelianGeometry/Foundations/FundamentalGroups/TowerEmbedding/AdjoinAutomorphismExtensionality.lean
+@@ -16 +16 @@
+-  refine adjoin_induction F (p := fun y hy => σ ⟨y, hy⟩ = ⟨y, hy⟩) h ?_ ?_ ?_ ?_ hy
++  refine adjoin_induction F (motive := fun y hy => σ ⟨y, hy⟩ = ⟨y, hy⟩) h ?_ ?_ ?_ ?_ hy
+--- a/AnabelianGeometry/Foundations/GaloisRepresentations/IsotypicPart/Main.lean
++++ b/AnabelianGeometry/Foundations/GaloisRepresentations/IsotypicPart/Main.lean
+@@ -127 +127 @@
+-        funext g; simp [R, toM, AutMatrixBaseChange, LinearMap.toMatrix_apply]; rfl
++        funext g; simp [R, toM, AutMatrixBaseChange, LinearMap.toMatrix_apply]
+--- a/AnabelianGeometry/Foundations/GaloisRepresentations/ProductDecomposition/RationalPointTerms.lean
++++ b/AnabelianGeometry/Foundations/GaloisRepresentations/ProductDecomposition/RationalPointTerms.lean
+@@ -60 +60 @@
+-      rw [finRotate_succ_apply]; ext; simp [Fin.val_add]
++      rw [finRotate_apply]; ext; simp [Fin.val_add]
+--- a/AnabelianGeometry/Foundations/LFunctions/BrauerInduction/CyclicInduction.lean
++++ b/AnabelianGeometry/Foundations/LFunctions/BrauerInduction/CyclicInduction.lean
+@@ -17 +17 @@
+-  have := Subgroup.NormalizerCondition.normal_of_coatom M normalizerCondition_of_isNilpotent hM
++  have := Subgroup.NormalizerCondition.normal_of_coatom M Group.normalizerCondition_of_isNilpotent hM
+--- a/AnabelianGeometry/Foundations/LFunctions/BrauerInduction/TensorProduct.lean
++++ b/AnabelianGeometry/Foundations/LFunctions/BrauerInduction/TensorProduct.lean
+@@ -57 +57 @@
+-  exact ⟨inferInstance, nilpotent_of_mulEquiv (QuotientGroup.quotientKerEquivRange π).symm⟩
++  exact ⟨inferInstance, Group.nilpotent_of_mulEquiv (QuotientGroup.quotientKerEquivRange π).symm⟩
+--- a/AnabelianGeometry/Foundations/LFunctions/EulerProduct/EffectiveDivisors.lean
++++ b/AnabelianGeometry/Foundations/LFunctions/EulerProduct/EffectiveDivisors.lean
+@@ -69 +69 @@
+-      refine (E.finite_support.preimage (phi_inj Z e).injOn).subset fun i hi => ?_
++      refine (E.hasFiniteSupport.preimage (phi_inj Z e).injOn).subset fun i hi => ?_
+--- a/AnabelianGeometry/Foundations/LFunctions/GeometricTower/Representation.lean
++++ b/AnabelianGeometry/Foundations/LFunctions/GeometricTower/Representation.lean
+@@ -65 +65 @@
+-  simpa [B, Matrix.toLinAlgEquiv'_apply, Matrix.toLin'_apply] using this
++  simpa [B, Matrix.toLinAlgEquiv'_apply, Matrix.toLin'_apply] using! this
+--- a/AnabelianGeometry/Foundations/LFunctions/HeckeFunctionalEquation/PrincipalDivisorValues.lean
++++ b/AnabelianGeometry/Foundations/LFunctions/HeckeFunctionalEquation/PrincipalDivisorValues.lean
+@@ -40 +40 @@
+-    refine E.finite_support.subset fun w hw => ?_
++    refine E.hasFiniteSupport.subset fun w hw => ?_
+--- a/AnabelianGeometry/Foundations/OrdinaryCovers/KummerCover/BinomialIrreducible.lean
++++ b/AnabelianGeometry/Foundations/OrdinaryCovers/KummerCover/BinomialIrreducible.lean
+@@ -19,6 +19,3 @@
+-    apply X_pow_mul_sub_C_irreducible
+-      (X_pow_sub_C_irreducible_of_prime hp (ha p hp (dvd_mul_right _ _)))
+-    intro E _ _ x hx
+-    have hint : IsIntegral K x := not_not.mp fun h ↦ by
+-      simpa only [degree_zero, degree_X_pow_sub_C hp.pos,
+-        WithBot.natCast_ne_bot] using congr_arg degree (hx.symm.trans (dif_neg h))
++    have irred := X_pow_sub_C_irreducible_of_prime hp (ha p hp (dvd_mul_right _ _))
++    apply X_pow_mul_sub_C_irreducible irred
++    have := Fact.mk irred
+@@ -35,2 +32,2 @@
+-      ← adjoin.powerBasis_gen hint, Algebra.PowerBasis.norm_gen_eq_coeff_zero_minpoly]
+-    simp [minpoly_gen, hx, hp.ne_zero.symm]
++      norm_root_X_pow_sub_C hp.ne_zero, pow_succ]
++    rw [mul_assoc, ← mul_assoc (-1 : K), mul_comm (-1 : K) ((-1) ^ p)]
+--- a/AnabelianGeometry/Foundations/OrdinaryCovers/KummerCover/RootsAndDivisors.lean
++++ b/AnabelianGeometry/Foundations/OrdinaryCovers/KummerCover/RootsAndDivisors.lean
+@@ -17 +17 @@
+-  apply pow_left_injective hp
++  apply (pow_left_inj hp).mp
+--- a/AnabelianGeometry/Foundations/PadicGroups/GeneralLinear/HoweVectors.lean
++++ b/AnabelianGeometry/Foundations/PadicGroups/GeneralLinear/HoweVectors.lean
+@@ -23 +23 @@
+-    refine Int.le_induction (fun _ i j => isDivisibleByUniformizerPow_mono F (hn (i, j)) ?_) fun s _ ih l i j => ?_
++    refine Int.leInduction (fun _ i j => isDivisibleByUniformizerPow_mono F (hn (i, j)) ?_) fun s _ ih l i j => ?_
+--- a/AnabelianGeometry/Foundations/PadicGroups/Logarithm/PrimePowerCongruence.lean
++++ b/AnabelianGeometry/Foundations/PadicGroups/Logarithm/PrimePowerCongruence.lean
+@@ -114 +114 @@
+-  ext i
++  ext i : 1
+--- a/AnabelianGeometry/Foundations/ProfiniteGroups/CentralLifting/NilpotentNongenerators.lean
++++ b/AnabelianGeometry/Foundations/ProfiniteGroups/CentralLifting/NilpotentNongenerators.lean
+@@ -21 +21 @@
+-  exact Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top hsup inferInstance
++  exact Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top hsup
+--- a/AnabelianGeometry/Foundations/RepresentationTheory/CliffordTheory/IrreducibleSubrepresentation.lean
++++ b/AnabelianGeometry/Foundations/RepresentationTheory/CliffordTheory/IrreducibleSubrepresentation.lean
+@@ -12 +12 @@
+-  obtain ⟨a, ha⟩ := Int.subgroup_cyclic A
++  obtain ⟨a, ha⟩ := A.isAddCyclic_iff_exists_zmultiples_eq_top.mp A.isAddCyclic
+@@ -14 +14 @@
+-    rw [Int.natAbs_dvd, ← Int.mem_zmultiples_iff, AddSubgroup.zmultiples_eq_closure, ← ha]; rfl
++    rw [Int.natAbs_dvd, ← Int.mem_zmultiples_iff, ha]; rfl
+--- a/AnabelianGeometry/Foundations/RepresentationTheory/TraceDivisibility/CoefficientExtraction.lean
++++ b/AnabelianGeometry/Foundations/RepresentationTheory/TraceDivisibility/CoefficientExtraction.lean
+@@ -50 +50 @@
+-    (fun t => la (ε t).1 (ε t).2) A ⟨T, rfl⟩ d.pos (fun x hx => ⟨ht x hx, by
++    (fun t => la (ε t).1 (ε t).2) A ((Subgroup.isMulFG_iff (H := Subgroup.closure (T : Set (PadicAlgCl p)ˣ))).mpr ⟨T,rfl⟩) d.pos (fun x hx => ⟨ht x hx, by
+--- a/AnabelianGeometry/Foundations/Statements/DigitWordLemma/GaloisData.lean
++++ b/AnabelianGeometry/Foundations/Statements/DigitWordLemma/GaloisData.lean
+@@ -23,2 +23 @@
+-    (∀ a, rd κ a = 0 ↔ a ∈ Ideal.span {algebraMap (Wkk X om (κ + 1)) (Gt.A (κ + 1))
+-      (Ideal.Quotient.mk _ (p : WittRingOfSource X om))}) ∧
++    (∀ a, rd κ a = 0 ↔ a ∈ Ideal.span {(algebraMap (Wkk X om (κ + 1)) (Gt.A (κ + 1)) (Ideal.Quotient.mk _ (p : WittRingOfSource X om)))}) ∧
+--- a/AnabelianGeometry/Foundations/Statements/MarkedExtensions/Basic.lean
++++ b/AnabelianGeometry/Foundations/Statements/MarkedExtensions/Basic.lean
+@@ -41 +41 @@
+-  ((ga (MulAut.conjNormal e x) * (MulAut.conjNormal e' (ga x))⁻¹ : X'.π.ker) : X'.E) ∈ (lowerCentralSeries X'.π.ker 2).topologicalClosure
++  ((ga (MulAut.conjNormal e x) * (MulAut.conjNormal e' (ga x))⁻¹ : X'.π.ker) : X'.E) ∈ (Subgroup.lowerCentralSeries X'.π.ker 2).topologicalClosure
+--- a/AnabelianGeometry/Foundations/Statements/MarkedExtensions/SecondGradedPiece.lean
++++ b/AnabelianGeometry/Foundations/Statements/MarkedExtensions/SecondGradedPiece.lean
+@@ -12 +12 @@
+-  ((MulAut.conjNormal e x * (f * x * f⁻¹)⁻¹ : X.π.ker) : X.E) ∈ (lowerCentralSeries X.π.ker 2).topologicalClosure
++  ((MulAut.conjNormal e x * (f * x * f⁻¹)⁻¹ : X.π.ker) : X.E) ∈ (Subgroup.lowerCentralSeries X.π.ker 2).topologicalClosure
+--- a/AnabelianGeometry/Foundations/TraceFormula/LocalWeights/FrobeniusOrder.lean
++++ b/AnabelianGeometry/Foundations/TraceFormula/LocalWeights/FrobeniusOrder.lean
+@@ -35 +35,9 @@
+-  · simpa using constantExtensionSpan_le_boundedValuationMatrices hV 1 (constantExtensionSpan_mono (fun s hs a b => by simpa [x.1.valuation_le_one_iff] using (hJ s hs).1 a b) hy)
++  · have inc : (J : Set (Matrix (Fin k) (Fin k) K)) ⊆ (BoundedValuationMatrices k x (x.1.valuation 1) : Set _) := by
++      intro s hs a b
++      change x.1.valuation (s a b) ≤ x.1.valuation (1 : K)
++      rw [map_one]
++      exact (x.1.valuation_le_one_iff _).mpr ((hJ s hs).1 a b)
++    have hx := constantExtensionSpan_le_boundedValuationMatrices (k := k) hV 1
++    rw [map_one, map_one] at hx
++    rw [map_one] at inc
++    exact hx (constantExtensionSpan_mono (X := X) inc hy)
+@@ -38 +46,3 @@
+-    exact constantExtensionSpan_mono (fun s hs a b => H.un.2 _ (hm s hs a b)) this
++    refine constantExtensionSpan_mono (X := X) ?_ this
++    intro s hs a b
++    exact H.un.2 _ (hm s hs a b)
+--- a/AnabelianGeometry/Foundations/TraceFormula/LocalWeights/NilpotentCase.lean
++++ b/AnabelianGeometry/Foundations/TraceFormula/LocalWeights/NilpotentCase.lean
+@@ -11,0 +12 @@
++open scoped IsMulCommutative in
+@@ -16 +17 @@
+-  letI : CommRing A := Algebra.adjoinCommRingOfComm ka (by rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ -; exact hcm _ (hb u) _ (hb v))
++  letI : IsMulCommutative A := Algebra.isMulCommutative_adjoin ka (by rintro _ ⟨u, rfl⟩ _ ⟨v, rfl⟩ -; exact hcm _ (hb u) _ (hb v))
+--- a/AnabelianGeometry/Foundations/TraceFormula/UniversalCocycle/BoundaryEquivariant.lean
++++ b/AnabelianGeometry/Foundations/TraceFormula/UniversalCocycle/BoundaryEquivariant.lean
+@@ -20 +20 @@
+-  ext r
++  ext r : 1
+@@ -34 +34 @@
+-  ext r
++  ext r : 1
+--- a/AnabelianGeometry/Foundations/TraceFormula/UniversalCocycle/PermutationBasis.lean
++++ b/AnabelianGeometry/Foundations/TraceFormula/UniversalCocycle/PermutationBasis.lean
+@@ -32 +32 @@
+-  ext ⟨q, j⟩
++  ext ⟨q, j⟩ : 1
+--- a/AnabelianGeometry/Foundations/Valuations/MultivariateHensel/CauchySequences.lean
++++ b/AnabelianGeometry/Foundations/Valuations/MultivariateHensel/CauchySequences.lean
+@@ -18 +18,3 @@
+-  · rw [← hx, ← Valuation.restrict_def, Valuation.restrict_lt_iff]
++  · rw [← hx]
++    change hv.v.restrict z < hv.v.restrict x
++    rw [Valuation.restrict_lt_iff]
+--- a/AnabelianGeometry/Foundations/Valuations/RamificationBound/Characters.lean
++++ b/AnabelianGeometry/Foundations/Valuations/RamificationBound/Characters.lean
+@@ -10 +10 @@
+-  let x : Ide ka K := ⟨fun _ => Units.mk0 a a0, D.finite_support.subset fun v hv e => hv (by simp [hD v _ (hpi v), e])⟩
++  let x : Ide ka K := ⟨fun _ => Units.mk0 a a0, D.hasFiniteSupport.subset fun v hv e => hv (by simp [hD v _ (hpi v), e])⟩
+--- a/AnabelianGeometry/Foundations/WildCovers/Chart/NumericalBounds.lean
++++ b/AnabelianGeometry/Foundations/WildCovers/Chart/NumericalBounds.lean
+@@ -25 +25 @@
+-  ext i j
++  ext i j : 1
+--- a/AnabelianGeometry/Foundations/WildCovers/ZeroDivisorDegree/RamificationIndex.lean
++++ b/AnabelianGeometry/Foundations/WildCovers/ZeroDivisorDegree/RamificationIndex.lean
+@@ -37 +37 @@
+-  rw [intValuation_uniformizer_eq_exp_neg_one₂ P hy, show (PlaceHeightOnePrime P).asIdeal = IsLocalRing.maximalIdeal P.1 from rfl] at h1
++  rw [intValuation_uniformizer_eq_exp_neg_one₂ P hy, ← Ideal.ramificationIdx'_eq_ramificationIdx _ w.asIdeal (PlaceHeightOnePrime P).ne_bot, show (PlaceHeightOnePrime P).asIdeal = IsLocalRing.maximalIdeal P.1 from rfl] at h1
+--- a/AnabelianGeometry/TameKummerData/MarkedActions/CommutativeImage.lean
++++ b/AnabelianGeometry/TameKummerData/MarkedActions/CommutativeImage.lean
+@@ -95 +95 @@
+-  ext k
++  ext k : 1
+@@ -152 +152 @@
+-  ext k
++  ext k : 1
+@@ -157 +157 @@
+-  ext k
++  ext k : 1
+@@ -162 +162 @@
+-  ext k
++  ext k : 1
+@@ -171 +171 @@
+-  ext k
++  ext k : 1
+@@ -217 +217 @@
+-  ext k
++  ext k : 1
+@@ -271 +271 @@
+-  ext k
++  ext k : 1
+--- a/AnabelianGeometry/TameKummerData/MarkedActions/MagnusMetabelianQuotient.lean
++++ b/AnabelianGeometry/TameKummerData/MarkedActions/MagnusMetabelianQuotient.lean
+@@ -117 +117 @@
+-  ext k
++  ext k : 1
+@@ -171 +171 @@
+-  ext k
++  ext k : 1
+@@ -320 +320 @@
+-  ext k
++  ext k : 1
+--- a/AnabelianGeometry/TameKummerData/MarkedActions/PowerSubstitution.lean
++++ b/AnabelianGeometry/TameKummerData/MarkedActions/PowerSubstitution.lean
+@@ -18 +18 @@
+-  ext k
++  ext k : 1
+@@ -24 +24 @@
+-  ext k
++  ext k : 1
+@@ -40 +40 @@
+-  ext k
++  ext k : 1
+@@ -116 +116 @@
+-  ext k
++  ext k : 1
+--- a/ForMathlib/Compatibility/Declarations.lean
++++ b/ForMathlib/Compatibility/Declarations.lean
+@@ -225 +225 @@
+-    M₁.map f m₁ ⊗ₜ[R.obj Y] M₂.map f m₂ := rfl
++    TensorProduct.tmul (R.obj Y) (M := M₁.obj Y) (N := M₂.obj Y) (M₁.map f m₁) (M₂.map f m₂) := rfl
+@@ -982 +982 @@
+-  apply _root_.padicValNat.maxPowDiv_eq_multiplicity <;> assumption
++  apply _root_.padicValNat_def' <;> assumption
+@@ -1459 +1459 @@
+-  apply _root_.MvPolynomial.coeff_mapRange <;> assumption
++  rfl
+@@ -1509,0 +1510,2 @@
++  have : HasUniqueDiv M := ⟨fun _ hn a b h =>
++    eq_of_nsmul_eq_nsmul_of_addCommute hn (add_comm a b) h⟩
+--- a/ForMathlib/Compatibility/ShortNames.lean
++++ b/ForMathlib/Compatibility/ShortNames.lean
+@@ -1967 +1967 @@
+-  apply _root_.Relation.isTrans_map <;> assumption
++  apply _root_.IsTrans.map <;> assumption
+--- a/ForMathlib/Compatibility/Statements.lean
++++ b/ForMathlib/Compatibility/Statements.lean
+@@ -165 +165 @@
+-  apply _root_.MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm <;> assumption
++  apply _root_.MeasureTheory.eLpNorm_eq_lintegral_rpow_enorm_toReal <;> assumption
+@@ -210 +210 @@
+-  apply _root_.MeasureTheory.eLpNorm_indicator_le <;> assumption
++  exact _root_.MeasureTheory.eLpNorm_indicator_le f hnew0.nullMeasurableSet

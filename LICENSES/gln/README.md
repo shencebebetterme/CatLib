@@ -36,3 +36,39 @@ specifies matrix representations, ramification and roots of geometric Frobenius.
 [AdicMatrices](../../CatLib/FusionCategory/Frobenius/AdicMatrices.lean)
 and [CurvePlaces](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
 translate between these conventions and CatLib's geometric tests on a group.
+
+## Optional proof integration
+
+The [checker](../../integrations/gln/README.md) reads gln at the same
+revision and compiles the needed modules in a separate directory.
+[lean435.patch](../../integrations/gln/lean435.patch) records changes
+for Lean 4.35 and CatLib's Mathlib. The changes include API names,
+coercions, namespace qualification, and the depth of extensionality
+tactics. The upstream code and patch are covered by the
+[Apache 2.0 license](LICENSE).
+
+[Euler](../../integrations/gln/Euler.lean) adapts the comparison between
+the two conventions for power sums in
+[FunctionFieldPoleBound/Main.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/LFunctions/FunctionFieldPoleBound/Main.lean).
+[RankinBounds](../../integrations/gln/RankinBounds.lean) adapts the
+argument for the zeros of a tensor product in
+[FunctionField/Part02.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/FunctionField/Part02.lean).
+The new bounds use a fixed auxiliary point and the degree of the
+constant rank-one system to treat a varying family of curves.
+
+[Blocks](../../integrations/gln/Blocks.lean) adapts the block determinant
+argument in [DirectSums.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/Results/Clauses/AbelianVarieties/Representations/DirectSums.lean).
+[Twist](../../integrations/gln/Twist.lean) adapts the constant-field
+and eigenvalue arguments of [CommonElement.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/FunctionFieldBaseChange/CommonElement.lean)
+and [AutomorphismDegree.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/TowerInstance/AutomorphismDegree.lean).
+Here the determinant controls the new adic norm of a scalar twist.
+
+[CurveCocycles](../../integrations/gln/CurveCocycles.lean) uses the
+cohomology conventions of [Corestriction.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/TraceFormula/CocycleTrace/Corestriction.lean).
+[CurveSeries](../../integrations/gln/CurveSeries.lean) uses the local
+polynomial identity from [LocalFactorRoots.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Weights/LocalFactorRoots.lean).
+[FiberTrace](../../integrations/gln/FiberTrace.lean) adapts the
+finiteness argument in [FiniteImageExtension.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/LFunctions/Duality/FiniteImageExtension.lean).
+[MixedBounds](../../integrations/gln/MixedBounds.lean) adapts
+the argument bounding constant twists in [Part05.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/Weights/Part05.lean)
+to deduce bounds on the zeros from one place.
