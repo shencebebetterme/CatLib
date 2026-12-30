@@ -97,16 +97,13 @@ theorem descend (c : PlaceContinuous κ.toRingHom σ)
       rw [← map_mul,ev,ev,ev,map_mul] }
   exact ⟨τ,cv,MonoidHom.ext ev⟩
 
-theorem cocycle (hq : p.Coprime q) {α : Representation ℂ B V}
-    (c : PlaceContinuous κ.toRingHom α) (kill : ∀ x, Primary q x → α (s x) = 1)
+omit [IsTopologicalGroup P] [TotallyDisconnectedSpace P] [T2Space P] in
+theorem cocycle_of_ker {α : Representation ℂ B V}
     (b : cocycles₁ (Rep.of (pull α s)))
-    (cb : PlaceContinuous κ.toRingHom (fun x => (b x : V))) :
+    (cb : PlaceContinuous κ.toRingHom (fun x => (b x : V)))
+    (le : s.ker ≤ TwistQuotient.kernel b) :
     ∃ a : cocycles₁ (Rep.of α), PlaceContinuous κ.toRingHom (fun y => (a y : V)) ∧
       ∀ x, a (s x) = b x := by
-  have le : s.ker ≤ TwistQuotient.kernel b := by
-    apply h.finite.ker_le h.prime
-    · exact ((c.comp h.cont).closed_equal (.const 1)).inter (cb.closed_equal (.const 0))
-    exact fun x hx => ⟨kill x hx,primary_cocycle_zero hq b cb x hx (kill x hx)⟩
   obtain ⟨u,cu,e⟩ := h.factor cb (by
     intro x y eq
     obtain ⟨t,z⟩ := le (show x/y ∈ s.ker by rw [MonoidHom.mem_ker,map_div,eq,div_eq_mul_inv,mul_inv_cancel])
@@ -117,6 +114,18 @@ theorem cocycle (hq : p.Coprime q) {α : Representation ℂ B V}
   obtain ⟨k,rfl⟩ := h.onto y
   rw [← map_mul,e,e,e]
   exact (mem_cocycles₁_iff b).mp b.2 g k
+
+theorem cocycle (hq : p.Coprime q) {α : Representation ℂ B V}
+    (c : PlaceContinuous κ.toRingHom α) (kill : ∀ x, Primary q x → α (s x) = 1)
+    (b : cocycles₁ (Rep.of (pull α s)))
+    (cb : PlaceContinuous κ.toRingHom (fun x => (b x : V))) :
+    ∃ a : cocycles₁ (Rep.of α), PlaceContinuous κ.toRingHom (fun y => (a y : V)) ∧
+      ∀ x, a (s x) = b x := by
+  have le : s.ker ≤ TwistQuotient.kernel b := by
+    apply h.finite.ker_le h.prime
+    · exact ((c.comp h.cont).closed_equal (.const 1)).inter (cb.closed_equal (.const 0))
+    exact fun x hx => ⟨kill x hx,primary_cocycle_zero hq b cb x hx (kill x hx)⟩
+  exact h.cocycle_of_ker b cb le
 
 theorem continuousRigid (hq : p.Coprime q) {α : Representation ℂ B V}
     (c : PlaceContinuous κ.toRingHom α) (kill : ∀ x, Primary q x → α (s x) = 1)

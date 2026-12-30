@@ -6,6 +6,7 @@ Created: 2026-12-30 18:40:20 +08:00
 import CatLib.FusionCategory.Frobenius.ArithmeticDescent
 import CatLib.FusionCategory.Frobenius.ReductionDescent
 import CatLib.FusionCategory.Frobenius.PowerCharacters
+import CatLib.FusionCategory.Frobenius.AdicCohomology
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the arithmetic descent of rigid representations. -/
@@ -49,7 +50,8 @@ run_cmd do
       ``parabolic_iff_continuous, ``frobenius_intertwiner, ``bounded_normalizer,
       ``extend_action, ``simultaneous_descent, ``eventually_suitable, ``Comparison.arithmetic,
       ``geometric_semisimplification, ``charpoly_of_powers, ``inverse_of_charpoly,
-      ``finite_det_of_charpoly] do
+      ``finite_det_of_charpoly, ``OnCovers.kernel, ``OnCovers.cocycle,
+      ``OnCovers.h1Equiv, ``OnCovers.h1, ``degreeZero_dense] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"
