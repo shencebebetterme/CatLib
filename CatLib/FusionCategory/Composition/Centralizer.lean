@@ -6,6 +6,7 @@ Created: 2026-12-18 23:13:47 +08:00
 module
 
 public import CatLib.FusionCategory.Composition.Step
+public import CatLib.FusionCategory.TransparentDescent
 public import CatLib.FusionCategory.Witt.GluingFactor
 
 /-! # The centralizer formulation of a step in a composition series -/
@@ -48,13 +49,7 @@ def transparent (A : D) [MonObj A] (a : IsConnectedEtaleAlgebraObject k A)
   let := LocalModules.braidedFusion k A a
   let := RightModules.fusion k A a
   let := RightModules.braidedOfTransparent A tr
-  let F := (IsLocalModule A).ι
-  let : F.IsEquivalence := {
-    essSurj := ⟨fun M => ⟨⟨M,isLocalModule_of_centralizes M (tr M.A)⟩,⟨Iso.refl _⟩⟩⟩ }
-  let : F.Braided := { braided := fun M N =>
-    (Category.id_comp _).trans (Category.comp_id _).symm }
-  exact { equiv := F.asEquivalence, braided := inferInstanceAs F.Braided,
-          additive := inferInstanceAs F.Additive, linear := inferInstanceAs (F.Linear k) }
+  exact LocalModules.transparentEquivalence (k := k) tr
 
 variable (I : LinearBraidedEmbedding k D X.C) (p : LinearBraidedEmbedding k (FDRep k G) D)
     (test : ∀ W, I.F.essImage W ↔ ∀ V, Centralizes (I.F.obj (p.F.obj V)) W)

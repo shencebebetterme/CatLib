@@ -6,7 +6,8 @@ Created: 2026-12-30 08:37:50 +08:00
 module
 
 public import CatLib.Classification.RankFive.Modular.AdjointTensor
-public import CatLib.FusionCategory.Fermionic.LineCentralizer
+public import CatLib.FusionCategory.ClosedSimplePositivity
+public import CatLib.FusionCategory.Witt.Positive
 public import CatLib.Models.WZW.Positive
 public import CatLib.FusionCategory.Grothendieck.TableDimension
 public import CatLib.FusionCategory.Dimension.Gap

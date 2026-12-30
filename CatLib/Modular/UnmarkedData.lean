@@ -57,14 +57,6 @@ variable {C D : Type*} [Category* C] [Category* D]
 
 local notation "u" => fusionUnitClass (C := C) ℂ
 
-theorem SMatrixEquiv.positive (e : SMatrixEquiv ℂ r s) (h : PositiveRibbon r) :
-    PositiveRibbon s := by
-  apply (positiveRibbon_iff s).mpr
-  intro j
-  obtain ⟨i,rfl⟩ := e.labels.surjective j
-  obtain ⟨a,ha,b⟩ := (positiveRibbon_iff r).mp h i
-  exact ⟨a,ha,(e.dimension i).symm.trans b⟩
-
 /-- Restore the vacuum by translating the target labels and modifying
 its ribbon by monodromy with the image of the vacuum. -/
 def ModularDataEquiv.correctVacuum (e : SimpleClass C ≃ SimpleClass D)

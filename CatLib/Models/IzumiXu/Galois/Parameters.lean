@@ -6,7 +6,7 @@ Created: 2026-12-30 05:02:20 +08:00
 module
 
 public import CatLib.Models.IzumiXu.Coefficients
-import CatLib.NumberTheory.FixedIntegers
+import CatLib.NumberTheory.QuadraticAutomorphism
 
 /-! # Independent Galois choices for the Izumi–Xu parameters
 
@@ -17,7 +17,6 @@ complex conjugation independently switches the two possible phases.
 @[expose] public section
 noncomputable section
 namespace CatLib.IzumiXu.Galois
-open Polynomial
 set_option maxHeartbeats 650000
 
 variable (s : Branch)
@@ -60,27 +59,19 @@ theorem dimensions (w : ℂ) : w ^ 2 = s.mult * w + 3 ↔ w = d s ∨ w = s.mult
   · exact d_sq s
   · linear_combination d_sq s
 
+/-- The difference of the two dimension roots. -/
+def discriminantRoot : ℂ := 2 * d s - s.mult
+
+theorem discriminantRoot_sq : discriminantRoot s ^ 2 = ((s.mult : ℤ)^2 + 12 : ℤ) := by
+  unfold discriminantRoot
+  push_cast
+  linear_combination 4 * d_sq s
+
 theorem exists_move : ∃ σ : ℂ ≃+* ℂ, σ (d s) ≠ d s := by
-  by_contra! fixed
-  let u : ℂ := 2*d s - s.mult
-  have sq : u^2 = s.mult^2 + (12:ℂ) := by unfold u; linear_combination 4 * d_sq s
-  have int : IsIntegral ℤ u := by
-    refine ⟨X^2 - C ((s.mult:ℤ)^2 + 12),monic_X_pow_sub_C _ (by decide),?_⟩
-    rw [eval₂_sub,eval₂_pow,eval₂_X,eval₂_C,sq]
-    norm_num
-  obtain ⟨k,hk⟩ := integer_of_fixed_complex int fun σ => by
-    change σ.toRingEquiv (2*d s - s.mult) = 2*d s - s.mult
-    rw [map_sub,map_mul,map_ofNat,map_natCast,fixed]
-  rw [← hk] at sq
-  have he : k^2 = (s.mult:ℤ)^2 + 12 := by exact_mod_cast sq
-  have pos : (0:ℤ) < k := by
-    have eq : (k:ℝ) = 2*((s.mult:ℝ)+t s)-s.mult := by
-      unfold u d at hk
-      exact_mod_cast hk
-    exact_mod_cast (show (0:ℝ) < k by rw [eq]; linarith [t_pos s,Nat.cast_nonneg (α := ℝ) s.mult])
-  cases s <;> norm_num [Branch.mult] at he
-  · by_cases h : k ≤ 4 <;> nlinarith
-  · by_cases h : k ≤ 6 <;> nlinarith
+  have h : ¬ IsSquare ((s.mult : ℤ)^2 + 12) := by cases s <;> decide +kernel
+  obtain ⟨σ,a⟩ := exists_aut_of_nonsquare (discriminantRoot_sq s) h
+  refine ⟨σ,fun e => a ?_⟩
+  rw [discriminantRoot,map_sub,map_mul,map_ofNat,map_natCast,e]
 
 def parameter (σ : ℂ ≃+* ℂ) : ℂ × ℂ := (σ omega,σ (d s))
 

@@ -78,6 +78,15 @@ variable {C D : Type*} [Category* C] [Category* D]
   [BraidedFusionCategory ℂ C] [BraidedFusionCategory ℂ D]
   {r : RibbonStructure C} {s : RibbonStructure D}
 
+/-- A vacuum-preserving match of S-matrices carries positivity in either direction. -/
+theorem SMatrixEquiv.positive (e : SMatrixEquiv ℂ r s) (h : PositiveRibbon r) :
+    PositiveRibbon s := by
+  apply (positiveRibbon_iff s).mpr
+  intro j
+  obtain ⟨i,rfl⟩ := e.labels.surjective j
+  obtain ⟨a,ha,b⟩ := (positiveRibbon_iff r).mp h i
+  exact ⟨a,ha,(e.dimension i).symm.trans b⟩
+
 /-- Each entry in the vacuum row is positive. Every other row is orthogonal to
 that row, so it cannot be the image of a positive vacuum row. -/
 theorem SMatrixEquiv.unit_of_positive (hr : PositiveRibbon r) (hs : PositiveRibbon s)

@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.FiniteDepth.Summands
 public import CatLib.TensorCategory.Module.SeparableFunctor
+public import CatLib.TensorCategory.Module.SeparableSubcategory
 
 /-! # Lifting a separable algebra structure to the power envelope -/
 
@@ -21,22 +22,13 @@ set_option maxHeartbeats 1000000
 open MonObj
 variable {C : Type*} [Category.{0} C] [MonoidalCategory C] (X : C) [MonObj X]
 
-@[instance_reducible] def basicAlg : MonObj (basic X) where
-  one := ObjectProperty.homMk η[X]
-  mul := ObjectProperty.homMk μ[X]
-  one_mul := by apply ObjectProperty.hom_ext; exact MonObj.one_mul X
-  mul_one := by apply ObjectProperty.hom_ext; exact MonObj.mul_one X
-  mul_assoc := by apply ObjectProperty.hom_ext; exact MonObj.mul_assoc X
+@[instance_reducible] def basicAlg : MonObj (basic X) :=
+  restrictMonObj (summand X) (A := X) (basic X).property
 
 theorem basic_separable (h : IsSeparableAlgebraObject X) :
     letI := basicAlg X
-    IsSeparableAlgebraObject (basic X) := by
-  let := basicAlg X
-  obtain ⟨s,⟨l,r⟩,t⟩ := h
-  refine ⟨ObjectProperty.homMk s,⟨?_,?_⟩,?_⟩ <;> apply ObjectProperty.hom_ext
-  · exact l
-  · exact r
-  · exact t
+    IsSeparableAlgebraObject (basic X) :=
+  h.restrict (summand X) (basic X).property
 
 variable [Preadditive C] [MonoidalPreadditive C]
 

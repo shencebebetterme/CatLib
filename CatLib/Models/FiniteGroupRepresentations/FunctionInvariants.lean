@@ -16,31 +16,43 @@ open CategoryTheory MonoidalCategory TannakaDuality.FiniteGroup
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 universe u
-variable (k G : Type u) [Field k] [Group G] [Fintype G]
+variable (k G : Type u) [Field k] [Group G]
 
-/-- An invariant function on the left regular G-set is uniquely specified
-by its value at the identity. -/
-def functionUnitEquiv : (𝟙_ (FDRep k G) ⟶ functions k G) ≃ₗ[k] k where
-  toFun f := f.hom.hom.hom (1 : k) (1 : G)
-  invFun a := a • constant k G
+namespace FiniteAction
+variable {X : Type u} [Finite X] [MulAction G X] [MulAction.IsPretransitive G X]
+
+/-- An invariant function on a transitive G-set is determined by any one value. -/
+def invariantEquiv (x : X) : (𝟙_ (FDRep k G) ⟶ onFunctions k G X) ≃ₗ[k] k where
+  toFun f := f.hom.hom.hom (1 : k) x
+  invFun a := a • constants k G X
   left_inv f := by
     apply Action.hom_ext
     apply InducedCategory.hom_ext
     apply ModuleCat.hom_ext
     apply LinearMap.ext
     intro a
-    funext g
-    have atOne := congrArg (fun t => t.hom.hom (1 : k) g) (f.comm g)
-    change f.hom.hom.hom 1 g = f.hom.hom.hom 1 (g⁻¹ * g) at atOne
-    rw [inv_mul_cancel] at atOne
-    change f.hom.hom.hom 1 1 * a = f.hom.hom.hom a g
-    have ha := congrArg (fun p : G → k => p g) (f.hom.hom.hom.map_smul a (1 : k))
-    change f.hom.hom.hom (a * 1) g = a * f.hom.hom.hom 1 g at ha
+    funext y
+    obtain ⟨g,rfl⟩ := MulAction.exists_smul_eq G x y
+    have atOne := congrArg (fun t => t.hom.hom (1 : k) (g • x)) (f.comm g)
+    change f.hom.hom.hom 1 (g • x) = f.hom.hom.hom 1 (g⁻¹ • g • x) at atOne
+    rw [inv_smul_smul] at atOne
+    change f.hom.hom.hom 1 x * a = f.hom.hom.hom a (g • x)
+    have ha := congrArg (fun p : X → k => p (g • x)) (f.hom.hom.hom.map_smul a (1 : k))
+    change f.hom.hom.hom (a * 1) (g • x) = a * f.hom.hom.hom 1 (g • x) at ha
     rw [mul_one, atOne, mul_comm] at ha
     exact ha.symm
   right_inv a := by change a * 1 = a; rw [mul_one]
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
+
+end FiniteAction
+
+variable [Fintype G]
+
+/-- An invariant function on the left regular G-set is uniquely specified
+by its value at the identity. -/
+def functionUnitEquiv : (𝟙_ (FDRep k G) ⟶ functions k G) ≃ₗ[k] k :=
+  FiniteAction.invariantEquiv k G (1 : G)
 
 /-- If the constants admit a G-equivariant retraction, the group order is
 nonzero in the ground field. The values on all delta functions coincide. -/

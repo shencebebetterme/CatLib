@@ -120,6 +120,35 @@ theorem trivialTwist_smul (a : BraidedAutEquivClass k C) (x : CondensableAlgebra
 
 end BraidedAutEquivClass
 
+namespace LinearBraidedEquivalence
+variable (E : LinearBraidedEquivalence k C D)
+
+/-- Braided equivalences transport autoequivalence orbits of algebras by
+conjugating the acting autoequivalence. -/
+theorem condensable_orbit_iff (x y : CondensableAlgebraClass k C) :
+    y ∈ MulAction.orbit (BraidedAutEquivClass k C) x ↔
+      E.condensableClasses y ∈ MulAction.orbit (BraidedAutEquivClass k D)
+        (E.condensableClasses x) := by
+  rw [BraidedAutEquivClass.mem_condensable_orbit, BraidedAutEquivClass.mem_condensable_orbit]
+  have cancel (a : CondensableAlgebraClass k C) :
+      E.symm.condensableClasses (E.condensableClasses a) = a :=
+    E.condensableClasses.symm_apply_apply a
+  constructor
+  · rintro ⟨F,h⟩
+    refine ⟨(E.symm.trans F).trans E,?_⟩
+    rw [trans_condensableClasses, trans_condensableClasses, cancel, h]
+  · rintro ⟨F,h⟩
+    refine ⟨(E.trans F).trans E.symm,?_⟩
+    rw [trans_condensableClasses, trans_condensableClasses, h, cancel]
+
+/-- The induced equivalence on braided autoequivalence orbits. -/
+def condensableOrbits :
+    MulAction.orbitRel.Quotient (BraidedAutEquivClass k C) (CondensableAlgebraClass k C) ≃
+      MulAction.orbitRel.Quotient (BraidedAutEquivClass k D) (CondensableAlgebraClass k D) :=
+  Quotient.congr E.condensableClasses.toEquiv (fun x y => E.condensable_orbit_iff y x)
+
+end LinearBraidedEquivalence
+
 namespace RibbonStructure
 open BraidedAutEquivClass
 

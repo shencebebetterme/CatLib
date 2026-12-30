@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grading.NeutralAugmentation
 public import CatLib.FusionCategory.Grading.NeutralDominance
+public import CatLib.TensorCategory.ImageDimension
 public import CatLib.TensorCategory.Module.AugmentedImage
 public import CatLib.TensorCategory.Deequivariantization.Representation
 public import CatLib.TensorCategory.Center.Finite
@@ -47,11 +48,7 @@ def neutralDescentFreeIso :
   RightModules.augmentedFreeIso γ.neutralRestriction A γ.restrictionCharacter
 
 /-- The descended functor is dominant since its values on free modules already dominate. -/
-theorem neutralDescent_dominant : IsDominant γ.neutralDescent := by
-  intro Z
-  obtain ⟨X,S,j,p,hj,hp⟩ := γ.neutralRestriction_dominant Z
-  let e := γ.neutralDescentFreeIso.app X
-  exact ⟨(rightModuleMonad (A).X).free.obj X,S,j ≫ e.inv,p,inferInstance,hp⟩
+theorem neutralDescent_dominant : IsDominant γ.neutralDescent :=
+  γ.neutralRestriction_dominant.of_comp_iso γ.neutralDescentFreeIso
 
 end CatLib.FusionGrading
-

@@ -151,5 +151,7 @@ public import CatLib.FusionCategory.FusionMultiplicity.GaugeFunctor
 public import CatLib.FusionCategory.FusionMultiplicity.LineComparison
 public import CatLib.FusionCategory.FusionMultiplicity.LineScalar
 public import CatLib.FusionCategory.FusionMultiplicity.RelabelVertices
+public import CatLib.FusionCategory.EtaleDecomposition
+public import CatLib.FusionCategory.EtaleSubcategory
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

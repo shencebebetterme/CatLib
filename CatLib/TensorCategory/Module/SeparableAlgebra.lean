@@ -23,32 +23,50 @@ open CategoryTheory MonoidalCategory MonObj
 variable {C : Type*} [Category* C] [MonoidalCategory C] {A : C} [MonObj A]
 set_option backward.isDefEq.respectTransparency false
 
-/-- An algebra isomorphism `g : A ≅ B` transports a separability section
-to `(g ⊗ g) ∘ s ∘ g⁻¹`. -/
-theorem IsSeparableAlgebraObject.of_iso {B : C} [MonObj B] (e : A ≅ B) [IsMonHom e.hom]
-    (h : IsSeparableAlgebraObject A) : IsSeparableAlgebraObject B := by
+/-- Separability descends along an algebra quotient split on underlying objects.
+The chosen section need not be an algebra map. Right linearity of the original
+comultiplication ensures its image on the quotient is independent of the lift. -/
+theorem IsSeparableAlgebraObject.of_split_epi {B : C} [MonObj B] (g : A ⟶ B) [IsMonHom g]
+    [IsSplitEpi g] (h : IsSeparableAlgebraObject A) : IsSeparableAlgebraObject B := by
   obtain ⟨s, hs, sec⟩ := h
-  let g := e.hom
-  let t := e.inv ≫ s ≫ (g ⊗ₘ g)
-  have natural : g ≫ t = s ≫ (g ⊗ₘ g) := by simp [g, t]
-  have mul : (g ⊗ₘ g) ≫ μ[B] = μ[A] ≫ g := (IsMonHom.mul_hom e.hom).symm
-  have ep : IsIso (g ⊗ₘ g) := inferInstanceAs (IsIso (e.hom ⊗ₘ e.hom))
+  let i := section_ g
+  let t := i ≫ s ≫ (g ⊗ₘ g)
+  have ig : i ≫ g = 𝟙 B := IsSplitEpi.id g
+  have mul : (g ⊗ₘ g) ≫ μ[B] = μ[A] ≫ g := (IsMonHom.mul_hom g).symm
+  have natural : g ≫ t = s ≫ (g ⊗ₘ g) := by
+    let d := g ≫ i
+    have act : A ◁ d ≫ μ[A] ≫ g = μ[A] ≫ g := by
+      rw [← mul, ← id_tensorHom A d, tensorHom_comp_tensorHom_assoc,
+        Category.id_comp, show d ≫ g = g by simp [d, ig]]
+    change g ≫ i ≫ s ≫ _ = _
+    rw [← Category.assoc g i]
+    apply (cancel_epi (λ_ A).hom).mp
+    rw [← leftUnitor_naturality_assoc, ← MonObj.one_mul_assoc,
+      ← Category.assoc μ[A] s, hs.2]
+    simp only [Category.assoc]
+    rw [whisker_exchange_assoc, whisker_exchange_assoc, associator_naturality_right_assoc,
+      MonoidalCategory.tensorHom_def', ← whiskerLeft_comp_assoc, ← whiskerLeft_comp_assoc,
+      Category.assoc, act, whiskerLeft_comp_assoc]
+  have : IsSplitEpi (g ⊗ₘ g) :=
+    IsSplitEpi.mk' ⟨i ⊗ₘ i, by rw [tensorHom_comp_tensorHom, ig, tensorHom_id, id_whiskerRight]⟩
   refine ⟨t, ⟨?_, ?_⟩, ?_⟩
   · apply (cancel_epi (g ⊗ₘ g)).mp
     rw [← Category.assoc, mul, Category.assoc, natural, ← Category.assoc, hs.1]
     rw [← id_tensorHom B t, ← tensorHom_id μ[B] B]
     rw [tensorHom_comp_tensorHom_assoc, Category.comp_id, natural]
-    have fac : g ⊗ₘ (s ≫ (g ⊗ₘ g)) = (𝟙 A ⊗ₘ s) ≫ (g ⊗ₘ (g ⊗ₘ g)) := by simp only [tensorHom_comp_tensorHom, Category.id_comp]
+    have fac : g ⊗ₘ (s ≫ (g ⊗ₘ g)) = (𝟙 A ⊗ₘ s) ≫ (g ⊗ₘ (g ⊗ₘ g)) := by
+      simp only [tensorHom_comp_tensorHom, Category.id_comp]
     rw [fac]
     simp only [Category.assoc]
-    rw [ associator_inv_naturality_assoc, tensorHom_comp_tensorHom, mul]
+    rw [associator_inv_naturality_assoc, tensorHom_comp_tensorHom, mul]
     simp only [← tensorHom_id, tensorHom_comp_tensorHom, Category.comp_id,
       Category.id_comp, id_tensorHom]
   · apply (cancel_epi (g ⊗ₘ g)).mp
     rw [← Category.assoc, mul, Category.assoc, natural, ← Category.assoc, hs.2]
     rw [← tensorHom_id t B, ← id_tensorHom B μ[B]]
     rw [tensorHom_comp_tensorHom_assoc, Category.comp_id, natural]
-    have fac : (s ≫ (g ⊗ₘ g)) ⊗ₘ g = (s ⊗ₘ 𝟙 A) ≫ ((g ⊗ₘ g) ⊗ₘ g) := by simp only [tensorHom_comp_tensorHom, Category.id_comp]
+    have fac : (s ≫ (g ⊗ₘ g)) ⊗ₘ g = (s ⊗ₘ 𝟙 A) ≫ ((g ⊗ₘ g) ⊗ₘ g) := by
+      simp only [tensorHom_comp_tensorHom, Category.id_comp]
     rw [fac]
     simp only [Category.assoc]
     rw [ associator_naturality_assoc, tensorHom_comp_tensorHom, mul]
@@ -56,7 +74,13 @@ theorem IsSeparableAlgebraObject.of_iso {B : C} [MonObj B] (e : A ≅ B) [IsMonH
       Category.id_comp, tensorHom_id]
   · simp only [t, Category.assoc, mul]
     rw [← Category.assoc s, sec, Category.id_comp]
-    exact e.inv_hom_id
+    exact ig
+
+/-- An algebra isomorphism `g : A ≅ B` transports a separability section
+to `(g ⊗ g) ∘ s ∘ g⁻¹`. -/
+theorem IsSeparableAlgebraObject.of_iso {B : C} [MonObj B] (e : A ≅ B) [IsMonHom e.hom]
+    (h : IsSeparableAlgebraObject A) : IsSeparableAlgebraObject B := by
+  exact h.of_split_epi e.hom
 
 /-- Tensor a bimodule section of the multiplication to split the monad. -/
 def rightModuleSeparation (s : A ⟶ A ⊗ A) (hs : IsBimoduleComultiplication s)

@@ -152,5 +152,8 @@ public import CatLib.Classification.RankFour.UnitaryPairs
 public import CatLib.Classification.UnitaryFusionModels
 public import CatLib.Classification.RankFour.TwoDTwo.Recognition
 public import CatLib.Classification.RankFive.Izumi.ComplexConjugate
+public import CatLib.Classification.RankFive.Modular.AdjointUnitaryClasses
+public import CatLib.Classification.RankFour.FibonacciSquareUnitary
+public import CatLib.Classification.RankFour.IzumiXu.JointAction
 
 /-! # Classification theorems by rank -/

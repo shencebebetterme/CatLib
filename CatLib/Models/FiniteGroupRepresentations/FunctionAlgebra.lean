@@ -8,7 +8,7 @@ module
 public import Mathlib.RepresentationTheory.Tannaka
 public import CatLib.TensorCategory.Module.AlgebraObjects
 
-/-! # The regular function algebra in `Repₖ(G)`
+/-! # Function algebras of finite G-sets in `Repₖ(G)`
 
 The pointwise algebra of functions on a finite group carries the left
 regular action `(s · f)(x) = f(s⁻¹ x)`. Right translations are algebra
@@ -26,14 +26,31 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
 universe u
-variable (k G : Type u) [Field k] [Group G] [Finite G]
+variable (k G : Type u) [Field k] [Group G]
 
-/-- The left regular representation on functions on `G`. -/
-abbrev functions : FDRep k G := FDRep.of leftRegular
+namespace FiniteAction
+variable (X : Type u) [MulAction G X]
 
-/-- The constant-function map `k → kᴳ`. -/
-def constant : 𝟙_ (FDRep k G) ⟶ functions k G where
-  hom := InducedCategory.homMk (ModuleCat.ofHom (Algebra.linearMap k (G → k)))
+/-- Permutation representation on functions on a finite left G-set. -/
+def permutation : Representation k G (X → k) where
+  toFun g :=
+    { toFun f x := f (g⁻¹ • x)
+      map_add' _ _ := rfl
+      map_smul' _ _ := rfl }
+  map_one' := by ext; simp
+  map_mul' _ _ := by ext; simp [mul_smul]
+
+@[simp] theorem permutation_apply (g : G) (f : X → k) (x : X) :
+    permutation k G X g f x = f (g⁻¹ • x) := rfl
+
+variable [Finite X]
+
+/-- The finite-dimensional permutation representation in function coordinates. -/
+abbrev onFunctions : FDRep k G := FDRep.of (permutation k G X)
+
+/-- The constant-function map `k → kˣ`. -/
+def constants : 𝟙_ (FDRep k G) ⟶ onFunctions k G X where
+  hom := InducedCategory.homMk (ModuleCat.ofHom (Algebra.linearMap k (X → k)))
   comm _ := by
     apply InducedCategory.hom_ext
     apply ModuleCat.hom_ext
@@ -41,9 +58,9 @@ def constant : 𝟙_ (FDRep k G) ⟶ functions k G where
     intro x
     rfl
 
-/-- Pointwise product on the regular function representation. -/
-def pointwise : functions k G ⊗ functions k G ⟶ functions k G where
-  hom := InducedCategory.homMk (ModuleCat.ofHom (LinearMap.mul' k (G → k)))
+/-- Pointwise product on the permutation representation. -/
+def product : onFunctions k G X ⊗ onFunctions k G X ⟶ onFunctions k G X where
+  hom := InducedCategory.homMk (ModuleCat.ofHom (LinearMap.mul' k (X → k)))
   comm _ := by
     apply InducedCategory.hom_ext
     apply ModuleCat.hom_ext
@@ -51,12 +68,12 @@ def pointwise : functions k G ⊗ functions k G ⟶ functions k G where
     intro x y
     rfl
 
-/-- The algebra `Fun(G,k)` in `FDRep k G`, with the left regular action. -/
-def functionAlgebra : Mon (FDRep k G) where
-  X := functions k G
+/-- The algebra `Fun(X,k)` in `FDRep k G`, with the left permutation action. -/
+def algebra : Mon (FDRep k G) where
+  X := onFunctions k G X
   mon := {
-    one := constant k G
-    mul := pointwise k G
+    one := constants k G X
+    mul := product k G X
     one_mul := by
       apply Action.hom_ext
       rw [Action.leftUnitor_hom_hom]
@@ -72,7 +89,7 @@ def functionAlgebra : Mon (FDRep k G) where
       apply ModuleCat.hom_ext
       apply TensorProduct.ext'
       intro x y
-      have eq (a : k) (f : G → k) : f * algebraMap k (G → k) a = a • f := by
+      have eq (a : k) (f : X → k) : f * algebraMap k (X → k) a = a • f := by
         rw [Algebra.smul_def, mul_comm]
       exact eq y x
     mul_assoc := by
@@ -83,18 +100,37 @@ def functionAlgebra : Mon (FDRep k G) where
       apply TensorProduct.ext'
       intro x z
       induction x using TensorProduct.inductionOn with
-      | tmul x y => exact mul_assoc (x : G → k) y z
+      | tmul x y => exact mul_assoc (x : X → k) y z
       | add a b ha hb => simp only [TensorProduct.add_tmul, map_add, ha, hb] }
 
-instance functionAlgebra_comm : IsCommMonObj (functionAlgebra k G).X where
+instance commutative : IsCommMonObj (algebra k G X).X where
   mul_comm := by
     apply Action.hom_ext
     apply InducedCategory.hom_ext
     apply ModuleCat.hom_ext
     apply TensorProduct.ext'
     intro x y
-    have eq (a b : G → k) : a * b = b * a := mul_comm _ _
+    have eq (a b : X → k) : a * b = b * a := mul_comm _ _
     exact eq y x
+
+end FiniteAction
+
+variable [Finite G]
+
+/-- The left regular representation on functions on `G`. -/
+abbrev functions : FDRep k G := FDRep.of leftRegular
+
+/-- The constant-function map on the regular G-set. -/
+def constant : 𝟙_ (FDRep k G) ⟶ functions k G := FiniteAction.constants k G G
+
+/-- Pointwise product on the regular function representation. -/
+def pointwise : functions k G ⊗ functions k G ⟶ functions k G := FiniteAction.product k G G
+
+/-- The algebra of functions on the regular G-set. -/
+def functionAlgebra : Mon (FDRep k G) := FiniteAction.algebra k G G
+
+instance functionAlgebra_comm : IsCommMonObj (functionAlgebra k G).X :=
+  FiniteAction.commutative k G G
 
 /-- Right multiplication on the argument commutes with the left action. -/
 def translate (g : G) : (functionAlgebra k G).X ⟶ (functionAlgebra k G).X where

@@ -25,38 +25,20 @@ open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency false
 
 universe u
-variable (k G : Type u) [Field k] [Group G] [Finite G]
-local notation "A" => Mon.X (functionAlgebra k G)
-local notation "B" => Pi.basisFun k G
+variable (k G : Type u) [Field k] [Group G]
 
-/-- Extension by zero from the graph `x ↦ (x,xg)`,
-given on basis vectors by `δₓ ↦ δₓ ⊗ δ₍ₓg₎`. -/
-def graphLinear (g : G) : (G → k) →ₗ[k] (G → k) ⊗[k] (G → k) :=
-  (B).constr k (fun x => B x ⊗ₜ[k] B (x*g))
+namespace FiniteAction
+variable (X : Type u) [Finite X]
+local notation "B" => Pi.basisFun k X
 
-@[simp] theorem graphLinear_basis (g x : G) :
-    graphLinear k G g (B x) = B x ⊗ₜ[k] B (x*g) := (B).constr_basis k _ _
+/-- Extension by zero from the graph of an endomorphism of a finite set. -/
+def graphLinear (f : X → X) : (X → k) →ₗ[k] (X → k) ⊗[k] (X → k) :=
+  (B).constr k (fun x => B x ⊗ₜ[k] B (f x))
 
-theorem leftRegular_basis (s x : G) : leftRegular s (B x) = B (s*x) := by
-  classical
-  funext y
-  simp [Pi.basisFun_apply, Pi.single_apply, inv_mul_eq_iff_eq_mul]
+@[simp] theorem graphLinear_basis (f : X → X) (x : X) :
+    graphLinear k X f (B x) = B x ⊗ₜ[k] B (f x) := (B).constr_basis k _ _
 
-/-- The graph embeddings are equivariant for the diagonal left action. -/
-def graph (g : G) : A ⟶ A ⊗ A where
-  hom := InducedCategory.homMk (ModuleCat.ofHom (graphLinear k G g))
-  comm s := by
-    apply InducedCategory.hom_ext
-    apply ModuleCat.hom_ext
-    apply (B).ext
-    intro x
-    change graphLinear k G g (leftRegular s (B x)) =
-      TensorProduct.map (leftRegular s) (leftRegular s) (graphLinear k G g (B x))
-    rw [leftRegular_basis, graphLinear_basis, graphLinear_basis, TensorProduct.map_tmul,
-      leftRegular_basis, leftRegular_basis, mul_assoc]
-
-omit [Group G] in
-private theorem basis_mul (x y : G) [DecidableEq G] :
+private theorem basis_mul (x y : X) [DecidableEq X] :
     B x * B y = if x = y then B x else 0 := by
   funext z
   by_cases h : z = x
@@ -64,10 +46,31 @@ private theorem basis_mul (x y : G) [DecidableEq G] :
     split <;> simp_all [Pi.basisFun_apply]
   · split <;> simp [Pi.basisFun_apply, Pi.single_apply, h]
 
-/-- The diagonal graph `δₓ ↦ δₓ ⊗ δₓ` is a bimodule section of the product. -/
-theorem functionAlgebra_separable : IsSeparableAlgebraObject A := by
+variable [MulAction G X]
+local notation "A" => Mon.X (algebra k G X)
+
+theorem permutation_basis (s : G) (x : X) : permutation k G X s (B x) = B (s • x) := by
   classical
-  refine ⟨graph k G 1, ⟨?_, ?_⟩, ?_⟩
+  funext y
+  simp [Pi.basisFun_apply, Pi.single_apply, inv_smul_eq_iff]
+
+/-- Equivariance of graph extension for the diagonal action. -/
+def graph (f : X → X) (h : ∀ g : G, ∀ x, f (g • x) = g • f x) : A ⟶ A ⊗ A where
+  hom := InducedCategory.homMk (ModuleCat.ofHom (graphLinear k X f))
+  comm s := by
+    apply InducedCategory.hom_ext
+    apply ModuleCat.hom_ext
+    apply (B).ext
+    intro x
+    change graphLinear k X f (permutation k G X s (B x)) =
+      TensorProduct.map (permutation k G X s) (permutation k G X s) (graphLinear k X f (B x))
+    rw [permutation_basis, graphLinear_basis, graphLinear_basis, TensorProduct.map_tmul,
+      permutation_basis, permutation_basis, h]
+
+/-- The diagonal graph `δₓ ↦ δₓ ⊗ δₓ` is a bimodule section of the product. -/
+theorem separable : IsSeparableAlgebraObject A := by
+  classical
+  refine ⟨graph k G X id (fun _ _ => rfl), ⟨?_, ?_⟩, ?_⟩
   · apply Action.hom_ext
     simp only [Action.comp_hom, Action.associator_inv_hom]
     apply InducedCategory.hom_ext
@@ -75,9 +78,9 @@ theorem functionAlgebra_separable : IsSeparableAlgebraObject A := by
     apply ((B).tensorProduct B).ext
     rintro ⟨x,y⟩
     rw [Module.Basis.tensorProduct_apply]
-    change graphLinear k G 1 (B x * B y) =
-      ((LinearMap.mul' k (G → k)).rTensor _) ((TensorProduct.assoc k _ _ _).symm
-        (B x ⊗ₜ[k] graphLinear k G 1 (B y)))
+    change graphLinear k X id (B x * B y) =
+      ((LinearMap.mul' k (X → k)).rTensor _) ((TensorProduct.assoc k _ _ _).symm
+        (B x ⊗ₜ[k] graphLinear k X id (B y)))
     by_cases h : x = y <;> simp [-Pi.basisFun_apply, basis_mul, h]
   · apply Action.hom_ext
     simp only [Action.comp_hom, Action.associator_hom_hom]
@@ -86,17 +89,42 @@ theorem functionAlgebra_separable : IsSeparableAlgebraObject A := by
     apply ((B).tensorProduct B).ext
     rintro ⟨x,y⟩
     rw [Module.Basis.tensorProduct_apply]
-    change graphLinear k G 1 (B x * B y) =
-      ((LinearMap.mul' k (G → k)).lTensor _) ((TensorProduct.assoc k _ _ _)
-        (graphLinear k G 1 (B x) ⊗ₜ[k] B y))
+    change graphLinear k X id (B x * B y) =
+      ((LinearMap.mul' k (X → k)).lTensor _) ((TensorProduct.assoc k _ _ _)
+        (graphLinear k X id (B x) ⊗ₜ[k] B y))
     by_cases h : x = y <;> simp [-Pi.basisFun_apply, basis_mul, h]
   · apply Action.hom_ext
     apply InducedCategory.hom_ext
     apply ModuleCat.hom_ext
     apply (B).ext
     intro x
-    change LinearMap.mul' k (G → k) (graphLinear k G 1 (B x)) = B x
+    change LinearMap.mul' k (X → k) (graphLinear k X id (B x)) = B x
     simp [-Pi.basisFun_apply, basis_mul]
+
+end FiniteAction
+
+variable [Finite G]
+local notation "A" => Mon.X (functionAlgebra k G)
+local notation "B" => Pi.basisFun k G
+
+/-- Extension by zero from the graph `x ↦ (x,xg)`,
+given on basis vectors by `δₓ ↦ δₓ ⊗ δ₍ₓg₎`. -/
+def graphLinear (g : G) : (G → k) →ₗ[k] (G → k) ⊗[k] (G → k) :=
+  FiniteAction.graphLinear k G (· * g)
+
+@[simp] theorem graphLinear_basis (g x : G) :
+    graphLinear k G g (B x) = B x ⊗ₜ[k] B (x*g) :=
+  FiniteAction.graphLinear_basis k G (· * g) x
+
+theorem leftRegular_basis (s x : G) : leftRegular s (B x) = B (s*x) :=
+  FiniteAction.permutation_basis k G G s x
+
+/-- The graph embeddings are equivariant for the diagonal left action. -/
+def graph (g : G) : A ⟶ A ⊗ A :=
+  FiniteAction.graph k G G (· * g) (fun s x => mul_assoc s x g)
+
+theorem functionAlgebra_separable : IsSeparableAlgebraObject A :=
+  FiniteAction.separable k G G
 
 /-- The `g`-component of the Galois map, `f ⊗ h ↦ (x ↦ f(x) h(xg))`. -/
 def restrictGraph (g : G) : A ⊗ A ⟶ A :=

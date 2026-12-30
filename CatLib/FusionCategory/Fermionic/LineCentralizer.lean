@@ -5,6 +5,7 @@ Created: 2026-12-22 23:34:04 +08:00
 -/
 module
 
+public import CatLib.FusionCategory.ClosedSimplePositivity
 public import CatLib.FusionCategory.Fermionic.LinePair
 public import CatLib.FusionCategory.Fermionic.Extension
 
@@ -31,13 +32,6 @@ variable [Fintype (SimpleClass C)]
 theorem restricted_fp (A : Sub) (i : SimpleClass A.Category) :
     fusionFPDim ℂ i.rep = fusionFPDim ℂ (A.simpleEquiv i).val.rep :=
   (A.fpDim_obj i.rep).trans (fusionFPDim_iso ℂ (A.underlyingRepIso i).symm)
-
-theorem restricted_positive (A : Sub) (hr : PositiveRibbon r) :
-    letI := BraidedFusionCategory.ofExisting ℂ A.Category
-    PositiveRibbon (A.restrictRibbon r) := by
-  let := BraidedFusionCategory.ofExisting ℂ A.Category
-  intro i
-  rw [factor_dim,restricted_fp,hr]
 
 theorem restricted_center (A : Sub) (i : SimpleClass A.Category) :
     letI := BraidedFusionCategory.ofExisting ℂ A.Category
