@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.Frobenius.FiberCongruence
 public import CatLib.FusionCategory.Frobenius.RankinMoments
+public import CatLib.FusionCategory.Frobenius.ProcyclicCompanion
 
 /-! # Inducting over projections with curve fibers
 
@@ -41,6 +42,17 @@ inductive FiberTower (ι : ℂ →+* K) :
 
 variable [FiniteDimensional ℂ V] {ℓ p : ℕ} [Fact ℓ.Prime] [Fact p.Prime]
     {ι : ℂ ≃+* PadicAlgCl ℓ} {κ : ℂ ≃+* PadicAlgCl p}
+
+/-- Start with the fundamental group of a finite field. -/
+theorem FiberTower.of_procyclic {D : Set ProInt} {ρ : Representation ℂ ProInt V}
+    (powers : ∀ x ∈ D, ∃ n : ℤ, frobenius ^ n = x)
+    (u : UnitsAt ι.toRingHom ρ frobenius) :
+    FiberTower (A := ProfiniteGrp.of ProInt) ι.toRingHom D ρ := by
+  obtain ⟨τ,c,e⟩ := u.procyclic
+  refine .start τ c ?_
+  intro x hx
+  obtain ⟨n,rfl⟩ := powers x hx
+  exact e n
 
 theorem FiberTower.near {A : ProfiniteGrp} {D : Set A} {ρ : Representation ℂ A V}
     (h : FiberTower ι.toRingHom D ρ) (E : IntermediateField ℚ ℂ) [FiniteDimensional ℚ E]

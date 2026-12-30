@@ -60,13 +60,15 @@ example (X : FrobeniusPoints A) (cover : X.Exhaustive)
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
-      ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.descend, ``CurveData.glue,
+      ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.factor,
+      ``Curve.factor_of_generators, ``Curve.descend, ``CurveData.glue,
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
       ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
       ``EnoughCurves.unitsAt,
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
-      ``NearIdentity.of_trace_field, ``FiberTower.near, ``FiberTests.of_towers,
+      ``NearIdentity.of_trace_field, ``UnitsAt.inv, ``UnitsAt.pow, ``UnitsAt.procyclic,
+      ``FiberTower.of_procyclic, ``FiberTower.near, ``FiberTests.of_towers,
       ``EnoughCurves.absolute, ``AbsolutelyPureAt.algebraic, ``FrobeniusPoints.trace_field,
       ``PolarSum.detects, ``RankinComparison.fixed, ``FrobeniusPoints.RankinTests.determined,
       ``FiberTests.of_estimates,

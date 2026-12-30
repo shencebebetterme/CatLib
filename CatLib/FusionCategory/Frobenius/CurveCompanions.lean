@@ -88,7 +88,9 @@ theorem kernel (c : PlaceContinuous ι τ)
   exact near c e k x (show C.map x ∈ N.toSubgroup by rw [show C.map x = 1 from hx]; exact N.one_mem)
 
 omit [FiniteDimensional ℂ V] in
-private theorem factor {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P]
+/-- Descend a continuous representation through a compact quotient
+when its kernel contains all the defining relations. -/
+theorem factor {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P]
     [T2Space A] (f : P →* A) (c : Continuous f) (s : Function.Surjective f)
     (π : Representation ℂ P V) (t : PlaceContinuous ι π) (k : f.ker ≤ π.ker) :
     ∃ σ : Representation ℂ A V, PlaceContinuous ι σ ∧ ∀ a, σ (f a) = π a := by
@@ -111,6 +113,21 @@ private theorem factor {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P
   change Continuous (fun a => ι (g (u (f a))))
   simp_rw [eq]
   exact t g
+
+omit [FiniteDimensional ℂ V] in
+/-- For a quotient by inertia it suffices to check each inertia
+subgroup separately. The same argument works for any generating set. -/
+theorem factor_of_generators {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P]
+    [T2Space A] (f : P →* A) (c : Continuous f) (s : Function.Surjective f)
+    (π : Representation ℂ P V) (t : PlaceContinuous ι π) {S : Set P}
+    (gen : (f.ker : Set P) ⊆ closure (Subgroup.normalClosure S : Set P))
+    (triv : ∀ g ∈ S, π g = 1) :
+    ∃ σ : Representation ℂ A V, PlaceContinuous ι σ ∧ ∀ a, σ (f a) = π a := by
+  apply factor f c s π t
+  have z : IsClosed (π.ker : Set P) := t.closed_equal (PlaceContinuous.const 1)
+  have k : Subgroup.normalClosure S ≤ π.ker :=
+    Subgroup.normalClosure_le_normal (fun g h => triv g h)
+  exact gen.trans (closure_minimal k z)
 
 theorem descend [T2Space A] (surj : Function.Surjective C.map)
     (lift : C.Lift ι ρ) (h : NearIdentity ι D ρ) :
