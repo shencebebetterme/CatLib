@@ -25,6 +25,8 @@ public import CatLib.HopfAlgebra.Quantum.Affine.ZeroModes
 public import CatLib.HopfAlgebra.Quantum.Affine.Classification
 
 public import CatLib.HopfAlgebra.Quantum.Cartan.RootPairing
+public import CatLib.HopfAlgebra.Quantum.SmallDimensionLower
+public import CatLib.HopfAlgebra.Quantum.SteinbergTheorem
 public import CatLib.HopfAlgebra.Quantum.Yangian.Classification
 
 public import CatLib.OperatorAlgebra.CompactQuantumGroup.Decomposition
@@ -365,3 +367,42 @@ the weight lattice.
 #check CatLib.QuantumGroup.Lusztig.WeightModule.characterRingEquiv_of
 #check CatLib.QuantumGroup.Lusztig.WeightModule.class_eq_iff
 #check CatLib.QuantumGroup.Lusztig.WeightModule.tensor_decomposition
+
+/-! ## Odd orders and the small quantum group
+
+For normalized finite Cartan data and odd order greater than one, only
+a G₂ factor requires excluding multiples of three. In characteristic zero the Serre
+presentation identifies the primitives of the period quotient with the
+classical Lie algebra. Quantum Frobenius maps onto its enveloping algebra
+and has the small quantum group as its normal Hopf kernel.
+-/
+#check CatLib.QuantumGroup.CartanDatum.IsFiniteType.coprime_d
+#check CatLib.QuantumGroup.CartanDatum.IsFiniteType.primitive_param
+#check CatLib.QuantumGroup.CartanDatum.small_normal_and_kernel
+#check CatLib.QuantumGroup.Lusztig.frobeniusProjection_dp
+#check CatLib.QuantumGroup.Lusztig.serreComparison_surjective
+#check CatLib.QuantumGroup.Lusztig.frobeniusTensor_flip
+#check CatLib.QuantumGroup.Lusztig.existsUnique_restricted_weight
+#check CatLib.QuantumGroup.Lusztig.frobeniusProjection_coinvariant_iff
+#check CatLib.QuantumGroup.Lusztig.GradedHighest.small_irreducible
+#check CatLib.QuantumGroup.Lusztig.GradedHighest.steinberg_irreducible
+#check CatLib.Serre.injective_of_genE_ne_zero
+#check CatLib.QuantumGroup.Lusztig.serreComparison_bijective
+#check CatLib.QuantumGroup.CartanDatum.quantumFrobenius_torus
+#check CatLib.QuantumGroup.CartanDatum.quantumFrobenius_dp
+#check CatLib.QuantumGroup.CartanDatum.quantumFrobenius_exact
+#check CatLib.QuantumGroup.Lusztig.smallTriMul_surjective
+#check CatLib.QuantumGroup.Lusztig.finrank_smallToralPart
+#check CatLib.QuantumGroup.Lusztig.GradedHighest.steinberg
+#check CatLib.QuantumGroup.CartanDatum.steinberg
+#check CatLib.QuantumGroup.Lusztig.Highest.integral_equiv
+#check CatLib.QuantumGroup.Lusztig.rank_reducedSmall_lower
+
+-- All dominant labels occur, without nonvanishing of quantum factorials.
+-- In finite type the classical factor exists by descent through Frobenius.
+#check CatLib.QuantumGroup.Lusztig.Realizable.of_finiteType
+#check CatLib.QuantumGroup.Lusztig.exists_simple_integral_highest
+#check CatLib.QuantumGroup.CartanDatum.exists_simple_serreHighest
+#check CatLib.QuantumGroup.CartanDatum.steinberg_tensor_product
+#check CatLib.QuantumGroup.Lusztig.Highest.raw_equiv
+#check CatLib.QuantumGroup.CartanDatum.steinberg_of_irreducible

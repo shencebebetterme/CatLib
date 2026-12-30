@@ -56,6 +56,20 @@ finite coend, free braided category and torus normalization conventions.
 The comparison concerns algebraic sewing, local moves and torus criteria.
 Descent to all parameterized surfaces remains open.
 
+The R1449 [crossings](../../CatLib/FusionCategory/Grading/RelativeTransport.lean)
+adapt the graded center proof using the split unit of a homogeneous test
+object, CatLib's tensor contractions and the existing relative center.
+The finite rank [relative action](../../CatLib/FusionCategory/Grading/RelativeAction.lean)
+also works when the characteristic divides the order of the grading group.
+
+For R922–925 the [Serre comparison](../../CatLib/HopfAlgebra/Quantum/FrobeniusComparison.lean)
+uses Cartan and higher Serre relations in the divided-power specialization.
+[Faithfulness](../../CatLib/LieTheory/SerreFaithful.lean) follows by
+homogeneous descent. The [Hopf kernel](../../CatLib/HopfAlgebra/Quantum/SmallCoinvariants.lean)
+uses the convolution argument for normal coinvariants and a triangular
+retraction. The [Steinberg comparison](../../CatLib/HopfAlgebra/Quantum/SteinbergClassical.lean)
+uses CatLib's integral weight projectors and diagonal tensor action.
+
 ## CatLib adaptations
 
 The 41 CatLib files consolidated into the subject modules below carried
@@ -598,7 +612,8 @@ The Hopf version of the definition now extends the
   for a fixed multiplication. R1449 gives the
   [crossed ribbon structure](../../CatLib/TensorCategory/Crossed/Ribbon.lean)
   and [relative modularity](../../CatLib/FusionCategory/Grading/RelativeModularity.lean)
-  for faithfully graded spherical fusion categories in characteristic zero.
+  for faithful spherical gradings over algebraically closed fields with
+  finite components and nonzero neutral dimension.
 * The [central charge](../../CatLib/FusionCategory/ModularExtension/Minimal/UnitaryCharge.lean)
   of R490 takes values in the half-integers modulo eight. For R491 its
   [parity](../../CatLib/FusionCategory/ModularExtension/Minimal/ByCharge.lean)

@@ -89,7 +89,7 @@ end Algebra
 
 namespace Lusztig
 open LaurentPolynomial (T)
-variable {k ι : Type} [Field k] (D : Datum k ι)
+variable {k ι : Type*} [Field k] (D : Datum k ι)
 
 private theorem generic_root_pow (s : Half) (i : ι) (n : ℕ) :
     root D s i ^ n = quantumFactorial ((generic D).param i) n • divided D s i n := by

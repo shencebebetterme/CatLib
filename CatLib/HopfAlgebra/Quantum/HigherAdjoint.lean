@@ -12,7 +12,7 @@ public import CatLib.HopfAlgebra.Quantum.DividedPower
 @[expose] public section
 noncomputable section
 namespace CatLib.QuantumGroup.Lusztig
-variable {k ι : Type} [Field k] (D : Datum k ι)
+variable {k ι : Type*} [Field k] (D : Datum k ι)
 
 /-- Divided adjoint in the inverse-parameter convention, defined without denominators. -/
 def higherAdjoint (s : Half) (i : ι) (z : ℕ) (f : Specialized D) (r : ℕ) : Specialized D :=

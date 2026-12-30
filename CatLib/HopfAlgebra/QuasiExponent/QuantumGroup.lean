@@ -159,11 +159,14 @@ theorem toral_of_zero_commutator (i : ι) (h : π (E D i) = 0 ∨ π (F D i) = 0
   have w := pow_gcd_eq_one.mpr ⟨a,hp⟩
   rwa [(Nat.coprime_two_left.mpr ho).gcd_eq_one,pow_one] at w
 
-omit surj [CharZero k] [FiniteDimensional k H] in
-theorem vanish_of_toral (i j : ι) (h : π (K D i) = 1) (hw : D.w i j ≠ 1) :
-    π (E D j) = 0 ∧ π (F D j) = 0 := by
-  have a := congrArg π (K_mul_E D i j)
-  have b := congrArg π (K_mul_F D i j)
+section
+variable {B : Type*} [Ring B] [HopfAlgebra k B] (ρ : U D →ₐc[k] B)
+
+omit surj [CharZero k] in
+theorem vanish_of_toral (i j : ι) (h : ρ (K D i) = 1) (hw : D.w i j ≠ 1) :
+    ρ (E D j) = 0 ∧ ρ (F D j) = 0 := by
+  have a := congrArg ρ (K_mul_E D i j)
+  have b := congrArg ρ (K_mul_F D i j)
   simp only [map_mul,map_smul,h,one_mul,mul_one] at a b
   constructor
   · by_contra ne
@@ -171,21 +174,23 @@ theorem vanish_of_toral (i j : ι) (h : π (K D i) = 1) (hw : D.w i j ≠ 1) :
   · by_contra ne
     exact (inv_ne_one.mpr hw) (smul_left_injective k ne (b.symm.trans (one_smul k _).symm))
 
-omit surj [CharZero k] [FiniteDimensional k H] in
-theorem trivial_of_toral (h : ∀ i, π (K D i) = 1) (hw : ∀ i, D.w i i ≠ 1) :
-    π.toAlgHom = (Algebra.ofId k H).comp (Bialgebra.counitAlgHom k (U D)) := by
+omit surj [CharZero k] in
+theorem trivial_of_toral (h : ∀ i, ρ (K D i) = 1) (hw : ∀ i, D.w i i ≠ 1) :
+    ρ.toAlgHom = (Algebra.ofId k B).comp (Bialgebra.counitAlgHom k (U D)) := by
   apply hom_ext
   intro a
-  change π (gen D a) = algebraMap k H (counit (R := k) (gen D a))
+  change ρ (gen D a) = algebraMap k B (counit (R := k) (gen D a))
   rw [counit_gen]
   cases a with
-  | E i => rw [epsilon,map_zero]; exact (vanish_of_toral π i i (h i) (hw i)).1
-  | F i => rw [epsilon,map_zero]; exact (vanish_of_toral π i i (h i) (hw i)).2
+  | E i => rw [epsilon,map_zero]; exact (vanish_of_toral ρ i i (h i) (hw i)).1
+  | F i => rw [epsilon,map_zero]; exact (vanish_of_toral ρ i i (h i) (hw i)).2
   | K i => rw [epsilon,map_one]; exact h i
   | Kinv i =>
     rw [epsilon,map_one]
-    change π (Kinv D i) = 1
-    rw [← map_one π,← K_mul_Kinv D i,map_mul,h,one_mul]
+    change ρ (Kinv D i) = 1
+    rw [← map_one ρ,← K_mul_Kinv D i,map_mul,h,one_mul]
+
+end
 
 omit surj [CharZero k] [FiniteDimensional k H] in
 theorem diagonal_primitive (D : Datum k ι) (hq : IsPrimitiveRoot D.q l)

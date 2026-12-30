@@ -27,6 +27,8 @@ public import CatLib.HopfAlgebra.Quantum.SchurWeyl.ShapeSupport
 public import CatLib.HopfAlgebra.Quantum.HopfUniqueness
 public import CatLib.HopfAlgebra.Quantum.OneDimensional
 public import CatLib.HopfAlgebra.Quantum.DividedPowerPivot
+public import CatLib.HopfAlgebra.Quantum.SmallDimensionLower
+public import CatLib.HopfAlgebra.Quantum.SteinbergTheorem
 public import CatLib.HopfAlgebra.Quantum.HighestQuotient
 public import CatLib.HopfAlgebra.Quantum.DividedPowerStraighteningRankOne
 public import CatLib.HopfAlgebra.Quantum.IntegralRepresentation

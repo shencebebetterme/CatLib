@@ -184,7 +184,7 @@ theorem BoundedHighest.lowering_eq_zero_iff {X : FiniteModuleRep k S} {x : X.V}
   exact (smul_ne_zero hi.1 hne) he.symm
 
 /-- Pascal recurrence after specialization, valid at singular orders. -/
-theorem toralBinomial_step (i : ι) (c : ℤ) (t : ℕ) :
+theorem toralBinomial_step {k ι : Type*} [Field k] (D : Datum k ι) (i : ι) (c : ℤ) (t : ℕ) :
     toralBinomial D i (c+1) (t+1) =
       weight (D.param i) (t+1) • toralBinomial D i c (t+1) +
       weight (D.param i) (t-c) • (specialize D (torusInv D i) * toralBinomial D i c t) := by
