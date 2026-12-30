@@ -98,3 +98,13 @@ selection from `FrobeniusFixedCharacters.bas` and keeps the residue
 condition at every finite level. [CurveResidues](../../integrations/gln/CurveResidues.lean)
 adapts [Vanishing₂.core](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/InvariantCharacters/Vanishing.lean) to one distinguished
 geometric orbit, retaining the cyclic-cover residue relation.
+
+## Inertia in higher dimension
+
+[ResidueArcs](../../integrations/gln/ResidueArcs.lean) uses the generic
+smoothness argument from [GenericSmoothness.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/BranchLocusPurity/GenericSmoothness.lean).
+[DivisorFrobenius](../../integrations/gln/DivisorFrobenius.lean)
+combines the arguments of [WildIsProP.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Valuations/WildInertia/WildIsProP.lean),
+[InertiaLemmas.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/Cusps/InertiaLemmas.lean)
+and [Centre.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Valuations/Specialization/Centre.lean)
+to treat Frobenius at a point of a divisor in arbitrary dimension.

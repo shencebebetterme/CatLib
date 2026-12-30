@@ -19,6 +19,13 @@ group requires no Frobenius equivariance or additional inertia tests.
 
 In `CatLib.Frobenius.Gln` the following results have been checked.
 
+* [DivisorFrobenius](DivisorFrobenius.lean) gives the tame Frobenius
+  relation for inertia at a principal divisor on a factorial affine chart.
+  [ResidueArcs](ResidueArcs.lean), [RefinedValuations](RefinedValuations.lean)
+  and [DivisorCenters](DivisorCenters.lean) allow the divisor to have
+  positive dimension. The Frobenius element is tested at a closed point
+  of the same open.
+
 * [TeichmullerPairs](TeichmullerPairs.lean) retains the relation between
   the cyclotomic exponent, the action on the tripod, and the action of a
   field automorphism on the moduli tower. [LocalFrobenius](LocalFrobenius.lean)

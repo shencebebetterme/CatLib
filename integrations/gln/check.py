@@ -63,6 +63,7 @@ STAGES = {
         "GeometricTests", "AffineChebotarev", "AffineSystems",
         "InertiaRelations", "CurveKernels", "CurveSpecialization", "CurvePunctures",
         "ChartCurves", "ChartSystems", "OrderedSystems", "CurveQuotients",
+        "ResidueArcs", "RefinedValuations", "DivisorCenters", "DivisorFrobenius",
     ]),
 }
 FLAGS = [
