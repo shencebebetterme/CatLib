@@ -5,6 +5,7 @@ Created: 2026-12-30 03:11:12 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.Classification.Modular.Pointed.Models
 
 /-! # Triality on the two pointed categories underlying the A₄ fusion rule
@@ -52,14 +53,12 @@ def cocycle : Bool → cocycles Klein ℂˣ
   | false => 1
   | true => Label.threeFermion.cocycle
 
-def spin (b : Bool) : ℂˣ := if b then -1 else 1
+theorem spin_sq (b : Bool) : BoolSign.sign b ^ 2 = 1 := by cases b <;> simp [BoolSign.sign]
 
-theorem spin_sq (b : Bool) : spin b ^ 2 = 1 := by cases b <;> simp [spin]
-
-theorem spin_injective : Function.Injective spin := by
+theorem spin_injective : Function.Injective BoolSign.sign := by
   intro b c h
   have t := congrArg Units.val h
-  cases b <;> cases c <;> first | rfl | norm_num [spin] at t
+  cases b <;> cases c <;> first | rfl | norm_num [BoolSign.sign] at t
 
 private theorem root_two : root (2 : ZMod 4) = -1 := by
   have h : root (2 : ZMod 4) ^ 2 = 1 := by
@@ -72,7 +71,7 @@ private theorem root_two : root (2 : ZMod 4) = -1 := by
   · exact e
 
 theorem diagonal (b : Bool) (a : Klein) :
-    (cocycle b).val.2 a a = if a = 1 then 1 else spin b := by
+    (cocycle b).val.2 a a = if a = 1 then 1 else BoolSign.sign b := by
   cases b
   · split <;> rfl
   · change Label.threeFermion.cocycle.val.2 a a = _
@@ -95,7 +94,7 @@ theorem lines (b : Bool) : TensorCategory.IsGroupOfSimples (line b) :=
 
 theorem self (b : Bool) (a : Klein) :
     (β_ (line b a) (line b a)).hom =
-      (Units.val (if a = 1 then (1 : ℂˣ) else spin b)) • 𝟙 _ := by
+      (Units.val (if a = 1 then (1 : ℂˣ) else BoolSign.sign b)) • 𝟙 _ := by
   rw [← diagonal]
   exact self_line _ a
 

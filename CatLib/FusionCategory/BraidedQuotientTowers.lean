@@ -23,15 +23,15 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 850000
 
-universe s u v w
+universe s d u v w
 variable {k : Type w} [Field k] {C : Type u} [Category.{v} C]
     [FusionCategory k C] [BraidedCategory C]
 
-variable (T : BraidedQuotient.{s} k C)
-    {P Q R : BraidedQuotient.{s} k T.D}
+variable (T : BraidedQuotient.{s,d} k C)
+    {P Q R : BraidedQuotient.{s,d} k T.D}
 
 /-- The quotient obtained by first applying T, then P. -/
-def tower (P : BraidedQuotient.{s} k T.D) : BraidedQuotient.{s} k C := by
+def tower (P : BraidedQuotient.{s,d} k T.D) : BraidedQuotient.{s,d} k C := by
   exact {
     D := P.D
     F := T.F ⋙ P.F
@@ -42,7 +42,7 @@ def tower (P : BraidedQuotient.{s} k T.D) : BraidedQuotient.{s} k C := by
     adj := T.adj.comp P.adj }
 
 /-- The canonical triangle from the first quotient into the tower. -/
-def step (P : BraidedQuotient.{s} k T.D) : Triangle T (T.tower P) where
+def step (P : BraidedQuotient.{s,d} k T.D) : Triangle T (T.tower P) where
   U := P.F
   i := Iso.refl _
   monoidal := inferInstanceAs (NatTrans.IsMonoidal (𝟙 (T.F ⋙ P.F)))
@@ -96,7 +96,7 @@ theorem underMap_eq_iff (t p : Triangle P Q) :
 
 /-- Postcomposition realizes a quotient of the target of T as a quotient
 under T, retaining the factorization arrow. -/
-def underFunctor : BraidedQuotient.{s} k T.D ⥤ Under T where
+def underFunctor : BraidedQuotient.{s,d} k T.D ⥤ Under T where
   obj P := Under.mk (T.step P).hom
   map := Quotient.lift (T.underMap) (fun t p h => (T.underMap_eq_iff t p).mpr (Quotient.sound h))
   map_id P := by
@@ -154,10 +154,10 @@ instance : T.underFunctor.Full where
     exact (Category.id_comp _).trans e.symm
 
 section
-variable {P Q : BraidedQuotient.{s} k C}
+variable {P Q : BraidedQuotient.{s,d} k C}
 
 /-- The second quotient specified by a triangle over the source. -/
-def Triangle.tail (t : Triangle P Q) : BraidedQuotient.{s} k P.D :=
+def Triangle.tail (t : Triangle P Q) : BraidedQuotient.{s,d} k P.D :=
   ofFunctor (k := k) t.U t.dominant
 
 /-- Comparison of the associated tower with the original target quotient. -/
@@ -193,7 +193,7 @@ instance : T.underFunctor.IsEquivalence where
 
 /-- Quotienting the target of T is equivalent to quotienting the source
 with a specified triangle from T. -/
-def underEquivalence : BraidedQuotient.{s} k T.D ≌ Under T :=
+def underEquivalence : BraidedQuotient.{s,d} k T.D ≌ Under T :=
   T.underFunctor.asEquivalence
 
 end

@@ -9,7 +9,8 @@ import CatLib.Modular.ActionCoprime
 import CatLib.Modular.ActionEquations
 import CatLib.Modular.LiftCoordinates
 import CatLib.Modular.DatumLifts
-import CatLib.Modular.JointChannels
+import CatLib.Modular.JointIdeal
+import CatLib.Modular.DatumIdeal
 import CatLib.FusionCategory.Grothendieck.MarkingEquations
 
 /-! # Modular realization, obstruction and action interfaces -/
@@ -24,16 +25,40 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
   {A : Type*} [Category* A] [BraidedFusionCategory k A]
   {I : Type*} [Fintype I] [DecidableEq I] {D : ModularDatum k I}
 
+-- The same ideal controls realization and solutions of the coordinate
+-- equations. No category, braiding or multiplicity bounds are supplied.
+section Numerical
+variable {K J : Type v} [Field K] [IsAlgClosed K] [Fintype J] [DecidableEq J]
+
+example (E : ModularDatum K J) :
+    E.IsRealizable ↔ (MvPolynomial.zeroLocus K E.realizationIdeal).Nonempty :=
+  E.realizable_iff_symbols.trans (E.slotRules.modularZeroLocus_nonempty_iff _ _ _ _ _).symm
+
+-- Numbering the same datum in another universe gives the same test.
+example (E : ModularDatum K I) (e : J ≃ I) (h : E.IsRealizable) :
+    (E.reindex e).realizationIdeal.FG ∧ (E.reindex e).realizationIdeal ≠ ⊤ :=
+  ⟨(E.reindex e).realizationIdeal_fg, (E.realizable_iff_proper_reindex e).mp h⟩
+
+-- There is no characteristic-zero assumption for the raw matrix test.
+example (u : I) (S : Matrix I I K) (T : I → K) (e : J ≃ I)
+    (h : ModularDatum.JointIdealTest (e.symm u) (S.submatrix e e) (T ∘ e)) :
+    ModularDatum.JointRealizable u S T :=
+  (ModularDatum.jointRealizable_iff_proper_reindex u S T e).mpr h
+
+end Numerical
+
 -- Recover the full categorification and all its choices from a marking.
 example (e : I ≃ SimpleClass C) (pass : D.MarkingConditions e) :
     ∃! Q : D.Categorification C, Q.indices = e := by
   refine ⟨pass.categorification, rfl, fun Q h => ?_⟩
   exact ModularDatum.Categorification.ext_indices h
 
--- No choice of tensorator can correct an integral mismatch.
-example (Q : D.Categorification C) (R : D.Categorification A) {σ : D.symmetries}
-    (h : σ ∉ D.integralSymmetries) : ¬ (Q.compareBy R σ).Lifts := by
-  rw [ModularDataEquiv.lifts_iff_liftIdeal, Q.liftIdeal_eq_top_of_not_integral R h]
+-- Raw scalar comparisons impose no integral row-ring hypothesis.
+example {r : RibbonStructure C} {s : RibbonStructure A} (e : ModularDataEquiv k r s)
+    {i j l : SimpleClass C} (h : fusionMultiplicity k i.rep j.rep l.rep ≠
+      fusionMultiplicity k (e.labels i).rep (e.labels j).rep (e.labels l).rep) :
+    ¬ e.Lifts := by
+  rw [e.lifts_iff_liftIdeal, e.liftIdeal_eq_top_of_multiplicity_ne h]
   exact not_not.mpr rfl
 
 -- Composition of independently chosen solutions respects the coset criterion.
@@ -82,6 +107,10 @@ example [Finite G] (cop : Nat.Coprime (Nat.card G) (Nat.card (TensorIdentityAut 
 
 end CatLib.Tests.ModularLifts
 
+#print axioms CatLib.FusionMultiplicity.Rules.Recoupling.braidingEquiv
+#print axioms CatLib.FusionMultiplicity.Rules.realizesMatrices_iff_proper
+#print axioms CatLib.ModularDatum.realizable_iff_proper
+#print axioms CatLib.ModularDatum.jointRealizable_iff_proper
 #print axioms CatLib.ModularDatum.categorification_iff_channels
 #print axioms CatLib.ModularDatum.Categorification.equivalent_iff_proper
 #print axioms CatLib.FusionTable.RibbonRealization.ribbon_iff_proper

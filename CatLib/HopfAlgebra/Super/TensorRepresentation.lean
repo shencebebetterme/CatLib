@@ -44,7 +44,7 @@ theorem combine_tmul {i : Bool} (x : V) {a : H} (ha : HasDegree z.parity.toLinea
   have ha' : HasDegree (z.superalgebra.parity.lTensor V) i (x ⊗ₜ[k] a) := by
     change HasDegree (z.parity.toLinearMap.lTensor V) i _
     rw [HasDegree,LinearMap.lTensor_tmul,show z.parity.toLinearMap a = _ from ha]
-    cases i <;> simp [sign,tmul_neg]
+    cases i <;> simp [BoolSign.oriented,tmul_neg]
   have e : power (p.rTensor H) i (y ⊗ₜ[k] b) = power p i y ⊗ₜ[k] b := by
     cases i <;> simp [power]
   rw [HopfSuperalgebra.combine,twist_apply ha',e,TensorProduct.map₂_apply_tmul,

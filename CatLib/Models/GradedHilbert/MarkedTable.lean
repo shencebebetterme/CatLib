@@ -29,11 +29,8 @@ variable {n : ℕ} {t : FusionTable n} {u d} (h : t.Laws u d)
 /-- Transport the identification to the Hilbert presentation. -/
 def unitaryMarking : Categorification h.basedRingData ℂ V.Category := by
   let E := V.tensorEquivalence
-  let := E.inverseMonoidal
-  let : E.symm.functor.Additive := inferInstanceAs E.inverse.Additive
-  let : E.symm.functor.Linear ℂ := inferInstanceAs (E.inverse.Linear ℂ)
-  let : E.symm.functor.Monoidal := inferInstanceAs E.inverse.Monoidal
-  exact h.mapMarking Q E.symm
+  let : E.symm.functor.Monoidal := E.inverseMonoidal
+  exact Q.transport E.symm
 
 theorem unitary_indices :
     (h.unitaryMarking Q V).indices =

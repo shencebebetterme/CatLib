@@ -63,7 +63,7 @@ theorem RightModules.augmentedEquivalence_free_monoidal :
     NatTrans.IsMonoidal (augmentedEquivalenceFreeIso F tr ha dom χ dim).hom := by
   let := braidedOfTransparent A tr
   let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
-  exact augmentedFreeIso_monoidal F (CommMon.mk A) χ tr (dom.transparent_image F tr) ha.1.2
+  exact augmentedFreeIso_monoidal F (CommMon.mk A) χ tr (dom.transparent_image F tr)
 
 /-- The corresponding comparison on free local modules. -/
 def LocalModules.augmentedEquivalenceFreeIso :

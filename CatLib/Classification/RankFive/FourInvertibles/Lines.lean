@@ -29,7 +29,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 950000
 set_option synthInstance.maxSize 4096
 set_option maxRecDepth 5000
-variable {C : Type*} [Category* C] [FusionCategory ℂ C] [Fintype (SimpleClass C)]
+variable {C : Type*} [Category* C] [FusionCategory ℂ C]
     {ρ : SimpleClass C}
 local notation "I" => SimpleClass C
 local notation "L" => SimpleClass (Center C)
@@ -38,7 +38,6 @@ local notation "U" => fusionUnitClass (C := C) ℂ
 local notation "u" => fusionUnitClass (C := Center C) ℂ
 local notation "κ" => fusionMultiplicity ℂ ρ.rep ρ.rep ρ.rep
 local notation "n" => (fun i : I => (fusionMultiplicity ℂ (SimpleClass.rep i) ρ.rep ρ.rep : ℤ))
-local notation "N" => (∑ i ∈ univ.erase ρ, n i ^ 2 : ℤ)
 
 local notation "G" => (Skeleton C)ˣ
 
@@ -88,6 +87,9 @@ theorem point_surjective {i : I} (hi : i ≠ ρ) : ∃ g : G, point g = i := by
   let y : (P).Label := ⟨i,(mem _).mpr hi⟩
   exact ⟨invertibleLabelsEquiv ℂ y,congrArg Subtype.val
     ((invertibleLabelsEquiv ℂ).symm_apply_apply y)⟩
+
+variable [Fintype (SimpleClass C)]
+local notation "N" => (∑ i ∈ univ.erase ρ, n i ^ 2 : ℤ)
 
 theorem mass (rank : Fintype.card I = 5) : N = 4 := by
   have near : IsNearIntegralAt ℂ ρ := ⟨_,mem⟩

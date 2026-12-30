@@ -11,6 +11,7 @@ import CatLib.FusionCategory.Deformation.AssociatorFiniteness
 
 open CategoryTheory CatLib CatLib.FusionMultiplicity CatLib.FusionMultiplicity.Rules
 
+section Small
 variable {I M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] (N : Rules I M)
     (k K : Type) [Field k] [Field K] [Algebra k K]
 
@@ -36,6 +37,7 @@ example (R : Type) [CommRing R] [Algebra k R] (A : N.Recoupling R) :
 #print axioms universalAssociator
 #print axioms associatorAlgebraEquiv
 #print axioms associatorAlgebraEquiv_comp
+#print axioms Recoupling.coordinates_injective
 #print axioms Recoupling.blockPentagon
 
 example (g h : N.VertexGauge k) (A : N.Recoupling k) :
@@ -79,43 +81,6 @@ example (A B : N.Recoupling k) (h : B ∈ MulAction.orbit (N.VertexGauge k) A) :
 #print axioms VertexGauge.equivalence_monoidal
 #print axioms Recoupling.equivalent_of_mem_orbit
 
-section Reconstruction
-variable {C : Type*} [Category.{0} C] [FusionCategory k C]
-
-example (P : N.Presentation k C) : Nonempty P.realization.functor.Monoidal := ⟨inferInstance⟩
-
-example (e : I ≃ SimpleClass C) (split : IsSplit k C)
-    (h : ∀ a b c, fusionMultiplicity k (e a).rep (e b).rep (e c).rep =
-      Fintype.card {m : M // N.allows a b c m}) :
-    ∃ (A : N.Recoupling k) (E : A.Space ≌ C), E.functor.Linear k ∧
-      Nonempty E.functor.Monoidal ∧ ∀ i, Nonempty (E.functor.obj (GradedVec.line k i) ≅ (e i).rep) :=
-  N.exists_recoupling_of_multiplicities k e split h
-
-#print axioms Presentation.normalized_triangle
-#print axioms Presentation.coeff_pentagon
-#print axioms Presentation.recoupling
-#print axioms Presentation.realization_monoidal
-#print axioms exists_recoupling_of_multiplicities
-#print axioms exists_associatorPoint_of_multiplicities
-
-end Reconstruction
-
-section BasedRing
-variable {R : Type*} [Ring R] {B : BasedRingData I R}
-    {C : Type*} [Category.{0} C] [FusionCategory k C] [IsAlgClosed k]
-    (Q : Categorification B k C)
-
-example : Nonempty (FusionCategory k Q.associator.Space) := ⟨Q.associatorFusion⟩
-example : Nonempty Q.associatorEquivalence.functor.Monoidal := ⟨inferInstance⟩
-example (h : B.IsUnital) : Nonempty ((B.recouplingRules h).Recoupling k) := ⟨Q.associator⟩
-
-#print axioms PositiveBasis.card_slots
-#print axioms Categorification.coeff_eq_multiplicity
-#print axioms Categorification.associatorFusion
-#print axioms Categorification.exists_recoupling
-
-end BasedRing
-
 section Families
 universe u
 variable {R : Type*} [Ring R] {B : BasedRingData I R} [IsAlgClosed k]
@@ -137,3 +102,72 @@ example (h : ∀ {C : Type u} [Category.{0} C] [FusionCategory k C]
 #print axioms Categorification.finite_quotient_of_infinitesimallyRigid
 
 end Families
+
+end Small
+
+section Graded
+universe z
+variable {I : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+    (N : Rules I M) (k : Type z) [Field k]
+
+section Reconstruction
+variable {C : Type*} [Category.{z} C] [FusionCategory k C]
+
+example (P : N.Presentation k C) : Nonempty P.realization.functor.Monoidal := ⟨inferInstance⟩
+
+example (e : I ≃ SimpleClass C) (split : IsSplit k C)
+    (h : ∀ a b c, fusionMultiplicity k (e a).rep (e b).rep (e c).rep =
+      Fintype.card {m : M // N.allows a b c m}) :
+    ∃ (A : N.Recoupling k) (E : A.Space ≌ C), E.functor.Linear k ∧
+      Nonempty E.functor.Monoidal ∧ ∀ i, Nonempty (E.functor.obj (GradedVec.line k i) ≅ (e i).rep) :=
+  N.exists_recoupling_of_multiplicities k e split h
+
+example (D : N.Recoupling k) (d : I → I) (hd : Function.Involutive d)
+    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) :
+    Nonempty (RigidCategory D.Space) ↔
+      ∀ a, IsUnit (D.F a (d a) a a N.vacuum N.vacuum) :=
+  D.nonempty_rigid_iff_vacuum_unit d hd hv
+
+#print axioms Rules.line_map
+#print axioms Recoupling.rigidFormOfUnit
+#print axioms Recoupling.nonempty_rigid_iff_vacuum_unit
+#print axioms Recoupling.categoryRule_simpleClassEquiv
+#print axioms Presentation.normalized_triangle
+#print axioms Presentation.coeff_pentagon
+#print axioms Presentation.recoupling
+#print axioms Presentation.realization_monoidal
+#print axioms exists_recoupling_of_multiplicities
+#print axioms exists_associatorPoint_of_multiplicities
+
+end Reconstruction
+
+section BasedRing
+variable {R : Type*} [Ring R] {B : BasedRingData I R}
+
+set_option backward.isDefEq.respectTransparency false in
+example (h : B.IsUnital) (D : (B.recouplingRules h).Recoupling k) (a b c : I) :
+    categoryRule k D.Space (GradedVec.simpleClassEquiv k a) (GradedVec.simpleClassEquiv k b)
+      (GradedVec.simpleClassEquiv k c) = (B.coeff a b c).toNat :=
+  B.categoryRule_recoupling h D a b c
+
+variable {C : Type*} [Category.{z} C] [FusionCategory k C] [IsAlgClosed k]
+    (Q : Categorification B k C)
+
+example : Nonempty (FusionCategory k Q.associator.Space) := ⟨Q.associatorFusion⟩
+example : Nonempty Q.associatorEquivalence.functor.Monoidal := ⟨inferInstance⟩
+example (h : B.IsUnital) : Nonempty ((B.recouplingRules h).Recoupling k) := ⟨Q.associator⟩
+
+example : Q.rigidRecoupling.data = Q.associator := rfl
+example : Nonempty (FusionCategory k Q.rigidRecoupling.Space) := ⟨Q.rigidRecoupling.fusion⟩
+
+#print axioms PositiveBasis.card_slots
+#print axioms PositiveBasis.categoryRule_recoupling
+#print axioms BasedRingData.unique_vacuum
+#print axioms Categorification.rigidRecoupling
+#print axioms Categorification.coeff_eq_multiplicity
+#print axioms Categorification.associatorFusion
+#print axioms Categorification.exists_recoupling
+
+end BasedRing
+
+end Graded

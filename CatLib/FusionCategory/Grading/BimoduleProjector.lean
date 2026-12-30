@@ -6,7 +6,7 @@ Created: 2026-12-12 06:30:55 +08:00
 module
 
 public import CatLib.FusionCategory.Grading.TensorProjector
-public import Mathlib.CategoryTheory.Monoidal.Bimod
+public import CatLib.CategoryTheory.Monoidal.BimodForget
 
 /-! # Homogeneous projections of bimodule objects
 
@@ -22,10 +22,6 @@ namespace CatLib.FusionGrading
 open CategoryTheory Limits MonoidalCategory FusionCenter
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-
-theorem _root_.CategoryTheory.Bimod.forget_faithful {E : Type*} [Category* E] [MonoidalCategory E]
-    (A B : Mon E) : (Bimod.forget A (B := B)).Faithful :=
-  ⟨fun {_X _Y f g} h => Bimod.hom_ext f g h⟩
 
 variable {k : Type*} [Field k] [IsAlgClosed k] {C : Type*} [Category* C]
     [FusionCategory k C] [Fintype (SimpleClass C)] {G : Type*} [Group G]

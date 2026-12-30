@@ -18,9 +18,10 @@ vacuum channel of `F(a,a*,a;a)`, so it persists in every field fiber.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory MonoidalCategory
-variable {I M R S : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+variable {I : Type z} {M : Type} {R S : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
     [CommRing R] [CommRing S] {N : Rules I M}
 
 namespace Recoupling
@@ -57,7 +58,7 @@ end Recoupling
 
 /-- A rigid form over a commutative ring. The two snake contractions
 are equal units. This definition uses no categorical structure on the fibers. -/
-structure RigidForm (N : Rules I M) (R : Type) [CommRing R] where
+structure RigidForm (N : Rules I M) (R : Type z) [CommRing R] where
   data : N.Recoupling R
   dual : I → I
   invol : Function.Involutive dual
@@ -80,10 +81,10 @@ def map (f : R →+* S) : N.RigidForm S where
 
 @[simp] theorem map_id : D.map (RingHom.id R) = D := rfl
 
-theorem map_comp {T : Type} [CommRing T] (f : R →+* S) (g : S →+* T) :
+theorem map_comp {T : Type z} [CommRing T] (f : R →+* S) (g : S →+* T) :
     (D.map f).map g = D.map (g.comp f) := rfl
 
-variable {k L : Type} [Field k] [Field L]
+variable {k L : Type z} [Field k] [Field L]
 
 /-- The tensor category of a field-valued form. -/
 abbrev Space (P : N.RigidForm k) := P.data.Space

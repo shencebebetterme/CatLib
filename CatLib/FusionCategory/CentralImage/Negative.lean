@@ -24,19 +24,6 @@ variable {C : Type u} {B : Type w} [Category.{v} C] [Category.{v} B]
 local notation "H" => unitInternalHom a
 local notation "L" => inducedUnitAlgebra a
 
-theorem central_ext {A : C} [MonObj A] (u v : CentralMonObj A)
-    (h : ∀ X : C, (u.half.β X).hom = (v.half.β X).hom) : u = v := by
-  have w : u.half = v.half := by
-    generalize u.half = b at *
-    generalize v.half = c at *
-    cases b
-    cases c
-    congr
-    exact funext fun X => Iso.ext (h X)
-  cases u
-  cases v
-  congr
-
 variable [BraidedCategory C] [RigidCategory C] (p : UnitCrossing F)
 include p
 
@@ -57,7 +44,7 @@ theorem UnitCrossing.structure_eq :
     letI := p.comm a
     centralUnit a = reverseStructure (L) := by
   let := p.comm a
-  exact central_ext _ _ (p.negative a)
+  exact CentralMonObj.ext_half (p.negative a)
 
 variable [Abelian C] [Abelian B] [RigidCategory B] [MonoidalPreadditive B]
     [I.Faithful] [PreservesFiniteColimits I]

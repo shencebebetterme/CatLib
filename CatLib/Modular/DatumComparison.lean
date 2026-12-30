@@ -11,8 +11,8 @@ public import CatLib.Modular.RibbonAction
 /-! # Matching two categorifications of the same abstract datum
 
 The two integral markings identify the matrix comparisons with the
-symmetries of the abstract datum. An actual lift preserves the integral
-coefficients in every characteristic.
+symmetries of the abstract datum. Each matrix symmetry preserves the
+integral coefficients by the inverse Verlinde formula.
 -/
 
 @[expose] public section
@@ -93,16 +93,5 @@ theorem compareBy_lifts_iff (σ : D.symmetries) :
     ext a
     obtain ⟨i, rfl⟩ := Q.indices.surjective a
     rw [h, Q.compareBy_labels]
-
-/-- Even in positive characteristic an actual lift has to preserve the
-integer multiplicities. -/
-theorem integral_of_lifts {σ : D.symmetries} (h : (Q.compareBy R σ).Lifts) :
-    σ ∈ D.integralSymmetries := by
-  obtain ⟨E, a⟩ := (Q.compareBy_lifts_iff R σ).mp h
-  intro i j l
-  rw [ModularDimension.coeff_eq_multiplicity R, ModularDimension.coeff_eq_multiplicity Q,
-    ← a i, ← a j, ← a l]
-  exact congrArg (Nat.cast : ℕ → ℤ)
-    ((FusionRulesEquiv.ofEquivalence k E.equiv).multiplicity _ _ _).symm
 
 end CatLib.ModularDatum.Categorification

@@ -36,12 +36,10 @@ variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [Monoida
     {A B : C} [MonObj A] [IsCommMonObj A] [MonObj B] [IsCommMonObj B]
     (u : A ⟶ B) [IsMonHom u] (χ : F.mapMon.obj (Mon.mk A) ⟶ Mon.trivial D)
     (tr : ∀ X : C, Centralizes X A) (tr' : ∀ Y : D, Centralizes Y (F.obj A))
-    (sep : IsSeparableAlgebraObject A)
 local notation "t" => augmentedMonadAction F (Mon.mk A) χ
 local notation "L" => LocalModules.fromExtension u
-
-local notation "Q" => descentProjection F u χ tr tr' sep
-local notation "R" => descendedAlgebra F u χ tr tr' sep
+local notation "Q" => descentProjection F u χ tr tr'
+local notation "R" => descendedAlgebra F u χ tr tr'
 
 variable {Z : Mon D} (f : F.mapMon.obj (Mon.mk B) ⟶ Z)
     (h : F.map u ≫ f.hom = χ.hom ≫ MonObj.one (X := Z.X))
@@ -56,7 +54,7 @@ def descentMap : (R) ⟶ Z := by
   exact { hom := g, isMonHom_hom := isMonHom_of_epi (Q).hom g f.hom e }
 
 @[reassoc (attr := simp)] theorem descentProjection_map :
-    (Q) ≫ descentMap F u χ tr tr' sep f h = f := by
+    (Q) ≫ descentMap F u χ tr tr' f h = f := by
   apply Mon.Hom.ext
   change (Q).hom ≫ _ = _
   rw [descentProjection_hom]
@@ -72,18 +70,18 @@ theorem descent_isPushout :
     exact (t).balance (L).X.obj
   refine ⟨⟨Mon.Hom.ext w⟩,⟨PushoutCocone.IsColimit.mk _ ?_ ?_ ?_ ?_⟩⟩
   · intro s
-    apply descentMap F u χ tr tr' sep s.inl
+    apply descentMap F u χ tr tr' s.inl
     have c := s.condition
     rw [show s.inr = default from Subsingleton.elim _ _] at c
     exact congrArg Mon.Hom.hom c
   · intro s
-    exact descentProjection_map F u χ tr tr' sep s.inl _
+    exact descentProjection_map F u χ tr tr' s.inl _
   · intro s
     exact Subsingleton.elim _ _
   · intro s m hm _
     apply Mon.Hom.ext
     apply (cancel_epi (Q).hom).mp
     exact congrArg Mon.Hom.hom (hm.trans
-      (descentProjection_map F u χ tr tr' sep s.inl _).symm)
+      (descentProjection_map F u χ tr tr' s.inl _).symm)
 
 end CatLib.RightModules

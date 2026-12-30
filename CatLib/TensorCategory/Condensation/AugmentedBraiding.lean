@@ -6,6 +6,7 @@ Created: 2026-12-12 05:32:09 +08:00
 module
 
 public import CatLib.TensorCategory.Condensation.AugmentedTensor
+public import CatLib.TensorCategory.Deequivariantization.BraidedFusion
 public import CatLib.TensorCategory.Condensation.AugmentedComparison
 public import CatLib.TensorCategory.Condensation.BraidedBaseChange
 
@@ -24,17 +25,16 @@ variable {D : Type*} [Category* D] [MonoidalCategory D] [BraidedCategory D] (A :
     [IsCommMonObj A.X] [HasCoequalizers D]
     [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorLeft X)]
     [∀ X : D, PreservesColimitsOfSize.{0,0} (tensorRight X)] (χ : A ⟶ Mon.trivial D)
-    (tr : ∀ X : D, Centralizes X A.X) (sep : IsSeparableAlgebraObject A.X)
+    (tr : ∀ X : D, Centralizes X A.X)
 local notation "s" => scalarAction A χ
 local notation "L" => FunctorMonadAction.extension (s)
 
-include sep in
 /-- The scalar extension is braided when A is transparent. -/
 @[instance_reducible] def scalarExtensionBraided :
     letI := braidedOfTransparent A.X tr
     (L).Braided := by
   letI := braidedOfTransparent A.X tr
-  letI := scalarExtensionMonoidal A χ sep
+  letI := scalarExtensionMonoidal A χ
   refine { toMonoidal := inferInstance, braided := ?_ }
   intro M N
   apply (cancel_epi (δ (L) M N)).mp
@@ -86,15 +86,14 @@ local notation "G" => laxImage F A.toMon
   rfl
 
 /-- A character of F(A) gives a braided tensor extension to A-modules
-when A is transparent and separable and F(A) is transparent in the target. -/
-@[instance_reducible] def augmentedExtensionBraided (χ : F.mapMon.obj A.toMon ⟶ Mon.trivial D)
-    (sep : IsSeparableAlgebraObject A.toMon.X) :
+when A and its image F(A) are transparent in their respective categories. -/
+@[instance_reducible] def augmentedExtensionBraided (χ : F.mapMon.obj A.toMon ⟶ Mon.trivial D) :
     letI := braidedOfTransparent A.toMon.X tr
     (augmentedExtension F A.toMon χ).Braided := by
   letI := braidedOfTransparent A.toMon.X tr
   letI := braidedOfTransparent (F.mapMon.obj A.toMon).X tr'
   letI := laxImageBraidedOfTransparent F A tr tr'
-  letI := scalarExtensionBraided (F.mapMon.obj A.toMon) χ tr' (sep.map F A.X)
+  letI := scalarExtensionBraided (F.mapMon.obj A.toMon) χ tr'
   let e := augmentedImageComparison F A.toMon χ
   letI := Functor.Monoidal.transport e
   letI := Functor.Monoidal.natTransIsMonoidal_of_transport e
@@ -103,4 +102,3 @@ when A is transparent and separable and F(A) is transparent in the target. -/
 
 end BaseChange
 end CatLib.RightModules
-

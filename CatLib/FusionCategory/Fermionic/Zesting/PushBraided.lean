@@ -11,6 +11,7 @@ public import CatLib.FusionCategory.Fermionic.Zesting.Push
 @[expose] public section
 noncomputable section
 namespace CatLib.Fermionic.Zest
+open TransportSquare (Commutes)
 open CategoryTheory MonoidalCategory BraidedCategory Limits FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
@@ -32,7 +33,7 @@ def liftAt (a b : Bool) (X Y : C) :=
 theorem liftAt_eq {X Y : C} {U V : D} (x : U ≅ J.obj X) (y : V ≅ J.obj Y) (a b : Bool) :
     (liftTensor t x y a b).hom = pair g a b x.hom y.hom ≫ (liftAt t a b X Y).hom := by
   cases a <;> cases b <;>
-    simp [liftAt,combine,liftTensor,pair,← Category.assoc,← id_tensorHom] <;> erw [Category.comp_id]
+    simp [liftAt,TransportSquare.pair,liftTensor,pair,← Category.assoc,← id_tensorHom] <;> erw [Category.comp_id]
 
 @[reassoc] theorem raw_assoc (a b c : Bool) (X Y Z : C) :
     pair g (a ^^ b) c (liftAt t a b X Y).hom (𝟙 (J.obj Z)) ≫

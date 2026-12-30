@@ -70,7 +70,7 @@ theorem modifiedDimensionCharacter (k : ℕ) : (modifiedTable k).DimensionCharac
   positive := qdim_pos k
   map_mul i j := by
     by_cases h : (decide (i.val % 2 = 1) && decide (j.val % 2 = 1)) = true
-    · simpa only [modifiedTable,ite_eq_left h,table,SU2.qdim_rev] using
+    · simpa only [modifiedTable,ite_eq_left h,table,qdim_reflect] using
         (dimensionCharacter k).map_mul i.rev j
     · simpa only [modifiedTable,ite_eq_right h,table] using (dimensionCharacter k).map_mul i j
 

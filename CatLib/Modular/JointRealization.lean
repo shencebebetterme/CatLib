@@ -58,7 +58,7 @@ theorem diagonal_ne_zero [IsAlgClosed k] (h : JointRealizable u S T) (i : I) : T
 
 end JointRealizable
 
-variable [Fintype I] [DecidableEq I] [IsAlgClosed k] [CharZero k]
+variable [Fintype I] [DecidableEq I] [IsAlgClosed k]
 
 /-- For a bundled datum the raw matrix and integral notions coincide. -/
 theorem realizable_iff_joint (D : ModularDatum k I) :
@@ -75,7 +75,7 @@ theorem realizable_iff_joint (D : ModularDatum k I) :
 /-- A realization of raw matrices produces a full integral modular datum
 with the original labels. This allows tests on abstract data to reject
 a proposed pair without taking its row ring as an input. -/
-theorem jointRealizable_iff (u : I) (S : Matrix I I k) (T : I → k) :
+theorem jointRealizable_iff [CharZero k] (u : I) (S : Matrix I I k) (T : I → k) :
     JointRealizable u S T ↔
       ∃ D : ModularDatum k I, D.vacuum = u ∧ D.S = S ∧
         (∀ i, (D.T i : k) = T i) ∧ D.IsRealizable := by

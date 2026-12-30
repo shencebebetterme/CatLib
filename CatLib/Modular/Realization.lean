@@ -12,11 +12,10 @@ public import CatLib.Modular.CategorificationLabels
 
 /-! # Recognizing a categorification from joint modular data
 
-In characteristic zero a unit-preserving match of S-matrices recovers
+A unit-preserving match of S-matrices recovers
 the integral coefficients by the inverse Verlinde formula. Matching T
-then gives a categorification. In other characteristics the theorem
-with a given integral marking still applies. CatLib uses the inverse
-twist for T.
+then gives a categorification. The integral row lattice of the datum
+forces characteristic zero. CatLib uses the inverse twist for T.
 -/
 
 @[expose] public section
@@ -51,8 +50,7 @@ theorem Categorification.twistScalar_eq (Q : D.Categorification C) (i : I) :
     ((twistScalar_smul_id k Q.ribbon (Q.indices i)).trans (Q.twist_eq i))
 
 omit [IsAlgClosed k] in
-/-- Prescribing a nonsingular S-matrix makes a ribbon structure modular,
-in every characteristic. -/
+/-- Prescribing a nonsingular S-matrix makes this ribbon structure modular. -/
 theorem isModular_of_entries (D : ModularDatum k I) (r : RibbonStructure C)
     (e : I ≃ SimpleClass C) (hs : ∀ i j, r.sMatrix k (e i) (e j) = D.S i j) :
     r.IsModular k := by
@@ -60,9 +58,7 @@ theorem isModular_of_entries (D : ModularDatum k I) (r : RibbonStructure C)
   rw [one_smul]
   exact Matrix.ext hs
 
-/-- A based-ring marking plus the two matrix identities suffice in any
-characteristic. In positive characteristic the marking retains integral
-information that would be lost on reducing the coefficients modulo the characteristic. -/
+/-- A based-ring marking plus the two matrix identities gives a categorification. -/
 def categorificationOfMarkedMatrices (D : ModularDatum k I)
     (P : CatLib.Categorification D.based k C) (r : RibbonStructure C)
     (hs : ∀ i j, r.sMatrix k (P.indices i) (P.indices j) = D.S i j)
@@ -74,7 +70,7 @@ def categorificationOfMarkedMatrices (D : ModularDatum k I)
   sMatrix_eq := hs
   twist_eq i := by rw [← ht, twistScalar_smul_id]
 
-variable [CharZero k] (D : ModularDatum k I) (r : RibbonStructure C)
+variable (D : ModularDatum k I) (r : RibbonStructure C)
     (e : I ≃ SimpleClass C) (hu : e D.vacuum = fusionUnitClass k)
     (hs : ∀ i j, r.sMatrix k (e i) (e j) = D.S i j)
     (ht : ∀ i, twistScalar k r (e i) = (↑(D.T i)⁻¹ : k))
@@ -85,11 +81,11 @@ integer multiplicities without using the T-matrix. -/
 theorem matchesCoefficients_of_entries :
     CatLib.Categorification.MatchesCoefficients k D.based e := by
   classical
+  let := D.charZero
   let := Fintype.ofEquiv I e
   have hm := D.isModular_of_entries r e hs
   intro i j l
-  have eq := D.coeff_cast_of_entries (modularDatumOfRibbon k r hm) e hu hs i j l
-  exact (Int.cast_injective (α := k) eq).symm.trans
+  exact (D.coeff_of_entries (modularDatumOfRibbon k r hm) e hu hs i j l).symm.trans
     ((categorificationOfRibbon k r hm).toCategorification.coeff_eq_finrank k (e i) (e j) (e l))
 
 /-- A matching S-matrix recovers the integral fusion ring under the given
@@ -111,7 +107,7 @@ theorem categorification_indices_iff :
     exact ⟨D.categorificationOfMatrices r e hu hs ht, rfl⟩
 
 /-- Joint recognition in a chosen braided fusion category over an
-algebraically closed field of characteristic zero. The conditions on the
+algebraically closed field. The conditions on the
 right mention neither modularity nor a ring map. -/
 theorem categorification_iff_matrices :
     Nonempty (D.Categorification C) ↔

@@ -21,11 +21,12 @@ See Etingof, Nikshych and Ostrik, *On fusion categories*, §7.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules.Presentation
 open CategoryTheory FusionChannels
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
-    {N : Rules I M} {C : Type*} [Category.{0} C] [FusionCategory k C] (P : N.Presentation k C)
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+    {N : Rules I M} {C : Type*} [Category.{z} C] [FusionCategory k C] (P : N.Presentation k C)
 local notation "L" => GradedVec.line k
 
 /-- Coefficient of `q` in `α(p)` for homogeneous lines of degrees `a,b,c`. -/
@@ -75,11 +76,6 @@ theorem coeff_columns (a b c d : I) (q r : Path I M) :
   simp only [component_comp,P.reverse_on_lines,map_sum,map_smul,smul_eq_mul,component_id,
     readRight_path] at e
   exact e
-
-omit [Fintype I] in
-private theorem line_map {a : I} {X : GradedVec k I} (x : Fiber X a) :
-    component ((homFromLine a X).symm x) a (lineOne a) = x :=
-  (homFromLine a X).apply_symm_apply x
 
 /-- Naturality along the three maps from homogeneous lines extends the
 matrix expansion of `α` to arbitrary graded objects. -/

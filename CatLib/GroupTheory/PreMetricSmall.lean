@@ -17,7 +17,7 @@ trivial reduction and the ambient group has order four.
 @[expose] public section
 noncomputable section
 namespace CatLib.PreMetricForm
-variable {k G : Type*} [Field k] [IsAlgClosed k] [CharZero k] [CommGroup G] [Finite G]
+variable {k G : Type*} [Field k] [CommGroup G] [Finite G]
     {Q : PreMetricForm k G} {H : Subgroup G} (h : Q.IsIsotropic H) (nd : Q.IsMetric)
     (small : Nat.card G < 9)
 

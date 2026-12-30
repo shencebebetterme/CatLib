@@ -29,27 +29,7 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
   [BraidedFusionCategory k C] [BraidedFusionCategory k D]
   (r : RibbonStructure C) (s : RibbonStructure D)
 
-/-- One bijection of simple labels preserving the vacuum, Hopf links and twists. -/
-structure ModularDataEquiv extends SMatrixEquiv k r s where
-  twist : ∀ i, twistScalar k r i = twistScalar k s (labels i)
-
 namespace ModularDataEquiv
-
-/-- A linear braided equivalence preserving the specified twists transports
-all the modular data, including the vacuum. Neither ribbon need be positive. -/
-def ofPreservesTwist (E : LinearBraidedEquivalence k C D)
-    (h : TensorCategory.PreservesTwist E.equiv.functor r.θ s.θ) : ModularDataEquiv k r s where
-  labels := SimpleClass.equivOfEquivalence E.equiv
-  unit := (FusionRulesEquiv.ofEquivalence k E.equiv).unit
-  entry i j := (E.sMatrix_map (r := r) (s := s) h i j).symm
-  twist i := (E.twistScalar_map (r := r) (s := s) h i).symm
-
-def refl : ModularDataEquiv k r r where
-  labels := Equiv.refl _
-  unit := rfl
-  entry _ _ := rfl
-  twist _ := rfl
-
 variable {k r s} (e : ModularDataEquiv k r s)
 
 include e in
@@ -57,19 +37,6 @@ include e in
 theorem haveSameModularData : TensorCategory.HaveSameModularData k r.θ s.θ :=
   ⟨r.premodular k, s.premodular k, e.labels, fun i j => (e.entry i j).symm,
     fun i => (e.twist i).symm⟩
-
-def symm : ModularDataEquiv k s r where
-  labels := e.labels.symm
-  unit := e.labels.symm_apply_eq.mpr e.unit.symm
-  entry i j := by rw [e.entry, e.labels.apply_symm_apply, e.labels.apply_symm_apply]
-  twist i := by rw [e.twist, e.labels.apply_symm_apply]
-
-def trans {E : Type*} [Category* E] [BraidedFusionCategory k E] {t : RibbonStructure E}
-    (f : ModularDataEquiv k s t) : ModularDataEquiv k r t where
-  labels := e.labels.trans f.labels
-  unit := by simp only [Equiv.trans_apply, e.unit, f.unit]
-  entry i j := (e.entry i j).trans (f.entry _ _)
-  twist i := (e.twist i).trans (f.twist _)
 
 end ModularDataEquiv
 end General

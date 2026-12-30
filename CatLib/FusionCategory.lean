@@ -182,5 +182,21 @@ public import CatLib.FusionCategory.Grothendieck.RuleGradings
 public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
 public import CatLib.FusionCategory.Unitarity.PositiveNormalization
 public import CatLib.FusionCategory.Grading.ComponentTransport
+public import CatLib.FusionCategory.Center.CanonicalIntervals
+public import CatLib.FusionCategory.Deformation.BraidingCriterion
+public import CatLib.FusionCategory.Pointed.AlgebraChains
+public import CatLib.FusionCategory.Pointed.AlgebraTransport
+public import CatLib.FusionCategory.Deformation.FiniteSymbols
+public import CatLib.FusionCategory.EtaleChainTransport
+public import CatLib.FusionCategory.Fermionic.SplitDetection
+public import CatLib.FusionCategory.FusionMultiplicity.RelabelSupport
+public import CatLib.FusionCategory.Grothendieck.MarkingEquations
+public import CatLib.FusionCategory.Grothendieck.ModularChoices
+public import CatLib.FusionCategory.Grothendieck.ModularFiber
+public import CatLib.FusionCategory.Grothendieck.TableSubcategory
+public import CatLib.FusionCategory.LocalExtensionChains
+public import CatLib.FusionCategory.SuperWitt.Simple.UnitaryFactors
+public import CatLib.FusionCategory.Unitarity.Boson
+public import CatLib.FusionCategory.Unitarity.ModuleNorm
 
 /-! # Fusion categories, indicators and intrinsic dimensions -/

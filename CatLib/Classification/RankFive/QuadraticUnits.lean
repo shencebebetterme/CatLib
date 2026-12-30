@@ -28,7 +28,7 @@ variable {c : ℕ} (d : QuadraticData c)
 
 theorem unit_square {m : ℕ} (h : d.U + 2 = m ^ 2) :
     ∃ n : ℕ, 0 < n ∧ d.H.trace = m * n ∧ d.H.norm = n ^ 2 ∧ d.H.mass * n = m := by
-  have h0 := trace_sq d.H d.hUnit
+  have h0 := d.H.trace_sq d.hUnit
   rw [h] at h0
   obtain ⟨n,hn⟩ := (Nat.pow_dvd_pow_iff (by decide : 2 ≠ 0)).mp
     (show m^2 ∣ d.H.trace^2 by rw [h0]; exact dvd_mul_right _ _)
@@ -61,7 +61,7 @@ theorem square_trace_of_rational (same : d.E.hi = d.E.lo) (four : d.g = 4) :
     rw [← ht,show t = 0 by omega] at v
     simp at v
   have id : (d.H.trace * 2 * n)^2 = (d.U+2)*t^2 := by
-    rw [mul_pow,mul_pow,trace_sq d.H d.hUnit,ht]
+    rw [mul_pow,mul_pow,d.H.trace_sq d.hUnit,ht]
     ring
   apply Rat.isSquare_natCast_iff.mp
   refine ⟨(d.H.trace * 2 * n : ℕ)/(t:ℚ),?_⟩

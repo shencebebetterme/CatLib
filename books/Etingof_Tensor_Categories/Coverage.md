@@ -753,9 +753,9 @@ The [axiom ledger](Axioms.tsv) contains **3821 checks** across all nine readers,
 | `none` | 95 |
 | `propext` | 12 |
 | `Quot.sound` | 6 |
-| `Quot.sound, propext` | 119 |
+| `Quot.sound, propext` | 118 |
 | `Classical.choice, propext` | 2 |
-| `Classical.choice, Quot.sound, propext` | 3587 |
+| `Classical.choice, Quot.sound, propext` | 3588 |
 
 ## Chapter 1
 

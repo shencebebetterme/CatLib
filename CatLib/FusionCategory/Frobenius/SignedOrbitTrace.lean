@@ -179,7 +179,7 @@ theorem signed_product (x y : I) (hy : y ∈ orbit (B) S.mem x) :
   rw [ent,mx,mu] at eq
   unfold X Y at eq
   rw [dim,dim] at eq
-  simp only [SphericalCover.signScalar,Bool.false_eq_true,ite_false,one_mul] at eq
+  simp only [SphericalCover.signScalar,BoolSign.even,one_mul] at eq
   linear_combination eq / 2
 
 end OrbitProjector

@@ -105,7 +105,7 @@ theorem neutral_weak (weak : IsWeaklyGroupTheoreticalFusion k M) :
   let := B.gaugedFusion
   let F := e.equiv.functor ⋙ EquivariantObject.forget G C
   let := isTensorFunctor_of_fusion k F
-  exact (weak.quotient F (dominant_forget e.equiv)).of_full (U)
+  exact (weak.quotient F (EquivariantObject.dominant_forget e.equiv)).of_full (U)
 
 omit [CharZero k] [Fintype (SimpleClass M)] in
 include e in
@@ -116,6 +116,6 @@ theorem neutral_integral (int : IsIntegralFusion (C := M) k) :
   let F := e.equiv.functor ⋙ EquivariantObject.forget G C
   intro X
   rw [← fusionFPDim_map k (U) (fun X Y => (μIso (U) X Y).symm) (εIso (U)).symm]
-  exact quotient_integral int F (dominant_forget e.equiv) _
+  exact quotient_integral int F (EquivariantObject.dominant_forget e.equiv) _
 
 end CatLib.CrossedBraiding

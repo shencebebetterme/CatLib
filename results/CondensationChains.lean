@@ -7,11 +7,14 @@ module
 
 public import CatLib.FusionCategory.AnisotropicQuotient
 public import CatLib.FusionCategory.BraidedQuotientFibers
+public import CatLib.FusionCategory.Center.CanonicalIntervals
 public import CatLib.FusionCategory.DominantLifting
 public import CatLib.FusionCategory.DominantSequential
 public import CatLib.FusionCategory.EtaleChainTransport
 public import CatLib.FusionCategory.EtaleComponents
 public import CatLib.FusionCategory.LocalExtensionChains
+public import CatLib.FusionCategory.Pointed.AlgebraChains
+public import CatLib.FusionCategory.Pointed.AlgebraTransport
 public import CatLib.Models.FiniteGroupRepresentations.TannakianTower
 public import CatLib.TensorCategory.Equivariantization.CosetDiagram
 public import CatLib.TensorCategory.Equivariantization.CosetStages
@@ -46,6 +49,29 @@ for A ≤ B is the dimension of the corresponding relative algebra. -/
 #check CondensableAlgebraClass.fpIndex_isIntegral
 #check CondensableAlgebraClass.fpDim_dvd
 #check CondensableAlgebraClass.covBy_of_fpIndex_lt_four
+
+/-! ## Pointed subalgebras and ordered factorizations
+
+The support correspondence uses actual algebra subobjects. In positive
+characteristic the subgroup order must be nonzero in the field. With a
+pointed upper endpoint every factorization of the index into integers
+greater than one occurs. The saturated chains realize all orderings of
+its prime factors. For the canonical algebra the center must be fusion. -/
+
+#check CondensableAlgebraClass.mapEmbeddingIic
+#check IsConnectedEtaleAlgebraObject.existsUnique_factor_iff_support_le
+#check IsConnectedEtaleAlgebraObject.pointedSubobjectInterval
+#check IsConnectedEtaleAlgebraObject.existsUnique_pointedSubalgebra_iff
+#check IsConnectedEtaleAlgebraObject.mapPointedSubalgebras_over
+#check CondensableAlgebraClass.relativePointedInterval
+#check CondensableAlgebraClass.fpIndex_relativePointedInterval
+#check CondensableAlgebraClass.exists_intermediate_iff_dvd
+#check CondensableAlgebraClass.covBy_iff_prime_fpIndex
+#check CondensableAlgebraClass.exists_series_iff_factorization
+#check CondensableAlgebraClass.exists_saturated_series_iff
+#check CondensableAlgebraClass.length_of_pointed_saturated
+#check FusionCenter.canonicalPointedSubobjects
+#check FusionCenter.canonicalCharacterSubobjects
 
 /-! ## Longest chains and termination
 
@@ -192,26 +218,40 @@ target correspond to quotients under the original arrow.
 #check BraidedQuotient.underEquivalence
 #check BraidedQuotient.Triangle.fiberEquiv
 
-/-! Over an algebraically closed field of characteristic zero,
-the induced algebra represents a dominant
-linear braided tensor functor up to equivalence over the source.
-A specified algebra map lifts to a comparison triangle. Two lifts of
-the same map admit a unique compatible monoidal isomorphism.
-Different algebra maps distinguish different arrows. -/
+/-! Over any field, every algebra map between the induced units lifts
+to a comparison triangle. Two lifts of the same map admit a unique
+compatible monoidal isomorphism. These triangles compose across
+independent object and Hom universes. -/
 
-#check IsDominant.isEquivalence_factor_iff_globalFPDim
-#check IsDominant.factor_iff_induced_le
+#check RightModules.scalarExtensionMonoidal
+#check IsDominant.rightModuleEquivalence
+#check IsDominant.freeIso_monoidal
+#check BraidedQuotient.homEquiv
+#check BraidedQuotient.homEquiv_comp
+#check BraidedQuotient.homEquiv_mono
 #check IsDominant.factor_of_algebraMap
 #check IsDominant.factorAlgebraMap_eq_iff_unique
 #check TensorFunctor.factorAlgebraMap_comp
 #check IsDominant.isEquivalence_iff_isIso_factorAlgebraMap
 #check IsDominant.equivalence_of_induced_iso
+#check IsDominant.equivalence_iff_induced_iso
+#check BraidedQuotient.exists_resized
+
+/-! The numerical criterion uses algebraic closedness. Identifying the
+entire category of quotients with transparent connected étale algebras
+also uses characteristic zero. -/
+
+#check IsDominant.isEquivalence_factor_iff_globalFPDim
+#check IsDominant.factor_iff_induced_le
 #check BraidedQuotient.transparentEquivalence
 
 /-! ## Weak terminality and the index
 
 Weak terminality of Q means every quotient admits a comparison to Q.
-Equivalently, Q trivializes all transparent étale algebras. The
+Comparison of two given weakly terminal quotients works over any field.
+
+Over an algebraically closed field of characteristic zero, Q is weakly
+terminal exactly when it trivializes all transparent étale algebras. The
 automorphism group of Q has order equal to its index. Comparisons to Q
 extend along arbitrary arrows, with the number of extensions given by
 the relative index. These consequences are developed in CatLib. -/

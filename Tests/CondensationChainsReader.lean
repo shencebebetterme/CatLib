@@ -36,8 +36,8 @@ example : IsMax (of (TensorFunctor.induced_condensable (k := k) a)) ↔
 end Dominant
 
 section Comparisons
-universe s
-variable [CharZero k] (P Q T : BraidedQuotient.{s} k C)
+universe s d
+variable [CharZero k] (P Q T : BraidedQuotient.{s,d} k C)
 
 -- Counting extensions along a quotient map recovers the step index
 -- of the induced connected étale algebras.

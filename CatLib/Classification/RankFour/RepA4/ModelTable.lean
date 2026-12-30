@@ -41,7 +41,7 @@ def labels := (model_table b).choose
 theorem table : categoryTable ℂ (labels b) = RankFour.Model.repA4.table :=
   (model_table b).choose_spec.1
 
-theorem triplet_twist : twistScalar ℂ (triality b).ribbon (labels b 1) = (spin b : ℂ) := by
+theorem triplet_twist : twistScalar ℂ (triality b).ribbon (labels b 1) = (BoolSign.sign b : ℂ) := by
   unfold labels
   rw [(model_table b).choose_spec.2]
   apply twistScalar_of_iso _ _ (SimpleClass.repOfIso (triplet b))

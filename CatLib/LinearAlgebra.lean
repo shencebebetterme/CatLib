@@ -21,5 +21,6 @@ public import CatLib.LinearAlgebra.PositiveEigenline
 public import CatLib.LinearAlgebra.PositiveTraceDecomposition
 public import CatLib.LinearAlgebra.RootedGraph.Abelian
 public import CatLib.LinearAlgebra.TateLattices
+public import CatLib.LinearAlgebra.ScalarMatrix
 
 /-! # Linear algebra of pairings, traces and lattices -/

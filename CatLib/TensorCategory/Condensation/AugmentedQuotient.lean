@@ -43,10 +43,10 @@ def scalarQuotient : (U) ⟶ (L) where
   naturality _ _ f := ((s).quotient_map f).symm
 
 /-- The projection to the fiber respects units and tensor products. -/
-theorem scalarQuotient_monoidal (sep : IsSeparableAlgebraObject B.X) :
-    letI := scalarExtensionMonoidal B χ sep
+theorem scalarQuotient_monoidal :
+    letI := scalarExtensionMonoidal B χ
     NatTrans.IsMonoidal (scalarQuotient B χ) := by
-  let := scalarExtensionMonoidal B χ sep
+  let := scalarExtensionMonoidal B χ
   constructor
   · change (MonObj.one (X := B.X) ≫ (𝟙 _ ≫ 𝟙 _)) ≫ (s).quotient (𝟙_ (RightModules B.X)) = ε L
     apply (cancel_mono (Functor.OplaxMonoidal.η L)).mp
@@ -109,15 +109,15 @@ variable [PreservesColimitsOfShape WalkingParallelPair F]
 
 /-- The universal projection is monoidal for the descended tensor structure. -/
 theorem augmentedQuotient_monoidal (tr : ∀ X : C, Centralizes X A.X)
-    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) (sep : IsSeparableAlgebraObject A.X) :
+    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) :
     letI := braidedOfTransparent A.toMon.X tr
-    letI := augmentedExtensionBraided F A tr tr' χ sep
+    letI := augmentedExtensionBraided F A tr tr' χ
     NatTrans.IsMonoidal (augmentedQuotient F A χ) := by
   let := braidedOfTransparent A.toMon.X tr
   let := braidedOfTransparent (F.mapMon.obj A.toMon).X tr'
   let := laxImageBraidedOfTransparent F A tr tr'
-  let := scalarExtensionBraided (F.mapMon.obj A.toMon) χ tr' (sep.map F A.X)
-  let := scalarQuotient_monoidal (F.mapMon.obj A.toMon) χ (sep.map F A.X)
+  let := scalarExtensionBraided (F.mapMon.obj A.toMon) χ tr'
+  let := scalarQuotient_monoidal (F.mapMon.obj A.toMon) χ
   let e := augmentedImageComparison F A.toMon χ
   let := Functor.Monoidal.transport e
   let := Functor.Monoidal.natTransIsMonoidal_of_transport e

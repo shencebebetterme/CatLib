@@ -53,13 +53,6 @@ variable {p} (P : Pattern (ρ:=ρ) p)
 
 open scoped ComplexConjugate
 
-omit [Fintype (SimpleClass (Center C))] in
-theorem dual_val (φ : K →+* ℂ) (l : I) :
-    φ (of (fusionDualClass ℂ l).rep) = conj (φ (of l.rep)) := by
-  let := simple_rightDual ℂ l.rep
-  rw [← character_dual_eq_conjugate]
-  exact congrArg φ (of_iso (SimpleClass.repOfIso (l.repᘁ : C)))
-
 theorem formula (hs : p.IsSpherical) (a : K) (d α : ℂ)
     (ev : ∀ f : P.i.rep ⟶ U, transferRepresentation p P.i.rep a f = α • f)
     (val : (N : ℂ) * (D P.pair.a * P.pair.φ a + D P.pair.b * P.pair.ψ a) = G * d)
@@ -71,8 +64,8 @@ theorem formula (hs : p.IsSpherical) (a : K) (d α : ℂ)
   have e := residual_sum p hs a α l
   obtain ⟨f,g⟩ := P.pair.agree l hl
   rw [P.support,residual_zero p a α l P.i ev,P.row.residual,P.col.residual,
-    P.pair.left.residual,P.pair.right.residual,dual_val P.χ,dual_val P.ξ,
-    dual_val P.pair.φ,dual_val P.pair.ψ,f,g,map_intCast] at e
+    P.pair.left.residual,P.pair.right.residual,character_dualClass_eq_conjugate P.χ,character_dualClass_eq_conjugate P.ξ,
+    character_dualClass_eq_conjugate P.pair.φ,character_dualClass_eq_conjugate P.pair.ψ,f,g,map_intCast] at e
   apply mul_right_cancel₀ (sphericalGlobalDimension_ne_zero p hs)
   linear_combination (N : ℂ) * e + (n l : ℂ) * val - α * (n l : ℂ) * P.pair.total +
     (P.χ a - α) * conj (P.χ (of l.rep)) * P.bj +

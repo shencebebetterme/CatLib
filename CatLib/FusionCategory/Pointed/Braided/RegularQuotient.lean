@@ -55,7 +55,7 @@ theorem unique_subcategory (S : ClosedSimpleClasses ℂ C) (d : S.fpDim = Nat.ca
   exact sub.eq_or_lt.resolve_right fun lt => (strictMono_fpDim lt).ne (d.trans mass.symm)
 
 section Embedding
-variable (F : FDRep ℂ G ⥤ C) [F.Additive] [F.Linear ℂ] [F.Full] [F.Faithful] [F.Monoidal]
+variable (F : FDRep ℂ G ⥤ C) [F.Additive] [F.Full] [F.Faithful] [F.Monoidal]
 
 theorem embedding_image : F.essImage = pointedSubcategory := by
   let : NeZero (Nat.card G : ℂ) := ⟨Nat.cast_ne_zero.mpr Nat.card_pos.ne'⟩

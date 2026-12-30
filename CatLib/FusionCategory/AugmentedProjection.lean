@@ -46,11 +46,11 @@ instance augmentedProjection_monoidal : NatTrans.IsMonoidal (q) := by
   let := RightModules.braidedOfTransparent A tr
   let : (RightModules.augmentedExtension F (Mon.mk A) χ).Braided :=
     RightModules.augmentedExtensionBraided F (CommMon.mk A) tr
-      (dom.transparent_image F tr) χ ha.1.2
+      (dom.transparent_image F tr) χ
   let p : (rightModuleMonad A).forget ⋙ F ⟶ RightModules.augmentedExtension F (Mon.mk A) χ :=
     RightModules.augmentedQuotient F (CommMon.mk A) χ
   have : NatTrans.IsMonoidal p := RightModules.augmentedQuotient_monoidal F (CommMon.mk A) χ
-    tr (dom.transparent_image F tr) ha.1.2
+    tr (dom.transparent_image F tr)
   have e : (q) = (Functor.associator (IsLocalModule A).ι (rightModuleMonad A).forget F).hom ≫
       Functor.whiskerLeft (IsLocalModule A).ι p := by
     ext M
@@ -71,9 +71,9 @@ theorem augmentedProjection_unit :
   let := RightModules.braidedOfTransparent A tr
   let G := RightModules.augmentedExtension F (Mon.mk A) χ
   let : G.Braided := RightModules.augmentedExtensionBraided F (CommMon.mk A) tr
-    (dom.transparent_image F tr) χ ha.1.2
+    (dom.transparent_image F tr) χ
   change (t).quotient (𝟙_ (RightModules A)) = χ.hom ≫ ε ((IsLocalModule A).ι ⋙ G)
   rw [comp_ε, show ε (IsLocalModule A).ι = 𝟙 _ from rfl, G.map_id, Category.comp_id]
-  exact RightModules.augmentedQuotient_unit F (CommMon.mk A) χ tr (dom.transparent_image F tr) ha.1.2
+  exact RightModules.augmentedQuotient_unit F (CommMon.mk A) χ tr (dom.transparent_image F tr)
 
 end CatLib.LocalModules

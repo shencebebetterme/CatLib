@@ -79,7 +79,7 @@ theorem model_separated (s t : Bool)
     (h : Nonempty (LinearBraidedEquivalence ℂ (Model s) (Model t))) : s = t := by
   have distinct (E : LinearBraidedEquivalence ℂ (Model true) (Model false)) : False := by
     obtain ⟨a,ha⟩ := (symmetry true).maps_spin (symmetry false) E Klein.x
-    norm_num [RankFour.RepA4.diagonal,spin,show Klein.x ≠ 1 by decide] at ha
+    norm_num [RankFour.RepA4.diagonal,BoolSign.sign,show Klein.x ≠ 1 by decide] at ha
   cases s <;> cases t
   · rfl
   · exact (distinct h.some.symm).elim

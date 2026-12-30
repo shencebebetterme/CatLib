@@ -81,13 +81,12 @@ theorem Carries.iff_inv_mul {P : Realization.{u,v,w} k h} {Q : Realization.{u',v
   exact ⟨fun a => a.trans b.symm,fun a => a.trans b⟩
 
 section
-variable (E : P.C ≌ Q.C) [E.functor.Additive] [E.functor.Linear k] [E.functor.Monoidal]
+variable (E : P.C ≌ Q.C) [E.functor.Monoidal]
 
 /-- Read the permutation of simple labels induced by a tensor equivalence. -/
 def labelPermutation : t.automorphisms :=
   ⟨(P.labels.trans (SimpleClass.equivOfEquivalence E)).trans Q.labels.symm,
-    change_labels_mem ((categoryTable_of_equivalence (k := k) E P.labels).trans P.table_eq)
-      Q.table_eq⟩
+    change_labels_mem (h.marking_table (P.identification.transport E)) Q.table_eq⟩
 
 theorem labelPermutation_apply (i : Fin n) :
     Q.labels ((P.labelPermutation Q E).val i) =
@@ -107,7 +106,7 @@ theorem labelPermutation_eq_iff (σ : t.automorphisms) :
     exact SimpleClass.eq_of_nonempty_rep_iso
       ⟨SimpleClass.mapRepIso E.functor _ ≪≫ (w i).some⟩
 
-theorem carries_labelPermutation : P.Carries Q (P.labelPermutation Q E) :=
+theorem carries_labelPermutation [E.functor.Linear k] : P.Carries Q (P.labelPermutation Q E) :=
   ⟨E,inferInstance,⟨inferInstance⟩,(P.labelPermutation_eq_iff Q E _).mp rfl⟩
 
 end

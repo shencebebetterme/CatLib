@@ -21,7 +21,8 @@ even in the reverse hexagon.
 
 @[expose] public section
 namespace CatLib.FusionMultiplicity.Rules
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+universe z
+variable {I k : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
   [Field k] (N : Rules I M)
 
 variable {N}

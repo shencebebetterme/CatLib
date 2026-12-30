@@ -52,8 +52,8 @@ theorem initial :
   obtain ⟨p,px,pa,pm,py⟩ := extend_steps d h x a m y a aa aya ya
   obtain ⟨q,qx,qa,qm,qy⟩ := extend_steps d h x a m y y m ayy yy
   have e : aa ⊙ q = aay := by
-    have r : Square x aa (J.cup.i.app X) (K.cup.i.app X') := cup
-    have t : Square a aa (J.fork.i.app X) (K.fork.i.app X') := fork
+    have r : TransportSquare.Commutes x aa (J.cup.i.app X) (K.cup.i.app X') := cup
+    have t : TransportSquare.Commutes a aa (J.fork.i.app X) (K.fork.i.app X') := fork
     have v := r.map q
     have w := t.map q
     rw [qx] at v
@@ -62,13 +62,13 @@ theorem initial :
   refine ⟨p,q,⟨⟨?_,?_⟩,⟨?_,?_,?_,?_⟩⟩,?_⟩
   · rw [px,pa]; exact cup
   · rw [px,pa]; exact fork
-  · rw [px,qx,qa,py]; simp [Square,ya]
+  · rw [px,qx,qa,py]; simp [TransportSquare.Commutes,ya]
   · rw [qx,qy]; exact unit
   · rw [qx,qy]; exact single
   · rw [px,qa,qx,qy]; exact mixed
   · rw [px]
     constructor
-    · rw [pa,qa,e,pm]; simp [Square,aya]
+    · rw [pa,qa,e,pm]; simp [TransportSquare.Commutes,aya]
     · rw [qa,qm]; exact u
     · rw [qa,qm]; exact s
     · rw [pa,e,qa,qm]; exact b

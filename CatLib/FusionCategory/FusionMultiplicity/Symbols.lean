@@ -18,7 +18,8 @@ order as the forward coefficient, so its arguments are exchanged in the inverse 
 @[expose] public section
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+universe z
+variable {I k : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
   [Field k] (N : Rules I M)
 
 /-- Admissible basis paths through the left-associated triple tensor product. -/

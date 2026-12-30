@@ -72,5 +72,18 @@ def liftIdeal := SimpleClass.braidedLiftIdeal k e.labels
 theorem lifts_iff_liftIdeal : e.Lifts ↔ e.liftIdeal ≠ ⊤ :=
   e.lifts_iff_proper _ e.linearEquivalence_labels
 
+/-- Scalar entries can lose information about multiplicities in positive
+characteristic. A discrepancy in the integers prevents every lift. -/
+theorem liftIdeal_eq_top_of_multiplicity_ne {i j l : SimpleClass C}
+    (h : fusionMultiplicity k i.rep j.rep l.rep ≠
+      fusionMultiplicity k (e.labels i).rep (e.labels j).rep (e.labels l).rep) :
+    e.liftIdeal = ⊤ := by
+  apply not_ne_iff.mp
+  intro p
+  obtain ⟨F,_,a⟩ := e.lifts_iff_liftIdeal.mpr p
+  apply h
+  rw [← a]
+  exact (FusionRulesEquiv.ofEquivalence k F.equiv).multiplicity i j l
+
 end ModularDataEquiv
 end CatLib

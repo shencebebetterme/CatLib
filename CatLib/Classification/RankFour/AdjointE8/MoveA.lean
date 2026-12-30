@@ -47,7 +47,7 @@ theorem afterY : J.GoldenSquare K p (x ⊙ q) := by
       (NatTrans.congr_app H.split X) (NatTrans.congr_app G.split X')
 
 theorem pass_afterY [V.Additive] :
-    Square (x ⊙ q ⊙ p ⊙ q) (x ⊙ q ⊙ q ⊙ p)
+    TransportSquare.Commutes (x ⊙ q ⊙ p ⊙ q) (x ⊙ q ⊙ q ⊙ p)
       (J.pass.hom.app (Y.obj X)) (K.pass.hom.app (V.obj X')) := by
   apply (k.pass.map q).cancel
   apply K.testY (B.obj X')

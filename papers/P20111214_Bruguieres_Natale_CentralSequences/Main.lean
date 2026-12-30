@@ -276,7 +276,7 @@ open CatLib
 #check EquivariantObject.kernel_dimension
 #check RelativeCenter.lift_exact
 #check RelativeCenter.lift_comparison
-#check FusionCenter.transport_forget
+#check FusionCenter.mapEquivalence_forget
 #check EquivariantObject.CenterAction.vertical
 #check EquivariantObject.CenterAction.carrier_square
 #check EquivariantObject.CenterAction.square

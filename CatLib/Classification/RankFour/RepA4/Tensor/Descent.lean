@@ -52,7 +52,7 @@ theorem orbit_dimension : fusionGlobalFPDim (C := D) ℂ = 4 := by
 theorem orbit_pointed : IsPointedTensorCategory (C := D) := by
   let := SimpleClass.fintype ℂ D
   apply FusionGrading.pointed_of_integral_prime_square Nat.prime_two _
-    ((integral_iff_of_dominant ℂ _ (CrossedBraiding.dominant_forget E)).mp (integral h))
+    ((integral_iff_of_dominant ℂ _ (EquivariantObject.dominant_forget E)).mp (integral h))
   rw [orbit_dimension h E]
   norm_num
 
@@ -62,7 +62,7 @@ theorem line_support (X : D) [Simple X] (nx : ¬ Nonempty (X ≅ 𝟙_ D)) :
     ∃ f : X ⟶ (E.functor.obj (e 1).rep).obj, f ≠ 0 := by
   let : Simple (𝟙_ D) := FusionCategory.simpleUnit ℂ
   obtain ⟨i,f,hf⟩ := TensorConstituents.surjective_of_dominant ℂ _
-    (CrossedBraiding.dominant_forget E) (SimpleClass.of X)
+    (EquivariantObject.dominant_forget E) (SimpleClass.of X)
   let g := (SimpleClass.repOfIso X).inv ≫ f
   have nz : g ≠ 0 := fun v => hf (by simpa [g] using congrArg ((SimpleClass.repOfIso X).hom ≫ ·) v)
   have eq : i = e 1 := of_not_not fun ne =>

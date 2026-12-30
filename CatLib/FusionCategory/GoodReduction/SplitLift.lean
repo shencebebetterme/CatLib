@@ -82,7 +82,7 @@ theorem FusionCategory.exists_unique_lift_of_split :
         ∀ {K : Type} [Field K] (g : R →+* K),
           ∃ E : (A.map g).Space ≌ (B.map g).Space,
             E.functor.Linear K ∧ Nonempty E.functor.Monoidal := by
-  let P := FusionCategory.splitRecouplingPresentation split s
+  let P := FusionCategory.splitRecouplingPresentation split
   obtain ⟨A,hA,hu⟩ := P.exists_unique_lift_of_split f surj split s hd
   refine ⟨P,A,hA,?_,?_,?_⟩
   · rw [hA]

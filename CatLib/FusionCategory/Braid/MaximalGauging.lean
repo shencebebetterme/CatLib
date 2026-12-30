@@ -48,11 +48,6 @@ open ArtinBraid ClosedSimpleClasses
 variable {M : Type (u+1)} [CategoryTheory.Category.{u} M] [BraidedFusionCategory k M]
     [Fintype (SimpleClass M)]
 
-theorem dominant_forget {G M C : Type*} [Group G] [Fintype G] [Category* M] [Category* C]
-    [Abelian C] [CategoricalGroupAction G C] (e : M ≌ EquivariantObject G C) :
-    IsDominant (e.functor ⋙ EquivariantObject.forget G C) :=
-  EquivariantObject.dominant_forget e
-
 omit [CharZero k] [Fintype (SimpleClass M)] in
 theorem quotient_integral (int : IsIntegralFusion (C := M) k) (F : M ⥤ C)
     [F.Additive] [F.Monoidal] (dom : IsDominant F) : IsIntegralFusion (C := C) k := by
@@ -80,7 +75,7 @@ theorem maximal_gauging (int : IsIntegralFusion (C := M) k)
   let := SimpleClass.fintype k (D)
   let F := e.equiv.functor ⋙ EquivariantObject.forget G C
   let := isTensorFunctor_of_fusion k F
-  have dom := dominant_forget e.equiv
+  have dom := EquivariantObject.dominant_forget e.equiv
   have w := weak.quotient F dom
   have a := quotient_integral int F dom
   have n := (B.gauging_nondegenerate_iff.mp (nd.of_equivalence e.equiv.functor)).2

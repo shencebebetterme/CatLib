@@ -49,7 +49,7 @@ private theorem silence_matches {a : Transition State Unit} {N : State → C ⥤
     Frame.Matches w ((silence P).evaluate X) ((silence Q).evaluate Z) p := by
   rintro i (_|s)
   · exact h i ()
-  simp [ActionComparison.Square,Frame.evaluate,silence]
+  simp [TransportSquare.Commutes,Frame.evaluate,silence]
 
 variable [A.Additive] [Y.Additive] [B.Additive] [V.Additive]
     {S : Diagram A Y} {T : Diagram B V}

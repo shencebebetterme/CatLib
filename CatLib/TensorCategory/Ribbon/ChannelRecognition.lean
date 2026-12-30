@@ -9,6 +9,9 @@ public import CatLib.TensorCategory.Ribbon.SimpleTwist
 public import CatLib.TensorCategory.Ribbon.Vafa.Channels
 public import CatLib.CategoryTheory.Semisimple.ScalarIso
 import CatLib.CategoryTheory.Monoidal.ScalarTensor
+import CatLib.TensorCategory.Ribbon.ScalarChannels
+public import CatLib.TensorCategory.Ribbon.ScalarDual
+import CatLib.TensorCategory.Ribbon.RibbonStructures
 
 /-! # Reconstructing a balancing and a ribbon structure from simple scalars
 
@@ -54,6 +57,29 @@ theorem matchesMonodromy_iff_basis
     rw [Linear.smul_comp, h]
     exact smul_comm _ _ _
 
+omit [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] in
+/-- Test balancing directly on chosen labelled simples and a basis of their
+multiplicity spaces, independently of the representatives of simple classes. -/
+theorem matchesMonodromy_iff_labels {I : Type*} (e : I ≃ SimpleClass C) (V : I → C)
+    (u : ∀ i, (e i).rep ≅ V i) (θ : I → kˣ) {ι : I → I → I → Type*}
+    (b : ∀ i j l, Module.Basis (ι i j l) k (V l ⟶ V i ⊗ V j)) :
+    MatchesMonodromy (θ ∘ e.symm) ↔ ∀ i j l (n : ι i j l),
+      b i j l n ≫ (doubleBraiding (V i) (V j)).hom =
+        ((θ l / (θ i * θ j) : kˣ) : k) • b i j l n := by
+  let U (i : SimpleClass C) : i.rep ≅ V (e.symm i) :=
+    eqToIso (congrArg SimpleClass.rep (e.apply_symm_apply i).symm) ≪≫ u _
+  let E (i j l : SimpleClass C) := Linear.homCongr k (U l) (U i ⊗ᵢ U j)
+  let B (i j l : SimpleClass C) := (b (e.symm i) (e.symm j) (e.symm l)).map (E i j l).symm
+  rw [matchesMonodromy_iff_basis _ B]
+  refine e.symm.forall_congr fun i => e.symm.forall_congr fun j =>
+    e.symm.forall_congr fun l => forall_congr' fun n => ?_
+  have h (f : l.rep ⟶ i.rep ⊗ j.rep) :
+      E i j l (f ≫ (doubleBraiding i.rep j.rep).hom) =
+        E i j l f ≫ (doubleBraiding (V (e.symm i)) (V (e.symm j))).hom := by
+    simp [E, Linear.homCongr_apply, doubleBraiding]
+  rw [← (E i j l).injective.eq_iff, h, map_smul]
+  simp only [B, Module.Basis.map_apply, LinearEquiv.apply_symm_apply, Function.comp_apply]
+
 local notation "ss" => IsMultifusionCategory.semisimple (k := k) (C := C)
 
 theorem isTwist_of_channels (m : MatchesMonodromy τ) :
@@ -73,6 +99,31 @@ theorem isTwist_of_channels (m : MatchesMonodromy τ) :
 def ofChannels (m : MatchesMonodromy τ) : BraidingTwist C :=
   ⟨isoOfScalars k ss τ, isTwist_of_channels τ m⟩
 
+/-- Prescribed scalar actions determine the monodromy without any Schur
+hypothesis on the field or the endomorphism algebras. -/
+theorem matchesMonodromy_of_scalars (r : BraidingTwist C)
+    (h : ∀ i : SimpleClass C, r.θ.hom.app i.rep = (τ i : k) • 𝟙 i.rep) :
+    MatchesMonodromy τ :=
+  fun i j l f => r.channel_of_scalars (h i) (h j) (h l) f
+
+omit [RigidCategory C] [MonoidalPreadditive C] [IsFusionCategory k C] in
+/-- Two twists with equal components on simple representatives coincide. -/
+theorem ext_of_simples (semisimple : ∀ X : C, IsFiniteSemisimple X) {r s : BraidingTwist C}
+    (h : ∀ i : SimpleClass C, r.θ.hom.app i.rep = s.θ.hom.app i.rep) : r = s := by
+  have eq : r.θ = s.θ := Iso.ext (Semisimple.additive_natTrans_ext semisimple (𝟭 C) (𝟭 C) h)
+  cases r
+  cases s
+  congr
+
+/-- Over an arbitrary field the channel equations characterize the unique
+balancing with a prescribed scalar action on the simple objects. -/
+theorem existsUnique_twist_scalars_iff :
+    (∃! r : BraidingTwist C, ∀ i : SimpleClass C, r.θ.hom.app i.rep = (τ i : k) • 𝟙 i.rep) ↔
+      MatchesMonodromy τ := by
+  refine ⟨fun ⟨r,h,_⟩ => matchesMonodromy_of_scalars τ r h, fun m => ?_⟩
+  refine ⟨ofChannels τ m, isoOfScalars_app k ss τ, fun r h => ?_⟩
+  exact ext_of_simples ss fun i => (h i).trans (isoOfScalars_app k ss τ i).symm
+
 variable [IsAlgClosed k]
 
 theorem ofChannels_twistUnit (m : MatchesMonodromy τ) :
@@ -82,9 +133,8 @@ theorem ofChannels_twistUnit (m : MatchesMonodromy τ) :
     ((balancedTwistScalar_smul_id k (ofChannels τ m) i).trans (isoOfScalars_app k ss τ i))
 
 theorem matchesMonodromy (r : BraidingTwist C) :
-    MatchesMonodromy (Vafa.Balanced.twistUnit k r) := by
-  intro i j l f
-  simpa only [SimpleClass.of_rep] using Vafa.Balanced.doubleBraiding_channel k r f
+    MatchesMonodromy (Vafa.Balanced.twistUnit k r) :=
+  matchesMonodromy_of_scalars _ r fun i => (balancedTwistScalar_smul_id k r i).symm
 
 theorem exists_twist_iff : (∃ r : BraidingTwist C, Vafa.Balanced.twistUnit k r = τ) ↔
     MatchesMonodromy τ := by
@@ -105,19 +155,30 @@ structure ChannelConditions : Prop where
 
 /-- Reconstruct a ribbon structure without requiring a prior pivotal structure. -/
 def ofChannels (m : ChannelConditions τ) : RibbonStructure C := by
-  refine RibbonStructure.ofTwist (isoOfScalars k ss τ) ⟨isTwist_of_channels τ m.monodromy, ?_⟩
-  apply DualCompatible.of_simple (IsMultifusionCategory.semisimple (k := k))
-  intro i
-  have h : rightAdjointMate ((τ i : k) • 𝟙 i.rep) =
-      (τ i : k) • rightAdjointMate (𝟙 i.rep) := by simp [rightAdjointMate]
-  rw [isoOfScalars_app, h, rightAdjointMate_id]
-  let e := fusionDualClassRepIso k i
-  apply (cancel_epi e.hom).mp
-  have eq := (isoOfScalars k ss τ).hom.naturality e.hom
-  change e.hom ≫ _ = (isoOfScalars k ss τ).hom.app (fusionDualClass k i).rep ≫ e.hom at eq
-  rw [eq, isoOfScalars_app, m.dual]
-  erw [Linear.smul_comp, Linear.comp_smul,
-    Category.id_comp, Category.comp_id]
+  let t := BraidingTwist.ofChannels τ m.monodromy
+  exact ⟨t, (t.isRibbon_iff_scalars τ (isoOfScalars_app k ss τ)).mpr m.dual⟩
+
+/-- Scalar components of a ribbon structure obey both channel conditions. -/
+theorem channelConditions_of_scalars (r : RibbonStructure C)
+    (h : ∀ i : SimpleClass C, r.θ.hom.app i.rep = (τ i : k) • 𝟙 i.rep) :
+    ChannelConditions τ :=
+  ⟨(r.toBraidingTwist.isRibbon_iff_scalars τ h).mp r.ribbon,
+    BraidingTwist.matchesMonodromy_of_scalars τ r.toBraidingTwist h⟩
+
+/-- Giving a scalar twist family on the simples over any field determines
+a unique ribbon structure precisely when both channel conditions hold. -/
+theorem existsUnique_ribbon_scalars_iff :
+    (∃! r : RibbonStructure C, ∀ i : SimpleClass C, r.θ.hom.app i.rep = (τ i : k) • 𝟙 i.rep) ↔
+      ChannelConditions τ := by
+  constructor
+  · rintro ⟨r,h,_⟩
+    exact channelConditions_of_scalars τ r h
+  intro m
+  refine ⟨ofChannels τ m, isoOfScalars_app k ss τ, fun r h => ?_⟩
+  apply ext_twist
+  exact congrArg BraidingTwist.θ
+    ((existsUnique_twist_scalars_iff τ).mpr m.monodromy |>.unique
+      (y₁ := r.toBraidingTwist) (y₂ := (ofChannels τ m).toBraidingTwist) h (isoOfScalars_app k ss τ))
 
 variable [IsAlgClosed k]
 
@@ -127,7 +188,7 @@ theorem ofChannels_twistUnit (m : ChannelConditions τ) :
 
 theorem channelConditions (r : RibbonStructure C) :
     ChannelConditions (Vafa.twistUnit k r) :=
-  ⟨Vafa.twistUnit_dual k r, r.toBraidingTwist.matchesMonodromy⟩
+  channelConditions_of_scalars _ r fun i => (twistScalar_smul_id k r i).symm
 
 theorem exists_ribbon_iff : (∃ r : RibbonStructure C, Vafa.twistUnit k r = τ) ↔
     ChannelConditions τ := by

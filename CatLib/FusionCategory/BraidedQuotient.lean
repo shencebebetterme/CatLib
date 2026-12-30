@@ -7,13 +7,17 @@ module
 
 public import CatLib.CategoryTheory.Abelian.DominantComposite
 public import CatLib.FusionCategory.DominantRestriction
+public import CatLib.FusionCategory.DominantTriangle
+public import CatLib.FusionCategory.BraidedHomResize
 
 /-! # Weakly terminal braided quotients
 
 A dominant linear braided tensor functor is weakly terminal when it
 factors through every other such functor with the same source.
 Testing targets in the universes of a de-equivariantization suffices.
-The factorization theorem then works in unrelated universes.
+Independent resizing of objects and morphisms makes this equivalent to
+testing all sizes over any field. The existence proof uses a Tannakian
+quotient over an algebraically closed field of characteristic zero.
 -/
 
 @[expose] public section
@@ -41,7 +45,7 @@ structure IsWeaklyTerminalBraidedQuotient (k : Type w) [Field k]
     ∃ (T : B ⥤ D) (_ : T.Braided) (_ : T.Additive) (_ : T.Linear k),
       MonoidallyIsomorphic (F ⋙ T) Q
 
-variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type w} [Field k]
     {C : Type u} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
     {D : Type z} [Category.{y} D] [FusionCategory k D] [BraidedCategory D]
     {B : Type s} [Category.{t} B] [FusionCategory k B] [BraidedCategory B]
@@ -50,7 +54,7 @@ variable {k : Type w} [Field k] [IsAlgClosed k] [CharZero k]
 
 /-- A restriction presentation trivializing every transparent étale
 algebra gives a weakly terminal quotient after forgetting the action. -/
-theorem LinearBraidedEquivalence.weaklyTerminal_forget
+theorem LinearBraidedEquivalence.weaklyTerminal_forget [IsAlgClosed k] [CharZero k]
     {G : Type w} [Group G] [Fintype G] [CategoricalGroupAction G B]
     [TensorGroupAction k G B] [IsBraidedGroupAction G B]
     (E : LinearBraidedEquivalence k C (EquivariantObject G B))
@@ -80,16 +84,16 @@ Dominance of the factor is automatic. -/
 theorem factor (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F) :
     ∃ (T : B ⥤ D) (_ : T.Braided) (_ : T.Additive) (_ : T.Linear k),
       IsDominant T ∧ MonoidallyIsomorphic (F ⋙ T) Q := by
-  obtain ⟨P,cat,fus,U,br,ad,lin,du,_,_,_,_,all⟩ :=
-    exists_weakly_terminal_braided_quotient.{u,v,w,s,t} k C
-  obtain ⟨R,_,_,_,m⟩ := h.factor_small U du
-  obtain ⟨T,_,_,_,_,n,_⟩ := all F d
-  have cmp := (MonoidallyIsomorphic.assoc F T R).symm.trans ((n.whiskerRight R).trans m)
-  exact ⟨T ⋙ R,inferInstance,inferInstance,inferInstance,
-    h.dominant.of_comp_iso cmp.choose,cmp⟩
+  let := TensorCategory.small_field k C
+  obtain ⟨P,cat,fus,⟨E⟩⟩ := BraidedFusionCategory.exists_model_of_small_field.{max u v,v} k B
+  let G := E.symm.equiv.functor
+  have du := d.comp_equivalence_iso (Iso.refl (F ⋙ G))
+  obtain ⟨R,_,_,_,m⟩ := h.factor_small (F ⋙ G) du
+  have cmp := (MonoidallyIsomorphic.assoc F G R).symm.trans m
+  exact ⟨G ⋙ R,inferInstance,inferInstance,inferInstance,h.dominant.of_comp_iso cmp.choose,cmp⟩
 
 /-- The target has least global Frobenius–Perron dimension. -/
-theorem dimension_le (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F) :
+theorem dimension_le [IsAlgClosed k] (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F) :
     fusionGlobalFPDim (C := D) k ≤ fusionGlobalFPDim (C := B) k := by
   obtain ⟨T,_,_,_,dt,_⟩ := h.factor d
   exact globalFPDim_le_of_dominant k T dt
@@ -99,8 +103,8 @@ equivalence. -/
 theorem isEquivalence (h : IsWeaklyTerminalBraidedQuotient k Q)
     {T : D ⥤ B} [T.Braided] [T.Additive] [T.Linear k] (d : IsDominant T) : T.IsEquivalence := by
   obtain ⟨pl,pc⟩ := Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) T
-  exact (isEquivalence_iff_globalFPDim_of_dominant k T d).mpr
-    ((h.dimension_le (h.dominant.comp d)).antisymm (globalFPDim_le_of_dominant k T d))
+  obtain ⟨U,_,_,_,_,i⟩ := h.factor (h.dominant.comp d)
+  exact h.dominant.isEquivalence_of_return k d ((Functor.associator Q T U).symm ≪≫ i.choose)
 
 /-- In a triangle over the source between weakly terminal quotients,
 any tensor comparison functor is an equivalence. The natural isomorphism
@@ -108,8 +112,9 @@ need not respect tensor products. -/
 theorem isEquivalence_of_triangle (h : IsWeaklyTerminalBraidedQuotient k Q)
     (h' : IsWeaklyTerminalBraidedQuotient k F) {T : D ⥤ B}
     [T.Monoidal] (i : Q ⋙ T ≅ F) : T.IsEquivalence := by
-  exact (h.dominant.isEquivalence_factor_iff_globalFPDim k h'.dominant i).mpr
-    ((h.dimension_le h'.dominant).antisymm (h'.dimension_le h.dominant))
+  obtain ⟨U,_,_,_,_,j⟩ := h.factor h'.dominant
+  exact h.dominant.isEquivalence_of_return k (h'.dominant.of_comp_iso i)
+    ((Functor.associator Q T U).symm ≪≫ Functor.isoWhiskerRight i U ≪≫ j.choose)
 
 /-- A linear braided equivalence comparing the two targets over the
 source. Automorphisms of either triangle are allowed. -/
@@ -120,7 +125,6 @@ theorem comparison (h : IsWeaklyTerminalBraidedQuotient k Q)
   let := h.isEquivalence dt
   exact ⟨{ equiv := T.asEquivalence, braided := bt, additive := at', linear := lt' },i⟩
 
-omit [IsAlgClosed k] [CharZero k] in
 /-- Move weak terminality across a monoidal comparison over the source. -/
 theorem of_comparison (h : IsWeaklyTerminalBraidedQuotient k F)
     (E : LinearBraidedEquivalence k D B)
@@ -136,6 +140,8 @@ theorem of_comparison (h : IsWeaklyTerminalBraidedQuotient k F)
     ⟨_,compInverseIso_monoidal E.equiv u⟩
   exact ⟨S ⋙ E.symm.equiv.functor,inferInstance,inferInstance,inferInstance,
     (MonoidallyIsomorphic.assoc G S E.equiv.inverse).symm.trans r⟩
+
+variable [IsAlgClosed k]
 
 /-- Once one weakly terminal quotient is known, a single global
 dimension comparison detects every other one. -/
@@ -161,6 +167,8 @@ theorem index_le (h : IsWeaklyTerminalBraidedQuotient k Q) (d : IsDominant F) :
 end IsWeaklyTerminalBraidedQuotient
 
 namespace IsDominant
+
+variable [IsAlgClosed k] [CharZero k]
 
 /-- Weak terminality is intrinsic to the target. -/
 theorem weaklyTerminal_iff_identity (d : IsDominant Q) :

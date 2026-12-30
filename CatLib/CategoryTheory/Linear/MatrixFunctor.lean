@@ -11,6 +11,7 @@ Selected declarations adapted for CatLib from quantum-topology 4934c65, Lean 4.3
 -/
 
 public import CatLib.CategoryTheory.Linear.MatrixBraiding
+public import Mathlib.CategoryTheory.Retract
 
 /-! # Tensor functors on finite families
 
@@ -83,6 +84,20 @@ theorem map_reindex {M N : Mat_ C} (e : M.ι → N.ι) (f : ∀ i, M.X i ⟶ N.X
 /-- The square of singleton embeddings and the entrywise functor commutes. -/
 def singletonSquare : Mat_.embedding C ⋙ (map F) ≅ F ⋙ Mat_.embedding D :=
   Iso.refl _
+
+/-- Entrywise retractions give a retraction of matrices, without a bound
+on the size of the Hom spaces. -/
+theorem map_retracts (h : ∀ Y, ∃ X, Nonempty (Retract Y (F.obj X))) (N : Mat_ D) :
+    ∃ M, Nonempty (Retract N ((map F).obj M)) := by
+  choose X r using h
+  let M : Mat_ C := ⟨N.ι,fun i => X (N.X i)⟩
+  let p (i : N.ι) := (r (N.X i)).some
+  refine ⟨M,⟨⟨reindexMap (M := N) (N := (map F).obj M) (fun i => i) (fun i => (p i).i),
+    reindexMap (M := (map F).obj M) (N := N) (fun i => i) (fun i => (p i).r), ?_⟩⟩⟩
+  rw [reindexMap_comp,id_eq_reindex]
+  refine reindexMap_congr (fun _ => rfl) fun i => ?_
+  rw [eqToHom_refl,Category.comp_id]
+  exact (p i).retract
 
 theorem map_full_iff : (map F).Full ↔ F.Full := by
   refine ⟨fun _ => ?_, fun _ => inferInstance⟩

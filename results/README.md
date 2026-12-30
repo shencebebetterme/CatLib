@@ -21,7 +21,7 @@ them in a single proof.
 | --- | --- |
 | [Finite abelian categories](FiniteAbelianCategories.lean) | Simple objects, projective generators and semisimple reconstruction |
 | [Tensor and fusion categories](TensorCategories.lean) | Fusion axioms, rigidity, finite tensor structure and transport along equivalences |
-| [Deligne tensor products](DeligneTensorProduct.lean) | Universal properties and constructions of external products |
+| [Deligne tensor products](DeligneTensorProduct.lean) | External products, equivalence of matrix functors, ribbon twists and dimensions |
 | [Pivotal and ribbon structures](PivotalAndRibbon.lean) | Left and right traces, twists and sphericality in categories and bicategories |
 | [Unitary categories](UnitaryCategories.lean) | Positive normalization of tensor functors, unitary module categories and simultaneous unitarization of diagrams |
 | [Unitary strictification](UnitaryStrictification.lean) | Positive pivotal traces and strict C*-models |
@@ -45,7 +45,7 @@ them in a single proof.
 | --- | --- |
 | [Central induction](CenterInduction.lean) | The right adjoint to the forgetful functor from the Drinfeld center |
 | [Modular categories](ModularCategories.lean) | Müger’s double centralizer and decomposition theorems, nondegeneracy and modularity of centers |
-| [Modular data](ModularData.lean) | Hopf links, Gauss sums, Verlinde formulas and the Mignard–Schauenburg examples |
+| [Modular data](ModularData.lean) | [Realization at arbitrary rank and lifting symmetries](../docs/ModularLifts.md), Hopf links, Gauss sums and Verlinde formulas |
 | [Indicators and congruence](IndicatorsAndCongruence.lean) | Frobenius–Schur exponents, twist levels and kernels of modular representations |
 | [Sphericalization](Sphericalization.lean) | Constructing spherical covers and detecting obstructions to descent |
 | [Pivotal height](PivotalHeight.lean) | Minimum slope order, root covers, modular data and rank bounds. See also [simultaneous realization](../papers/P20261216_Shen_PivotalHeight/Impl/Simultaneous.lean) and [small ranks](../papers/P20261216_Shen_PivotalHeight/README.md#small-ranks-in-section-10) |
@@ -77,7 +77,7 @@ them in a single proof.
 
 | Subject | What to look for |
 | --- | --- |
-| [Fusion spaces](FusionSpaces.lean) | Associator and braiding matrices, multiplicities and changes of basis |
+| [Fusion spaces](FusionSpaces.lean) | Recoupling and braiding with multiplicities, reconstruction, changes of basis and polynomial equations over field extensions |
 | [Concrete fusion categories](ConcreteFusionCategories.lean) | Fibonacci, Ising and even E₆ models with explicit tensor rules |
 | [Tambara–Yamagami categories](TambaraYamagami.lean) | Construction, classification and tensor equivalence |
 | [Quantum sl₂ and SU(2)ₖ](SlTwo.lean) | The generic Laurent character ring, Clebsch–Gordan decompositions and the principal tensor equivalence at every positive level |

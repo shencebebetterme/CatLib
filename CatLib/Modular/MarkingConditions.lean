@@ -18,9 +18,8 @@ constants, the monodromy on all fusion spaces and the closed crossing on
 each label. Duality and the remaining entries of the Hopf-link matrix
 then follow from identities of the abstract datum.
 
-This criterion works in positive characteristic as well. In that case
-the test on integral coefficients is stronger than its reduction to the
-ground field.
+The integral row basis already implies characteristic zero. The separate
+criterion for raw matrices does not require such a basis.
 -/
 
 @[expose] public section

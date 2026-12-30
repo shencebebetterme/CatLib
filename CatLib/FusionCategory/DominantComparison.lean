@@ -26,7 +26,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
 set_option synthInstance.maxSize 4096
 
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type*} [Field k]
     {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
     {F : C ⥤ D} [F.Braided] [F.Linear k]
@@ -38,30 +38,31 @@ namespace IsDominant
 
 variable (dom : IsDominant F)
 local notation "tr" => induced_transparent a
-local notation "ha" => induced_condensable (k := k) a
+local notation "comm" => rightAdjoint_comm a (CommMon.X (CommMon.trivial D))
 local notation "χ" => a.mapMon.counit.app (Mon.trivial D)
 
 /-- The canonical comparison on free modules is monoidal. -/
 theorem freeIso_monoidal :
-    letI := (ha).1.1
+    letI : IsCommMonObj (A₀).X := (comm)
     letI := RightModules.braidedOfTransparent (A₀).X (tr)
     NatTrans.IsMonoidal (dom.freeIso (k := k) a).hom := by
-  let := (ha).1.1
+  let : IsCommMonObj (A₀).X := (comm)
   let := (adjunction_additive a).1
-  exact RightModules.augmentedEquivalence_free_monoidal F (A := (A₀).X) (tr) (ha) dom (χ)
-    (dom.fusionGlobalFPDim_div_induced k a)
+  let := a.isLeftAdjoint
+  exact RightModules.augmentedFreeIso_monoidal F (CommMon.mk (A₀).X) (χ) (tr)
+    (dom.transparent_image F (tr))
 
 /-- For the specific equivalence obtained by augmentation, the mate of
 the free comparison identifies the right adjoint with the forgetful
 functor on local modules. -/
 theorem augmented_forgetIso :
-    letI := (ha).1.1
+    letI : IsCommMonObj (A₀).X := (comm)
     letI := RightModules.braidedOfTransparent (A₀).X (tr)
     let H := dom.rightModuleEquivalence (k := k) a
     let I := LocalModules.transparentEquivalence (k := k) (A := (A₀).X) (tr)
     ∃ (e : R ≅ (H.symm.trans I.symm).equiv.functor ⋙ LocalModules.forget (A₀).X),
       e.hom.IsMonoidal := by
-  let := (ha).1.1
+  let : IsCommMonObj (A₀).X := (comm)
   let := RightModules.braidedOfTransparent (A₀).X (tr)
   let H := dom.rightModuleEquivalence (k := k) a
   let I := LocalModules.transparentEquivalence (k := k) (A := (A₀).X) (tr)

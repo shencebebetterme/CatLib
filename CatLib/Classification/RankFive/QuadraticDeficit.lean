@@ -143,7 +143,7 @@ theorem data {k g : ℕ} (sf : Squarefree k) (large : 1 < k)
   · rw [ConjugatePair.mass,ConjugatePair.mass,eh,el,hh,hl,← four]
     simp only [r.div_codeg]
     linarith only [r.qsum]
-  · rw [← QuadraticData.trace_sum,hh,hl]
+  · rw [QuadraticCharacter.ConjugatePair.sum,hh,hl]
   · have le := r.norm_le
     rw [hn,en] at le
     exact_mod_cast le
@@ -156,7 +156,7 @@ theorem data {k g : ℕ} (sf : Squarefree k) (large : 1 < k)
     exact ⟨a,b,t,three,pos,sq⟩
   · intro N same square dvd
     rw [eh,el] at same
-    rw [← QuadraticData.trace_sum,ah,al,eh]
+    rw [QuadraticCharacter.ConjugatePair.sum,ah,al,eh]
     exact r.scaled four same (by rw [hn,square,Nat.cast_pow]) dvd
 
 theorem impossible_of_three {g : ℕ} (four : r.codeg 4 = (g:ℝ)) (bound : 3 ≤ g) : False := by

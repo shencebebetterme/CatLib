@@ -16,6 +16,7 @@ public import CatLib.FusionCategory.Unitarity.ModuleEquivalences
 public import CatLib.FusionCategory.Unitarity.EquivalenceGroupoid.Diagrams
 public import CatLib.FusionCategory.Unitarity.PositiveNormalization
 public import CatLib.FusionCategory.Unitarity.ModuleCriterion
+public import CatLib.FusionCategory.Unitarity.BimodulePresentation
 public import CatLib.FusionCategory.Unitarity.DualModel
 public import CatLib.FusionCategory.Unitarity.ModuleNorm
 public import CatLib.FusionCategory.Unitarity.Polar.Semisimple
@@ -111,6 +112,10 @@ pseudo-unitarity condition compares two dimensions of a complex fusion category.
 -- presentation. Taking products deals with arbitrary finite actions.
 #check CatLib.ModuleInternalHom.indecomposable_iff_dagger_presentation
 #check CatLib.Unitary.Modules.Presentation.nonempty_iff
+-- On the original carrier one can present a single action or two
+-- commuting actions. In the bimodule case the interchange is unitary.
+#check CatLib.Unitary.Modules.Presentation.exists_same_carrier
+#check CatLib.Unitary.Modules.BimodulePresentation.exists_same_carrier
 #check CatLib.Unitary.Modules.Presentation.change
 #check CatLib.Unitary.Modules.Presentation.functors
 #check CatLib.Unitary.Modules.Presentation.comparison_phase

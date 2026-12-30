@@ -25,7 +25,7 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 780000
 universe u v w u' v'
-variable {k : Type w} [Field k] [IsAlgClosed k] {n : ℕ} {t : FusionTable n}
+variable {k : Type w} [Field k] {n : ℕ} {t : FusionTable n}
     {unit dual} {h : t.Laws unit dual}
 
 /-- Reuse a family of representatives in the new universes. -/

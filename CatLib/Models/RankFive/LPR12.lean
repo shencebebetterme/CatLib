@@ -68,9 +68,9 @@ theorem dimensions : (table .lpr12).fpDim = ![1,1,Real.sqrt 3,Real.sqrt 3,2] := 
   rw [fpDim_rule]
   fin_cases i
   · exact SlTwo.qdim_zero 4
-  · exact (SlTwo.SU2.qdim_rev 4 0).trans (SlTwo.qdim_zero 4)
+  · exact (SlTwo.qdim_reflect 4 0).trans (SlTwo.qdim_zero 4)
   · exact SlTwo.SU2.Four.fundamental
-  · exact (SlTwo.SU2.qdim_rev 4 1).trans SlTwo.SU2.Four.fundamental
+  · exact (SlTwo.qdim_reflect 4 1).trans SlTwo.SU2.Four.fundamental
   · exact SlTwo.SU2.Four.middle
 
 theorem global_dimension : (table .lpr12).globalFPDim = 12 := by

@@ -90,16 +90,6 @@ modules are invertible if image objects generate up to retracts. -/
   exact monoidalOfRetracts (H) (fun X => (T).free.obj (F.obj X))
     (exists_retract_free_image B.toMon dense sep) (laxImageTensorator_free_isIso a B)
 
-/-- Balanced tensor product by a module preserves coequalizers even when
-the algebra is not separable. -/
-theorem tensorRight_preservesCoequalizers {Z : C} [MonObj Z] [IsCommMonObj Z]
-    (N : RightModules Z) : PreservesColimitsOfShape WalkingParallelPair (tensorRight N) := by
-  let : PreservesColimitsOfShape WalkingParallelPair ((rightModuleMonad Z) : C ⥤ C) :=
-    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight Z))
-  let : PreservesColimitsOfShape WalkingParallelPair (tensorRight N ⋙ (rightModuleMonad Z).forget) :=
-    preservesCoequalizers_tensorRight (𝟭 (RightModules Z)) N
-  exact preservesColimitsOfShape_of_reflects_of_preserves _ (rightModuleMonad Z).forget
-
 /-- For arbitrary commutative algebras, the canonical tensor comparison is invertible
 if the right adjoint preserves and reflects coequalizers. -/
 @[instance_reducible] def laxImageMonoidalOfPreservesCoequalizers

@@ -119,6 +119,11 @@ exactly when their Drinfeld centers are braided equivalent. CatLib develops
 The [congruence subgroup theorem](results/IndicatorsAndCongruence.lean) identifies the exact
 level of the projective modular representation from the orders of the simple twists.
 
+For a finite modular datum with an integral row basis over an algebraically closed field,
+[realizability at any rank](docs/ModularLifts.md#recognition-by-matrix-equations)
+is equivalent to a single finitely generated polynomial ideal being proper.
+The equations use the same associator and braiding for all fusion channels.
+
 ### 07 · Four-dimensional topological state sums
 
 CatLib constructs [categorical 10j forms and state-sum contractions](CatLib/TwoCategory/StateSum.md).

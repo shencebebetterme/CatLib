@@ -17,10 +17,11 @@ constraints collapse the short path.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules.Recoupling
 set_option maxHeartbeats 830000
 
-variable {I M R : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+variable {I : Type z} {M : Type} {R : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
     {N : Rules I M} [CommRing R] (A : N.Recoupling R) {a b : I}
 
 omit [DecidableEq I] [DecidableEq M] in
@@ -92,5 +93,18 @@ theorem vacuum_contraction
       simp [aux]
     · simp [A.left_unit_vacuum hab,vacuum,hx]
   · simp
+
+/-- An involution with one vacuum channel and invertible forward vacuum
+entries already gives a rigid form over any commutative ring. The reverse
+snake equation follows from the pentagon by vacuum contraction. -/
+def rigidFormOfUnit (d : I → I) (hd : Function.Involutive d)
+    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot))
+    (h : ∀ a, IsUnit (A.F a (d a) a a N.vacuum N.vacuum)) : N.RigidForm R where
+  data := A
+  dual := d
+  invol := hd
+  uniqueVac := hv
+  invertible := h
+  snake a := A.vacuum_contraction (by simpa only [hd a] using hv (d a)) (hv a)
 
 end CatLib.FusionMultiplicity.Rules.Recoupling

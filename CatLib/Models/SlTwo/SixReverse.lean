@@ -88,7 +88,7 @@ theorem equivalent (s : SuperCenter ℂ (EvenPart 6)) :
   let B : SuperWitt.Model ℂ := {C:=EvenPart 6,base:=s}
   have e : ribbonSimpleDimension (evenRibbon 6) (evenLabels 6 2) = (qdim 6 2 : ℂ) := by
     rw [even_dim]
-    exact congrArg Complex.ofReal (qdim_rev 6 2)
+    exact congrArg Complex.ofReal (qdim_reflect 6 2)
   exact reversible (B:=B) sector sector_positive e
 
 theorem double : ∃ i : Fin 16,

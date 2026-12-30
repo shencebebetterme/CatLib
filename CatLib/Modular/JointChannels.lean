@@ -5,8 +5,7 @@ Created: 2026-12-30 12:46:32 +08:00
 -/
 module
 
-public import CatLib.Modular.JointRealization
-public import CatLib.Modular.BalancingRecognition
+public import CatLib.Modular.RealizationUniverses
 
 /-! # Prescribed matrices in a braided fusion category
 
@@ -22,7 +21,7 @@ namespace CatLib.ModularDatum
 open CategoryTheory FusionCenter
 set_option backward.isDefEq.respectTransparency false
 
-universe v
+universe p q v
 variable {k : Type v} [Field k] [IsAlgClosed k] {I : Type*} [Fintype I] [DecidableEq I]
     (u : I) (S : Matrix I I k) (T : I → k)
 
@@ -61,17 +60,26 @@ end Fixed
 /-- Joint realizability reduces to finding a braided fusion category and a
 numbering satisfying the channel tests. No ribbon structure is quantified
 on the right. -/
+theorem jointRealizable_iff_channels_in_universes [Small.{q} k] :
+    JointRealizable u S T ↔ IsUnit S ∧ ∃ (nz : ∀ i, T i ≠ 0)
+      (C : Type p) (_ : Category.{q} C) (_ : BraidedFusionCategory k C)
+      (e : I ≃ SimpleClass C),
+      RibbonMatrixConditions e u S (fun i => (Units.mk0 (T i) (nz i))⁻¹) := by
+  constructor
+  · intro H
+    obtain ⟨C, c, b, r, e, hm, hu, hs, ht⟩ := JointRealizable.exists_in_universes.{p,q} H
+    obtain ⟨a, n, h⟩ := (matrices_iff_channels u S T e).mp ⟨r, hm, hu, hs, ht⟩
+    exact ⟨a, n, C, c, b, e, h⟩
+  · rintro ⟨a, n, C, c, b, e, h⟩
+    obtain ⟨r, hm, hu, hs, ht⟩ := (matrices_iff_channels u S T e).mpr ⟨a, n, h⟩
+    exact JointRealizable.of_entries r e hm hu hs ht
+
+/-- The channel criterion using the standard universes of realizability. -/
 theorem jointRealizable_iff_channels :
     JointRealizable u S T ↔ IsUnit S ∧ ∃ (nz : ∀ i, T i ≠ 0)
       (C : Type (v + 1)) (_ : Category.{v} C) (_ : BraidedFusionCategory k C)
       (e : I ≃ SimpleClass C),
-      RibbonMatrixConditions e u S (fun i => (Units.mk0 (T i) (nz i))⁻¹) := by
-  constructor
-  · rintro ⟨C, c, b, r, e, hm, hu, hs, ht⟩
-    obtain ⟨a, n, h⟩ := (matrices_iff_channels u S T e).mp ⟨r, hm, hu, hs, ht⟩
-    exact ⟨a, n, C, c, b, e, h⟩
-  · rintro ⟨a, n, C, c, b, e, h⟩
-    obtain ⟨r, hr⟩ := (matrices_iff_channels u S T e).mpr ⟨a, n, h⟩
-    exact ⟨C, c, b, r, e, hr⟩
+      RibbonMatrixConditions e u S (fun i => (Units.mk0 (T i) (nz i))⁻¹) :=
+  jointRealizable_iff_channels_in_universes.{v+1,v} u S T
 
 end CatLib.ModularDatum

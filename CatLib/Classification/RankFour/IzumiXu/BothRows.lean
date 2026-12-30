@@ -34,8 +34,7 @@ theorem represents_iff_model {C : Type*} [Category* C] [FusionCategory ℂ C] :
     exact recognize s e w
   · rintro ⟨σ,h⟩
     obtain ⟨E,m,a,l⟩ := (isTensorEquivalent_iff _ _ _).mp h.symm
-    exact ⟨(row s).table_laws.mapMarking (k := ℂ) (C := Galois.Space s σ) (D := C)
-      (Galois.realization s σ).identification E⟩
+    exact ⟨(Galois.realization s σ).identification.transport E⟩
 
 /-- The first bit chooses the multiplicity, three or six. -/
 def branch (b : Bool) : Branch := if b then .six else .three

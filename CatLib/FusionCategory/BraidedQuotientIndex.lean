@@ -26,7 +26,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 
-universe s u v w
+universe s d u v w
 variable {k : Type w} [Field k] [IsAlgClosed k]
     {C : Type u} [Category.{v} C] [FusionCategory k C] [BraidedCategory C]
 
@@ -48,12 +48,7 @@ end Adjunction
 
 namespace BraidedQuotient
 
-variable [CharZero k] (T Q : BraidedQuotient.{s} k C)
-
-/-- An arrow of the quotient category is specified by an actual map
-between the two induced algebras. -/
-def homEquiv : (T ⟶ Q) ≃ (T.algebra ⟶ Q.algebra) :=
-  (Functor.FullyFaithful.ofFullyFaithful (induced k C)).homEquiv
+variable [CharZero k] (T Q : BraidedQuotient.{s,d} k C)
 
 instance : Finite (T ⟶ Q) := by
   have : Finite (T.algebra ⟶ Q.algebra) :=
@@ -71,7 +66,7 @@ theorem fpDim_algebra :
 the receiving quotient. -/
 theorem card_hom_le :
     (Nat.card (T ⟶ Q) : ℝ) ≤ fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := T.D) k := by
-  rw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
+  erw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
   exact card_hom_induced_le (A := T.algebra) Q.adj (induced_condensable (k := k) T.adj).1
 
 /-- The bound is sharp exactly when the second quotient trivializes
@@ -79,7 +74,7 @@ the first induced algebra. -/
 theorem card_hom_eq_iff :
     (Nat.card (T ⟶ Q) : ℝ) = fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := T.D) k ↔
       tensorKernel Q.F T.algebra.X := by
-  rw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
+  erw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
   exact card_hom_induced_eq_iff (A := T.algebra) Q.adj (induced_condensable (k := k) T.adj).1
 
 variable {Q}
@@ -87,7 +82,7 @@ variable {Q}
 /-- Weakly terminal quotients attain all comparison bounds. -/
 theorem card_hom (h : IsWeaklyTerminalBraidedQuotient k Q.F) :
     (Nat.card (T ⟶ Q) : ℝ) = fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := T.D) k := by
-  rw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
+  erw [Nat.card_congr (homEquiv T Q),← T.fpDim_algebra]
   exact h.card_hom_induced (A := T.algebra) Q.adj (induced_condensable (k := k) T.adj).1
     (induced_transparent T.adj)
 
@@ -104,12 +99,14 @@ theorem card_aut (h : IsWeaklyTerminalBraidedQuotient k T.F) :
   rw [← Nat.card_congr T.endEquivAut]
   exact T.card_hom h
 
+omit [IsAlgClosed k] [CharZero k] in
 /-- Every outgoing comparison from a weakly terminal quotient is invertible. -/
 theorem isIso_of_weaklyTerminal (h : IsWeaklyTerminalBraidedQuotient k T.F)
     (f : T ⟶ Q) : IsIso f := by
   induction f using Quotient.inductionOn with
   | _ t => exact t.isIso_iff.mpr (h.isEquivalence t.dominant)
 
+omit [IsAlgClosed k] [CharZero k] in
 /-- Any two comparisons out of a weakly terminal quotient differ by a
 unique automorphism of the receiving quotient. -/
 theorem unique_post_automorphism (h : IsWeaklyTerminalBraidedQuotient k T.F)
@@ -120,11 +117,11 @@ theorem unique_post_automorphism (h : IsWeaklyTerminalBraidedQuotient k T.F)
   intro e he
   exact Aut.ext (Iso.ext ((cancel_epi f).mp (by simpa using he)))
 
-variable (Q : BraidedQuotient.{max u v} k C)
+variable (Q)
 
 /-- Weak terminality is equivalent to attaining every comparison bound. -/
 theorem weaklyTerminal_iff_card_hom :
-    IsWeaklyTerminalBraidedQuotient k Q.F ↔ ∀ T : BraidedQuotient.{max u v} k C,
+    IsWeaklyTerminalBraidedQuotient k Q.F ↔ ∀ T : BraidedQuotient.{s,d} k C,
       (Nat.card (T ⟶ Q) : ℝ) = fusionGlobalFPDim (C := C) k / fusionGlobalFPDim (C := T.D) k := by
   refine ⟨fun h T => T.card_hom h,fun h => (weaklyTerminal_iff Q).mpr fun T => ?_⟩
   have pos := fusionFPDim_pos_of_nonzero k T.algebra.X
@@ -136,7 +133,7 @@ theorem weaklyTerminal_iff_card_hom :
 index one. In general its comparison arrows need not be unique. -/
 theorem terminal_iff :
     Nonempty (IsTerminal Q) ↔ IsWeaklyTerminalBraidedQuotient k Q.F ∧ Q.F.IsEquivalence := by
-  have dim (T : BraidedQuotient.{max u v} k C) :=
+  have dim (T : BraidedQuotient.{s,d} k C) :=
     lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k T.D)
   rw [isEquivalence_iff_globalFPDim_of_dominant k Q.F Q.dominant]
   constructor
@@ -148,7 +145,7 @@ theorem terminal_iff :
     rw [one,Nat.cast_one] at c
     exact ⟨h,(div_eq_one_iff_eq (dim Q).ne').mp c.symm⟩
   rintro ⟨h,e⟩
-  have all (T : BraidedQuotient.{max u v} k C) : ∃ f : T ⟶ Q, ∀ g, g = f := by
+  have all (T : BraidedQuotient.{s,d} k C) : ∃ f : T ⟶ Q, ∀ g, g = f := by
     have eq := le_antisymm (e.trans_le (h.dimension_le T.dominant))
       (globalFPDim_le_of_dominant k T.F T.dominant)
     have c := T.card_hom h

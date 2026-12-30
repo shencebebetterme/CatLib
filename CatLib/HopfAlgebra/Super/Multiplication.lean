@@ -39,7 +39,7 @@ theorem degree_mul {a b : H} {i j : Bool}
     HasDegree (T) (i ^^ j) (a * b) := by
   change z.parity (a * b) = _
   rw [map_mul, show z.parity a = _ from ha,show z.parity b = _ from hb]
-  cases i <;> cases j <;> simp [sign]
+  cases i <;> cases j <;> simp [BoolSign.oriented]
 
 theorem degree_left {x : H} {j : Bool} (h : HasDegree (T) j x) (i : Bool) :
     HasDegree (T) j (power (L) i x) := by
@@ -100,7 +100,7 @@ theorem parity_superMul (x y : H) : z.parity (x ⋆ y) = z.parity x ⋆ z.parity
   | homogeneous i a h =>
     rw [show z.parity a = _ from h,superMul_of_degree z h,map_mul,
       show z.parity a = _ from h]
-    cases i <;> simp [sign,power,superMul_of_degree z h,parity_left]
+    cases i <;> simp [BoolSign.oriented,power,superMul_of_degree z h,parity_left]
 
 theorem vanishes_odd (f : H →ₐ[k] k) (e : ∀ a, f (z.parity a) = f a)
     {x : H} (hx : HasDegree (T) true x) : f x = 0 := by

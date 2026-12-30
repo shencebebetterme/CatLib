@@ -6,7 +6,9 @@ Created: 2026-12-11 11:54:37 +08:00
 module
 
 public import CatLib.FusionCategory.Deformation.AssociatorReconstruction
+public import CatLib.FusionCategory.FusionMultiplicity.VacuumCriterion
 public import CatLib.FusionCategory.Grothendieck.MarkedCoefficients
+public import CatLib.FusionRing.Grading.UniversalGrading
 public import Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence
 
 /-! # Associator schemes of finite based rings
@@ -21,11 +23,12 @@ See Etingof, Nikshych and Ostrik, *On fusion categories*, Theorem 2.30.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib
 open CategoryTheory FusionMultiplicity
 
 namespace PositiveBasis
-variable {I : Type} [Fintype I] [DecidableEq I] {A : Type*} [Ring A]
+variable {I : Type z} [Fintype I] [DecidableEq I] {A : Type*} [Ring A]
     (B : PositiveBasis I A) (h : B.IsUnital)
 
 /-- Common slot bound `max(1, maxₐᵦᶜ Nᶜₐᵦ)`, computed from the basis alone. -/
@@ -60,12 +63,44 @@ theorem card_slots (a b c : I) :
       right_inv := fun _ => rfl }
   exact (Fintype.card_congr e).trans (Fintype.card_fin _)
 
+set_option backward.isDefEq.respectTransparency false in
+/-- Every recoupling of the basis has the prescribed structure constants
+in the homogeneous-line labelling. -/
+theorem categoryRule_recoupling {k : Type z} [Field k] (D : (B.recouplingRules h).Recoupling k)
+    (a b c : I) :
+    categoryRule k D.Space (GradedVec.simpleClassEquiv k a) (GradedVec.simpleClassEquiv k b)
+      (GradedVec.simpleClassEquiv k c) = (B.coeff a b c).toNat :=
+  (D.categoryRule_simpleClassEquiv a b c).trans (B.card_slots h a b c)
+
 end PositiveBasis
+
+section Vacuum
+variable {I : Type z} [Fintype I] [DecidableEq I] {A : Type*} [Ring A]
+
+/-- In the canonical multiplicity slots, the channel `aᘁ ⊗ a → 𝟙` uses
+precisely the slot `0` because the coefficient of the unit is one. -/
+theorem BasedRingData.unique_vacuum (B : BasedRingData I A) (h : B.IsUnital)
+    (a : I) (i : Fin B.slotBound) :
+    (B.recouplingRules h).allows (B.dual a) a (B.recouplingRules h).unit i =
+      decide (i = (B.recouplingRules h).unitSlot) := by
+  have coeff := B.coeff_dual_unit h.choose_spec (B.dual a)
+  rw [B.dual_involutive] at coeff
+  simp [PositiveBasis.recouplingRules, coeff, Fin.ext_iff]
+
+/-- Transfer duals along the labelled tensor equivalence to certify both
+vacuum equations for the original associator. -/
+def BasedRingData.rigidFormOfPresentation {k : Type z} [Field k] {C : Type*} [Category.{z} C]
+    [FusionCategory k C] (B : BasedRingData I A) (h : B.IsUnital)
+    (P : (B.recouplingRules h).Presentation k C) : (B.recouplingRules h).RigidForm k := by
+  let := rigidCategoryOfEquivalence P.realization.toAdjunction
+  exact P.recoupling.rigidForm B.dual B.dual_involutive (B.unique_vacuum h)
+
+end Vacuum
 
 namespace Categorification
 
-variable {I : Type} [Fintype I] [DecidableEq I] {A : Type*} [Ring A] {B : BasedRingData I A}
-    {k : Type} [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {I : Type z} [Fintype I] [DecidableEq I] {A : Type*} [Ring A] {B : BasedRingData I A}
+    {k : Type z} [Field k] {C : Type*} [Category.{z} C] [FusionCategory k C]
     (Q : Categorification B k C)
 
 variable [IsAlgClosed k]
@@ -103,10 +138,18 @@ instance associatorEquivalence_linear : Q.associatorEquivalence.functor.Linear k
 instance associatorEquivalence_monoidal : Q.associatorEquivalence.functor.Monoidal :=
   Q.gradedPresentation.realization_monoidal
 
-/-- Pull duals back along the monoidal equivalence, retaining the graded
-category's existing tensor product, linearity and abelian structure. -/
+/-- Pull duals back along the monoidal equivalence without changing the tensor product. -/
+@[instance_reducible] def associatorRigid : RigidCategory Q.associator.Space :=
+  rigidCategoryOfEquivalence Q.associatorEquivalence.toAdjunction
+
+/-- The rigid form has exactly the extracted associator. Transfer duals from the
+given categorification before evaluating the vacuum entries. -/
+def rigidRecoupling : Q.rules.RigidForm k :=
+  B.rigidFormOfPresentation ⟨_,Q.basis_unitClass⟩ Q.gradedPresentation
+
+/-- Fusion structure retaining the graded category's existing abelian structure. -/
 @[instance_reducible] def associatorFusion : FusionCategory k Q.associator.Space := by
-  letI := rigidCategoryOfEquivalence Q.associatorEquivalence.toAdjunction
+  letI := Q.associatorRigid
   exact FusionCategory.ofExisting k Q.associator.Space
 
 /-- The equivalence realizes the original based-ring identification. -/

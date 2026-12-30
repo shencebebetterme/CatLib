@@ -46,8 +46,8 @@ variable (f : U ⟶ V) (g : U' ⟶ V')
 def At (X : C) : Prop :=
   g.app (F.obj X) ≫ q.hom.app X = p.hom.app X ≫ F.map (f.app X)
 
-theorem at_iff : At p q f g X ↔ Square (a ⊙ p) (a ⊙ q) (f.app X) (g.app X') := by
-  unfold At Square
+theorem at_iff : At p q f g X ↔ TransportSquare.Commutes (a ⊙ p) (a ⊙ q) (f.app X) (g.app X') := by
+  unfold At TransportSquare.Commutes
   change _ ↔ g.app X' ≫ V'.map a.hom ≫ q.hom.app X =
     (U'.map a.hom ≫ p.hom.app X) ≫ F.map (f.app X)
   rw [← g.naturality_assoc,assoc,cancel_epi]

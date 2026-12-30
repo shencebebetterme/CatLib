@@ -5,6 +5,7 @@ Created: 2026-12-30 03:15:55 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.Classification.Modular.WittTorsion
 public import CatLib.Classification.Modular.Pointed.TwoWitt
 public import CatLib.FusionCategory.Witt.PointedLabelClasses
@@ -26,9 +27,7 @@ local notation "p₂" => (Subtype.mk 2 Nat.prime_two : Nat.Primes)
 local notation "p₃" => (Subtype.mk 3 Nat.prime_three : Nat.Primes)
 local notation "p₅" => (Subtype.mk 5 (by decide) : Nat.Primes)
 
-/-- The two choices of orientation of a generator. -/
-def oriented {A : Type*} [Neg A] (b : Bool) (x : A) : A :=
-  if b then -x else x
+export CatLib.BoolSign (oriented)
 
 /-- Ising indices, the two semions, the two primitive lines at three,
 and the two quadratic forms on a cyclic group of order five. -/

@@ -21,11 +21,12 @@ See Etingof, Nikshych and Ostrik, *On fusion categories*, §7.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
-    {N : Rules I M} {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+    {N : Rules I M} {C : Type*} [Category.{z} C] [FusionCategory k C]
 
 namespace Presentation
 variable (P : N.Presentation k C)

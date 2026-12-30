@@ -6,6 +6,7 @@ Created: 2026-12-12 17:39:13 +08:00
 module
 
 public import CatLib.RepresentationTheory.OrientedBrauer.Comparison
+import CatLib.CategoryTheory.Monoidal.Duality.MonoidalFamily
 
 /-! # Transporting the choice of a dual strand -/
 
@@ -21,20 +22,9 @@ of dual pairs. -/
 theorem dualIso {D : Type*} [Category* D] [MonoidalCategory D]
     {X X' Y Y' : D} [p : ExactPairing X Y] [q : ExactPairing X' Y'] (i : X ≅ X') :
     ∃ j : Y ≅ Y', η_ X Y ≫ (i.hom ⊗ₘ j.hom) = η_ X' Y' ∧
-      (j.hom ⊗ₘ i.hom) ≫ ε_ X' Y' = ε_ X Y := by
-  let : HasRightDual X := { rightDual := Y, exact := p }
-  let : HasRightDual X' := { rightDual := Y', exact := q }
-  let j : Xᘁ ≅ X'ᘁ := ⟨i.invᘁ, i.homᘁ, by rw [← comp_rightAdjointMate,i.hom_inv_id,rightAdjointMate_id],
-    by rw [← comp_rightAdjointMate,i.inv_hom_id,rightAdjointMate_id]⟩
-  refine ⟨j, ?_, ?_⟩
-  · change η_ X (Xᘁ) ≫ (i.hom ⊗ₘ i.invᘁ) = η_ X' (X'ᘁ)
-    rw [tensorHom_def', ← Category.assoc, coevaluation_comp_rightAdjointMate,
-      Category.assoc, ← comp_whiskerRight, i.inv_hom_id]
-    simp
-  · change (i.invᘁ ⊗ₘ i.hom) ≫ ε_ X' (X'ᘁ) = ε_ X (Xᘁ)
-    rw [tensorHom_def', Category.assoc, rightAdjointMate_comp_evaluation,
-      ← Category.assoc, ← whiskerLeft_comp, i.hom_inv_id]
-    simp
+      (j.hom ⊗ₘ i.hom) ≫ ε_ X' Y' = ε_ X Y :=
+  ⟨ExactPairing.rightMateIso i, ExactPairing.coevaluation_comp_rightMateIso i,
+    ExactPairing.rightMateIso_comp_evaluation i⟩
 
 variable {C D : Type*} [Category* C] [Category* D] [MonoidalCategory C] [MonoidalCategory D]
   {F G : C ⥤ D} [F.Monoidal] [G.Monoidal] (e : Comparison F G) (x y : C) [ExactPairing x y]

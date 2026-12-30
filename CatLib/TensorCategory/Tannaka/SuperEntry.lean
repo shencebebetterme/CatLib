@@ -83,7 +83,7 @@ omit [NeZero (2 : k)] in
 theorem entry_right (i j : Bool) (φ : Dual k (F.obj X)) (x : F.obj X) :
     HasDegree (Z).right.toLinearMap j (superEntry z i j φ x) := by
   rw [HasDegree,AlgHom.toLinearMap_apply,superEntry,right_coeff]
-  have e : (z.asIso.hom.hom.app X).hom ((part z X j).hom x) = sign j ((part z X j).hom x) :=
+  have e : (z.asIso.hom.hom.app X).hom ((part z X j).hom x) = BoolSign.oriented j ((part z X j).hom x) :=
     by
       have v := proj_degree (p := (z.asIso.hom.hom.app X).hom)
         (fun a => DFunLike.congr_fun (congrArg ModuleCat.Hom.hom (h.square_app X)) a) j x
@@ -94,9 +94,9 @@ theorem entry_right (i j : Bool) (φ : Dual k (F.obj X)) (x : F.obj X) :
 theorem entry_degree (i j : Bool) (φ : Dual k (F.obj X)) (x : F.obj X) :
     HasDegree (Z).parity.toLinearMap (i ^^ j) (superEntry z i j φ x) := by
   let a := superEntry z i j φ x
-  have l : (Z).left.toLinearMap a = sign i a := entry_left h _ _ _ _
-  have r : (Z).right.toLinearMap a = sign j a := entry_right h _ _ _ _
-  change (Z).left.toLinearMap ((Z).right.toLinearMap a) = sign (i ^^ j) a
+  have l : (Z).left.toLinearMap a = BoolSign.oriented i a := entry_left h _ _ _ _
+  have r : (Z).right.toLinearMap a = BoolSign.oriented j a := entry_right h _ _ _ _
+  change (Z).left.toLinearMap ((Z).right.toLinearMap a) = BoolSign.oriented (i ^^ j) a
   rw [r,sign_map,l,sign_sign,Bool.xor_comm]
 
 end CatLib.MatrixCoefficient

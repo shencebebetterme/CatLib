@@ -5,6 +5,7 @@ Created: 2026-12-12 19:09:09 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.TensorCategory.Tannaka.Homogeneous
 
 /-! # Homogeneous calculation with a parity involution
@@ -26,28 +27,26 @@ variable {k : Type*} [Field k] {A B C : Type*}
     [AddCommGroup A] [Module k A] [AddCommGroup B] [Module k B]
     [AddCommGroup C] [Module k C]
 
-def sign {A : Type*} [Neg A] (i : Bool) (x : A) := if i then -x else x
-
-def HasDegree (p : Module.End k A) (i : Bool) (x : A) : Prop := p x = sign i x
+def HasDegree (p : Module.End k A) (i : Bool) (x : A) : Prop := p x = BoolSign.oriented i x
 
 def power (p : Module.End k A) (i : Bool) : Module.End k A :=
   if i then p else LinearMap.id
 
-theorem sign_map (f : A →ₗ[k] B) (i : Bool) (x : A) : f (sign i x) = sign i (f x) := by
-  cases i <;> simp [sign]
+theorem sign_map (f : A →ₗ[k] B) (i : Bool) (x : A) : f (BoolSign.oriented i x) = BoolSign.oriented i (f x) := by
+  cases i <;> simp [BoolSign.oriented]
 
-theorem sign_sign (i j : Bool) (x : A) : sign i (sign j x) = sign (i ^^ j) x := by
-  cases i <;> cases j <;> simp [sign]
+theorem sign_sign (i j : Bool) (x : A) : BoolSign.oriented i (BoolSign.oriented j x) = BoolSign.oriented (i ^^ j) x := by
+  cases i <;> cases j <;> simp [BoolSign.oriented]
 
 theorem power_add {p : Module.End k A} (h : ∀ x, p (p x) = x) (i j : Bool) (x : A) :
     power p i (power p j x) = power p (i ^^ j) x := by
   cases i <;> cases j <;> simp [power,h]
 
 theorem HasDegree.power_apply {p : Module.End k A} {i : Bool} {x : A}
-    (h : HasDegree p i x) (j : Bool) : power p j x = sign (i && j) x := by
+    (h : HasDegree p i x) (j : Bool) : power p j x = BoolSign.oriented (i && j) x := by
   cases j
-  · simp [power,sign]
-  · simpa [power] using (show p x = sign i x from h)
+  · simp [power,BoolSign.oriented]
+  · simpa [power] using (show p x = BoolSign.oriented i x from h)
 
 variable [NeZero (2 : k)]
 
@@ -70,16 +69,16 @@ omit [NeZero (2 : k)] in
 theorem proj_degree {p : Module.End k A} (hp : ∀ x, p (p x) = x) (i : Bool) (x : A) :
     HasDegree p i (proj p i x) := by
   cases i
-  · simp only [HasDegree,proj_false,map_smul,map_add,hp,sign,ite_false,Bool.false_eq_true,
+  · simp only [HasDegree,proj_false,map_smul,map_add,hp,BoolSign.oriented,ite_false,Bool.false_eq_true,
       add_comm (p x) x]
-  · simp only [HasDegree,proj_true,map_smul,map_sub,hp,sign,ite_true,← neg_sub x (p x),
+  · simp only [HasDegree,proj_true,map_smul,map_sub,hp,BoolSign.oriented,ite_true,← neg_sub x (p x),
       smul_neg]
 
 theorem HasDegree.project {p : Module.End k A} {i : Bool} {x : A}
     (h : HasDegree p i x) (j : Bool) : proj p j x = if i = j then x else 0 := by
   have two : (2:k)⁻¹ • (x+x) = x := by
     rw [← two_smul k,inv_smul_smul₀ (NeZero.ne (2:k))]
-  unfold HasDegree sign at h
+  unfold HasDegree BoolSign.oriented at h
   cases i <;> cases j <;> simp [proj_false,proj_true,h,two,sub_eq_add_neg]
 
 @[elab_as_elim] theorem degree_induction {p : Module.End k A} (hp : ∀ x, p (p x) = x)

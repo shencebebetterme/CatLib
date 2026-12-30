@@ -6,7 +6,8 @@ Created: 2026-12-12 13:25:36 +08:00
 module
 
 public import CatLib.CategoryTheory.Monoidal.Duality.PrescribedEvaluation
-public import CatLib.FusionCategory.FusionMultiplicity.Specialization
+public import CatLib.FusionCategory.FusionMultiplicity.VacuumContraction
+public import CatLib.FusionCategory.FusionMultiplicity.VacuumTrace
 public import CatLib.TensorCategory.ChevalleyCriterion
 
 /-! # Vacuum coefficients forced by rigidity
@@ -20,19 +21,18 @@ to `exactPairingOfVacuum` used in specialization.
 
 @[expose] public section
 noncomputable section
+universe z
 open CategoryTheory CategoryTheory.Limits MonoidalCategory CatLib.FusionChannels
 
 namespace CatLib.FusionMultiplicity.Rules
 
-variable {I M k : Type} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype M] [DecidableEq M] [Fintype I] [DecidableEq I] [Field k]
     {N : Rules I M} {a b : I}
 
 /-- If the unit slot is present, its inclusion and projection satisfy `cup ≫ cap = 𝟙 _`. -/
 theorem pairCup_pairCap (h : N.allows a b N.unit N.unitSlot) :
     N.pairCup a b (1 : k) ≫ N.pairCap a b = 𝟙 _ := by
-  apply from_line_ext
-  change component _ N.unit N.unitGenerator = component _ N.unit N.unitGenerator
-  rw [component_comp, pairCup_generator, one_smul, pairCap_generator _ _ _ h, component_id]
+  simpa using N.pairCup_comp_pairCap a b (1 : k) h
 
 namespace Recoupling
 variable (R : N.Recoupling k)
@@ -139,13 +139,20 @@ theorem vacuum_of_rigid [RigidCategory R.Space] (hab : N.allows a b N.unit N.uni
 /-- An involution `d` with one vacuum slot for each pair `(d a,a)` gives a rigid
 form of the original associator, with unchanged multiplicity spaces. -/
 def rigidForm [RigidCategory R.Space] (d : I → I) (hd : Function.Involutive d)
-    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) : N.RigidForm k where
-  data := R
-  dual := d
-  invol := hd
-  uniqueVac := hv
-  invertible a := (R.vacuum_of_rigid (by simpa [hd a] using hv (d a) N.unitSlot) (hv a)).1
-  snake a := (R.vacuum_of_rigid (by simpa [hd a] using hv (d a) N.unitSlot) (hv a)).2
+    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) : N.RigidForm k :=
+  R.rigidFormOfUnit d hd hv fun a =>
+    (R.vacuum_of_rigid (by simpa [hd a] using hv (d a) N.unitSlot) (hv a)).1
+
+/-- For a fixed duality on labels with a single vacuum channel, the
+forward vacuum entries alone detect rigidity of the graded category. -/
+theorem nonempty_rigid_iff_vacuum_unit (d : I → I) (hd : Function.Involutive d)
+    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) :
+    Nonempty (RigidCategory R.Space) ↔
+      ∀ a, IsUnit (R.F a (d a) a a N.vacuum N.vacuum) := by
+  constructor
+  · rintro ⟨r⟩
+    exact (R.rigidForm d hd hv).invertible
+  · exact fun h => ⟨(R.rigidFormOfUnit d hd hv h).rigid⟩
 
 end Recoupling
 end CatLib.FusionMultiplicity.Rules

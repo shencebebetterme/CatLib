@@ -73,7 +73,7 @@ variable {F : C ⥤ D} (w : ∀ i, M i ≅ F.obj (N i))
 
 /-- The intertwiner carries each inclusion into its specified partner. -/
 def Matches (p : F ⋙ U' ≅ U ⋙ F) : Prop :=
-  ∀ i s, Square (w (a.target i s)) (step (w i) p) (P.inc i s) (Q.inc i s)
+  ∀ i s, TransportSquare.Commutes (w (a.target i s)) (step (w i) p) (P.inc i s) (Q.inc i s)
 
 
 variable {k : Type*} [Field k] {P Q w}
@@ -95,7 +95,7 @@ theorem matches_trivial (w : ∀ i, M i ≅ F.obj (N i)) :
     Matches w (trivial N) (trivial M) (one F) := by
   intro i s
   rw [step_one]
-  simp [Square,trivial,Transition.trivial]
+  simp [TransportSquare.Commutes,trivial,Transition.trivial]
 
 namespace Matches
 
@@ -106,13 +106,13 @@ theorem mul [V.Additive] [V'.Additive] (h : Matches w P Q p) (l : Matches w R L 
   exact (l _ t).comp ((h i s).map q)
 
 theorem inclusion [DecidableEq I] [F.Additive] (h : Matches w P Q p) (i j : I) (s : S) :
-    Square (w j) (step (w i) p) (P.inclusion i j s) (Q.inclusion i j s) := by
+    TransportSquare.Commutes (w j) (step (w i) p) (P.inclusion i j s) (Q.inclusion i j s) := by
   by_cases e : j = a.target i s
   · subst j
     rw [inclusion_self,inclusion_self]
     exact h i s
   rw [P.inclusion_zero i j s e,Q.inclusion_zero i j s e]
-  simp [Square]
+  simp [TransportSquare.Commutes]
 
 /-- Equality of the two coefficient arrays makes the naturality square
 commute on every summand. -/
@@ -130,7 +130,7 @@ theorem at_of_represents [DecidableEq I] [Fintype S] [Fintype T]
   have u := y i (a.target i s) s
   rw [inclusion_self] at t u
   rw [t,u]
-  unfold Square
+  unfold TransportSquare.Commutes
   rw [F.map_sum,Preadditive.sum_comp,Preadditive.comp_sum]
   exact Finset.sum_congr rfl (fun j _ => (l.inclusion i _ j).smul (m i s j))
 

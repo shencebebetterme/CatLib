@@ -67,7 +67,7 @@ theorem some_line (rank : Fintype.card I = 5)
   exact ⟨g,Z,fun t => ne (by rw [← hg,t,point_one]),⟨e.symm ≪≫
     eqToIso (congrArg SimpleClass.rep hg.symm)⟩⟩
 
-omit mem irr [Fintype (SimpleClass (Center C))] in
+omit mem irr [Fintype (SimpleClass C)] [Fintype (SimpleClass (Center C))] in
 theorem line_label {g : G} (Y : Center C) (e : Y.1 ≅ (point g).rep) :
     ∃ j : L, IsTensorInvertible j.rep ∧ Nonempty (j.rep.1 ≅ (point g).rep) := by
   let : Simple (𝟙_ C) := FusionCategory.simpleUnit ℂ

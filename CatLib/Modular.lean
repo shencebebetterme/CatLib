@@ -65,5 +65,11 @@ public import CatLib.Modular.PointedMatrices
 public import CatLib.Modular.MugerMoments
 public import CatLib.Modular.GaloisSecond
 public import CatLib.Modular.Balancing
+public import CatLib.Modular.ActionCoprime
+public import CatLib.Modular.ActionEquations
+public import CatLib.Modular.DatumIdeal
+public import CatLib.Modular.DatumLifts
+public import CatLib.Modular.JointIdeal
+public import CatLib.Modular.LiftCoordinates
 
 /-! # Modular data, categorical S-matrices and the Verlinde formula -/

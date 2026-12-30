@@ -65,26 +65,6 @@ structure QuadraticData (c : ℕ) where
 namespace QuadraticData
 variable {c : ℕ} (d : QuadraticData c)
 
-theorem mass_pos (P : ConjugatePair c) : 0 < P.mass :=
-  add_pos (one_div_pos.mpr P.lower_pos) (one_div_pos.mpr P.hi_pos)
-
-theorem trace_sum (P : ConjugatePair c) : P.hi + P.lo = (P.trace : ℝ) := by
-  unfold ConjugatePair.hi ConjugatePair.lo upperRoot lowerRoot
-  ring
-
-theorem difference (P : ConjugatePair c) : P.hi - P.lo = (P.coeff : ℝ) * Real.sqrt c := by
-  unfold ConjugatePair.hi ConjugatePair.lo upperRoot lowerRoot
-  ring
-
-theorem trace_sq (P : ConjugatePair c) {n : ℕ}
-    (unit : (n : ℝ) = P.hi / P.lo + P.lo / P.hi) :
-    P.trace ^ 2 = (n + 2) * P.norm := by
-  have t : (P.trace : ℝ) ^ 2 = ((n : ℝ) + 2) * P.norm := by
-    rw [← trace_sum,← P.product,unit]
-    field_simp [P.lower_pos.ne',P.hi_pos.ne']
-    ring
-  exact_mod_cast t
-
 theorem weight_mono {n k : ℕ} (h : k ≤ n) :
     ((k : ℝ) - 2)/(k + 2) ≤ ((n : ℝ) - 2)/(n + 2) := by
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
@@ -113,11 +93,11 @@ theorem a_trace : 3 ≤ d.A.trace ∧ 0 < d.A.coeff := by
   have order : 1 < d.A.hi := by nlinarith [d.A.lower_pos,d.deficit]
   have coeff : d.A.coeff ≠ 0 := by
     intro z
-    have h := difference d.A
+    have h := d.A.difference
     rw [z,Nat.cast_zero,zero_mul] at h
     linarith [d.deficit]
   have a : 2 < (d.A.trace : ℝ) := by
-    rw [← trace_sum]
+    rw [QuadraticCharacter.ConjugatePair.sum]
     nlinarith [mul_neg_of_pos_of_neg (sub_pos.mpr order) (sub_neg.mpr d.deficit)]
   exact ⟨by exact_mod_cast a,Nat.pos_of_ne_zero coeff⟩
 
@@ -125,16 +105,16 @@ theorem gap_bound :
     d.E.mass * Real.sqrt c + d.E.gap * d.A.trace ≤ 2 * positiveGap d.E d.A := by
   have h : 1 ≤ (d.A.coeff : ℝ) := by exact_mod_cast d.a_trace.2
   have a : Real.sqrt c ≤ d.A.hi - d.A.lo := by
-    rw [difference]
+    rw [QuadraticCharacter.ConjugatePair.difference]
     exact le_mul_of_one_le_left (Real.sqrt_nonneg _) h
-  refine (add_le_add_left (mul_le_mul_of_nonneg_left a (mass_pos d.E).le) _).trans_eq ?_
-  rw [← trace_sum]
+  refine (add_le_add_left (mul_le_mul_of_nonneg_left a d.E.mass_pos.le) _).trans_eq ?_
+  rw [QuadraticCharacter.ConjugatePair.sum]
   unfold positiveGap ConjugatePair.mass ConjugatePair.gap
   ring
 
 
 theorem gap_nonneg : 0 ≤ positiveGap d.E d.A := by
-  have t := add_nonneg (mul_nonneg (mass_pos d.E).le (Real.sqrt_nonneg c))
+  have t := add_nonneg (mul_nonneg d.E.mass_pos.le (Real.sqrt_nonneg c))
     (mul_nonneg d.E.gap_nonneg (Nat.cast_nonneg d.A.trace))
   linarith only [t,d.gap_bound]
 
@@ -142,7 +122,7 @@ theorem gap_square : c * d.E.mass^2 ≤ 4 * positiveGap d.E d.A ^ 2 := by
   have h : d.E.mass * Real.sqrt c ≤ 2 * positiveGap d.E d.A :=
     le_trans (le_add_of_nonneg_right
       (mul_nonneg d.E.gap_nonneg (Nat.cast_nonneg d.A.trace))) d.gap_bound
-  have r := pow_le_pow_left₀ (mul_nonneg (mass_pos d.E).le (Real.sqrt_nonneg c)) h 2
+  have r := pow_le_pow_left₀ (mul_nonneg d.E.mass_pos.le (Real.sqrt_nonneg c)) h 2
   rw [mul_pow,Real.sq_sqrt (Nat.cast_nonneg _)] at r
   linarith only [r]
 
@@ -196,7 +176,7 @@ theorem e_mass (same : d.E.hi = d.E.lo) : d.E.mass * d.E.hi = 2 := by
 
 theorem h_ratio : d.H.mass^2 * d.H.norm = (d.U:ℝ) + 2 := by
   have h : (d.H.trace:ℝ)^2 = ((d.U:ℝ)+2) * d.H.norm := by
-    exact_mod_cast trace_sq d.H d.hUnit
+    exact_mod_cast d.H.trace_sq d.hUnit
   rw [← d.H.mass_norm,mul_pow] at h
   exact mul_right_cancel₀ (by exact_mod_cast d.H.norm_pos.ne' : (d.H.norm : ℝ) ≠ 0)
     (by linear_combination h)

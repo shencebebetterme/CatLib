@@ -37,6 +37,7 @@ variable (k : Type u) [Field k] [IsAlgClosed k] (A B : Type (u+1))
   letI := p.2
   inferInstance
 
+omit [IsAlgClosed k] in
 theorem pairBraiding_injective : Function.Injective (pairBraiding k A B) := by
   let := (leftFullyFaithful k A B).faithful
   let := (leftFullyFaithful k A B).full

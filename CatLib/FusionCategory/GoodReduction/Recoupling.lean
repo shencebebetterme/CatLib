@@ -72,11 +72,13 @@ theorem finite_bad_primes [CharZero k] (P : N.RigidForm k) :
 
 end FusionMultiplicity.Rules.RigidForm
 
+universe z
+
 /-- A presentation of a category by arbitrary finite multiplicity spaces,
 including its linear monoidal comparison with the category of graded spaces. -/
-structure RecouplingPresentation (k : Type) [Field k] (C : Type*) [Category.{0} C]
+structure RecouplingPresentation (k : Type z) [Field k] (C : Type*) [Category.{z} C]
     [FusionCategory k C] where
-  I : Type
+  I : Type z
   M : Type
   [labels : Fintype I]
   [slots : Fintype M]

@@ -16,10 +16,11 @@ is an idempotent by the pentagon, and is a unit by the inverse equations.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules.Recoupling
 set_option maxHeartbeats 680000
 
-variable {I M R : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+variable {I : Type z} {M : Type} {R : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
     {N : Rules I M} [CommRing R] (A : N.Recoupling R) {a b : I}
     (h : ∀ i, N.allows a b N.unit i = decide (i = N.unitSlot))
 local notation "U" => N.unit

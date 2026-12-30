@@ -5,6 +5,7 @@ Created: 2026-12-07 21:38:27 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.SymmetricInterval
 public import CatLib.FusionRing.Sphericalization.FactorBound
 
 /-! # Complete finite enumeration of monic integer factors
@@ -16,18 +17,7 @@ monic divisor, including products of irreducibles and repeated factors.
 
 @[expose] public section
 namespace CatLib.SignedTensorSearch.MonicData
-open Polynomial
-
-def interval (B : ℕ) : List ℤ :=
-  (List.range (2*B+1)).map fun (i : ℕ) => (i:ℤ)-B
-
-private theorem mem_interval {B : ℕ} {z : ℤ} : z ∈ interval B ↔ z.natAbs ≤ B := by
-  simp only [interval,List.mem_map,List.mem_range]
-  constructor
-  · rintro ⟨k,h,rfl⟩
-    omega
-  · intro h
-    exact ⟨(z+B).toNat,by omega,by omega⟩
+open Polynomial SymmetricInterval
 
 def vectors (B : ℕ) : ℕ → List (List ℤ)
   | 0 => [[]]

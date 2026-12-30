@@ -30,8 +30,8 @@ variable {I : Type*} [Fintype I] {R S : I → I → Prop}
 
 /-- The action intertwiner respects the given inclusion and projection on every edge. -/
 structure Matched (p : F ⋙ Y ≅ X ⋙ F) : Prop where
-  into (x j : I) : Square (e j) (e x ⊙ p) (h.into x j) (l.into x j)
-  out (x j : I) : Square (e x ⊙ p) (e j) (h.out x j) (l.out x j)
+  into (x j : I) : TransportSquare.Commutes (e j) (e x ⊙ p) (h.into x j) (l.into x j)
+  out (x j : I) : TransportSquare.Commutes (e x ⊙ p) (e j) (h.out x j) (l.out x j)
 
 variable {k : Type*} [Field k] [Linear k C] [Linear k D] [F.Additive] [F.Linear k]
     (d : SchurGenerators k I C) (hd : d.obj = V) (b : Basis k V) (c : Basis k W)
@@ -70,7 +70,7 @@ theorem Matched.crossing [Y.Additive] [H.Additive] [G.Additive]
   intro x
   apply (at_iff (e x) _ _ _ _).mpr
   rw [step_mul,step_mul]
-  unfold Square
+  unfold TransportSquare.Commutes
   apply r.map_into_ext Y x
   intro v
   apply l.map_into_ext (𝟭 D) v
@@ -82,7 +82,7 @@ theorem Matched.crossing [Y.Additive] [H.Additive] [G.Additive]
   have a := (hq.into j z).smul (cell b h g φ x j v z)
   have u := a.congr (cell_into b h g φ x j v z)
     ((cell_into c l r ψ x j v z).trans (by rw [same]))
-  unfold Square at s t u
+  unfold TransportSquare.Commutes at s t u
   simp only [Functor.id_map,Functor.comp_map,assoc]
   rw [← t]
   simp only [assoc,Functor.map_comp] at s u

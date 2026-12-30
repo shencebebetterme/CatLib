@@ -500,7 +500,7 @@ open CatLib CatLib.CyclotomicMean
 #check WZW.ExceptionalThree.witness
 
 -- Theorem A.5.1(ii).
-#check TensorFunctor.central_ext
+#check CentralMonObj.ext_half
 #check TensorFunctor.UnitCrossing.negative
 #check TensorFunctor.UnitCrossing.lift
 #check TensorFunctor.UnitCrossing.corestrict

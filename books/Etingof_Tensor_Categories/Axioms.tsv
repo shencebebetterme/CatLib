@@ -3639,7 +3639,7 @@ Chapter09.lean	1692	FusionGrading.prime_square_classification_of_charZero	CatLib
 Chapter09.lean	1693	TambaraYamagami.ising_equivalent_iff	CatLib.TambaraYamagami.ising_equivalent_iff	Classical.choice, Quot.sound, propext
 Chapter09.lean	1694	VerlindeTwo.representation	CatLib.VerlindeTwo.representation	Classical.choice, Quot.sound, propext
 Chapter09.lean	1695	VerlindeTwo.tensorRepresentation_gen	CatLib.VerlindeTwo.tensorRepresentation_gen	Classical.choice, Quot.sound, propext
-Chapter09.lean	1696	VerlindeTwo.channel_iff	CatLib.VerlindeTwo.channel_iff	Quot.sound, propext
+Chapter09.lean	1696	VerlindeTwo.channel_iff	CatLib.VerlindeTwo.channel_iff	Classical.choice, Quot.sound, propext
 Chapter09.lean	1697	VerlindeTwo.inc	CatLib.VerlindeTwo.inc	Quot.sound, propext
 Chapter09.lean	1698	VerlindeTwo.proj	CatLib.VerlindeTwo.proj	Quot.sound, propext
 Chapter09.lean	1699	VerlindeTwo.retract	CatLib.VerlindeTwo.retract	Classical.choice, Quot.sound, propext

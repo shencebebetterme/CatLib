@@ -25,23 +25,6 @@ set_option backward.isDefEq.respectTransparency false
 set_option synthInstance.maxSize 4096
 set_option maxHeartbeats 800000
 
-section
-variable {C : Type*} [Category* C] [MonoidalCategory C]
-
-theorem CentralMonObj.ext_half {A : C} [MonObj A] {c d : CentralMonObj A}
-    (e : ∀ X : C, (c.half.β X).hom = (d.half.β X).hom) : c = d := by
-  have h : c.half.β = d.half.β := funext fun X => Iso.ext (e X)
-  have h' : c.half = d.half := by
-    generalize c.half = u, d.half = v at h ⊢
-    cases u
-    cases v
-    congr
-  cases c
-  cases d
-  congr
-
-end
-
 namespace RightModules
 variable {C : Type*} [Category* C] [MonoidalCategory C] [SymmetricCategory C]
     (A : C) [MonObj A] [IsCommMonObj A] [HasCoequalizers C]

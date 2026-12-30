@@ -20,6 +20,7 @@ same marking isomorphism must work for both kinds of crossings.
 @[expose] public section
 noncomputable section
 namespace CatLib.HomogeneousSystem
+open TensorFunctor (factorComposite)
 open CategoryTheory MonoidalCategory Limits PreservesHalfBraiding
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
@@ -65,7 +66,7 @@ theorem matches_of_comp (h : r.PreservesLift (X := X) i w)
     (e : X.extension.total.grading.GradedEquivalence Y.extension.total.grading)
     (a : X.extension.inclusion ⋙ e.equiv.functor ≅ Y.extension.inclusion)
     (q : ∀ {g : G} {m : H} (p : S.degree m = g) (Z : B),
-      PreservesPassage (r.functor ⋙ e.equiv.functor) (paste i a) (w p Z)
+      PreservesPassage (r.functor ⋙ e.equiv.functor) (factorComposite i a) (w p Z)
         (Y.crossing.iso (e.preserves _ _ (p ▸ r.preserves m)) Z)) :
     X.crossing.Matches Y.crossing e a := by
   intro g m hm Z
@@ -92,16 +93,16 @@ theorem liftedComparison_iff {b : ∀ W, HalfBraiding (J.obj W)}
   constructor
   · rintro ⟨e,a,ha,d,t⟩
     obtain ⟨p,u,hu⟩ := r.restrictComparison s e
-    let l := Functor.isoWhiskerLeft J u ≪≫ paste i a
+    let l := Functor.isoWhiskerLeft J u ≪≫ factorComposite i a
     let : l.hom.IsMonoidal := inferInstanceAs (NatTrans.IsMonoidal
-      (Functor.whiskerLeft J u.hom ≫ (paste i a).hom))
+      (Functor.whiskerLeft J u.hom ≫ (factorComposite i a).hom))
     obtain ⟨f,hf,eq⟩ := exists_paste_right (j := j) l
     have d' : PreservesHalfBraiding (p.equiv.functor ⋙ s.functor) l b Y.extension.markedHalf :=
       (hi.trans d).congr u
     rw [← eq] at d'
     refine ⟨p,f,hf,d'.of_comp_right hj,?_⟩
     intro g m hm Z
-    have z : PreservesPassage (r.functor ⋙ e.equiv.functor) (paste i a) (w hm Z)
+    have z : PreservesPassage (r.functor ⋙ e.equiv.functor) (factorComposite i a) (w hm Z)
         (Y.crossing.iso (e.preserves g _ (hm ▸ r.preserves m)) Z) :=
       (h hm Z).trans (t _ Z)
     have y : PreservesPassage (p.equiv.functor ⋙ s.functor) l (w hm Z)
@@ -111,9 +112,9 @@ theorem liftedComparison_iff {b : ∀ W, HalfBraiding (J.obj W)}
     exact y.of_comp_right (q ((p.degree m).trans hm) Z)
   · rintro ⟨p,f,hf,d,t⟩
     obtain ⟨e,u,hu⟩ := r.gradedComparison (p.pull s)
-    let l := Functor.isoWhiskerLeft J u ≪≫ paste f j
+    let l := Functor.isoWhiskerLeft J u ≪≫ factorComposite f j
     let : l.hom.IsMonoidal := inferInstanceAs (NatTrans.IsMonoidal
-      (Functor.whiskerLeft J u.hom ≫ (paste f j).hom))
+      (Functor.whiskerLeft J u.hom ≫ (factorComposite f j).hom))
     obtain ⟨a,ha,eq⟩ := exists_paste_left (i := i) l
     have d' : PreservesHalfBraiding (r.functor ⋙ e.equiv.functor) l b Y.extension.markedHalf :=
       (d.trans hj).congr u

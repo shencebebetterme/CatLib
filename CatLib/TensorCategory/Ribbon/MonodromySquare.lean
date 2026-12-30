@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.Ribbon.GeneratorResolution
 public import CatLib.TensorCategory.Braided.Twist
 public import CatLib.CategoryTheory.Monoidal.Centralizer.Closure
+import CatLib.TensorCategory.Ribbon.ScalarChannels
 
 /-! # A monodromy obstruction to a summand
 
@@ -94,13 +95,9 @@ private theorem twist_scalar (t : BraidingTwist C) {x y : K} (nx : x ≠ 0)
     (tx : t.θ.hom.app X = x • 𝟙 X) (ty : t.θ.hom.app Y = y • 𝟙 Y)
     (tu : t.θ.hom.app U = x • 𝟙 U) (p : U ⟶ X ⊗ Y) :
     y • (p ≫ (doubleBraiding X Y).hom) = p := by
-  have e := t.θ.hom.naturality p
-  change p ≫ t.θ.hom.app (X ⊗ Y) = t.θ.hom.app U ≫ p at e
-  have w : t.θ.hom.app (X ⊗ Y) = (x*y) • (doubleBraiding X Y).hom := by
-    rw [t.tensor,tx,ty,MonoidalCategory.tensorHom_def]
-    simp [smul_smul,mul_comm]
-  erw [w,tu,Linear.comp_smul,Linear.smul_comp,Category.id_comp,mul_smul] at e
-  exact (smul_right_inj nx).mp e
+  have h := t.channel_smul tx ty tu p
+  rw [mul_smul] at h
+  exact (smul_right_inj nx).mp h
 
 /-- An alternative to the occurrence of Y in its square. If X occurs
 in X ⊗ Y, then every copy of U in X ⊗ Y also occurs in X ⊗ (Y ⊗ Y).

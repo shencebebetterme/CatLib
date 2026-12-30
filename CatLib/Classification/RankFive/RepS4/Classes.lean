@@ -74,7 +74,7 @@ theorem model_ordinary_iff (b : Bool) :
       exact (Nat.cast_ne_zero.mpr Fintype.card_ne_zero) d
     have s := K.induced_twist Klein.x
     rw [RankFour.RepA4.diagonal,ite_eq_right (by decide : Klein.x ≠ 1)] at s
-    have ht : (RankFour.RepA4.spin t : ℂ) = 1 := smul_left_injective ℂ ne
+    have ht : (BoolSign.sign t : ℂ) = 1 := smul_left_injective ℂ ne
       (s.symm.trans (eq.trans (one_smul ℂ _).symm))
     exact RankFour.RepA4.spin_injective (Units.ext ht)
   refine ⟨fun h => test _ h.some,fun h => ?_⟩

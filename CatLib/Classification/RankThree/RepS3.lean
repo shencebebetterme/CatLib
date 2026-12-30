@@ -53,7 +53,7 @@ theorem rank_dimension_iff_tensor :
     exact Q.existsUnique_tensor
   · rintro ⟨z,h,_⟩
     obtain ⟨E,m,a,l⟩ := (isTensorEquivalent_iff _ _ _).mp h.symm
-    exact ⟨(tensorMarking z).mapAlong E⟩
+    exact ⟨(tensorMarking z).transport E⟩
 
 /-- Among categories of this size, the existence of a braiding singles
 out exactly the ordinary tensor category of representations. -/
@@ -73,7 +73,7 @@ theorem rank_dimension_iff_braided :
   · rintro ⟨Q⟩
     exact Q.existsUnique_braided
   · rintro ⟨z,⟨E⟩,_⟩
-    exact ⟨(braidedMarking z).mapAlong E.symm.equiv⟩
+    exact ⟨(braidedMarking z).transport E.symm.equiv⟩
 
 theorem rank_dimension_iff_ribbon (r : RibbonStructure C) :
     (Nat.card (SimpleClass C) = 3 ∧ fusionGlobalFPDim (C := C) ℂ = 6) ↔
@@ -84,7 +84,7 @@ theorem rank_dimension_iff_ribbon (r : RibbonStructure C) :
   · rintro ⟨Q⟩
     exact Q.existsUnique_ribbon r
   · rintro ⟨z,⟨E,_⟩,_⟩
-    exact ⟨(braidedMarking z).mapAlong E.symm.equiv⟩
+    exact ⟨(braidedMarking z).transport E.symm.equiv⟩
 
 theorem rank_dimension_degenerate (hr : Nat.card (SimpleClass C) = 3)
     (hd : fusionGlobalFPDim (C := C) ℂ = 6) : ¬ IsMugerNondegenerate C :=

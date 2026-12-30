@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.Condensation.TensorQuotient
 public import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 public import Mathlib.CategoryTheory.Adjunction.Limits
+public import Mathlib.CategoryTheory.Monad.Limits
 
 /-! # Right exactness of tensoring over a braided commutative algebra -/
 
@@ -67,5 +68,15 @@ theorem preservesCoequalizers_tensorRight
     [PreservesColimitsOfShape WalkingParallelPair (F ⋙ (rightModuleMonad R).forget)] :
     PreservesColimitsOfShape WalkingParallelPair ((F ⋙ tensorRight N) ⋙ (rightModuleMonad R).forget) := by
   exact preservesColimitsOfShape_tensorRight F N WalkingParallelPair
+
+/-- Balanced tensor product by a module preserves coequalizers even when
+the algebra is not separable. -/
+theorem tensorRight_preservesCoequalizers {Z : C} [MonObj Z] [IsCommMonObj Z]
+    (N : RightModules Z) : PreservesColimitsOfShape WalkingParallelPair (tensorRight N) := by
+  let : PreservesColimitsOfShape WalkingParallelPair ((rightModuleMonad Z) : C ⥤ C) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight Z))
+  let : PreservesColimitsOfShape WalkingParallelPair (tensorRight N ⋙ (rightModuleMonad Z).forget) :=
+    preservesCoequalizers_tensorRight (𝟭 (RightModules Z)) N
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ (rightModuleMonad Z).forget
 
 end CatLib.RightModules

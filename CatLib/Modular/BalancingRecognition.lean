@@ -51,10 +51,8 @@ variable [IsAlgClosed k] (r : RibbonStructure C)
 theorem twist_closure_iff {i : SimpleClass C} {d : k} :
     twistScalar k r i • crossingClosure i.rep (i.repᘁ) = d • 𝟙 (𝟙_ C) ↔
       ribbonSimpleDimensionOver k r i = d := by
-  let : Simple (𝟙_ C) := FusionCategory.simpleUnit k
-  rw [scalar_twist_closure r _ _ (twistScalar_smul_id k r i).symm,
+  rw [scalar_twist_closure_iff r _ _ (twistScalar_smul_id k r i).symm,
     ribbonTrace_id_eq_ribbonSimpleDimensionOver]
-  exact (smul_left_injective k (id_nonzero (𝟙_ C))).eq_iff
 
 variable [Fintype I]
 

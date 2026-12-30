@@ -5,6 +5,7 @@ Created: 2026-12-23 15:35:41 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.CenterForget
 public import CatLib.TensorCategory.ExactSequence.Centrality.Modularization.Kernel
 public import CatLib.TensorCategory.ExactSequence.Centrality.OverTarget
 
@@ -15,18 +16,6 @@ noncomputable section
 namespace CatLib
 open CategoryTheory MonoidalCategory Functor.LaxMonoidal MonoidallyIsomorphic
 set_option backward.isDefEq.respectTransparency false
-
-theorem FusionCenter.transport_forget {A B : Type*} [Category* A] [Category* B]
-    [MonoidalCategory A] [MonoidalCategory B] (F : A ⥤ B) [F.Monoidal] [F.IsEquivalence] :
-    MonoidallyIsomorphic (mapEquivalence F ⋙ Center.forget B) (Center.forget A ⋙ F) := by
-  let i : mapEquivalence F ⋙ Center.forget B ≅ Center.forget A ⋙ F :=
-    NatIso.ofComponents (fun X => Iso.refl (F.obj X.1)) (fun f =>
-      (Category.comp_id (F.map f.f)).trans (Category.id_comp _).symm)
-  refine ⟨i,⟨?_,fun X Y => ?_⟩⟩
-  · change (𝟙 _ ≫ 𝟙 _ ≫ ε F) ≫ 𝟙 _ = ε F ≫ F.map (𝟙 _)
-    simp
-  · change (𝟙 _ ≫ 𝟙 _ ≫ μ F X.1 Y.1) ≫ 𝟙 _ = (𝟙 _ ⊗ₘ 𝟙 _) ≫ μ F _ _ ≫ F.map (𝟙 _)
-    simp
 
 namespace EquivariantObject.CenterAction
 open scoped CenterAction
@@ -40,7 +29,7 @@ local notation "P" => comparison G D ⋙ Center.forget (EquivariantObject G D)
 
 theorem vertical : MonoidallyIsomorphic (V) ((P) ⋙ W) :=
   (MonoidallyIsomorphic.assoc _ _ _).trans
-    (((FusionCenter.transport_forget W).whiskerLeft _).trans
+    (((FusionCenter.mapEquivalence_forget W).whiskerLeft _).trans
       (MonoidallyIsomorphic.assoc _ _ _).symm)
 
 /-- Both composites have the original central carrier and identity constraints. -/

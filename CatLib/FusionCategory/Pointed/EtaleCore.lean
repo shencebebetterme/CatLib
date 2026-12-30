@@ -36,7 +36,7 @@ section Adjunction
 
 variable {C D : Type*} [Category.{v} C] [Category.{v} D] [FusionCategory k C] [FusionCategory k D]
     [BraidedCategory C] [BraidedCategory D]
-    {F : C ⥤ D} [F.Braided] [F.Additive] [F.Linear k]
+    {F : C ⥤ D} [F.Braided] [F.Linear k]
     {R : D ⥤ C} [R.LaxMonoidal] (a : F ⊣ R) [a.IsMonoidal]
 
 theorem IsConnectedEtaleAlgebraObject.invertibleSupport_rightAdjoint

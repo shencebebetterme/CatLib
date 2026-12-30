@@ -17,11 +17,12 @@ the infinitesimal information needed for deformations over dual numbers.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open MvPolynomial
 
-variable {I M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
-    (N : Rules I M) (R : Type) [CommRing R]
+variable {I : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+    (N : Rules I M) (R : Type z) [CommRing R]
 
 /-- The scheme of associators uses the defining ideal itself, even if
 the corresponding classical variety has a larger vanishing ideal. -/
@@ -44,7 +45,7 @@ def universalAssociator : N.Recoupling (N.AssociatorAlgebra R) := by
   rw [universalAssociator,coordinates_recouplingOfSolution]
   rfl
 
-variable {N} {S : Type} [CommRing S] [Algebra R S]
+variable {N} {S : Type z} [CommRing S] [Algebra R S]
 
 /-- Specialize at a concrete recoupling `A`. -/
 def Recoupling.specialize (A : N.Recoupling S) : N.AssociatorAlgebra R →ₐ[R] S := by
@@ -77,26 +78,13 @@ def associatorAlgebraEquiv : (N.AssociatorAlgebra R →ₐ[R] S) ≃ N.Recouplin
       universalAssociator_coordinates]
     rfl
   right_inv A := by
-    have eq : ((N.universalAssociator R).map (A.specialize R).toRingHom).coordinates =
-        A.coordinates := by
-      funext i
-      rw [Recoupling.coordinates_map,Function.comp_apply,universalAssociator_coordinates]
-      exact A.specialize_X R i
-    have inj : Function.Injective (Recoupling.coordinates (N := N) (R := S)) := by
-      intro B C h
-      have f : B.F = C.F := by
-        funext a b c d x y
-        exact congrFun h (false,a,b,c,d,x,y)
-      have g : B.G = C.G := by
-        funext a b c d x y
-        exact congrFun h (true,a,b,c,d,x,y)
-      cases B
-      cases C
-      congr
-    exact inj eq
+    apply Recoupling.coordinates_injective
+    funext i
+    rw [Recoupling.coordinates_map,Function.comp_apply,universalAssociator_coordinates]
+    exact A.specialize_X R i
 
 /-- Specializing the universal solution is natural in the test algebra. -/
-theorem associatorAlgebraEquiv_comp {T : Type} [CommRing T] [Algebra R T]
+theorem associatorAlgebraEquiv_comp {T : Type z} [CommRing T] [Algebra R T]
     (f : N.AssociatorAlgebra R →ₐ[R] S) (g : S →ₐ[R] T) :
     N.associatorAlgebraEquiv R T (g.comp f) =
       (N.associatorAlgebraEquiv R S f).map g.toRingHom := rfl

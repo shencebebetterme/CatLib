@@ -6,15 +6,14 @@ Created: 2026-12-30 12:48:53 +08:00
 module
 
 public import CatLib.Modular.Verlinde
+public import CatLib.Modular.DatumCharacteristic
 public import CatLib.FusionRing.CoordinateEquivalence
 
 /-! # Permutations of an abstract modular datum
 
-The vacuum, S and T define a permutation group. The inverse Verlinde
-formula shows that its action preserves the structure constants after
-mapping them to the ground field. For a based-ring automorphism one
-needs the integral coefficients, a condition automatic in characteristic
-zero. No categorification is assumed.
+A permutation preserving the vacuum and the two matrices acts on the
+integral row ring. The vacuum row forces characteristic zero, so the
+inverse Verlinde formula identifies the integer coefficients exactly.
 -/
 
 @[expose] public section
@@ -54,37 +53,26 @@ theorem coeff_cast_of_entries {J : Type*} [Fintype J] [DecidableEq J] (E : Modul
   rw [← hu, hs, hs, hs, show E.S⁻¹ (e a) (e l) = D.S⁻¹ a l from
     congrArg (fun m : Matrix I I k => m a l) inv]
 
-/-- In every characteristic the symmetry preserves the coefficients
-viewed in the ground field. -/
-theorem symmetry_coeff_cast (σ : D.symmetries) (i j l : I) :
-    (D.based.coeff (σ.val i) (σ.val j) (σ.val l) : k) = (D.based.coeff i j l : k) :=
-  D.coeff_cast_of_entries D σ.val σ.property.1 σ.property.2.1 i j l
+/-- The integer structure constants are determined by the vacuum and S alone. -/
+theorem coeff_of_entries {J : Type*} [Fintype J] [DecidableEq J] (E : ModularDatum k J)
+    (e : I ≃ J) (hu : e D.vacuum = E.vacuum) (hs : ∀ i j, E.S (e i) (e j) = D.S i j)
+    (i j l : I) :
+    E.based.coeff (e i) (e j) (e l) = D.based.coeff i j l := by
+  let := D.charZero
+  exact Int.cast_injective (α := k) (D.coeff_cast_of_entries E e hu hs i j l)
 
-/-- The symmetries which also preserve the integral based ring. -/
-def integralSymmetries : Subgroup D.symmetries where
-  carrier := {σ | ∀ i j l, D.based.coeff (σ.val i) (σ.val j) (σ.val l) = D.based.coeff i j l}
-  one_mem' := fun _ _ _ => rfl
-  mul_mem' := by
-    intro σ δ h g i j l
-    exact (h (δ.val i) (δ.val j) (δ.val l)).trans (g i j l)
-  inv_mem' := by
-    intro σ h i j l
-    change D.based.coeff (σ.val.symm i) (σ.val.symm j) (σ.val.symm l) = D.based.coeff i j l
-    simpa only [Equiv.apply_symm_apply] using
-      (h (σ.val.symm i) (σ.val.symm j) (σ.val.symm l)).symm
+/-- Every matrix symmetry preserves the full integral multiplication table. -/
+theorem symmetry_coeff (σ : D.symmetries) (i j l : I) :
+    D.based.coeff (σ.val i) (σ.val j) (σ.val l) = D.based.coeff i j l :=
+  D.coeff_of_entries D σ.val σ.property.1 σ.property.2.1 i j l
 
-theorem integralSymmetries_eq_top [CharZero k] : D.integralSymmetries = ⊤ := by
-  apply top_unique
-  intro σ _ i j l
-  exact Int.cast_injective (α := k) (D.symmetry_coeff_cast σ i j l)
+/-- The induced action on the row ring. -/
+def symmetryOnRows (σ : D.symmetries) : D.rowRing ≃+* D.rowRing :=
+  D.based.ringEquivOfCoefficients D.based σ.val
+    (fun i j l => (D.symmetry_coeff σ i j l).symm)
 
-/-- An integral symmetry acts on the lattice by a ring automorphism. -/
-def symmetryOnRows (σ : D.integralSymmetries) : D.rowRing ≃+* D.rowRing :=
-  D.based.ringEquivOfCoefficients D.based σ.val.val
-    (fun i j l => (σ.property i j l).symm)
-
-@[simp] theorem symmetryOnRows_basis (σ : D.integralSymmetries) (i : I) :
-    D.symmetryOnRows σ (D.based.basis i) = D.based.basis (σ.val.val i) :=
-  D.based.ringEquivOfCoefficients_basis D.based σ.val.val _ i
+@[simp] theorem symmetryOnRows_basis (σ : D.symmetries) (i : I) :
+    D.symmetryOnRows σ (D.based.basis i) = D.based.basis (σ.val i) :=
+  D.based.ringEquivOfCoefficients_basis D.based σ.val _ i
 
 end CatLib.ModularDatum

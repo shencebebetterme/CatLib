@@ -76,7 +76,7 @@ theorem Powers.quotient (s : Powers k C p) (hp : p.Prime) (int : IsIntegralFusio
   let : e.functor.Linear k := ⟨fun f r => EquivariantObject.Hom.ext (Monad.Algebra.Hom.ext
     (MonoidalLinear.smul_whiskerRight r f A.X))⟩
   let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
-  have a := CrossedBraiding.quotient_integral int _ (CrossedBraiding.dominant_forget e)
+  have a := CrossedBraiding.quotient_integral int _ (EquivariantObject.dominant_forget e)
   refine ⟨Modules F,inferInstance,B,a,s.descent hp a e,?_,fun h => ?_⟩
   · rw [dim_modules F central]
     exact div_lt_self (lt_of_lt_of_le zero_lt_one (one_le_fusionGlobalFPDim k C))

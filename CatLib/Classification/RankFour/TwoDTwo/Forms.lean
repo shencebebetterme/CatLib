@@ -5,6 +5,7 @@ Created: 2026-12-30 09:25:38 +08:00
 -/
 module
 
+public import CatLib.Models.Fibonacci.Parameters
 public import CatLib.Classification.RankFour.TwoDTwo.Pivotal
 public import CatLib.FusionCategory.Grothendieck.ComplexConjugate
 public import CatLib.FusionCategory.Unitarity.HilbertEquivalence
@@ -21,7 +22,7 @@ model, so no change of category or simple labels is required.
 @[expose] public section
 noncomputable section
 namespace CatLib.RankFour.TwoDTwo
-open CategoryTheory FusionTable TensorCategory ModelDimension Polynomial
+open CategoryTheory FusionTable TensorCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
 set_option synthInstance.maxSize 4096
@@ -48,23 +49,11 @@ theorem parameter_cases (P : Realization ℂ L) :
   rw [← sub_eq_zero,← sub_eq_zero (a := parameter P) (b := 2 - S),← mul_eq_zero]
   linear_combination parameter_sq P - sqrt_sq
 
-theorem exists_exchange : ∃ σ : ℂ ≃ₐ[ℚ] ℂ, σ S = -S := by
-  have h : aeval (4 + 8 * (2 - S)) (principal .evenPart2D2) = 0 := by
-    simp only [principal,quadratic,map_add,map_pow,map_mul,map_neg,aeval_X,aeval_C]
-    norm_num
-    linear_combination 64 * sqrt_sq
-  obtain ⟨σ,e⟩ := (Model.dimension_iff_conjugate
-    (by decide : Model.evenPart2D2 ≠ .fibonacciSquared) R _).mp h
-  rw [global_dimension,parameter_conjugate,parameter_model,map_add,map_ofNat] at e
-  refine ⟨σ,?_⟩
-  change 4 + 8 * (2 + σ S) = _ at e
-  linear_combination e / 8
-
 /-- The scalar twist taking the positive category to the second form.
 Only its action on the dimension field is relevant. -/
-def exchange : ℂ ≃ₐ[ℚ] ℂ := exists_exchange.choose
+def exchange : ℂ ≃ₐ[ℚ] ℂ := Fibonacci.exists_oriented_yangLee.choose
 
-theorem exchange_sqrt : exchange S = -S := exists_exchange.choose_spec
+theorem exchange_sqrt : exchange S = -S := Fibonacci.exists_oriented_yangLee.choose_spec.1
 
 def other : Realization.{1,0} ℂ L := (R).conjugate exchange.toRingEquiv
 

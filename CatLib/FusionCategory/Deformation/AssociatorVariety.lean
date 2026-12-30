@@ -25,16 +25,17 @@ of Theorem 2.30.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open MvPolynomial
 
 /-- An ambient coordinate. The first index distinguishes `F` from `G`. -/
-abbrev AssociatorCoordinate (I M : Type) :=
+abbrev AssociatorCoordinate (I : Type z) (M : Type) :=
   Bool × I × I × I × I × Path I M × Path I M
 
 /-- Finite list of equation labels. The support condition removes unused
 slots, so zero-dimensional channels introduce no free parameters. -/
-inductive AssociatorEquation (I M : Type)
+inductive AssociatorEquation (I : Type z) (M : Type)
   | support (f : Bool) (a b c d : I) (x y : Path I M)
   | rows (a b c d : I) (x y : Path I M)
   | columns (a b c d : I) (x y : Path I M)
@@ -42,7 +43,7 @@ inductive AssociatorEquation (I M : Type)
   | pentagon (a b c d e x p z t : I) (i j k l m n : M)
 
 /-- Encode each family by an ordinary finite product of its index types. -/
-instance {I M : Type} [Fintype I] [Fintype M] : Finite (AssociatorEquation I M) := by
+instance {I : Type z} {M : Type} [Fintype I] [Fintype M] : Finite (AssociatorEquation I M) := by
   let B := I × I × I × I × Path I M × Path I M
   let T := I × I × I × M × Path I M
   let P := (I × I × I × I × I) × (I × I × I × I) × (M × M × M) × (M × M × M)
@@ -63,8 +64,8 @@ instance {I M : Type} [Fintype I] [Fintype M] : Finite (AssociatorEquation I M) 
   | pentagon a b c d e x p z t i j k l m n =>
     exact ⟨.inr (.inr (.inr (.inr ((a,b,c,d,e),(x,p,z,t),(i,j,k),(l,m,n))))),rfl⟩
 
-variable {I M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
-    {R S : Type} [CommRing R] [CommRing S] (N : Rules I M)
+variable {I : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+    {R S : Type z} [CommRing R] [CommRing S] (N : Rules I M)
 
 /-- The difference between the two sides of each coherence identity.
 `false` is the forward matrix and `true` its inverse, stored transposed. -/
@@ -180,7 +181,15 @@ def recouplingOfSolution (v : AssociatorCoordinate I M → R)
   rcases z with ⟨f,a,b,c,d,x,y⟩
   cases f <;> rfl
 
-variable (k K : Type) [Field k] [Field K] [Algebra k K]
+/-- The two matrices determine a recoupling over any commutative ring. -/
+theorem Recoupling.coordinates_injective {N : Rules I M} :
+    Function.Injective (coordinates (N := N) (R := R)) := by
+  intro A B h
+  change N.recouplingOfSolution A.coordinates A.residual_coordinates =
+    N.recouplingOfSolution B.coordinates B.residual_coordinates
+  congr 1
+
+variable (k K : Type z) [Field k] [Field K] [Algebra k K]
 
 /-- The affine variety of associators, with `K`-points over the base field `k`. -/
 def associatorVariety : Set (AssociatorCoordinate I M → K) :=

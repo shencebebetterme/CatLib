@@ -17,10 +17,11 @@ paths contribute zero to both the vectors and their dual coordinates.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory FusionChannels
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
     (N : Rules I M)
 local notation "L" => GradedVec.line k
 

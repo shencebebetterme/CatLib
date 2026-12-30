@@ -83,7 +83,7 @@ def RightModules.augmentedEquivalence :
   letI := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
   let G := augmentedExtension F (Mon.mk A) χ
   let b : G.Braided := augmentedExtensionBraided F (CommMon.mk A) tr
-    (dom.transparent_image F tr) χ ha.1.2
+    (dom.transparent_image F tr) χ
   let s := augmentedMonadAction F (Mon.mk A) χ
   letI : ((rightModuleMonad A) : C ⥤ C).Additive := inferInstanceAs (tensorRight A).Additive
   letI : G.Additive := inferInstanceAs s.extension.Additive

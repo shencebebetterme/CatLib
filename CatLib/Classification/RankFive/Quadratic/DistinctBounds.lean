@@ -5,6 +5,7 @@ Created: 2026-12-30 05:37:57 +08:00
 -/
 module
 
+public import CatLib.NumberTheory.SymmetricInterval
 public import CatLib.Classification.RankFive.Quadratic.MomentObstruction
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Mathlib.Data.Fintype.BigOperators
@@ -52,22 +53,12 @@ structure Bound where
 
 namespace Bound
 
-def tests (r : ℕ) : List ℤ :=
-  (List.range (2*r+1)).map fun j : ℕ => (j : ℤ)-r
-
-theorem mem_tests {r : ℕ} {i : ℤ} (h : -(r : ℤ) ≤ i) (h' : i ≤ r) : i ∈ tests r := by
-  rw [tests,List.mem_map]
-  refine ⟨(i+r).toNat,?_,?_⟩
-  · rw [List.mem_range]
-    omega
-  · omega
-
 def eval (w : Bound) (x y z : ℤ) : ℤ := w.a*x^2 + w.b*y^2 + w.d*z^2
 
 def valid (s : Spectrum) (w : Bound) : Bool :=
   decide (4*w.k < w.a*(s.f-1 : ℤ)+w.b*(s.g-1 : ℤ)+w.d*(s.h-1 : ℤ) ∧
     s.f ≤ 4 ∧ s.g ≤ 6 ∧ s.h ≤ 12) &&
-  (tests 1).all fun x => (tests 2).all fun y => (tests 3).all fun z =>
+  (SymmetricInterval.interval 1).all fun x => (SymmetricInterval.interval 2).all fun y => (SymmetricInterval.interval 3).all fun z =>
     decide (s.f ≤ x^2 ∨ s.g ≤ y^2 ∨ s.h ≤ z^2 ∨ w.eval x y z ≤ w.k) ||
       (s.column x y z).rejects s.c w.mods
 
@@ -78,12 +69,12 @@ theorem column_le (e : valid s w = true) {x y z : ℤ} (hx : x^2 < s.f)
     w.eval x y z ≤ w.k := by
   rw [valid,Bool.and_eq_true,decide_eq_true_eq] at e
   obtain ⟨⟨_,hf,hg,hh⟩,cert⟩ := e
-  have bx : x ∈ tests 1 := by
-    apply mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show (s.f : ℤ) ≤ 4 by omega]
-  have byy : y ∈ tests 2 := by
-    apply mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show (s.g : ℤ) ≤ 6 by omega]
-  have bz : z ∈ tests 3 := by
-    apply mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show (s.h : ℤ) ≤ 12 by omega]
+  have bx : x ∈ SymmetricInterval.interval 1 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show (s.f : ℤ) ≤ 4 by omega]
+  have byy : y ∈ SymmetricInterval.interval 2 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show (s.g : ℤ) ≤ 6 by omega]
+  have bz : z ∈ SymmetricInterval.interval 3 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show (s.h : ℤ) ≤ 12 by omega]
   have q := List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp cert x bx) y byy) z bz
   rw [Bool.or_eq_true,decide_eq_true_eq] at q
   exact (((q.resolve_right (m.permits _)).resolve_left hx.not_ge).resolve_left hy.not_ge).resolve_left

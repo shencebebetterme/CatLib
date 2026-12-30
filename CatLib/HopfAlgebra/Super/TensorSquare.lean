@@ -21,12 +21,12 @@ variable {k A : Type*} [Field k] [AddCommGroup A] [Module k A]
 theorem HasDegree.tmul (ha : HasDegree p i a) (hb : HasDegree p j b) :
     HasDegree (TensorProduct.map p p) (i ^^ j) (a ⊗ₜ[k] b) := by
   rw [HasDegree,TensorProduct.map_tmul,show p a = _ from ha,show p b = _ from hb]
-  cases i <;> cases j <;> simp [sign, neg_tmul, tmul_neg]
+  cases i <;> cases j <;> simp [BoolSign.oriented, neg_tmul, tmul_neg]
 
 theorem HasDegree.second (hb : HasDegree p j b) (a : A) :
     HasDegree (p.lTensor A) j (a ⊗ₜ[k] b) := by
   rw [HasDegree,LinearMap.lTensor_tmul,show p b = _ from hb]
-  cases j <;> simp [sign, tmul_neg]
+  cases j <;> simp [BoolSign.oriented, tmul_neg]
 
 variable [NeZero (2 : k)]
 
@@ -54,11 +54,11 @@ def tensorMul (p : Module.End k A) (m : A →ₗ[k] A →ₗ[k] A) :
 theorem tensorMul_apply (m : A →ₗ[k] A →ₗ[k] A) (a b c d : A)
     (hb : HasDegree p j b) (hc : HasDegree p i c) :
     tensorMul p m (a ⊗ₜ[k] b) (c ⊗ₜ[k] d) =
-      sign (i && j) (m a c ⊗ₜ[k] m b d) := by
+      BoolSign.oriented (i && j) (m a c ⊗ₜ[k] m b d) := by
   rw [tensorMul,twist_apply (hb.second a),TensorProduct.map₂_apply_tmul]
   have e : power (p.rTensor A) j (c ⊗ₜ[k] d) = power p j c ⊗ₜ[k] d := by
     cases j <;> simp [power]
   rw [e,hc.power_apply,TensorProduct.map_tmul,sign_map]
-  cases i && j <;> simp [sign, neg_tmul]
+  cases i && j <;> simp [BoolSign.oriented, neg_tmul]
 
 end CatLib.Super

@@ -19,6 +19,7 @@ set_option backward.isDefEq.respectTransparency false
 
 variable (k : Type*) [Field k] [IsAlgClosed k] {C : Type*} [Category* C] [FusionCategory k C]
 
+omit [IsAlgClosed k] in
 /-- An integer dimension vector singles out the invertible simple classes. -/
 theorem tensorInvertible_iff_of_fpDim_nat (i : SimpleClass C) {m : ℕ}
     (dim : fusionFPDim k i.rep = m) : IsTensorInvertible i.rep ↔ m = 1 := by

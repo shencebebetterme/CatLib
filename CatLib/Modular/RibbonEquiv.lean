@@ -5,7 +5,7 @@ Created: 2026-12-30 01:06:31 +08:00
 -/
 module
 
-public import CatLib.Modular.PositiveTwist
+public import CatLib.Modular.TwistTransport
 public import CatLib.TensorCategory.Equivalence.Modular
 public import CatLib.TensorCategory.BraidedAutoequivalence
 
@@ -20,8 +20,6 @@ This requires neither positivity nor a choice of complex embedding.
 noncomputable section
 namespace CatLib.LinearBraidedEquivalence
 open CategoryTheory FusionCenter
-attribute [local instance] Abelian.hasFiniteBiproducts
-set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
     {C D : Type*} [Category* C] [Category* D]
@@ -32,10 +30,8 @@ include h
 
 /-- The scalar twist on the corresponding simple representative. -/
 theorem twistScalar_map (i : SimpleClass C) :
-    twistScalar k s (SimpleClass.mapEquivalence E.equiv.functor i) = twistScalar k r i := by
-  apply twistScalar_of_iso _ _ (SimpleClass.mapRepIso _ _)
-  erw [← h, ← twistScalar_smul_id k r, Functor.map_smul, E.equiv.functor.map_id]
-  rfl
+    twistScalar k s (SimpleClass.mapEquivalence E.equiv.functor i) = twistScalar k r i :=
+  twistScalar_map_equivalence r s E.equiv h i
 
 omit [IsAlgClosed k] in
 /-- The categorical S-matrix is functorial for the same bijection of simples. -/

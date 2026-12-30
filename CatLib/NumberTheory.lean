@@ -35,5 +35,6 @@ public import CatLib.NumberTheory.WittTrace
 public import CatLib.NumberTheory.CongruenceProjection.Local
 public import CatLib.NumberTheory.CongruenceProjection.Centered
 public import CatLib.NumberTheory.CongruenceProjection.Quadratic
+public import CatLib.NumberTheory.QuadraticAutomorphism
 
 /-! # Algebraic integers, cyclotomic fields and moment bounds -/

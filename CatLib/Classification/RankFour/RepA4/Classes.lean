@@ -44,13 +44,13 @@ theorem braidedInvariant_forget (P : RibbonModel) :
 def realization (b : Bool) : RibbonModel :=
   RibbonRealization.ofTable ℂ laws (Model b) (labels b) (table b) (triality b).ribbon
 
-theorem realization_twist (b : Bool) : ribbonInvariant (realization b) = spin b :=
+theorem realization_twist (b : Bool) : ribbonInvariant (realization b) = BoolSign.sign b :=
   triplet_twist b
 
 /-- The parameter space of exceptional twists, indexed by the choice of plane. -/
 def signs : Bool ≃ {z : ℂ // z ^ 2 = 1} := by
   refine Equiv.ofBijective
-    (fun b => ⟨spin b,by rw [← Units.val_pow_eq_pow_val,spin_sq]; rfl⟩) ⟨?_,?_⟩
+    (fun b => ⟨BoolSign.sign b,by rw [← Units.val_pow_eq_pow_val,spin_sq]; rfl⟩) ⟨?_,?_⟩
   · exact fun b c h => spin_injective (Units.ext (congrArg Subtype.val h))
   · rintro ⟨z,h⟩
     rcases sq_eq_one_iff.mp h with rfl|rfl

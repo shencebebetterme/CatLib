@@ -91,11 +91,6 @@ theorem Lifts.trans {e : ModularDataEquiv k r s} {f : ModularDataEquiv k s t}
   exact ⟨F.equiv.functor.mapIso (SimpleClass.mapRepIso E.equiv.functor i).symm ≪≫
     (SimpleClass.mapRepIso F.equiv.functor _).symm⟩
 
-/-- The distinguished label equivalence induced by transport of ribbons. -/
-def transport (E : LinearBraidedEquivalence k C D) (r : RibbonStructure C) :
-    ModularDataEquiv k r (RibbonStructure.equivOfBraided E.equiv r) :=
-  ofPreservesTwist k _ _ E (RibbonStructure.map_equivOfBraided E.equiv r)
-
 theorem transport_lifts (E : LinearBraidedEquivalence k C D) (r : RibbonStructure C) :
     (transport E r).Lifts :=
   ⟨E,RibbonStructure.map_equivOfBraided E.equiv r,rfl⟩

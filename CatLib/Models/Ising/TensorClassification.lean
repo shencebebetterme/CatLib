@@ -54,7 +54,7 @@ theorem Marking.existsUnique_tensor (Q : Marking C) :
   obtain ⟨D,cat,fus,E,lin,⟨mon⟩⟩ := FusionCategory.exists_standard_model ℂ C
   let := Functor.additive_of_preserves_binary_products E.functor
   let := SimpleClass.fintype ℂ D
-  obtain ⟨dim,np⟩ := marking_iff.mp ⟨Q.mapAlong E⟩
+  obtain ⟨dim,np⟩ := marking_iff.mp ⟨Q.transport E⟩
   obtain ⟨ε,F,⟨m⟩,l⟩ := FusionGrading.isingEquivalence_of_four_nonpointed dim np
   have h : IsTensorEquivalent ℂ C (TensorModel ε) := by
     let := Functor.additive_of_preserves_binary_products F.functor

@@ -9,6 +9,7 @@ public import CatLib.FusionCategory.Grothendieck.RulesEquiv
 public import CatLib.FusionCategory.CentralizerTest
 public import CatLib.FusionCategory.MugerLattice
 public import CatLib.Modular.NormalizedRibbonComparison
+public import CatLib.Modular.DataTransport
 
 /-! # Fusion rules and centralizers from the S-matrix
 
@@ -28,13 +29,6 @@ variable (k : Type*) [Field k] [IsAlgClosed k] {C D : Type*} [Category* C] [Cate
   [BraidedFusionCategory k C] [BraidedFusionCategory k D]
   (r : RibbonStructure C) (s : RibbonStructure D)
 
-/-- Match the labels of two ribbon fusion categories, the unit and the
-unnormalized Hopf links. -/
-structure SMatrixEquiv where
-  labels : SimpleClass C ≃ SimpleClass D
-  unit : labels (fusionUnitClass k) = fusionUnitClass k
-  entry : ∀ i j, r.sMatrix k i j = s.sMatrix k (labels i) (labels j)
-
 namespace SMatrixEquiv
 variable {k r s} (e : SMatrixEquiv k r s)
 
@@ -47,15 +41,6 @@ omit [IsAlgClosed k] in
 theorem normalized (i j : SimpleClass C) :
     normalizedRibbonMatrix k r i j = normalizedRibbonMatrix k s (e.labels i) (e.labels j) := by
   simp only [normalizedRibbonMatrix,of_apply,e.entry,e.dimension]
-
-omit [IsAlgClosed k] in
-include e in
-/-- Reindex both axes by the same bijection. This preserves the determinant. -/
-theorem modular_iff : r.IsModular k ↔ s.IsModular k := by
-  let := SimpleClass.fintype k C
-  have h : r.sMatrix k = (s.sMatrix k).submatrix e.labels e.labels :=
-    Matrix.ext e.entry
-  rw [r.isModular_iff_det_ne_zero k, s.isModular_iff_det_submatrix_ne_zero k e.labels, h]
 
 variable [CharZero k]
 

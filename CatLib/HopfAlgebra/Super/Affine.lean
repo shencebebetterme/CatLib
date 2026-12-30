@@ -57,7 +57,7 @@ structure HopfSuperalgebra where
 Hopf superalgebra, as in EGNO 9.11.11. -/
 structure AffineSupergroup extends HopfSuperalgebra k H where
   supercomm : ∀ i j x y, HasDegree parity i x → HasDegree parity j y →
-    mul x y = sign (i && j) (mul y x)
+    mul x y = BoolSign.oriented (i && j) (mul y x)
 
 local notation "D" => WithConv (Dual k H)
 
@@ -102,7 +102,7 @@ def superalgebra : HopfSuperalgebra K A where
 
 def Supercommutative : Prop := ∀ (i j : Bool) (x y : A),
   HasDegree z.parity.toLinearMap i x → HasDegree z.parity.toLinearMap j y →
-    z.superMul x y = sign (i && j) (z.superMul y x)
+    z.superMul x y = BoolSign.oriented (i && j) (z.superMul y x)
 
 def group (h : z.Supercommutative) : AffineSupergroup K A := ⟨z.superalgebra,h⟩
 

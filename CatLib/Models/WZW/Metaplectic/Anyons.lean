@@ -113,7 +113,7 @@ theorem odd_labels {n : ℕ} (hn : 1 ≤ n) :
       norm_num
       fin_cases x
       · exact SlTwo.SU2.Four.fundamental
-      exact (SlTwo.SU2.qdim_rev 4 1).trans SlTwo.SU2.Four.fundamental
+      exact (SlTwo.qdim_reflect 4 1).trans SlTwo.SU2.Four.fundamental
   have p : 2 ≤ n := by omega
   rw [(odd_big hn h).1,(odd_big hn h).2]
   let m := quantumModel (.B n p) 2

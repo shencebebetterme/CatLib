@@ -7,7 +7,7 @@ module
 
 public import CatLib.AlgebraicGeometry.FamilyAlgebra
 public import CatLib.AlgebraicGeometry.PolyMap
-import CatLib.AlgebraicGeometry.CommonPoint
+import CatLib.AlgebraicGeometry.DenseSpecialization
 
 /-! # The ideal of a vector-valued polynomial equation
 
@@ -56,6 +56,25 @@ theorem Family.point_surjective :
   refine ⟨b.equivFun.symm u,hom_ext k id fun i => ?_⟩
   rw [point_coord]
   exact congrFun (b.equivFun.apply_symm_apply u) i
+
+/-- For a finitely generated algebra, a family covering all points over
+an algebraically closed extension detects properness of every ideal. -/
+theorem proper_iff_of_point_surjective {K : Type*} [Field K] [Algebra k K] [IsAlgClosed K]
+    {A X : Type*} [CommRing A] [Algebra k A] [Algebra.FiniteType k A] {point : X → A →ₐ[k] K}
+    (surj : Function.Surjective point) (I : Ideal A) :
+    I ≠ ⊤ ↔ ∃ x, I ≤ RingHom.ker (point x) := by
+  constructor
+  · intro h
+    have : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr h
+    obtain ⟨q⟩ := exists_generic_point (algebraMap k K).injective (algebraMap k (A ⧸ I)).injective
+    obtain ⟨x,hx⟩ := surj (q.comp (Ideal.Quotient.mkₐ k I))
+    refine ⟨x,?_⟩
+    rw [hx]
+    intro a ha
+    change q (Ideal.Quotient.mk I a) = 0
+    rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha,map_zero]
+  · rintro ⟨x,hx⟩
+    exact ne_top_of_le_ne_top (RingHom.ker_ne_top _) hx
 
 namespace EquationIdeal
 variable {p : V → W} (hp : IsPolyMap k p)
@@ -114,21 +133,9 @@ theorem finite_components :
 
 theorem proper_iff [IsAlgClosed k] :
     equationIdeal hp ≠ ⊤ ↔ ∃ x, p x = 0 := by
-  constructor
-  · intro h
-    let A := familyAlgebra k (id : V → V)
-    let I := equationIdeal hp
-    have := familyAlgebra_finiteType k (id : V → V)
-    have : Nontrivial (A ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr h
-    obtain ⟨q⟩ := exists_point k (A ⧸ I)
-    obtain ⟨x,hx⟩ := Family.point_surjective (q.comp (Ideal.Quotient.mkₐ k I))
-    refine ⟨x,(le_ker_iff hp x).mp ?_⟩
-    rw [hx]
-    intro a ha
-    change q (Ideal.Quotient.mk I a) = 0
-    rw [Ideal.Quotient.eq_zero_iff_mem.mpr ha,map_zero]
-  · rintro ⟨x,hx⟩
-    exact ne_top_of_le_ne_top (RingHom.ker_ne_top _) ((le_ker_iff hp x).mpr hx)
+  have := familyAlgebra_finiteType k (id : V → V)
+  rw [proper_iff_of_point_surjective Family.point_surjective]
+  simp only [le_ker_iff]
 
 end EquationIdeal
 end CatLib.Affine

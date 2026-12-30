@@ -6,7 +6,7 @@ Created: 2026-12-30 02:47:17 +08:00
 module
 
 public import CatLib.Classification.RankFive.NormalizeDescent
-import CatLib.Classification.RankFive.PairBounds
+public import CatLib.Classification.RankFive.PairBounds
 import CatLib.NumberTheory.QuadraticEmbeddings
 
 /-! # Quadratic descent with a second pair

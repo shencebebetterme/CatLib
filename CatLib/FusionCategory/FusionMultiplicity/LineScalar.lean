@@ -8,6 +8,7 @@ module
 public import CatLib.FusionCategory.FusionMultiplicity.GaugeTransport
 public import CatLib.CategoryTheory.Monoidal.Isomorphic
 public import CatLib.CategoryTheory.Linear.SchurIso
+import CatLib.LinearAlgebra.ScalarMatrix
 
 /-! # A trivial tensor functor acts by scalars on each vertex
 
@@ -53,12 +54,10 @@ theorem Carries.scalar_of_iso (f : P.Carries F id T) (h : MonoidallyIsomorphic F
   have li : LinearIndependent k (P.slotVertex a b c) :=
     (N.slot_independent k a b c).comp (fun i => ⟨i,all i⟩)
       (fun _ _ h => congrArg Subtype.val h)
-  refine ⟨↑(s a * s b / s c),?_⟩
-  ext i l
-  apply Fintype.linearIndependent_iffₛ.mp li (T a b c i) (((↑(s a * s b / s c) : k) • 1 : Matrix M M k) i) ?_ l
+  refine ⟨↑(s a * s b / s c), (li.matrix_eq_smul_one_iff _ _).mpr fun i => ?_⟩
   have t := hj a b c i
   rw [hs,hs,hs,mapVertex_scale,mapVertex_iso_id] at t
-  simpa [Matrix.one_apply] using t.symm
+  exact t.symm
 
 end FusionMultiplicity.Rules.Recoupling
 end CatLib

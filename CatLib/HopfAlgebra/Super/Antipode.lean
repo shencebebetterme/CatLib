@@ -27,7 +27,7 @@ theorem Super.HasDegree.first {k A : Type*} [Field k] [AddCommGroup A] [Module k
     {p : Module.End k A} {i : Bool} {a : A} (h : HasDegree p i a) (b : A) :
     HasDegree (p.rTensor A) i (a ⊗ₜ[k] b) := by
   rw [HasDegree,LinearMap.rTensor_tmul,show p a = _ from h]
-  cases i <;> simp [sign,neg_tmul]
+  cases i <;> simp [BoolSign.oriented,neg_tmul]
 
 namespace ParityCharacter
 variable {k H : Type*} [Field k] [Ring H] [HopfAlgebra k H] (z : ParityCharacter k H)

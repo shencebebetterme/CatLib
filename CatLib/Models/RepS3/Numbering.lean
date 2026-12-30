@@ -72,19 +72,14 @@ theorem Marking.indices_unit (Q : Marking C) : Q.indices 0 = fusionUnitClass ℂ
 
 /-- A tensor equivalence respects the prescribed labellings. -/
 theorem Marking.map_indices (Q : Marking C) (R : Marking D)
-    (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] :
+    (E : C ≌ D) [E.functor.Monoidal] :
     Q.indices.trans (SimpleClass.equivOfEquivalence E) = R.indices :=
   (RankThree.table_laws .repS3).map_indices Q R E trivial_automorphisms
 
-/-- Transport the prescribed basis along a linear tensor equivalence. -/
-def Marking.mapAlong (Q : Marking C) (E : C ≌ D) [E.functor.Additive]
-    [E.functor.Linear ℂ] [E.functor.Monoidal] : Marking D :=
-  (RankThree.table_laws .repS3).mapMarking Q E
-
-/-- Every linear tensor equivalence carries the marked simples to the
+/-- Every tensor equivalence carries the marked simples to the
 corresponding marked simples. -/
 theorem Marking.map (Q : Marking C) (R : Marking D)
-    (E : C ≌ D) [E.functor.Additive] [E.functor.Linear ℂ] [E.functor.Monoidal] (i : Fin 3) :
+    (E : C ≌ D) [E.functor.Monoidal] (i : Fin 3) :
     Nonempty (E.functor.obj (Q.indices i).rep ≅ (R.indices i).rep) :=
   (RankThree.table_laws .repS3).map_simple Q R E trivial_automorphisms i
 

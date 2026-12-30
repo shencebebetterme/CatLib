@@ -77,5 +77,10 @@ public import CatLib.TensorCategory.Module.OrbitScalarNaturality
 public import CatLib.TensorCategory.Module.OrbitTransformations
 public import CatLib.TensorCategory.Ribbon.Balanced.Equivalence
 public import CatLib.TensorCategory.Deligne.Detection
+public import CatLib.TensorCategory.Deligne.Retracts
+public import CatLib.TensorCategory.Equivariantization.CosetDiagram
+public import CatLib.TensorCategory.Equivariantization.CosetStages
+public import CatLib.TensorCategory.Pivotal.SelfPairingSum
+public import CatLib.TensorCategory.Ribbon.ScalarChannels
 
 /-! # Tensor categories, module categories and ribbon structures -/

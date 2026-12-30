@@ -33,6 +33,13 @@ These contributions include the [bimonad extensionality lemma](../../CatLib/Cate
 and [multifusion 2-categories](../../CatLib/TwoCategory/Classification/Multifusion.lean).
 The original source notices continue to apply to the adapted proofs.
 
+Several adaptations now serve other subjects as well. The shared modules
+include [linearity of adjoints](../../CatLib/CategoryTheory/Linear/Adjoints.lean),
+[the squared norm of invertible objects](../../CatLib/FusionCategory/Dimension/SquaredNorm/Invertible.lean),
+[conjugation of functors](../../CatLib/TensorCategory/Unitary/Conjugate.lean)
+and [Frobenius–Perron dimensions of products](../../CatLib/TensorCategory/Deligne/FPDimension.lean).
+The last module supplies the argument used for both Gauss sums and Witt products.
+
 ## Finite tensor categories
 
 [Shimizu's nondegeneracy theorem](../../CatLib/TensorCategory/Center/CoendPairing.lean)

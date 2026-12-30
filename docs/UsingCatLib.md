@@ -34,6 +34,34 @@ and [ADE classification](../results/ADEModuleGraphs.lean). It also covers
 
 For example, [the grading client](../Tests/GradingImports.lean) proves weak integrality and compares isocategorical groups without importing rank-three classification. For the prime-square classification, add `import CatLib.FusionCategory.Grading.PrimeSquareTransfer`.
 
+## Finding the shared definitions
+
+For modular data, choose the input first. Given an integral row basis, use
+[`ModularDatum.realizable_iff_proper`](../CatLib/Modular/DatumIdeal.lean).
+Given a labelled pair of matrices, use
+[`ModularDatum.jointRealizable_iff_proper`](../CatLib/Modular/JointIdeal.lean).
+For a fixed fusion rule and duality, use
+[`Rules.realizesMatrices_iff_proper`](../CatLib/Modular/FixedMultiplicity.lean).
+The [guide to conventions and hypotheses](ModularLifts.md) also treats
+recognition on a fixed category and lifting symmetries.
+
+Several constructions that used to live in individual applications now
+share the following entry points. The names below are relative to `CatLib`.
+
+| Earlier use | Shared construction |
+| --- | --- |
+| Tensor adjunctions in `Semisimple` and `FusionCategory.HomFinrank` | [`tensorLeftHomLinearEquiv k` and `tensorRightHomLinearEquiv k`](../CatLib/CategoryTheory/Monoidal/Duality/RigidLinear.lean) |
+| Maps into or out of a biproduct in those namespaces | [`homBiproductLinearEquiv k X V` and `biproductHomLinearEquiv k V X`](../CatLib/CategoryTheory/Linear/Biproduct.lean) |
+| Transporting a marking on `Fin n` with `mapMarking` or `mapAlong` | [`Categorification.transport`](../CatLib/TensorCategory/Semisimple/MarkingTransport.lean) works for any label type. [Ribbon transport](../CatLib/Modular/MarkingTransport.lean) also tracks the two matrices. |
+| Reconstructing a split category with an explicit double-dual isomorphism for each simple | `FusionCategory.splitRecouplingPresentation split` takes the splitting alone. See the [fusion space results](../results/FusionSpaces.lean). |
+| Multiplicativity in Gauss sums and Witt products | [`TensorCategory.FPdim_map_prod_of_additive`](../CatLib/TensorCategory/Deligne/FPDimension.lean) uses the two additive slices at the units. |
+| `RibbonStructure.isModular_iff_isMugerNondegenerate_over` | [`RibbonStructure.isModular_iff_trivialMuger`](../CatLib/Modular/NondegenerateSMatrix.lean) |
+
+For the linear equivalence relations used in braided finiteness arguments,
+import [`CatLib.TensorCategory.Ribbon.LinearEquivalence`](../CatLib/TensorCategory/Ribbon/LinearEquivalence.lean).
+For exterior products of functors, the [Deligne product index](../results/DeligneTensorProduct.lean)
+gives separate tests for fullness, faithfulness and equivalence.
+
 ## Find a construction
 
 | Working with | Start here |

@@ -55,8 +55,7 @@ on modules over the transparent function algebra. -/
     (M := (functionAlgebra k G).X)
   let a := CommMon.mk (Alg).X
   let tr := γ.neutralRepresentation_centralizes (functionAlgebra k G).X
-  let sep := (functionAlgebra_separable k G).map γ.neutralRepresentation (functionAlgebra k G).X
-  exact RightModules.augmentedExtensionBraided (H) a tr γ.neutralFunctionImage_transparent γ.restrictionCharacter sep
+  exact RightModules.augmentedExtensionBraided (H) a tr γ.neutralFunctionImage_transparent γ.restrictionCharacter
 
 /-- EGNO 8.23.11. The de-equivariantization of the centralizer of Rep(G)
 in Z(C) is braided tensor equivalent over k to the center of the neutral component. -/

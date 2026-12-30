@@ -82,7 +82,7 @@ theorem marked_form (Q : PreMetricForm ℂ H) (inv : ∀ g a, Q.q (ρ g a) = Q.q
     have t := Q.polar_mul (e Klein.x) (e Klein.x) (e Klein.y)
     rw [← sq,← map_pow,Klein.square,map_one,p,← sq,inv_pow] at t
     simpa [polarization,Q.q_one] using t.symm
-  have sign : ∃ b, q = spin b := by
+  have sign : ∃ b, q = BoolSign.sign b := by
     have sqc : (q : ℂ) ^ 2 = 1 := by rw [← Units.val_pow_eq_pow_val,square]; rfl
     rcases sq_eq_one_iff.mp sqc with d|d
     · exact ⟨false,Units.ext d⟩

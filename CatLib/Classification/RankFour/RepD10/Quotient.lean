@@ -78,7 +78,7 @@ theorem embedding :
   rw [← invertibles_property ℂ C]
   exact prime_embedding Two prime _ (transparent h) (pointed_tannakian h) (mass h)
 
-variable (F : FDRep ℂ Two ⥤ C) [F.Additive] [F.Linear ℂ] [F.Full] [F.Faithful]
+variable (F : FDRep ℂ Two ⥤ C) [F.Additive] [F.Full] [F.Faithful]
 
 theorem embedding_image [F.Monoidal] : F.essImage = pointedSubcategory := by
   let := SimpleClass.fintype ℂ C
@@ -88,7 +88,7 @@ theorem embedding_central [F.Monoidal] : ∀ V X, Centralizes X (F.obj V) := by
   let := SimpleClass.fintype ℂ C
   exact IsometricAction.embedding_central Two (dims h) prime (mass h) (transparent h) F
 
-variable [F.Braided]
+variable [F.Braided] [F.Linear ℂ]
 
 theorem regular_quotient :
     letI := braidedFusion F (embedding_central h F)

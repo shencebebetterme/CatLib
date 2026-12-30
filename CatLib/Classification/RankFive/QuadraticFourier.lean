@@ -76,7 +76,7 @@ private theorem fourier_action {k N : ℕ} [NeZero N] (sf : Squarefree k) (large
     ∃ ξ : DirichletCharacter ℂ N, fundamentalDiscriminant k ∣ ξ.conductor ∧
       ∀ (v : (ZMod N)ˣ) (σ : ℂ ≃+* ℂ),
       σ (ZMod.stdAddChar (1:ZMod N)) = ZMod.stdAddChar (1:ZMod N)^(v:ZMod N).val →
-      ∃ π : Equiv.Perm Bool, (∀ b, weight b = ξ v * weight (π b)) ∧
+      ∃ π : Equiv.Perm Bool, (∀ b, BoolSign.signScalar b = ξ v * BoolSign.signScalar (π b)) ∧
         ∀ (b : Bool) (z : L), σ (embeddings ρ b z) = embeddings ρ (π b) z := by
   let ζ := ZMod.stdAddChar (1:ZMod N)
   have root := stdAddChar_one_primitive N
@@ -122,12 +122,12 @@ private theorem perron_injective : Function.Injective r.perron := by
 
 private theorem fourier_value {z : ℂ} {x y : ℝ} (first : z⁻¹ = (x:ℂ))
     (back : ρ (x:ℂ) = (y:ℂ)) :
-    ‖∑ b, weight b * (embeddings ρ b z)⁻¹‖^2 = (x-y)^2 := by
+    ‖∑ b, BoolSign.signScalar b * (embeddings ρ b z)⁻¹‖^2 = (x-y)^2 := by
   rw [norm_inv_sum,← map_inv₀,first,back,← Complex.ofReal_sub]
   rw [Complex.norm_real,Real.norm_eq_abs,sq_abs]
 
 private theorem ordinary_value :
-    ∑ i, ‖∑ b, weight b * (embeddings ρ b (dualCodegree (r.perron i)))⁻¹‖^2 =
+    ∑ i, ‖∑ b, BoolSign.signScalar b * (embeddings ρ b (dualCodegree (r.perron i)))⁻¹‖^2 =
       2 * (r.x 1 - r.x 0)^2 := by
   have v0 : (dualCodegree (r.perron false))⁻¹ = (r.x 0:ℂ) := r.perron_codegree false
   have v1 : (dualCodegree (r.perron true))⁻¹ = (r.x 1:ℂ) :=
@@ -137,7 +137,7 @@ private theorem ordinary_value :
   ring
 
 private theorem signed_value :
-    ∑ i, ‖∑ b, weight b * (embeddings ρ b (f (r.χ i)))⁻¹‖^2 =
+    ∑ i, ‖∑ b, BoolSign.signScalar b * (embeddings ρ b (f (r.χ i)))⁻¹‖^2 =
       2 * ((r.q 1 - r.q 0)^2 + (r.q 3 - r.q 2)^2) := by
   have inv (i : Fin 5) : (f (r.χ i))⁻¹ = (r.q i:ℂ) := by
     rw [← r.codeg_eq,← Complex.ofReal_inv,codeg,inv_inv]
@@ -162,7 +162,7 @@ theorem fourier {k : ℕ} (sf : Squarefree k) (large : 1 < k)
     (dimensionField_le_center_twistLevel C (stdAddChar_one_primitive N))
   obtain ⟨joint,minus,plus⟩ := quotient_conductor_bounds C (embeddings ρ)
     (embeddings_injective (r.xmem 0) r.move) r.perron r.perron_injective r.χ r.χ_injective
-    ξ weight weight_norm act
+    ξ BoolSign.signScalar weight_norm act
   simp only [r.ordinary_value,r.signed_value,Fintype.card_bool,Nat.cast_ofNat] at joint minus plus
   have cp := Nat.pos_of_ne_zero ξ.conductor_ne_zero
   have disc : (0:ℝ) < fundamentalDiscriminant k := by exact_mod_cast Nat.pos_of_dvd_of_pos dvd cp

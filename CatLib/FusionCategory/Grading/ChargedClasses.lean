@@ -19,6 +19,7 @@ equivalence relation, with an inverse respecting the degrees of zero objects.
 @[expose] public section
 noncomputable section
 namespace CatLib
+open TensorFunctor (factorComposite)
 open CategoryTheory MonoidalCategory PicardMultiplication PreservesHalfBraiding
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
@@ -140,7 +141,7 @@ theorem Equivalent.trans (h : X.Equivalent Y) (d : Y.Equivalent Z) : X.Equivalen
       additive := inferInstanceAs F.Additive
       linear := inferInstanceAs (F.Linear k)
       degree x := (q.degree _).trans (p.degree x) }
-  exact (X.equivalent_iff Z).mpr ⟨t,paste i j,inferInstanceAs (paste i j).hom.IsMonoidal,u.trans v⟩
+  exact (X.equivalent_iff Z).mpr ⟨t,factorComposite i j,inferInstanceAs (factorComposite i j).hom.IsMonoidal,u.trans v⟩
 
 variable (k G B)
 

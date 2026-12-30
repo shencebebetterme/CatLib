@@ -7,11 +7,50 @@ import CatLib.FusionCategory.GoodReduction.SplitLift
 
 open CatLib CategoryTheory IsLocalRing CatLib.FusionMultiplicity.Rules
 
+section Reconstruction
+universe z
+variable {I k : Type z} [Field k] [Fintype I] [DecidableEq I]
+    {C : Type*} [Category.{z} C] [FusionCategory k C] (split : IsSplit k C)
+
+example : Nonempty (RecouplingPresentation k C) :=
+  ⟨FusionCategory.splitRecouplingPresentation split⟩
+
+example (e : I ≃ SimpleClass C) (i : I) :
+    Nonempty ((FusionCategory.splitRecouplingPresentationOn split e).equiv.functor.obj
+      (GradedVec.line k i) ≅ (e i).rep) :=
+  ⟨FusionCategory.splitRecouplingPresentationOnLineIso split e i⟩
+
+#print axioms BasedRingData.rigidFormOfPresentation
+#print axioms FusionCategory.splitRecouplingPresentationOn
+#print axioms FusionCategory.splitRecouplingPresentationOnLineIso
+end Reconstruction
+
+section Descent
+universe z
+variable {I : Type z} {M : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M]
+    {N : FusionMultiplicity.Rules I M}
+
+example {R S : Type z} [CommRing R] [CommRing S] (g : R →+* S) [IsLocalHom g]
+    (A : N.Recoupling R) (D : {D : N.RigidForm S // D.data = A.map g}) :
+    ((RigidForm.fiberEquiv g A).symm D).val.dual = D.val.dual := rfl
+
+example {k K : Type z} [Field k] [Field K] (g : k →+* K) (A : N.Recoupling k)
+    (d : I → I) (hd : Function.Involutive d)
+    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) :
+    Nonempty (RigidCategory (A.map g).Space) ↔ Nonempty (RigidCategory A.Space) :=
+  A.nonempty_rigid_map_iff g d hd hv
+
+#print axioms RigidForm.fiberEquiv
+#print axioms RigidForm.map_descend
+#print axioms Recoupling.nonempty_rigid_map_iff
+end Descent
+
 variable {R k : Type} [CommRing R] [IsLocalRing R] [IsAdicComplete (maximalIdeal R) R]
     [Field k] {C : Type*} [Category.{0} C] [FusionCategory k C]
     (f : R →+* k) (surj : Function.Surjective f) (split : IsSplit k C)
     (s : ∀ i : SimpleClass C, i.rep ≅ (doubleDual C).obj i.rep)
     (hd : categoricalDimOfIso k s ≠ 0)
+
 include surj split hd
 
 example {K : Type} [Field K] (g : R →+* K) :

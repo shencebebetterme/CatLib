@@ -44,6 +44,19 @@ namespace CentralMonObj
 
 attribute [reassoc] one mul
 
+/-- Agreement on the underlying crossing maps determines the central structure. -/
+theorem ext_half {A : C} [MonObj A] {c d : CentralMonObj A}
+    (e : ∀ X : C, (c.half.β X).hom = (d.half.β X).hom) : c = d := by
+  have h : c.half.β = d.half.β := funext fun X => Iso.ext (e X)
+  have h' : c.half = d.half := by
+    generalize c.half = u, d.half = v at h ⊢
+    cases u
+    cases v
+    congr
+  cases c
+  cases d
+  congr
+
 /-- Forget the central structure on a commutative algebra object in `Z(C)`,
 retaining its given half-braiding as a central structure on the image algebra. -/
 @[instance_reducible] def ofCenter (L : Mon (Center C)) [IsCommMonObj L.X] :

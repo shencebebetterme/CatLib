@@ -5,6 +5,7 @@ Created: 2026-12-30 12:37:33 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.FactorComposite
 public import CatLib.CategoryTheory.Monoidal.MapAugmentation
 
 /-! # Algebra maps induced by monoidal triangles
@@ -59,23 +60,6 @@ theorem factorAlgebraMap_eq_iff (f : R.mapMon.obj (Mon.trivial D) ⟶ S.mapMon.o
   change 𝟙 _ ≫ a.counit.app (𝟙_ D) ≫ inv (𝟙 _) =
     F.map (𝟙 _) ≫ a.counit.app (𝟙_ D)
   simp
-
-/-- Pasting two triangles, with the standard associator on functors. -/
-def factorComposite : F ⋙ U ⋙ V ≅ Q :=
-  (Functor.associator F U V).symm ≪≫ Functor.isoWhiskerRight i V ≪≫ j
-
-instance factorComposite_monoidal : (factorComposite i j).hom.IsMonoidal := by
-  simp only [factorComposite,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerRight_hom]
-  infer_instance
-
-@[simp] theorem factorComposite_inv_app {A B D E : Type*}
-    [Category* A] [Category* B] [Category* D] [Category* E]
-    {F : A ⥤ D} {T : A ⥤ B} {Q : A ⥤ E} {U : D ⥤ B} {V : B ⥤ E}
-    (i : F ⋙ U ≅ T) (j : T ⋙ V ≅ Q) (X : A) :
-    (factorComposite i j).inv.app X = j.inv.app X ≫ V.map (i.inv.app X) := by
-  change (_ ≫ _) ≫ 𝟙 _ = _
-  rw [Category.comp_id]
-  rfl
 
 /-- Evaluating through the first algebra map gives the character of
 the pasted triangle. -/

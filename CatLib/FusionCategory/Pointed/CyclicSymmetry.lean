@@ -23,7 +23,7 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-variable (k : Type*) [Field k] [IsAlgClosed k] {D : Type*} [Category* D]
+variable (k : Type*) [Field k] {D : Type*} [Category* D]
     [PointedFusionCategory k D]
 
 theorem self_of_odd [SymmetricCategory D] (x : (Skeleton D)ˣ)
@@ -50,6 +50,6 @@ theorem symmetry_unique [IsCyclic (Skeleton D)ˣ] (odd : Odd (Nat.card (Skeleton
   have cover := (units_groupOfSimples k D).cover_of_generator gen
   have ox := Odd.of_dvd_nat odd (orderOf_dvd_natCard x)
   refine braiding_ext_of_levels (k := k) cover _ _ ?_
-  exact (@self_of_odd k _ _ D _ _ b x ox).trans (@self_of_odd k _ _ D _ _ c x ox).symm
+  exact (@self_of_odd k _ D _ _ b x ox).trans (@self_of_odd k _ D _ _ c x ox).symm
 
 end CatLib.PointedBraiding

@@ -59,13 +59,11 @@ def ofTable (h : t.Laws a d) (e : Fin n ≃ SimpleClass C) (ht : categoryTable �
     (inferInstanceAs (CStarCategory C)) (inferInstanceAs (UnitaryMonoidalCategory C))
 
 /-- Transfer the numbering along a tensor equivalence from a unitary category. -/
-def ofEquivalence (P : Realization ℂ h) (e : C ≌ P.C) [e.functor.Additive]
-    [e.functor.Linear ℂ] [e.functor.Monoidal] : UnitaryRealization.{u,v} h :=
+def ofEquivalence (P : Realization ℂ h) (e : C ≌ P.C) [e.functor.Monoidal] : UnitaryRealization.{u,v} h :=
   @UnitaryRealization.mk _ _ _ _ h (P.ofEquivalence e)
     (inferInstanceAs (CStarCategory C)) (inferInstanceAs (UnitaryMonoidalCategory C))
 
-theorem ofEquivalence_labels (P : Realization ℂ h) (e : C ≌ P.C) [e.functor.Additive]
-    [e.functor.Linear ℂ] [e.functor.Monoidal] (i : Fin n) :
+theorem ofEquivalence_labels (P : Realization ℂ h) (e : C ≌ P.C) [e.functor.Monoidal] (i : Fin n) :
     SimpleClass.equivOfEquivalence e ((ofEquivalence P e).labels i) = P.labels i :=
   P.ofEquivalence_labels e i
 
@@ -73,13 +71,13 @@ theorem ofEquivalence_labels (P : Realization ℂ h) (e : C ≌ P.C) [e.functor.
 the concrete category and its tensor functor. -/
 def ofTableEquivalence {D : Type*} [Category* D] [FusionCategory ℂ D]
     (h : t.Laws a d) (labels : Fin n ≃ SimpleClass D) (ht : categoryTable ℂ labels = t)
-    (e : C ≌ D) [A : e.functor.Additive] [L : e.functor.Linear ℂ] [M : e.functor.Monoidal] :
+    (e : C ≌ D) [M : e.functor.Monoidal] :
     UnitaryRealization.{u,v} h :=
-  @ofEquivalence _ _ _ _ h C _ _ (.ofTable ℂ h D labels ht) e A L M
+  @ofEquivalence _ _ _ _ h C _ _ (.ofTable ℂ h D labels ht) e M
 
 theorem ofTableEquivalence_labels {D : Type*} [Category* D] [FusionCategory ℂ D]
     (h : t.Laws a d) (labels : Fin n ≃ SimpleClass D) (ht : categoryTable ℂ labels = t)
-    (e : C ≌ D) [e.functor.Additive] [e.functor.Linear ℂ] [e.functor.Monoidal] (i : Fin n) :
+    (e : C ≌ D) [e.functor.Monoidal] (i : Fin n) :
     SimpleClass.equivOfEquivalence e ((ofTableEquivalence h labels ht e).labels i) = labels i :=
   (SimpleClass.equivOfEquivalence e).apply_symm_apply _
 

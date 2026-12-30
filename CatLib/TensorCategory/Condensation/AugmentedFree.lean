@@ -32,15 +32,15 @@ attribute [local instance] strongSourceComm
 /-- A braided augmented extension factors the original tensor functor through
 free modules by a monoidal natural isomorphism. -/
 theorem augmentedFreeIso_monoidal (tr : ∀ X : C, Centralizes X A.X)
-    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) (sep : IsSeparableAlgebraObject A.X) :
+    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) :
     letI := braidedOfTransparent A.toMon.X tr
-    letI := augmentedExtensionBraided F A tr tr' χ sep
+    letI := augmentedExtensionBraided F A tr tr' χ
     NatTrans.IsMonoidal (augmentedFreeIso F A.toMon χ).hom := by
   let := braidedOfTransparent A.toMon.X tr
-  let := augmentedExtensionBraided F A tr tr' χ sep
+  let := augmentedExtensionBraided F A tr tr' χ
   let : (augmentedMonadAction F A.toMon χ).extension.LaxMonoidal :=
     inferInstanceAs (augmentedExtension F A.toMon χ).LaxMonoidal
-  have := augmentedQuotient_monoidal F A χ tr tr' sep
+  have := augmentedQuotient_monoidal F A χ tr tr'
   let T := rightModuleMonad A.toMon.X
   have : T.adj.IsMonoidal := by
     let := T.adj.leftAdjointOplaxMonoidal
@@ -63,18 +63,18 @@ set_option backward.defeqAttrib.useBackward true
 /-- The projection at the regular module is evaluation by the given
 character, followed by the monoidal unit comparison. -/
 theorem augmentedQuotient_unit (tr : ∀ X : C, Centralizes X A.X)
-    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) (sep : IsSeparableAlgebraObject A.X) :
+    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) :
     letI := braidedOfTransparent A.toMon.X tr
-    letI := augmentedExtensionBraided F A tr tr' χ sep
+    letI := augmentedExtensionBraided F A tr tr' χ
     (augmentedMonadAction F A.toMon χ).quotient (𝟙_ (RightModules A.toMon.X)) =
       χ.hom ≫ ε (augmentedExtension F A.toMon χ) := by
   let := braidedOfTransparent A.toMon.X tr
-  let := augmentedExtensionBraided F A tr tr' χ sep
+  let := augmentedExtensionBraided F A tr tr' χ
   let t := augmentedMonadAction F A.toMon χ
   let M := 𝟙_ (RightModules A.toMon.X)
   have b := (image_balance_iff F A.toMon χ M _).mp (t.balance M)
   rw [scalarAction_app] at b
-  have := augmentedQuotient_monoidal F A χ tr tr' sep
+  have := augmentedQuotient_monoidal F A χ tr tr'
   have e := NatTrans.IsMonoidal.unit (τ := augmentedQuotient F A χ)
   have one : ε (rightModuleMonad A.toMon.X).forget = MonObj.one (X := A.toMon.X) := by
     change MonObj.one (X := A.toMon.X) ≫ (𝟙 _ ≫ 𝟙 _) = _
@@ -86,19 +86,19 @@ theorem augmentedQuotient_unit (tr : ∀ X : C, Centralizes X A.X)
 /-- Evaluating the free comparison on the free-forgetful counit recovers
 the character, with no equality of global dimensions required. -/
 theorem augmentedFreeIso_counit (tr : ∀ X : C, Centralizes X A.X)
-    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) (sep : IsSeparableAlgebraObject A.X) :
+    (tr' : ∀ Y : D, Centralizes Y (F.obj A.X)) :
     letI := braidedOfTransparent A.toMon.X tr
-    letI := augmentedExtensionBraided F A tr tr' χ sep
+    letI := augmentedExtensionBraided F A tr tr' χ
     (augmentedFreeIso F A.toMon χ).inv.app A.toMon.X ≫
       (augmentedExtension F A.toMon χ).map ((rightModuleMonad A.toMon.X).adj.counit.app
         (𝟙_ (RightModules A.toMon.X))) =
       χ.hom ≫ ε (augmentedExtension F A.toMon χ) := by
   let := braidedOfTransparent A.toMon.X tr
-  let := augmentedExtensionBraided F A tr tr' χ sep
+  let := augmentedExtensionBraided F A tr tr' χ
   let t := augmentedMonadAction F A.toMon χ
   let M := 𝟙_ (RightModules A.toMon.X)
   let T := rightModuleMonad A.toMon.X
-  rw [← augmentedQuotient_unit F A χ tr tr' sep]
+  rw [← augmentedQuotient_unit F A χ tr tr']
   change (F.map (T.η.app M.A) ≫ t.quotient (T.free.obj M.A)) ≫
       t.map (T.adj.counit.app M) = t.quotient M
   rw [Category.assoc,t.quotient_map,← Category.assoc,← F.map_comp]

@@ -5,6 +5,7 @@ Created: 2026-12-12 05:30:21 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.TensorCategory.Sphericalization.SphericalCoverAbelian
 public import CatLib.TensorCategory.Pivotal.SimpleDimension
 
@@ -27,7 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 variable (k : Type*) [Field k] {C : Type*} [Category* C] [Abelian C] [Linear k C] [MonoidalCategory C]
   [RightRigidCategory C] (j : 𝟭 C ≅ doubleDual C)
 
-def signScalar (b : Bool) : k := if b then -1 else 1
+def signScalar (b : Bool) : k := BoolSign.oriented b 1
 
 /-- A simple downstairs can be lifted with either choice of sign. -/
 def uniform (b : Bool) (X : C) : SphericalCover (fourthSquare j) :=

@@ -60,7 +60,7 @@ theorem globalFPDim_eq_iff_induced (k : Type*) [Field k] [IsAlgClosed k]
   rw [← dom.fusionGlobalFPDim_div_induced k a, ← q.fusionGlobalFPDim_div_induced k b,
     div_eq_mul_inv, div_eq_mul_inv, mul_right_inj' pos.ne', inv_inj]
 
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k]
+variable {k : Type*} [Field k]
     {C D : Type*} [Category* C] [Category* D]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
     {F : C ⥤ D} [F.Braided] [F.Linear k]
@@ -78,16 +78,15 @@ theorem factor_of_character (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
     ∃ (U : D ⥤ B) (_ : U.Braided) (_ : U.Additive) (_ : U.Linear k)
       (i : F ⋙ U ≅ T) (_ : i.hom.IsMonoidal), factorCharacter a i = χ := by
   let A := R.mapMon.obj (Mon.trivial D)
-  let ha := induced_condensable (k := k) a
   let tr := induced_transparent a
-  let := ha.1.1
+  let : IsCommMonObj A.X := rightAdjoint_comm a (CommMon.X (CommMon.trivial D))
   let := RightModules.braidedOfTransparent A.X tr
   let H := dom.rightModuleEquivalence (k := k) a
   let := H.equiv.inverseMonoidal
   let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) T).2
   let K := RightModules.augmentedExtension T A χ
   let : K.Braided := RightModules.augmentedExtensionBraided T (CommMon.mk A.X) tr
-    (q.transparent_image T tr) χ ha.1.2
+    (q.transparent_image T tr) χ
   let s := RightModules.augmentedMonadAction T A χ
   let : ((rightModuleMonad A.X) : C ⥤ C).Additive := inferInstanceAs (tensorRight A.X).Additive
   let : K.Additive := inferInstanceAs s.extension.Additive
@@ -99,7 +98,7 @@ theorem factor_of_character (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
   have : v.hom.IsMonoidal := compInverseIso_monoidal H.equiv u.symm
   let t := RightModules.augmentedFreeIso T A χ
   have : t.hom.IsMonoidal := RightModules.augmentedFreeIso_monoidal T (CommMon.mk A.X) χ tr
-    (q.transparent_image T tr) ha.1.2
+    (q.transparent_image T tr)
   let i := (Functor.associator F H.equiv.inverse K).symm ≪≫ Functor.isoWhiskerRight v K ≪≫ t
   have mi : i.hom.IsMonoidal := by
     simp only [i,Iso.trans_hom,Iso.symm_hom,Functor.isoWhiskerRight_hom]
@@ -114,11 +113,11 @@ theorem factor_of_character (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
       simp
     rw [← hc]
     exact RightModules.augmentedFreeIso_counit F (CommMon.mk A.X) c tr
-      (dom.transparent_image F tr) ha.1.2
+      (dom.transparent_image F tr)
   have hv : v.inv.app A.X ≫ H.equiv.inverse.map (a.counit.app (𝟙_ D)) = m ≫ ε H.equiv.inverse :=
     compInverseIso_evaluation H.equiv u.symm m _ hu
   have ht : t.inv.app A.X ≫ K.map m = χ.hom ≫ ε K :=
-    RightModules.augmentedFreeIso_counit T (CommMon.mk A.X) χ tr (q.transparent_image T tr) ha.1.2
+    RightModules.augmentedFreeIso_counit T (CommMon.mk A.X) χ tr (q.transparent_image T tr)
   have hi : i.inv.app A.X ≫ (H.equiv.inverse ⋙ K).map (a.counit.app (𝟙_ D)) =
       χ.hom ≫ ε (H.equiv.inverse ⋙ K) := by
     change ((t.inv.app A.X ≫ K.map (v.inv.app A.X)) ≫ 𝟙 _) ≫
@@ -145,6 +144,8 @@ theorem factor_iff_augmentation (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal
   rintro ⟨χ⟩
   obtain ⟨U,bu,au,lu,i,mi,_⟩ := dom.factor_of_character a T q χ
   exact ⟨U,bu,au,lu,i,mi⟩
+
+variable [IsAlgClosed k]
 
 /-- When the two targets have equal global dimension, one obtains an
 equivalence that realizes the specified character. The three categories
@@ -186,6 +187,7 @@ theorem equivalence_iff_augmentation (dom : IsDominant F) (a : F ⊣ R) [a.IsMon
     exact dom.equivalence_of_augmentation a T q χ dim
 
 section Order
+variable [CharZero k]
 open CondensableAlgebraClass
 variable {P : Type*} [Category* P] [FusionCategory k P] [BraidedCategory P]
     {T : C ⥤ P} [T.Braided] [T.Linear k]
@@ -202,20 +204,6 @@ theorem factor_iff_induced_le (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
   rw [dom.factor_iff_augmentation a T q,
     (b.mapMon.homEquiv (R.mapMon.obj (Mon.trivial D)) (Mon.trivial P)).nonempty_congr]
   exact ⟨fun ⟨f⟩ => ⟨ObjectProperty.homMk f⟩, fun ⟨f⟩ => ⟨f.hom⟩⟩
-
-/-- Linear braided equivalence over the source is detected by the induced
-algebra up to isomorphism. -/
-theorem equivalence_iff_induced_iso (dom : IsDominant F) (a : F ⊣ R) [a.IsMonoidal]
-    (q : IsDominant T) (b : T ⊣ S) [b.IsMonoidal] :
-    (∃ E : LinearBraidedEquivalence k D P, MonoidallyIsomorphic (F ⋙ E.equiv.functor) T) ↔
-      Nonempty (R.mapMon.obj (Mon.trivial D) ≅ S.mapMon.obj (Mon.trivial P)) := by
-  let := (adjunction_additive b).1
-  rw [dom.equivalence_iff_augmentation a T q, ← dom.factor_iff_augmentation a T q,
-    dom.factor_iff_induced_le a q b,dom.globalFPDim_eq_iff_induced k a q b]
-  apply Iff.trans _ (of_eq_of_iff (induced_condensable (k := k) a)
-    (induced_condensable (k := k) b))
-  exact ⟨fun h => h.1.eq_or_lt.resolve_right fun l => (strictMono_fpDim l).ne h.2,
-    fun e => ⟨e.le,congrArg fpDim e⟩⟩
 
 end Order
 

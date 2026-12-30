@@ -8,6 +8,7 @@ module
 public import CatLib.TensorCategory.CategorificationClasses
 public import CatLib.FusionCategory.Finiteness.PointedRank
 public import CatLib.Modular.TwistTransport
+public import CatLib.TensorCategory.BraidedLabels
 
 /-! # Pullback of a ribbon structure with prescribed simple twist scalars
 
@@ -36,12 +37,7 @@ theorem Categorification.BasedEquivalent.ribbonChoices {I R : Type*} [Ring R]
   obtain ⟨⟨b,r⟩,⟨br⟩,tw⟩ := exists_ribbonChoices s E.functor
   have eq (j) : SimpleClass.mapEquivalence E.functor (P.indices j) = Q.indices j :=
     SimpleClass.eq_of_nonempty_rep_iso ⟨SimpleClass.mapRepIso E.functor _ ≪≫ (i j).some⟩
-  let F : LinearBraidedEquivalence k C D :=
-    { equiv := E
-      braided := br
-      linear := l
-      additive := Functor.additive_of_preserves_binary_products _ }
-  refine ⟨⟨b,r⟩,F,eq,fun j => ?_⟩
+  refine ⟨⟨b,r⟩,LinearBraidedEquivalence.ofStructure k E br,eq,fun j => ?_⟩
   exact (twistScalar_map_equivalence r s E tw _).symm.trans (congrArg (twistScalar k s) (eq j))
 
 end CatLib

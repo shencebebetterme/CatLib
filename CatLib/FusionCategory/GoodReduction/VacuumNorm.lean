@@ -7,6 +7,7 @@ module
 
 public import CatLib.FusionCategory.GoodReduction.Recoupling
 public import CatLib.TensorCategory.Pivotal.PairingNorm
+import CatLib.FusionCategory.FusionMultiplicity.VacuumTrace
 
 /-! # The simple squared norm in a rigid integral presentation
 
@@ -60,11 +61,7 @@ theorem pairing_trace (a b : I) (e : b = P.dual a) (f : a = P.dual b) :
     simpa [← f] using P.uniqueVac b N.unitSlot
   change N.pairCup a b (P.data.F a b a a N.vacuum N.vacuum)⁻¹ ≫ N.pairCap a b =
     (P.vacuumEntry a)⁻¹ • 𝟙 (N.tensorUnit k)
-  apply from_line_ext
-  change component _ N.unit N.unitGenerator = component _ N.unit N.unitGenerator
-  rw [component_comp,pairCup_generator,map_smul,pairCap_generator _ _ _ h,
-    component_smul_apply,component_id]
-  rw [e,vacuumEntry]
+  rw [N.pairCup_comp_pairCap a b _ h, e, vacuumEntry]
 
 /-- Squared norm of a simple line computed solely from the two vacuum entries. -/
 theorem pairing_norm (a : I) :

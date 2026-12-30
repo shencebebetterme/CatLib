@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.Grothendieck.LabelEquations
 public import CatLib.FusionCategory.Deformation.BraidedTensoratorIdeal
-public import CatLib.TensorCategory.BraidedAutoequivalence
+public import CatLib.TensorCategory.BraidedLabels
 
 /-! # Braided equivalence with a prescribed unit-preserving bijection of simples -/
 
@@ -24,15 +24,6 @@ variable {k : Type*} [Field k] [IsAlgClosed k]
     [FusionCategory k C] [FusionCategory k D] [BraidedCategory C] [BraidedCategory D]
 
 namespace LinearBraidedEquivalence
-
-/-- A braided structure on a linear equivalence gives a packaged equivalence. -/
-def ofStructure (k : Type*) [Field k] {A B : Type*} [Category* A] [Category* B]
-    [FusionCategory k A] [FusionCategory k B] [BraidedCategory A] [BraidedCategory B]
-    (E : A ≌ B) [E.functor.Linear k] (b : E.functor.Braided) :
-    LinearBraidedEquivalence k A B where
-  equiv := E
-  braided := b
-  additive := E.functor.additive_of_preserves_binary_products
 
 /-- Transfer a braided lift to any linear equivalence with the same labels.
 The resulting lift is in the same monoidal isomorphism class. -/

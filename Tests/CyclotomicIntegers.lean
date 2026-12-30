@@ -500,7 +500,7 @@ open CatLib CatLib.CyclotomicMean
 #print axioms WZW.ExceptionalThree.witness
 
 -- Theorem A.5.1(ii).
-#print axioms TensorFunctor.central_ext
+#print axioms CentralMonObj.ext_half
 #print axioms TensorFunctor.UnitCrossing.negative
 #print axioms TensorFunctor.UnitCrossing.lift
 #print axioms TensorFunctor.UnitCrossing.corestrict

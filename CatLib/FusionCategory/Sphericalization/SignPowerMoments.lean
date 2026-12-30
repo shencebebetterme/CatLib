@@ -149,7 +149,7 @@ theorem ordinary_sub_signed_power_moment (A B : Matrix (Fin r) (Fin r) ℂ)
   rw [Finset.sum_sub_distrib,
     sector_moment e e0 A a1 ao D d dn (fun _ => 1) rfl ordinary j n,
     sector_moment e e0 B b1 bo E h en SphericalCover.signScalar rfl signed j n]
-  simp only [SphericalCover.signScalar,ite_true]
+  simp only [SphericalCover.signScalar,BoolSign.odd]
   ring
 
 end IntrinsicSphericalization

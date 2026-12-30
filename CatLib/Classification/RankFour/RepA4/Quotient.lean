@@ -34,8 +34,8 @@ local notation "T" => RankFour.Model.repA4.table
 theorem plane_iff (b c : Bool) : IsBraidedEquivalent ℂ (Plane b) (Plane c) ↔ b = c := by
   rw [isBraidedEquivalent_iff_nonempty,
     PointedBraiding.braided_equivalent_iff_simple_isometry ℂ (lines b) (lines c)
-      (q := fun a => if a = 1 then 1 else spin b)
-      (q' := fun a => if a = 1 then 1 else spin c) (self b) (self c)]
+      (q := fun a => if a = 1 then 1 else BoolSign.sign b)
+      (q' := fun a => if a = 1 then 1 else BoolSign.sign c) (self b) (self c)]
   constructor
   · rintro ⟨f,h⟩
     have t := h Klein.x
@@ -49,9 +49,9 @@ theorem plane_nondegenerate_iff (b : Bool) : IsMugerNondegenerate (Plane b) ↔ 
   · let := AdmitsFusion.ofExisting ℂ (Plane false)
     rw [← hasTrivialMugerCenter_iff_isMugerNondegenerate,
       (lines false).hasTrivialMugerCenter_iff_radical
-        (q := fun a => if a = 1 then 1 else spin false) (self false)]
+        (q := fun a => if a = 1 then 1 else BoolSign.sign false) (self false)]
     refine ⟨fun h => ?_,by simp⟩
-    have e := h Klein.x (fun _ => by simp [spin])
+    have e := h Klein.x (fun _ => by simp [BoolSign.sign])
     exact False.elim ((by decide +kernel : Klein.x ≠ 1) e)
   · exact iff_of_true Label.threeFermion.nondegenerate rfl
 
@@ -90,7 +90,7 @@ theorem embedding :
   rw [← invertibles_property ℂ C]
   exact prime_embedding Three prime _ (transparent h) (pointed_tannakian h) (mass h)
 
-variable (F : FDRep ℂ Three ⥤ C) [F.Additive] [F.Linear ℂ] [F.Full] [F.Faithful]
+variable (F : FDRep ℂ Three ⥤ C) [F.Additive] [F.Full] [F.Faithful]
 
 section
 variable [F.Monoidal]
@@ -106,11 +106,11 @@ theorem embedding_central : ∀ V X, Centralizes X (F.obj V) := by
 
 end
 
-variable [F.Braided]
+variable [F.Braided] [F.Linear ℂ]
 
 theorem regular_quotient_iff (r : RibbonStructure C) (b : Bool) :
     letI := braidedFusion F (embedding_central h F)
-    IsBraidedEquivalent ℂ (Modules F) (Plane b) ↔ twistScalar ℂ r (e 1) = (spin b : ℂ) := by
+    IsBraidedEquivalent ℂ (Modules F) (Plane b) ↔ twistScalar ℂ r (e 1) = (BoolSign.sign b : ℂ) := by
   let := SimpleClass.fintype ℂ C
   let := braidedFusion F (embedding_central h F)
   obtain ⟨a,⟨E⟩,⟨L⟩⟩ := IsometricAction.regular_quotient triality
@@ -136,6 +136,6 @@ theorem regular_nondegenerate_iff (r : RibbonStructure C) :
   have eq := (regular_quotient_iff h F r b).mpr t
   rw [← hasTrivialMugerCenter_iff_isMugerNondegenerate,eq.hasTrivialMugerCenter_iff,
     hasTrivialMugerCenter_iff_isMugerNondegenerate,plane_nondegenerate_iff,t]
-  cases b <;> norm_num [spin]
+  cases b <;> norm_num [BoolSign.sign]
 
 end CatLib.RankFour.RepA4

@@ -88,11 +88,6 @@ theorem row {a b c d x : I} (hx : N.allows a b x ()) (hd : N.allows x c d ()) :
   simp only [component_comp, z, map_zero, component_id] at e
   exact N.leftVector_ne_zero hx hd e.symm
 
-omit [Fintype I] in
-private theorem line_map {a : I} {X : GradedVec k I} (x : Fiber X a) :
-    component ((homFromLine a X).symm x) a (lineOne a) = x :=
-  (homFromLine a X).apply_symm_apply x
-
 /-- Naturality extends the simple-line formula to arbitrary pure tensors. -/
 theorem on_pure (X Y Z : GradedVec k I) (a b c d t : I)
     (x : Fiber X a) (y : Fiber Y b) (z : Fiber Z c) :

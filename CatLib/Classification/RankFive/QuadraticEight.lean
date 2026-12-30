@@ -42,7 +42,7 @@ private theorem gap_eight (ne : d.E.hi ≠ d.E.lo) :
   have h : d.E.mass * Real.sqrt 8 ≤ positiveGap d.E d.A := by
     linarith only [gap,t,mul_le_mul_of_nonneg_left
       (show (4:ℝ) ≤ d.A.trace by exact_mod_cast lo) d.E.gap_nonneg]
-  have v := pow_le_pow_left₀ (mul_nonneg (mass_pos d.E).le (Real.sqrt_nonneg _)) h 2
+  have v := pow_le_pow_left₀ (mul_nonneg d.E.mass_pos.le (Real.sqrt_nonneg _)) h 2
   rw [mul_pow,rt] at v
   linarith only [v]
 
@@ -53,7 +53,7 @@ private theorem trace_thirty_four (mass : d.E.mass + d.H.mass = 3/4)
   norm_num at weight
   have dvd := d.trH
   rw [trace] at dvd
-  have small : d.H.mass < 3/4 := by linarith only [mass,mass_pos d.E]
+  have small : d.H.mass < 3/4 := by linarith only [mass,d.E.mass_pos]
   have nl : 8 < (n:ℝ) := by
     linarith only [weight,mul_lt_mul_of_pos_right small (show (0:ℝ) < n by exact_mod_cast np)]
   have bound : 12 ≤ n := by
@@ -61,7 +61,7 @@ private theorem trace_thirty_four (mass : d.E.mass + d.H.mass = 3/4)
     omega
   have half : d.H.mass ≤ 1/2 := by
     linarith only [weight,mul_le_mul_of_nonneg_left
-      (show (12:ℝ) ≤ n by exact_mod_cast bound) (mass_pos d.H).le]
+      (show (12:ℝ) ≤ n by exact_mod_cast bound) d.H.mass_pos.le]
   have quarter : 1/4 ≤ d.E.mass := by linarith only [mass,half]
   by_cases eq : d.E.hi = d.E.lo
   · have ub : d.E.hi ≤ 8 := by nlinarith only [d.e_mass eq,d.E.hi_pos,quarter]
@@ -80,17 +80,17 @@ private theorem long_eight (mass : d.E.mass + d.H.mass = 3/4)
     have wt := d.h_weight_of_trace trace (w := 288/289) (by norm_num)
     have ratio := d.e_ratio_bound eq
     have hw : 34 ≤ d.H.mass * d.E.hi := by
-      nlinarith only [mul_pos (mass_pos d.H) d.E.hi_pos,ratio,
+      nlinarith only [mul_pos d.H.mass_pos d.E.hi_pos,ratio,
         show (1154:ℝ) ≤ d.U by exact_mod_cast trace]
     have e : 48 ≤ d.E.hi := by
       linarith only [congrArg (· * d.E.hi) mass,d.e_mass eq,hw]
     have low : 17/24 ≤ d.H.mass := by
-      linarith only [d.e_mass eq,mass,mul_le_mul_of_nonneg_left e (mass_pos d.E).le]
+      linarith only [d.e_mass eq,mass,mul_le_mul_of_nonneg_left e d.E.mass_pos.le]
     have com := d.combined
     norm_num at com
     have gap := d.gap_square
     norm_num at gap
-    nlinarith only [com,gap,wt,low,sq_nonneg d.E.gap,pow_pos (mass_pos d.E) 2]
+    nlinarith only [com,gap,wt,low,sq_nonneg d.E.gap,pow_pos d.E.mass_pos 2]
   have wt := d.h_weight_of_trace h (w := 49/50) (by norm_num)
   have t := d.cutoff (by norm_num) (by norm_num) (by norm_num) mass.ge (d.gap_eight eq) wt
   norm_num at t

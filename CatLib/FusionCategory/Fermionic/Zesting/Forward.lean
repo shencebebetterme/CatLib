@@ -5,6 +5,7 @@ Created: 2026-12-22 05:16:17 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.FusionCategory.Fermionic.Zesting.Pentagon
 
 /-! # The two hexagons for zesting -/
@@ -22,7 +23,7 @@ set_option maxHeartbeats 6000000
 set_option maxRecDepth 5000
 variable (f : C) (w v : ℂˣ)
 
-def sign (a : Bool) : ℂˣ := if a then -1 else 1
+export CatLib.BoolSign (sign)
 
 theorem forward (hw : (w : ℂ) * w = -1) (hv : (v : ℂ) * v = -(w : ℂ))
     (a b c : Bool) (X Y Z : C) (h : ScalarMonodromy (sign a) f X) :
@@ -50,7 +51,7 @@ theorem forward (hw : (w : ℂ) * w = -1) (hv : (v : ℂ) * v = -(w : ℂ))
     simp only [Category.assoc,Iso.hom_inv_id_assoc,Iso.inv_hom_id_assoc,Category.id_comp,
       reassoc_of% cancel, MonoidalLinear.smul_whiskerRight,id_whiskerRight,Linear.smul_comp,
       Linear.comp_smul,vv,hw,whiskerLeft_comp,whiskerLeft_inv_hom_assoc,whiskerLeft_inv_hom]
-    try simp only [sign,ite_true,Bool.false_eq_true,ite_false,Units.val_neg,Units.val_one,
+    try simp only [sign,BoolSign.oriented,ite_true,Bool.false_eq_true,ite_false,Units.val_neg,Units.val_one,
       one_smul,neg_one_smul,neg_neg]
     try rw [associator_inv_naturality_right_assoc f Y (β_ X Z).hom,
       whisker_exchange_assoc,associator_naturality_right]

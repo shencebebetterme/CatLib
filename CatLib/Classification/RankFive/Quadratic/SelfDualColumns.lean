@@ -74,7 +74,7 @@ theorem self_dual_support {χ : R} (ne : χ ≠ d)
   let v (i : I) := χ (of i.rep) * d (of i.rep)
   have inv (i : I) : v (δ i) = v i := by
     dsimp only [v]
-    rw [SmallRow.dual_value,SmallRow.dual_value,real,perron_entry,Complex.conj_ofReal]
+    rw [character_dualClass_eq_conjugate,character_dualClass_eq_conjugate,real,perron_entry,Complex.conj_ofReal]
   have sum : ∑ i : Nonunit C, v i.val = -1 := by
     have h := cross_character χ d
     rw [ite_eq_right ne,Fintype.sum_eq_add_sum_subtype_ne _ (o),row_unit,row_unit] at h
@@ -113,7 +113,7 @@ theorem self_dual_zero {χ : R} (h : dualCodegree χ = 4)
   let v (i : I) := χ (of i.rep)^2-1
   have inv (i : I) : v (δ i) = v i := by
     dsimp only [v]
-    rw [SmallRow.dual_value,hz,map_intCast]
+    rw [character_dualClass_eq_conjugate,hz,map_intCast]
   have sum : ∑ i : Nonunit C, v i.val = -1 := by
     simp only [v,hz,Finset.sum_sub_distrib,Finset.sum_const,Finset.card_univ,
       S.nonunit_card,nsmul_eq_mul]

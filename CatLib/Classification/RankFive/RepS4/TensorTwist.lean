@@ -92,7 +92,7 @@ attribute [local instance] BraidedFusionCategory.ofExisting
 
 theorem model_parameter (b : Bool) :
     binary.parameter (model_table b).choose (model_table b).choose_spec =
-      (RankFour.RepA4.spin b : ℂ) := by
+      (BoolSign.sign b : ℂ) := by
   have sign := binary.parameter_sq (model_table b).choose (model_table b).choose_spec
   have test := (symmetric_iff_parameter (model_table b).choose_spec).symm.trans
     ((ordinary_iff (model_table b).choose_spec).symm.trans (model_ordinary_iff b))

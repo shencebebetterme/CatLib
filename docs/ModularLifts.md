@@ -1,10 +1,12 @@
 # Recognizing modular data and lifting their symmetries
 
 The [Lean result index](../results/ModularData.lean) lists the statements.
-Throughout, $k$ is algebraically closed. The realization tests use a
-braided fusion category $C$ over $k$. They allow positive characteristic
-and require no specified pivot. The lifting tests compare ribbon structures
-and also work when the Hopf-link matrix is singular.
+Unless stated otherwise, $k$ is algebraically closed. Recognition requires no specified
+pivot. Raw matrices and ribbon comparisons admit positive characteristic.
+A bundled `ModularDatum` includes a free integral basis of the ring of
+normalized rows. Its vacuum basis vector is the constant function $1$,
+so [the field has characteristic zero](../CatLib/Modular/DatumCharacteristic.lean).
+The lifting tests also work when the Hopf-link matrix is singular.
 
 ## Recognition inside a braided category
 
@@ -38,10 +40,88 @@ $$
 $$
 with the actual fusion multiplicities of $C$.
 [`matrices_iff_channels`](../CatLib/Modular/JointChannels.lean) gives the
-fixed-category statement. Its existential counterpart,
-`jointRealizable_iff_channels`, still requires a braided fusion category
-and a numbering. These results do not decide existence from numerical
-matrix identities alone.
+fixed-category statement. The existential version
+`jointRealizable_iff_channels` ranges over braided fusion categories
+and numberings.
+
+## Recognition by matrix equations
+
+For an abstract datum $D$ the [single-ideal criterion](../CatLib/Modular/DatumIdeal.lean)
+`realizable_iff_proper` says
+$$
+   D\text{ has a categorification}\quad\Longleftrightarrow\quad
+   D.\mathrm{realizationIdeal}\ne (1).
+$$
+The integral row ring fixes the numbers of slots $N_{ij}^l$, their
+vacuum label and the duality $i\mapsto i^*$. Balancing and invariance
+of $\theta$ under duality follow from the datum. No category, braiding,
+equivalence or choice of pivotal structure is required as input.
+
+For each ordered triple use $N_{ij}^l$ slots for the copies of $l$ in
+$i\otimes j$. The [polynomial ideal](../CatLib/FusionCategory/Deformation/ModularAlgebra.lean)
+uses four finite families of variables. The recoupling matrices $F$
+and their inverses $G$ carry the support, inverse, triangle and pentagon
+equations. Crossing matrices $R$ and their inverses satisfy both inverse
+equations and both hexagons for that same associator. In the row convention
+for incoming slots, impose
+$$
+   \theta_i\theta_j R_{ij}^l R_{ji}^l = \theta_l\,\mathrm{id},
+   \qquad
+   \theta_i R_{i i^*}^u =
+      S_{ui}\, F_{i,i^*,i}^{i}[u,u].
+$$
+The second equation uses the unique vacuum slots. The crossing there
+is invertible, so this equation forces the vacuum associator entry to
+be a unit. The [vacuum contraction](../CatLib/FusionCategory/FusionMultiplicity/VacuumContraction.lean)
+then gives the other snake identity. No additional choice of duality
+maps is needed among the variables.
+
+[Extraction](../CatLib/FusionCategory/FusionMultiplicity/BraidedRecognition.lean)
+keeps each simple label when passing to graded vector spaces. Conversely,
+the same matrices define the tensor product, associator, duals and
+[braiding](../CatLib/FusionCategory/FusionMultiplicity/BraidingReconstruction.lean)
+on this model. The two displayed equations recover the prescribed
+monodromy and dimensions. Algebraic closedness identifies existence of
+a solution with properness of the finitely generated ideal. This is an
+existence theorem. It neither computes a Gröbner basis nor identifies
+solutions modulo changes of bases.
+
+There are two versions for data given without an integral row ring.
+
+* For fixed slot counts and duality, [`realizesMatrices_iff_proper`](../CatLib/Modular/FixedMultiplicity.lean)
+  tests dual invariance, balancing and one proper ideal. Here $S$ may
+  be singular and $\theta$ is the vector of twist units.
+* For a pair of raw matrices, [`jointRealizable_iff_proper`](../CatLib/Modular/JointIdeal.lean)
+  checks invertibility of $S$ and nonvanishing of $T_i$. It then asks
+  for finite slot rules with the specified vacuum and an involution with
+  a single vacuum channel for each dual pair, satisfying the fixed-slot
+  criterion for $\theta_i=T_i^{-1}$. This works over algebraically closed
+  fields of any characteristic. The multiplicities have no prescribed
+  upper bound, so this statement supplies no finite search bound over
+  the possible integer products.
+
+Both `*_iff_proper_reindex` theorems allow labels in an arbitrary universe
+by taking any numbering in the universe of the field.
+For both kinds of input the [universe comparison](../CatLib/Modular/RealizationUniverses.lean)
+allows any object universe. For a realizable input, the requested Hom
+universe is possible exactly when it contains a copy of the field. Necessity
+follows by considering endomorphisms of the tensor unit.
+
+### Which parts work over an arbitrary field?
+
+On a **fixed rigid model** with a specified braiding and its crossing
+matrices, [`RigidForm.existsUnique_ribbon_iff`](../CatLib/FusionCategory/FusionMultiplicity/RibbonLabels.lean)
+tests dual invariance and the two displayed equations over any field.
+A passing test gives a unique ribbon with the specified twists and dimensions
+on that model. It does not assert uniqueness of the model.
+
+For **prescribed slots, duality, twists and dimensions** over a field $k$,
+fix an algebraically closed extension $K$. The
+[finite extension criterion](../CatLib/FusionCategory/Deformation/FiniteSymbols.lean)
+identifies properness of the ideal over $k$ with the existence of rigid
+and braided symbols satisfying the monodromy and dimension equations
+over some finite intermediate extension of $k$ in $K$. The symbols
+need not be defined over $k$ itself.
 
 ## Comparing two realizations
 
@@ -84,13 +164,12 @@ crossing equation. For braided equivalence impose it. For ribbon
 equivalence require the twists to match too. Forgetting the marking
 amounts to allowing any automorphism of the table.
 
-For a bundled datum a matrix symmetry fixes the vacuum and preserves
-$S,T$. It preserves the fusion coefficients after their image in $k$
-is taken. An *integral symmetry* preserves the original integers, an
-automatic condition in characteristic zero. The integral symmetries act
-freely and transitively on the markings of a fixed realized ribbon.
-For two categorifications $Q,R$ of the same datum, an integral mismatch
-already forces the unit ideal. If $\sigma$ lifts from $Q$ to $R$,
+A mismatch in any integer fusion multiplicity forces the unit ideal for
+a raw scalar comparison. For a bundled datum a matrix symmetry fixes
+the vacuum and preserves $S,T$. The inverse Verlinde formula then forces
+it to preserve all the integral coefficients. The full symmetry group
+acts freely and transitively on the markings of a fixed realized ribbon.
+For two categorifications $Q,R$ of the same datum, if $\sigma$ lifts from $Q$ to $R$,
 then the successful permutations are precisely $H_R\sigma$, where
 $H_R$ is the image of the ribbon autoequivalences of $R$ on the labels.
 See [`proper_iff_coset`](../CatLib/Modular/DatumLifts.lean).

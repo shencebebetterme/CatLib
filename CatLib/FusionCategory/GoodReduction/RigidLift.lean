@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.GoodReduction.LiftExistence
 public import CatLib.FusionCategory.GoodReduction.LiftUniqueness
-public import CatLib.FusionCategory.FusionMultiplicity.VacuumContraction
+public import CatLib.FusionCategory.FusionMultiplicity.RigidDescent
 
 /-! # Rigid recouplings over a complete local ring
 
@@ -31,22 +31,8 @@ include surj
 /-- Any lift of a rigid recoupling carries the same rigid data over the base. -/
 theorem rigid_of_reduction (D : N.RigidForm k) (A : N.Recoupling R) (h : A.map f = D.data) :
     ∃ P : N.RigidForm R, P.data = A ∧ P.map f = D := by
-  have inv (a : I) : IsUnit (A.F a (D.dual a) a a N.vacuum N.vacuum) := by
-    by_contra hn
-    have mem : A.F a (D.dual a) a a N.vacuum N.vacuum ∈ maximalIdeal R := hn
-    rw [← ker_eq_maximalIdeal f surj] at mem
-    apply (D.invertible a).ne_zero
-    rw [← h]
-    exact mem
-  have snake (a : I) :
-      A.G (D.dual a) a (D.dual a) (D.dual a) N.vacuum N.vacuum =
-        A.F a (D.dual a) a a N.vacuum N.vacuum := by
-    apply A.vacuum_contraction _ (D.uniqueVac a)
-    simpa only [D.invol a] using D.uniqueVac (D.dual a)
-  refine ⟨⟨A,D.dual,D.invol,D.uniqueVac,inv,snake⟩,rfl,?_⟩
-  cases D
-  simp only [map] at *
-  congr
+  let := IsLocalHom.of_surjective f surj
+  exact ⟨D.descend f A h, rfl, D.map_descend f A h⟩
 
 variable [IsAlgClosed k] [IsAdicComplete (maximalIdeal R) R]
 

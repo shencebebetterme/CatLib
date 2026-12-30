@@ -83,7 +83,7 @@ theorem Triple.power_sums (T : S.Triple χ ψ ξ) (i : I) {x y z : ℝ}
 omit [Fintype (GrothendieckRing C →+* ℂ)] in
 theorem real_entry (χ : R) {i : I} (e : fusionDualClass ℂ i = i) :
     χ (of i.rep) = ((χ (of i.rep)).re:ℂ) :=
-  (Complex.conj_eq_iff_re.mp ((SmallRow.dual_value χ i).symm.trans (by rw [e]))).symm
+  (Complex.conj_eq_iff_re.mp ((character_dualClass_eq_conjugate χ i).symm.trans (by rw [e]))).symm
 
 
 theorem Triple.no_triple (T : S.Triple χ ψ ξ) {f : ℕ} (hχ : dualCodegree χ = f)

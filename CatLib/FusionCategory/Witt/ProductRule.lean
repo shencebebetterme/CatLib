@@ -22,7 +22,7 @@ attribute [local instance] ClosedSimpleClasses.fusionCategory
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 600000
 
-variable {k : Type*} [Field k] [IsAlgClosed k] [CharZero k] {X Y Z : Model k}
+variable {k : Type*} [Field k] [IsAlgClosed k] {X Y Z : Model k}
     (p : Product X Y Z)
 include p
 

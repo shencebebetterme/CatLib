@@ -76,16 +76,16 @@ end
 /-- Two elementary squares at the golden generator. -/
 structure GoldenSquare (J : Diagram A Y) (K : Diagram B V)
     (p : F ⋙ B ≅ A ⋙ F) (x : X' ≅ F.obj X) : Prop where
-  cup : Square x (x ⊙ p ⊙ p) (J.cup.i.app X) (K.cup.i.app X')
-  fork : Square (x ⊙ p) (x ⊙ p ⊙ p) (J.fork.i.app X) (K.fork.i.app X')
+  cup : TransportSquare.Commutes x (x ⊙ p ⊙ p) (J.cup.i.app X) (K.cup.i.app X')
+  fork : TransportSquare.Commutes (x ⊙ p) (x ⊙ p ⊙ p) (J.fork.i.app X) (K.fork.i.app X')
 
 /-- The remaining squares at the two generators. -/
 structure MixedSquare (J : Diagram A Y) (K : Diagram B V)
     (p : F ⋙ B ≅ A ⋙ F) (q : F ⋙ V ≅ Y ⋙ F) (x : X' ≅ F.obj X) : Prop where
-  pass : Square (x ⊙ p ⊙ q) (x ⊙ q ⊙ p) (J.pass.hom.app X) (K.pass.hom.app X')
-  unit : Square x (x ⊙ q ⊙ q) (J.unit.i.app X) (K.unit.i.app X')
-  single : Square (x ⊙ q) (x ⊙ q ⊙ q) (J.single.i.app X) (K.single.i.app X')
-  mixed : Square (x ⊙ p ⊙ q) (x ⊙ q ⊙ q) (J.mixed.i.app X) (K.mixed.i.app X')
+  pass : TransportSquare.Commutes (x ⊙ p ⊙ q) (x ⊙ q ⊙ p) (J.pass.hom.app X) (K.pass.hom.app X')
+  unit : TransportSquare.Commutes x (x ⊙ q ⊙ q) (J.unit.i.app X) (K.unit.i.app X')
+  single : TransportSquare.Commutes (x ⊙ q) (x ⊙ q ⊙ q) (J.single.i.app X) (K.single.i.app X')
+  mixed : TransportSquare.Commutes (x ⊙ p ⊙ q) (x ⊙ q ⊙ q) (J.mixed.i.app X) (K.mixed.i.app X')
 
 structure Aligned (J : Diagram A Y) (K : Diagram B V)
     (p : F ⋙ B ≅ A ⋙ F) (q : F ⋙ V ≅ Y ⋙ F) (x : X' ≅ F.obj X) : Prop

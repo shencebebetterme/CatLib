@@ -19,8 +19,6 @@ set_option maxHeartbeats 1000000
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 
-theorem qdim_rev (k : ℕ) (j : Weight k) : qdim k j.rev = qdim k j := qdim_reflect k j
-
 namespace Six
 
 theorem t2 : twist 6 2 = I := by
@@ -76,8 +74,8 @@ theorem gauss : ribbonGaussSum (R₆) =
     (twist 6 2 * (qdim 6 2 : ℂ)^2 + (twist 6 3 * (qdim 6 3 : ℂ)^2 +
     (twist 6 4 * (qdim 6 4 : ℂ)^2 + (twist 6 5 * (qdim 6 5 : ℂ)^2 +
     twist 6 6 * (qdim 6 6 : ℂ)^2))))) = _
-  rw [show qdim 6 6 = _ from qdim_rev 6 0,show qdim 6 5 = _ from qdim_rev 6 1,
-    show qdim 6 4 = _ from qdim_rev 6 2,twist_zero,t2,t4,t5,t6,odd_dim]
+  rw [show qdim 6 6 = _ from qdim_reflect 6 0,show qdim 6 5 = _ from qdim_reflect 6 1,
+    show qdim 6 4 = _ from qdim_reflect 6 2,twist_zero,t2,t4,t5,t6,odd_dim]
   ring
 
 theorem charge : multiplicativeCentralCharge (R₆) ^ 2 = Ising.ζ ^ 9 := by

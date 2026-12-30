@@ -38,6 +38,12 @@ theorem character_dual_eq_conjugate (χ : GrothendieckRing C →+* ℂ) (i : Sim
   exact (congrArg χ (GrothendieckRing.of_iso (SimpleClass.repOfIso (i.repᘁ : C)))).symm.trans
     (fusionCharacter_dual_conj d one prod i)
 
+/-- The dual class representative has the conjugate character value. -/
+theorem character_dualClass_eq_conjugate (χ : GrothendieckRing C →+* ℂ) (i : SimpleClass C) :
+    χ (GrothendieckRing.of (fusionDualClass ℂ i).rep) = conj (χ (GrothendieckRing.of i.rep)) := by
+  rw [GrothendieckRing.of_iso (fusionDualClassRepIso ℂ i)]
+  exact character_dual_eq_conjugate χ i
+
 private theorem character_eval_sum {R : Type*} [CommRing R] (φ : GrothendieckRing C →+* R)
     (X : C) : φ (GrothendieckRing.of X) = ∑ i : SimpleClass C,
       (Module.finrank ℂ (i.rep ⟶ X) : R) * φ (GrothendieckRing.of i.rep) := by

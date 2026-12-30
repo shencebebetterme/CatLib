@@ -5,6 +5,7 @@ Created: 2026-12-27 17:54:10 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.FactorComposite
 public import CatLib.FusionCategory.Grading.CentralSquare
 public import CatLib.TwoCategory.Gray.Crossing
 
@@ -17,6 +18,7 @@ reflect them and monoidal natural isomorphisms transport them.
 @[expose] public section
 noncomputable section
 namespace CatLib
+open TensorFunctor (factorComposite factorComposite_hom_app)
 open CategoryTheory MonoidalCategory RelativeHalfBraiding TwoCategory.Gray
 open Functor.Monoidal Functor.LaxMonoidal Functor.OplaxMonoidal
 set_option backward.isDefEq.respectTransparency false
@@ -67,45 +69,31 @@ theorem of_square (h : ∀ (T : B) (x : C),
   intro T x
   simpa only [Square,tensorHom_id,id_tensorHom,mapCrossing_hom,Category.assoc] using (h T x).symm
 
-/-- The canonical marking isomorphism for the composite of two comparisons. -/
-def paste (i : J ⋙ F ≅ K) (j : K ⋙ G ≅ L) : J ⋙ F ⋙ G ≅ L :=
-  (Functor.associator J F G).symm ≪≫ Functor.isoWhiskerRight i G ≪≫ j
-
-omit [MonoidalCategory C] [MonoidalCategory D] [MonoidalCategory A] [F.Monoidal] [G.Monoidal] in
-@[simp] theorem paste_app (T : B) :
-    (paste i j).hom.app T = G.map (i.hom.app T) ≫ j.hom.app T := by
-  simp [paste]
-
-instance [MonoidalCategory B] [J.Monoidal] [K.Monoidal] [L.Monoidal]
-    [i.hom.IsMonoidal] [j.hom.IsMonoidal] : (paste i j).hom.IsMonoidal :=
-  inferInstanceAs (NatTrans.IsMonoidal ((Functor.associator J F G).inv ≫
-    Functor.whiskerRight i.hom G ≫ j.hom))
-
 theorem trans (h : PreservesHalfBraiding F i b c) (q : PreservesHalfBraiding G j c d) :
-    PreservesHalfBraiding (F ⋙ G) (paste i j) b d := by
+    PreservesHalfBraiding (F ⋙ G) (factorComposite i j) b d := by
   apply of_square
   intro T x
-  rw [mapCrossing_comp,paste_app]
+  rw [mapCrossing_comp,factorComposite_hom_app]
   simpa only [Functor.comp_obj,G.map_id,Category.id_comp] using
     ((h.square T x).map G).comp (q.square T (F.obj x))
 
-theorem of_comp_right [G.Faithful] (h : PreservesHalfBraiding (F ⋙ G) (paste i j) b d)
+theorem of_comp_right [G.Faithful] (h : PreservesHalfBraiding (F ⋙ G) (factorComposite i j) b d)
     (q : PreservesHalfBraiding G j c d) : PreservesHalfBraiding F i b c := by
   apply of_square
   intro T x
   apply Square.of_map (F:=G)
   have s := h.square T x
-  rw [mapCrossing_comp,paste_app] at s
+  rw [mapCrossing_comp,factorComposite_hom_app] at s
   have t := (q.square T (F.obj x)).inv (i:=j.app T) (j:=Iso.refl _)
   simpa only [Functor.comp_obj,Iso.app_inv,Iso.refl_inv,Category.assoc,Iso.hom_inv_id_app,Category.comp_id,
     G.map_id] using s.comp t
 
-theorem comp_left_app (h : PreservesHalfBraiding (F ⋙ G) (paste i j) b d)
+theorem comp_left_app (h : PreservesHalfBraiding (F ⋙ G) (factorComposite i j) b d)
     (q : PreservesHalfBraiding F i b c) (T : B) (x : C) :
     Square (mapCrossing G ((c T).β (F.obj x))) ((d T).β (G.obj (F.obj x)))
       (j.hom.app T) (𝟙 _) := by
   have s := h.square T x
-  rw [mapCrossing_comp,paste_app] at s
+  rw [mapCrossing_comp,factorComposite_hom_app] at s
   have t := ((q.square T x).inv (i:=i.app T) (j:=Iso.refl _)).map G
   simpa only [Functor.comp_obj,Iso.app_inv,Iso.refl_inv,G.map_id,Category.id_comp,← G.map_comp_assoc,
     Iso.inv_hom_id_app] using t.comp s

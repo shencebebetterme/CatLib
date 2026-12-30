@@ -37,7 +37,7 @@ theorem gauss [Fintype (SimpleClass (SU2 4))] :
     congr 1
     norm_num
     ring
-  have d : qdim 4 3 = qdim 4 1 := qdim_rev 4 1
+  have d : qdim 4 3 = qdim 4 1 := qdim_reflect 4 1
   rw [standard_gauss]
   change (∑ i : Fin 5, twist 4 i * (qdim 4 i : ℂ)^2) = _
   rw [Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_succ,Fin.sum_univ_one]

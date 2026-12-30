@@ -36,7 +36,7 @@ include h
 
 theorem model_parameter (r : RibbonStructure C) :
     ∃ b, Nonempty (LinearBraidedEquivalence ℂ C (Model b)) ∧
-      twistScalar ℂ r (e 1) = (spin b : ℂ) := by
+      twistScalar ℂ r (e 1) = (BoolSign.sign b : ℂ) := by
   let := BraidedFusionCategory.ofExisting ℂ C
   obtain ⟨b,⟨E⟩⟩ := braided_model h
   exact ⟨b,⟨E⟩,(twist_map h (table b) r (triality b).ribbon E).trans (triplet_twist b)⟩
@@ -114,6 +114,6 @@ omit h in
 /-- Only the model with trivial quadratic form is symmetric. -/
 theorem model_symmetric_iff (b : Bool) : (∀ X Y : Model b, Centralizes X Y) ↔ b = false := by
   rw [symmetric_iff (table b) (triality b).ribbon,triplet_twist]
-  cases b <;> norm_num [spin]
+  cases b <;> norm_num [BoolSign.sign]
 
 end CatLib.RankFour.RepA4

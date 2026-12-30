@@ -34,7 +34,7 @@ variable {C D : Type*} [Category* C] [FusionCategory ℂ C]
 
 theorem tensor_model_iff (b : Bool) :
     IsTensorEquivalent ℂ C (Model b) ↔
-      binary.parameter e h = (RankFour.RepA4.spin b : ℂ) :=
+      binary.parameter e h = (BoolSign.sign b : ℂ) :=
   (binary.tensor_iff e h (model_table b).choose (model_table b).choose_spec).trans
     (by rw [model_parameter])
 
@@ -42,7 +42,7 @@ include h in
 theorem tensor_normal_form : ∃! b, IsTensorEquivalent ℂ C (Model b) := by
   simp only [tensor_model_iff h]
   have y := binary.parameter_sq e h
-  obtain ⟨b,hb⟩ : ∃ b, binary.parameter e h = (RankFour.RepA4.spin b : ℂ) := by
+  obtain ⟨b,hb⟩ : ∃ b, binary.parameter e h = (BoolSign.sign b : ℂ) := by
     rcases sq_eq_one_iff.mp y with u|u
     · exact ⟨false,u⟩
     · exact ⟨true,u⟩
@@ -79,7 +79,7 @@ end
 abbrev tensorRel := Realization.tensorSetoid.{1,0,0} ℂ laws
 
 theorem tensorInvariant_model (b : Bool) :
-    binary.tensorInvariant (realization b).toRealization = (RankFour.RepA4.spin b : ℂ) :=
+    binary.tensorInvariant (realization b).toRealization = (BoolSign.sign b : ℂ) :=
   (binary.parameter_independent (realization b).labels (realization b).table_eq
     (model_table b).choose (model_table b).choose_spec).trans (model_parameter b)
 

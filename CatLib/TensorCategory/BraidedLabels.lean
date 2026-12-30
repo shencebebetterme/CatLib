@@ -27,6 +27,14 @@ variable {k : Type*} [Field k] {C D : Type*} [Category* C] [Category* D]
 
 namespace LinearBraidedEquivalence
 
+variable (k) in
+/-- A braided structure on a linear equivalence gives a packaged equivalence. -/
+def ofStructure [Limits.HasBinaryProducts C] (E : C ≌ D) [E.functor.Linear k] (b : E.functor.Braided) :
+    LinearBraidedEquivalence k C D where
+  equiv := E
+  braided := b
+  additive := E.functor.additive_of_preserves_binary_products
+
 /-- The label bijection is independent of the representative of the
 monoidal isomorphism class. -/
 def classLabels : Quotient (setoid (k := k) (C := C) (D := D)) →

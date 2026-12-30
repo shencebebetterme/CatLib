@@ -276,7 +276,7 @@ open CatLib
 #print axioms EquivariantObject.kernel_dimension
 #print axioms RelativeCenter.lift_exact
 #print axioms RelativeCenter.lift_comparison
-#print axioms FusionCenter.transport_forget
+#print axioms FusionCenter.mapEquivalence_forget
 #print axioms EquivariantObject.CenterAction.vertical
 #print axioms EquivariantObject.CenterAction.carrier_square
 #print axioms EquivariantObject.CenterAction.square

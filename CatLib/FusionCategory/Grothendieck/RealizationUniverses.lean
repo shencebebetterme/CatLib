@@ -29,7 +29,7 @@ universe u v u' v' w
 
 section Lift
 
-variable {k : Type w} [Field k] [IsAlgClosed k] {n : ℕ} {t : FusionTable n}
+variable {k : Type w} [Field k] {n : ℕ} {t : FusionTable n}
     {a d} {h : t.Laws a d}
 
 namespace BraidedRealization
@@ -89,7 +89,7 @@ end RibbonRealization
 
 end Lift
 
-variable {k : Type w} [Field k] [IsAlgClosed k] {n : ℕ} {t : FusionTable n}
+variable {k : Type w} [Field k] {n : ℕ} {t : FusionTable n}
     {a d} {h : t.Laws a d}
 
 namespace Realization

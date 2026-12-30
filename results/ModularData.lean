@@ -8,7 +8,9 @@ module
 public import CatLib.FusionCategory.Center.Verlinde
 public import CatLib.Models.GradedVec.Twist.DoubleGauss
 public import CatLib.Modular.Categorification
-public import CatLib.Modular.JointChannels
+public import CatLib.Modular.JointIdeal
+public import CatLib.Modular.RealizationUniverses
+public import CatLib.Modular.DatumIdeal
 public import CatLib.Modular.DatumLifts
 public import CatLib.Modular.ActionCoprime
 public import CatLib.Modular.ActionEquations
@@ -128,7 +130,7 @@ Work over an algebraically closed field. In a fixed braided fusion category,
 a numbering realizes the given datum exactly when the integer coefficients
 agree and the monodromy and closed crossings give the prescribed scalars.
 The criterion for raw matrices also checks invertibility and balancing.
-Its existential form still asks for a braided category and a numbering.
+The polynomial tests below remove the category and numbering quantifiers.
 -/
 
 #check CatLib.ModularDatum.categorification_iff_channels
@@ -136,11 +138,47 @@ Its existential form still asks for a braided category and a numbering.
 #check CatLib.ModularDatum.matrices_iff_channels
 #check CatLib.ModularDatum.jointRealizable_iff_channels
 
--- The integral symmetries act freely and transitively on the markings
--- with a fixed ribbon. In positive characteristic a mismatch of the
--- integral coefficients forces the unit ideal even for a matrix symmetry.
+-- The normalized associator on graded vector spaces determines the path
+-- bases. Both hexagons identify braidings with invertible crossing symbols.
+#check CatLib.FusionMultiplicity.Rules.Recoupling.braidingEquiv
+#check CatLib.FusionMultiplicity.Rules.exists_braided_recoupling
+
+-- On a fixed rigid model with a specified braiding and crossing matrices,
+-- the twist and dimension test determines a unique ribbon over any field.
+#check CatLib.FusionMultiplicity.Rules.RigidForm.existsUnique_ribbon_iff
+
+-- Fixed slot counts and duality allow singular S and arbitrary characteristic.
+-- Check dual invariance, balancing and properness of a single ideal.
+#check CatLib.FusionMultiplicity.Rules.realizesMatrices_iff_symbols
+#check CatLib.FusionMultiplicity.Rules.realizesMatrices_iff_proper
+
+-- An abstract datum supplies the slot counts and all scalar compatibility
+-- checks. The resulting finitely generated ideal uses only F, G, R, invR.
+#check CatLib.ModularDatum.realizable_iff_symbols
+#check CatLib.ModularDatum.realizationIdeal_fg
+#check CatLib.ModularDatum.realizable_iff_proper
+#check CatLib.ModularDatum.realizable_iff_proper_reindex
+
+-- For raw S,T over any algebraically closed field, test invertibility
+-- and search over finite slot rules and duality. No uniform bound on
+-- the multiplicities is asserted.
+#check CatLib.ModularDatum.JointIdealTest
+#check CatLib.ModularDatum.jointRealizable_iff_proper
+#check CatLib.ModularDatum.jointRealizable_iff_proper_reindex
+
+-- Realizations can have any object universe. The Hom universe must
+-- accommodate a copy of the ground field, and this condition suffices.
+#check CatLib.ModularDatum.exists_in_universes_iff
+#check CatLib.ModularDatum.JointRealizable.exists_in_universes_iff
+
+-- The integral basis of normalized rows forces characteristic zero.
+-- Every matrix symmetry preserves the integer products and acts freely
+-- and transitively on the markings of a fixed ribbon realization.
+#check CatLib.ModularDatum.charZero
+#check CatLib.ModularDatum.coeff_of_entries
 #check CatLib.ModularDatum.Categorification.ribbonFiberEquiv
-#check CatLib.ModularDatum.Categorification.liftIdeal_eq_top_of_not_integral
+-- For raw scalar comparisons, unequal multiplicities obstruct all lifts.
+#check CatLib.ModularDataEquiv.liftIdeal_eq_top_of_multiplicity_ne
 #check CatLib.ModularDatum.Categorification.comparison_iff_proper
 #check CatLib.ModularDatum.Categorification.equivalent_iff_proper
 #check CatLib.ModularDatum.Categorification.proper_iff_coset

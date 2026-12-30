@@ -31,7 +31,7 @@ variable {k : Type u} [Field k] [IsAlgClosed k] [CharZero k]
 section
 variable {B : Type (u+1)} [Category.{u} B] [FusionCategory k B]
 
-omit [CharZero k] in
+omit [IsAlgClosed k] [CharZero k] in
 theorem units_of_pair (F : X.C ⥤ B) [F.Monoidal] [F.Additive] [F.Linear k]
     (G : Y.C ⥤ B) [G.Monoidal] [G.Additive] [G.Linear k]
     (ff : F.FullyFaithful) (gg : G.FullyFaithful)

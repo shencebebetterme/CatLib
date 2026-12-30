@@ -5,6 +5,7 @@ Created: 2026-12-13 23:18:34 +08:00
 -/
 module
 
+public import CatLib.CategoryTheory.Monoidal.BimodForget
 public import CatLib.FusionCategory.Frobenius.FreeBimodule
 public import CatLib.CategoryTheory.Abelian.ConservativeFunctor
 public import Mathlib.Algebra.Homology.ShortComplex.ExactFunctor
@@ -27,9 +28,6 @@ set_option maxHeartbeats 800000
 
 variable {C : Type*} [Category* C] [MonoidalCategory C] (A B : Mon C)
 local notation "U" => Bimod.forget A (B := B)
-
-theorem bimod_forget_faithful : (U).Faithful where
-  map_injective := fun h ↦ Bimod.hom_ext _ _ h
 
 theorem bimod_forget_conservative : (U).ReflectsIsomorphisms where
   reflects {P Q} f h := by
@@ -90,7 +88,7 @@ theorem bimod_forget_additive : (U).Additive where
 
 end Additive
 
-attribute [local instance] bimod_forget_conservative bimod_forget_faithful
+attribute [local instance] bimod_forget_conservative Bimod.forget_faithful
   bimod_forget_createsFiniteLimits bimod_forget_createsFiniteColimits
 
 variable [Abelian C] [MonoidalPreadditive C]

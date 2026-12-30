@@ -36,10 +36,10 @@ theorem augmentedProjection_relativeAlgebraMap {B : C} [MonObj B] [IsCommMonObj 
     (augmentedProjection F tr ha dom χ dim).app (fromExtension u).X ≫
       (relativeAlgebraMap F tr ha dom χ dim u f h).hom = f.hom := by
   let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
-  have e : (RightModules.descentProjection F u χ tr (dom.transparent_image F tr) ha.1.2).hom ≫
+  have e : (RightModules.descentProjection F u χ tr (dom.transparent_image F tr)).hom ≫
       (relativeAlgebraMap F tr ha dom χ dim u f h).hom = f.hom :=
     congrArg Mon.Hom.hom
-    (RightModules.descentProjection_map F u χ tr (dom.transparent_image F tr) ha.1.2 f h)
+    (RightModules.descentProjection_map F u χ tr (dom.transparent_image F tr) f h)
   rw [RightModules.descentProjection_hom] at e
   exact e
 

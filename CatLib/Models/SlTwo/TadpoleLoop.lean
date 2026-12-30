@@ -119,7 +119,7 @@ theorem parameter [CharZero k] :
   obtain ⟨x,nz,p,q,w⟩ := A.ratios
   exact exists_parameter x nz p q w
 
-variable [CharZero k] {D : Type*} [Category.{0} D] [FusionCategory k D] (B : Alcove k r D)
+variable {D : Type*} [Category.{0} D] [FusionCategory k D] (B : Alcove k r D)
 
 /-- Equality of the two loop scalars is equivalent to the existence of a
 tensor structure on any linear functor matching the simple labels. -/

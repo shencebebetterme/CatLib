@@ -20,6 +20,7 @@ before or after a fully faithful monoidal functor.
 @[expose] public section
 noncomputable section
 namespace CatLib
+open TensorFunctor (factorComposite factorComposite_hom_app)
 open CategoryTheory MonoidalCategory PreservesHalfBraiding
 open Functor.LaxMonoidal Functor.OplaxMonoidal Functor.Monoidal
 set_option backward.isDefEq.respectTransparency false
@@ -50,15 +51,15 @@ theorem mapped (h : PreservesPassage F i s t) (G : D ⥤ A) [G.Monoidal] :
   rw [← mapPair_post,← mapPair_pre,h]
 
 theorem trans (h : PreservesPassage F i s t) (q : PreservesPassage G j t r) :
-    PreservesPassage (F ⋙ G) (paste i j) s r := by
-  rw [PreservesPassage,paste_app,paste_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
+    PreservesPassage (F ⋙ G) (factorComposite i j) s r := by
+  rw [PreservesPassage,factorComposite_hom_app,factorComposite_hom_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
     Category.assoc]
   erw [reassoc_of% h.mapped G,q]
   rfl
 
-theorem of_comp_right [G.Faithful] (h : PreservesPassage (F ⋙ G) (paste i j) s r)
+theorem of_comp_right [G.Faithful] (h : PreservesPassage (F ⋙ G) (factorComposite i j) s r)
     (q : PreservesPassage G j t r) : PreservesPassage F i s t := by
-  rw [PreservesPassage,paste_app,paste_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
+  rw [PreservesPassage,factorComposite_hom_app,factorComposite_hom_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
     Category.assoc] at h
   erw [← q] at h
   apply mapPair_injective G
@@ -66,9 +67,9 @@ theorem of_comp_right [G.Faithful] (h : PreservesPassage (F ⋙ G) (paste i j) s
   rw [mapPair_post,mapPair_pre,Category.assoc,Category.assoc]
   exact h
 
-theorem of_comp_left (h : PreservesPassage (F ⋙ G) (paste i j) s r)
+theorem of_comp_left (h : PreservesPassage (F ⋙ G) (factorComposite i j) s r)
     (q : PreservesPassage F i s t) : PreservesPassage G j t r := by
-  rw [PreservesPassage,paste_app,paste_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
+  rw [PreservesPassage,factorComposite_hom_app,factorComposite_hom_app,mapPair_comp,comp_whiskerRight,whiskerLeft_comp,
     Category.assoc] at h
   erw [reassoc_of% q.mapped G] at h
   exact (cancel_epi _).mp h

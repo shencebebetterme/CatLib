@@ -35,17 +35,11 @@ theorem comparison_iff_proper (σ : D.symmetries) :
     (Q.compareBy R σ).liftIdeal ≠ ⊤ :=
   (Q.compareBy_lifts_iff R σ).symm.trans (Q.compareBy R σ).lifts_iff_liftIdeal
 
-/-- An integral mismatch forces the unit ideal, even when the two
-coefficients agree after extension of scalars. -/
-theorem liftIdeal_eq_top_of_not_integral {σ : D.symmetries}
-    (h : σ ∉ D.integralSymmetries) : (Q.compareBy R σ).liftIdeal = ⊤ :=
-  not_ne_iff.mp (fun n => h (Q.integral_of_lifts R ((Q.compareBy R σ).lifts_iff_liftIdeal.mpr n)))
-
-/-- Forgetting the labels amounts to testing the finitely many integral
+/-- Forgetting the labels amounts to testing the finitely many matrix
 symmetries of the abstract datum. -/
 theorem equivalent_iff_proper :
     Q.ribbon.EquivalentOver k R.ribbon ↔
-      ∃ σ : D.integralSymmetries, (Q.compareBy R σ.val).liftIdeal ≠ ⊤ := by
+      ∃ σ : D.symmetries, (Q.compareBy R σ).liftIdeal ≠ ⊤ := by
   constructor
   · rintro ⟨E, t⟩
     let e := ModularDataEquiv.ofPreservesTwist k Q.ribbon R.ribbon E t
@@ -54,9 +48,9 @@ theorem equivalent_iff_proper :
     have hs : (Q.compareBy R σ).Lifts := by
       change ((Q.comparisonEquiv R) σ).Lifts
       rwa [hσ]
-    exact ⟨⟨σ, Q.integral_of_lifts R hs⟩, (Q.compareBy R σ).lifts_iff_liftIdeal.mp hs⟩
+    exact ⟨σ, (Q.compareBy R σ).lifts_iff_liftIdeal.mp hs⟩
   · rintro ⟨σ,h⟩
-    exact ((Q.compareBy R σ.val).lifts_iff_liftIdeal.mpr h).equivalent
+    exact ((Q.compareBy R σ).lifts_iff_liftIdeal.mpr h).equivalent
 
 /-- The induced action of ribbon autoequivalences on the abstract labels. -/
 def autoToSymmetries : Q.ribbon.autoSubgroup k →* D.symmetries :=
@@ -68,9 +62,6 @@ theorem mem_range_autoToSymmetries (σ : D.symmetries) :
   change (∃ a, Q.symmetryEquiv.symm (Q.ribbon.autoToData k a) = σ) ↔
     ∃ a, Q.ribbon.autoToData k a = Q.symmetryEquiv σ
   exact exists_congr fun _ => Q.symmetryEquiv.symm_apply_eq
-
-theorem range_le_integral : Q.autoToSymmetries.range ≤ D.integralSymmetries :=
-  fun σ h => Q.integral_of_lifts Q ((Q.mem_range_autoToSymmetries σ).mp h)
 
 theorem ker_autoToSymmetries : Q.autoToSymmetries.ker = (Q.ribbon.autoToData k).ker := by
   ext a

@@ -43,7 +43,7 @@ local notation "L" => fromExtension u
 def relativeAlgebraMap :
     (E).equiv.functor.mapMon.obj (L).toMon ⟶ Z := by
   letI := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
-  exact RightModules.descentMap F u χ tr (dom.transparent_image F tr) ha.1.2 f h
+  exact RightModules.descentMap F u χ tr (dom.transparent_image F tr) f h
 
 /-- The dimension of the image is the relative dimension, independently of
 the realization of the local category. -/
@@ -63,10 +63,10 @@ include hb
 theorem relativeAlgebra_isIso_iff_epi (nz : ¬ IsZero Z.X) :
     IsIso (relativeAlgebraMap F tr ha dom χ dim u f h) ↔ Epi f.hom := by
   let := (Semisimple.exact_of_semisimple (IsMultifusionCategory.semisimple k) F).2
-  let q := RightModules.descentProjection F u χ tr (dom.transparent_image F tr) ha.1.2
+  let q := RightModules.descentProjection F u χ tr (dom.transparent_image F tr)
   let p := relativeAlgebraMap F tr ha dom χ dim u f h
   have e : q.hom ≫ p.hom = f.hom := congrArg Mon.Hom.hom
-    (RightModules.descentProjection_map F u χ tr (dom.transparent_image F tr) ha.1.2 f h)
+    (RightModules.descentProjection_map F u χ tr (dom.transparent_image F tr) f h)
   constructor
   · intro hp
     have : IsIso p.hom := (Mon.forget D).map_isIso p

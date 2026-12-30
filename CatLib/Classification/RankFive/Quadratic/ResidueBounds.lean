@@ -45,7 +45,7 @@ private def pairMods (s : Spectrum) := if s.f = 3 then [2,3,9,13] else [3,5,8,9,
 
 private theorem pair_check :
     pairCases.all (fun s => decide (s.f ≤ 6 ∧ s.h ≤ 6) &&
-      (Bound.tests 2).all (fun x => (Bound.tests 4).all (fun t => (Bound.tests 5).all (fun u =>
+      (SymmetricInterval.interval 2).all (fun x => (SymmetricInterval.interval 4).all (fun t => (SymmetricInterval.interval 5).all (fun u =>
         decide (s.f ≤ x^2 ∨ ¬ Selected s.f s.h x ∨ u < 0 ∨ s.h ≤ u ∨ 2*u < t^2 ∨
           (t-u)%2 ≠ 0) || (pairColumn s.f s.h x t u).rejects s.c (pairMods s))))) = true := by
   decide +kernel
@@ -59,11 +59,11 @@ theorem pair_impossible {f h c : ℕ} (spec : (⟨f,h,h,c⟩ : Spectrum) ∈ pai
   obtain ⟨⟨hf,hh⟩,e⟩ := e
   change f ≤ 6 at hf
   change h ≤ 6 at hh
-  have bx : x ∈ Bound.tests 2 := by
-    apply Bound.mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show (f : ℤ) ≤ 6 by omega]
-  have bt : t ∈ Bound.tests 4 := by
-    apply Bound.mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show u ≤ 5 by omega]
-  have bu : u ∈ Bound.tests 5 := Bound.mem_tests (by omega) (by omega)
+  have bx : x ∈ SymmetricInterval.interval 2 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show (f : ℤ) ≤ 6 by omega]
+  have bt : t ∈ SymmetricInterval.interval 4 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show u ≤ 5 by omega]
+  have bu : u ∈ SymmetricInterval.interval 5 := SymmetricInterval.mem_of_bounds (by omega) (by omega)
   have q := List.all_eq_true.mp (List.all_eq_true.mp (List.all_eq_true.mp e x bx) t bt) u bu
   rw [Bool.or_eq_true,decide_eq_true_eq] at q
   rcases q with (a|a|a|a|a|a)|a
@@ -83,7 +83,7 @@ def tripleCases : List Spectrum := [⟨5,5,5,5⟩,⟨6,6,6,5⟩]
 
 private theorem triple_check :
     tripleCases.all (fun s => decide (s.f ≤ 6) &&
-      (Bound.tests 4).all (fun t => (Bound.tests 5).all (fun u =>
+      (SymmetricInterval.interval 4).all (fun t => (SymmetricInterval.interval 5).all (fun u =>
         decide (u < 0 ∨ s.f ≤ u ∨ 3*u < t^2 ∨ (t-u)%2 ≠ 0) ||
           (tripleColumn s.f t u).rejects s.c [3,4,5,64]))) = true := by
   decide +kernel
@@ -95,9 +95,9 @@ theorem triple_impossible {f c : ℕ} (spec : (⟨f,f,f,c⟩ : Spectrum) ∈ tri
   rw [Bool.and_eq_true,decide_eq_true_eq] at e
   obtain ⟨hf,e⟩ := e
   change f ≤ 6 at hf
-  have bt : t ∈ Bound.tests 4 := by
-    apply Bound.mem_tests <;> norm_num <;> by_contra! h <;> nlinarith [show u ≤ 5 by omega]
-  have bu : u ∈ Bound.tests 5 := Bound.mem_tests (by omega) (by omega)
+  have bt : t ∈ SymmetricInterval.interval 4 := by
+    apply SymmetricInterval.mem_of_bounds <;> norm_num <;> by_contra! h <;> nlinarith [show u ≤ 5 by omega]
+  have bu : u ∈ SymmetricInterval.interval 5 := SymmetricInterval.mem_of_bounds (by omega) (by omega)
   have q := List.all_eq_true.mp (List.all_eq_true.mp e t bt) u bu
   rw [Bool.or_eq_true,decide_eq_true_eq] at q
   rcases q with (a|a|a|a)|a

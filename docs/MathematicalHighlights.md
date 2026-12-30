@@ -267,6 +267,24 @@ The left side counts copies of a simple in an actual tensor product. CatLib also
 to realize a datum by a category. The [Hopf-link conventions](../CatLib/Modular/HopfLink.lean)
 explain where a dual label or an inverse twist enters the formulas.
 
+**When does a modular datum come from a category?** Let $D$ be a finite
+`ModularDatum` over an algebraically closed field. The integral row basis
+determines the fusion multiplicities, so it also determines the sizes of the
+recoupling and crossing matrices. CatLib proves the [realization criterion](../CatLib/Modular/DatumIdeal.lean)
+
+$$
+D \text{ admits a categorification} \quad\Longleftrightarrow\quad
+1 \notin D.\mathrm{realizationIdeal}.
+$$
+
+The ideal includes the pentagon and both hexagons. Two additional equations
+control the double braiding on each channel and the crossing at the vacuum.
+Together they recover the prescribed twists and dimensions, and balancing
+recovers the entire Hopf-link matrix. For [raw matrices](../CatLib/Modular/JointIdeal.lean)
+one also has to find compatible multiplicities and duality. The
+[proof guide](ModularLifts.md#recognition-by-matrix-equations) explains why
+the test is finite for each choice of those data.
+
 ### Indicators and the congruence subgroup theorem
 
 The second Frobenius–Schur indicator of a simple object is zero for a non-self-dual

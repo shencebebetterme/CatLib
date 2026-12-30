@@ -103,6 +103,7 @@ def Reduced (L : List (Model k)) : Prop :=
 
 variable {L : List (Model k)}
 
+omit [CharZero k] in
 /-- A nontrivial closed subcategory of a product of property S factors
 contains one of the factors as a braided subcategory. -/
 theorem Letters.factor (l : Letters L) (S : ClosedSimpleClasses k (Model.tensorList L).C)

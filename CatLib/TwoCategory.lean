@@ -34,6 +34,7 @@ public import CatLib.TwoCategory.Universal
 public import CatLib.TwoCategory.Modules.OrbitNaturality
 public import CatLib.TwoCategory.Modules.Unitary.Diagrams
 public import CatLib.TwoCategory.Modules.Unitary.Recognition
+public import CatLib.TwoCategory.Pointed.Rep.SelfPairing
 
 /-! # Bicategories, semisimplicity and fusion 2-categories
 

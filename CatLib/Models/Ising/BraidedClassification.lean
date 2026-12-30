@@ -100,7 +100,7 @@ theorem existsUnique_braided :
     ∃! z : Charge, Nonempty (LinearBraidedEquivalence ℂ C z.model.C) := by
   obtain ⟨d,np⟩ := marking_iff.mp ⟨Q⟩
   obtain ⟨_,X,⟨E⟩,_⟩ := Witt.exists_ising_generator d np
-  obtain ⟨d',np'⟩ := marking_iff.mp ⟨Q.mapAlong E.equiv⟩
+  obtain ⟨d',np'⟩ := marking_iff.mp ⟨Q.transport E.equiv⟩
   obtain ⟨i,p⟩ := X.ising_marking d' np'
   let M : MinimalExtension (SVec ℂ) := ⟨X,i,p⟩
   have h : IsMinimalExtension i.F := M.isMinimalExtension

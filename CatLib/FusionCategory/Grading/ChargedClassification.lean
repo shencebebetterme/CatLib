@@ -27,6 +27,7 @@ PBC, Apache-2.0.
 @[expose] public section
 noncomputable section
 namespace CatLib
+open TensorFunctor (factorComposite)
 open CategoryTheory MonoidalCategory FusionGrading PreservesHalfBraiding
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts
@@ -89,7 +90,7 @@ omit [Finite G] in
 theorem Realizes.pull (h : X.Realizes E) (w : Y.Equivalent X) : Y.Realizes E := by
   obtain ⟨r,i,_,hi⟩ := h
   obtain ⟨p,j,_,hj⟩ := (Y.equivalent_iff X).mp w
-  exact ⟨p.pull r,paste j i,inferInstanceAs (paste j i).hom.IsMonoidal,hj.trans hi⟩
+  exact ⟨p.pull r,factorComposite j i,inferInstanceAs (factorComposite j i).hom.IsMonoidal,hj.trans hi⟩
 
 variable [CharZero k] (X Y)
 

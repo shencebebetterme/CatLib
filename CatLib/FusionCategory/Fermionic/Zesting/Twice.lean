@@ -12,6 +12,7 @@ public import CatLib.FusionCategory.Fermionic.Zesting.PushBraided
 @[expose] public section
 noncomputable section
 namespace CatLib.Fermionic.Zest
+open TransportSquare (Commutes)
 open CategoryTheory MonoidalCategory BraidedCategory Limits FusionCenter
 open scoped Classical
 attribute [local instance] Abelian.hasFiniteBiproducts

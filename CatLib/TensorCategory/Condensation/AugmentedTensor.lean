@@ -6,14 +6,15 @@ Created: 2026-12-12 05:30:20 +08:00
 module
 
 public import CatLib.TensorCategory.Condensation.AugmentedModules
-public import Mathlib.CategoryTheory.MorphismProperty.Retract
-public import CatLib.TensorCategory.Deequivariantization.BraidedFusion
+public import CatLib.CategoryTheory.MonadPresentation
+public import CatLib.TensorCategory.Condensation.TensorRightExact
+public import CatLib.TensorCategory.Condensation.FreeBraiding
 
-/-! # Tensor extension along a character of a separable algebra
+/-! # Tensor extension along a character of a commutative algebra
 
 The left adjoint to restriction along χ has an oplax tensorator. Its
-values on free modules are the ordinary tensor comparison, and every
-module over a separable algebra is a retract of a free one.
+values on free modules are the ordinary tensor comparison. Two uses of
+the canonical coequalizer presentation extend this to all modules.
 -/
 
 @[expose] public section
@@ -85,8 +86,30 @@ private theorem scalarExtension_freeUnit :
   change _ ≫ _ ≫ 𝟙 _ = _
   monoidal
 
-/-- Extension along a character of a separable commutative algebra is strong monoidal. -/
-@[instance_reducible] def scalarExtensionMonoidal (sep : IsSeparableAlgebraObject A.X) : (L).Monoidal := by
+/-- Tensoring by a free module on the left preserves coequalizers. On
+carriers it is ordinary left tensoring, by the free tensor comparison. -/
+theorem tensorLeft_free_preservesCoequalizers (X : D) :
+    PreservesColimitsOfShape WalkingParallelPair (tensorLeft ((T).free.obj X)) := by
+  let : PreservesColimitsOfShape WalkingParallelPair ((T) : D ⥤ D) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight A.X))
+  let e : (T).forget ⋙ tensorLeft X ≅ tensorLeft ((T).free.obj X) ⋙ (T).forget :=
+    NatIso.ofComponents (fun M => (T).forget.mapIso (freeTensorIso A.X X M))
+      (fun {M N} f => by
+        change X ◁ f.f ≫ (freeTensorIso A.X X N).hom.f =
+          (freeTensorIso A.X X M).hom.f ≫ (((T).free.obj X) ◁ f).f
+        rw [freeTensorIso_hom, freeTensorIso_hom, Category.assoc, whisker_exchange_assoc]
+        have h := Functor.LaxMonoidal.μ_natural_right (T).forget ((T).free.obj X) f
+        rw [forget_tensorator, forget_tensorator] at h
+        exact congrArg (fun a => (T).η.app X ▷ M.A ≫ a) h)
+  let : PreservesColimitsOfShape WalkingParallelPair (tensorLeft ((T).free.obj X) ⋙ (T).forget) :=
+    preservesColimitsOfShape_of_natIso e
+  exact preservesColimitsOfShape_of_reflects_of_preserves _ (T).forget
+
+/-- Extension along a character of a commutative algebra is strong monoidal. -/
+@[instance_reducible] def scalarExtensionMonoidal : (L).Monoidal := by
+  let : PreservesColimitsOfShape WalkingParallelPair ((T) : D ⥤ D) :=
+    inferInstanceAs (PreservesColimitsOfShape WalkingParallelPair (tensorRight A.X))
+  let : (L).IsLeftAdjoint := (s).augmentationAdjunction.isLeftAdjoint
   letI : IsIso (η (L)) := by
     let a := ((s).freeIso (𝟙_ D)).symm ≪≫ (L).mapIso (freeTensorUnitIso A.X)
     have eq : a.hom ≫ η (L) = 𝟙 _ := by
@@ -106,15 +129,14 @@ private theorem scalarExtension_freeUnit :
     let t : tensorLeft ((T).free.obj X) ⋙ L ⟶ L ⋙ tensorLeft ((L).obj ((T).free.obj X)) := {
       app M := δ (L) _ M
       naturality _ _ f := (δ_natural_right (L) _ f).symm }
-    exact MorphismProperty.of_retract (P := MorphismProperty.isomorphisms _)
-      (t.retractArrowApp (nonempty_freeRetract sep N).some) (free X N.A)
+    let := tensorLeft_free_preservesCoequalizers A X
+    exact MonadAlgebras.isIso_app_of_free (T).adj t (free X) N
   letI (M N : RightModules A.X) : IsIso (δ (L) M N) := by
     let t : tensorRight N ⋙ L ⟶ L ⋙ tensorRight ((L).obj N) := {
       app M := δ (L) M N
       naturality _ _ f := (δ_natural_left (L) f N).symm }
-    exact MorphismProperty.of_retract (P := MorphismProperty.isomorphisms _)
-      (t.retractArrowApp (nonempty_freeRetract sep M).some) (first M.A N)
+    let := tensorRight_preservesCoequalizers N
+    exact MonadAlgebras.isIso_app_of_free (T).adj t (fun X => first X N) M
   exact Functor.Monoidal.ofOplaxMonoidal _
 
 end CatLib.RightModules
-

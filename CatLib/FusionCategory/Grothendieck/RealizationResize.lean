@@ -7,7 +7,7 @@ module
 
 public import CatLib.FusionCategory.ResizeUniverses
 public import CatLib.FusionCategory.Grothendieck.RealizationClasses
-public import CatLib.FusionCategory.Grothendieck.RulesEquiv
+public import CatLib.TensorCategory.Semisimple.MarkingTransport
 
 /-! # Transporting a marked categorification between universes -/
 
@@ -20,19 +20,17 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 700000
 universe u v w
 
-variable {k : Type w} [Field k] [IsAlgClosed k]
+variable {k : Type w} [Field k]
     {n : ℕ} {t : FusionTable n} {a d} {h : t.Laws a d} (P : Realization k h)
 
-/-- Transfer a marked table along a linear tensor equivalence. -/
+/-- Transfer a marked table along a tensor equivalence. -/
 def ofEquivalence {D : Type*} [Category* D] [FusionCategory k D] (e : D ≌ P.C)
-    [e.functor.Additive] [e.functor.Linear k] [e.functor.Monoidal] : Realization k h := by
-  let f := (FusionRulesEquiv.ofEquivalence k e).symm
-  refine .ofTable k h D (P.labels.trans f.labels) ?_
-  refine Eq.trans ?_ P.table_eq
-  exact funext fun i => funext fun j => funext fun l => (f.multiplicity (P.labels i) (P.labels j) (P.labels l)).symm
+    [e.functor.Monoidal] : Realization k h := by
+  let : e.symm.functor.Monoidal := e.inverseMonoidal
+  exact ⟨D, P.identification.transport e.symm⟩
 
 theorem ofEquivalence_labels {D : Type*} [Category* D] [FusionCategory k D] (e : D ≌ P.C)
-    [e.functor.Additive] [e.functor.Linear k] [e.functor.Monoidal] (i : Fin n) :
+    [e.functor.Monoidal] (i : Fin n) :
     SimpleClass.equivOfEquivalence e ((P.ofEquivalence e).labels i) = P.labels i :=
   (SimpleClass.equivOfEquivalence e).apply_symm_apply _
 
@@ -41,7 +39,6 @@ theorem exists_resize :
       e.functor.Linear k ∧ Nonempty e.functor.Monoidal ∧
       ∀ i, SimpleClass.equivOfEquivalence e (Q.labels i) = P.labels i := by
   obtain ⟨D,c,b,e,l,⟨m⟩⟩ := FusionCategory.exists_model_in_universes.{u,v} k P.C
-  let : e.functor.Additive := Functor.additive_of_preserves_binary_products _
   exact ⟨P.ofEquivalence e,e,l,⟨m⟩,P.ofEquivalence_labels e⟩
 
 /-- Choose a realization with the same marking in two prescribed universes. -/

@@ -10,6 +10,7 @@ public import CatLib.CategoryTheory.RetractImage
 public import CatLib.CategoryTheory.Semisimple.IdempotentFunctor
 public import CatLib.FusionCategory.DominantRetracts
 public import CatLib.TensorCategory.Module.AutomaticAdditivity
+import CatLib.TensorCategory.FaithfulOfFusion
 
 /-! # Descent through a dominant functor
 
@@ -113,6 +114,34 @@ theorem isEquivalence_of_fixed_images (k : Type*) [Field k]
     obtain ⟨P,⟨p⟩⟩ := r X
     exact mem_essImage_of_retract (.ofFullyFaithful U)
       (p.trans (Retract.ofIso (fix P).some.symm))
+  exact {}
+
+/-- If a dominant comparison admits a tensor functor back whose
+composite fixes the generators, it is an equivalence. -/
+theorem isEquivalence_of_return (k : Type*) [Field k]
+    {C D B : Type*} [Category* C] [Category* D] [Category* B]
+    [Preadditive C] [HasBinaryBiproducts C] [Linear k C] [FusionCategory k D] [FusionCategory k B]
+    {Q : C ⥤ D} [Q.Additive] [Q.Linear k] (d : IsDominant Q)
+    {T : D ⥤ B} [T.Monoidal] {U : B ⥤ D} [U.Monoidal] [U.Additive]
+    (dt : IsDominant T) (i : Q ⋙ T ⋙ U ≅ Q) : T.IsEquivalence := by
+  let := Functor.additive_of_iso i.symm
+  let := Functor.linear_of_iso k i.symm
+  let : (T ⋙ U).Additive := d.additive_of_comp (IsMultifusionCategory.semisimple k)
+  let : (T ⋙ U).Linear k := d.linear_of_comp k (IsMultifusionCategory.semisimple k)
+  let := AdmitsFusion.ofExisting k D
+  let := AdmitsFusion.ofExisting k B
+  let := AdmitsTensor.simple_unit k D
+  let := TensorCategory.faithful_of_isFusion k U (id_nonzero _)
+  let := TensorCategory.faithful_of_isFusion k (T ⋙ U) (id_nonzero _)
+  have : (T ⋙ U).IsEquivalence := d.isEquivalence_of_fixed_images k
+    (IsMultifusionCategory.semisimple k) fun X => ⟨i.app X⟩
+  let : T.Faithful := Functor.Faithful.of_comp T U
+  let : T.Full := Functor.Full.of_comp_faithful T U
+  let : T.EssSurj := by
+    constructor
+    intro Y
+    obtain ⟨X,⟨r⟩⟩ := (IsDominant.iff_retract (IsMultifusionCategory.semisimple k)).mp dt Y
+    exact mem_essImage_of_retract (.ofFullyFaithful T) r
   exact {}
 
 end CatLib.IsDominant

@@ -6,6 +6,7 @@ Created: 2026-12-12 15:06:55 +08:00
 module
 
 public import CatLib.FusionCategory.Finiteness.NumberFieldRecoupling
+public import CatLib.FusionCategory.FusionMultiplicity.RigidDescent
 public import CatLib.FusionCategory.GoodReduction.Existence
 public import CatLib.FusionCategory.Resize
 public import CatLib.FusionCategory.Grothendieck.EquivalentTables
@@ -13,7 +14,7 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-! # Number-field forms and complex realizations (EGNO 9.1.8)
 
-The two vacuum identities over the ambient field descend by injectivity.
+The two vacuum identities descend along the given field embedding.
 Thus the recoupling over a number field already yields a rigid split fusion
 category. Any embedding of the number field into another algebraically
 closed field of characteristic zero preserves the numbered multiplication table.
@@ -27,25 +28,6 @@ set_option backward.isDefEq.respectTransparency false
 
 variable {k : Type} [Field k] [IsAlgClosed k] [CharZero k]
     {C : Type*} [Category.{0} C] [FusionCategory k C]
-
-/-- The duality equations for a fixed involution descend along a field
-embedding, once the category over the larger field is rigid. -/
-def FusionMultiplicity.Rules.Recoupling.rigidFormOfExtension
-    {K : Type} [Field K] (f : K →+* k) {I M : Type} [Fintype I] [DecidableEq I]
-    [Fintype M] [DecidableEq M] {N : Rules I M} (D : N.Recoupling K)
-    [RigidCategory (D.map f).Space] (d : I → I) (hd : Function.Involutive d)
-    (hv : ∀ a i, N.allows (d a) a N.unit i = decide (i = N.unitSlot)) :
-    N.RigidForm K where
-  data := D
-  dual := d
-  invol := hd
-  uniqueVac := hv
-  invertible a := by
-    apply isUnit_iff_ne_zero.mpr
-    intro h
-    apply (((D.map f).rigidForm d hd hv).invertible a).ne_zero
-    exact (congrArg f h).trans (map_zero f)
-  snake a := f.injective (((D.map f).rigidForm d hd hv).snake a)
 
 /-- A number-field form realizing the prescribed labels after scalar extension. -/
 theorem Categorification.exists_numberField_form

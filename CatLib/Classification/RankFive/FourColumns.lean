@@ -39,11 +39,6 @@ open Finset
 namespace SmallRow
 local notation "δ" => fusionDualClass (C := C) ℂ
 
-theorem dual_value (χ : R) (i : I) :
-    χ (GrothendieckRing.of (δ i).rep) = conj (χ (GrothendieckRing.of i.rep)) := by
-  rw [GrothendieckRing.of_iso (fusionDualClassRepIso ℂ i)]
-  exact character_dual_eq_conjugate χ i
-
 private theorem square_zero (χ : R) (i : I)
     (ne : conj (χ (GrothendieckRing.of i.rep)) ≠ χ (GrothendieckRing.of i.rep)) :
     ∑ j ∈ rowSupport χ, χ (GrothendieckRing.of j.rep) ^ 2 = 0 := by
@@ -78,14 +73,14 @@ private theorem real_of_four (perfect : Subsingleton (Skeleton C)ˣ)
     conj (χ (GrothendieckRing.of i.rep)) = χ (GrothendieckRing.of i.rep) := by
   by_contra nonreal
   have stable (j : I) (hj : j ∈ rowSupport χ) : δ j ∈ rowSupport χ := by
-    rw [mem_rowSupport,dual_value]
+    rw [mem_rowSupport,character_dualClass_eq_conjugate]
     exact (map_ne_zero_iff _ (starRingEnd ℂ).injective).mpr ((mem_rowSupport _ _).mp hj)
   have ni : i ≠ o := by rintro rfl; simp [row_unit] at nonreal
   have nd : δ i ≠ o := by
     intro h
     apply ni
     simpa [fusionDualClass_involutive ℂ i,fusionDualClass_unit] using congrArg (δ) h
-  have di : δ i ≠ i := fun h => nonreal ((dual_value χ i).symm.trans (by rw [h]))
+  have di : δ i ≠ i := fun h => nonreal ((character_dualClass_eq_conjugate χ i).symm.trans (by rw [h]))
   obtain ⟨w,hw,nw,wi,wd,hs⟩ :=
     split_four size (unit_mem_rowSupport χ) hi (stable i hi) ni nd di
   have self : δ w = w := by
@@ -100,12 +95,12 @@ private theorem real_of_four (perfect : Subsingleton (Skeleton C)ˣ)
     · exact h
   have ui := normSq_eq_one_of_card χ val size i hi
   have uw := normSq_eq_one_of_card χ val size w hw
-  have sw := real_square uw ((dual_value χ w).symm.trans (by rw [self]))
+  have sw := real_square uw ((character_dualClass_eq_conjugate χ w).symm.trans (by rw [self]))
   have sqsum := square_zero χ i nonreal
   have per := support_perron χ ne
   rw [hs,sum_insert (by simp [Ne.symm ni,Ne.symm nd,Ne.symm nw]),
     sum_insert (by simp [Ne.symm di,Ne.symm wi]),sum_insert (by simp [Ne.symm wd]),
-    sum_singleton,row_unit,dual_value,sw] at sqsum
+    sum_singleton,row_unit,character_dualClass_eq_conjugate,sw] at sqsum
   have pure : χ (GrothendieckRing.of i.rep) + conj (χ (GrothendieckRing.of i.rep)) = 0 := by
     have u := Complex.mul_conj (χ (GrothendieckRing.of i.rep))
     rw [ui,Complex.ofReal_one] at u
@@ -113,7 +108,7 @@ private theorem real_of_four (perfect : Subsingleton (Skeleton C)ˣ)
     linear_combination sqsum + 2 * u
   rw [hs,sum_insert (by simp [Ne.symm ni,Ne.symm nd,Ne.symm nw]),
     sum_insert (by simp [Ne.symm di,Ne.symm wi]),sum_insert (by simp [Ne.symm wd]),
-    sum_singleton,row_unit,dual_value,
+    sum_singleton,row_unit,character_dualClass_eq_conjugate,
     fusionFPDim_iso ℂ (fusionUnitClassRepIso ℂ),fusionFPDim_unit,Complex.ofReal_one,
     fusionFPDim_iso ℂ (fusionDualClassRepIso ℂ i),fusionFPDim_dual_rep] at per
   apply pair_impossible perfect w nw _ uw

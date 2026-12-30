@@ -9,7 +9,7 @@ public import CatLib.TensorCategory.Recoupling.HomCoordinates
 public import CatLib.FusionCategory.FusionChannels.Gauge
 public import CatLib.FusionCategory.FusionChannels.Braiding
 public import CatLib.FusionCategory.FusionChannels.RecouplingTable
-public import CatLib.FusionCategory.FusionMultiplicity.BraidingSymbols
+public import CatLib.FusionCategory.Deformation.FiniteSymbols
 public import CatLib.FusionCategory.FusionMultiplicity.Numbering
 public import CatLib.FusionCategory.FusionMultiplicity.Unitary
 
@@ -78,3 +78,31 @@ ones start with fusion rules and coherence data on graded vector spaces.
 -- the adjoint equations yield a unitary model on graded Hilbert spaces.
 #check CatLib.FusionMultiplicity.Rules.Recoupling.categoryTable_numbering
 #check CatLib.FusionMultiplicity.Hilbert.ofWeightedRecoupling
+
+/-! ## Simultaneous equations with prescribed phases and dimensions
+
+Fix any finite set of labels with finite multiplicity slots. The joint
+ideal records the F- and R-matrices, their inverses and all coherence
+conditions. Its points over a field give simultaneous solutions.
+-/
+
+#check CatLib.FusionMultiplicity.Rules.symbolIdeal
+#check CatLib.FusionMultiplicity.Rules.symbolZeroLocus_extension_iff
+
+-- Assume the duality permutation is involutive and the unit occurs
+-- exactly in the distinguished slot of each product (dual a) ⊗ a.
+-- The phases are units. The vacuum crossing equation forces the
+-- dimensions to be units and also supplies the required rigidity.
+#check CatLib.FusionMultiplicity.Rules.BraidingSymbols.HasMonodromy
+#check CatLib.FusionMultiplicity.Rules.RigidForm.HasDimensions
+#check CatLib.FusionMultiplicity.Rules.BraidingSymbols.vacuum_units
+#check CatLib.FusionMultiplicity.Rules.modularIdeal
+#check CatLib.FusionMultiplicity.Rules.modularZeroLocus_nonempty_iff
+
+-- Properness detects solutions over any chosen algebraically closed
+-- extension. One finite intermediate extension suffices for all symbols.
+-- These statements concern the matrices. The categorical realization
+-- criterion for modular data is recorded in results.ModularData.
+#check CatLib.FusionMultiplicity.Rules.map_modularIdeal
+#check CatLib.FusionMultiplicity.Rules.modularIdeal_ne_top_iff_extension
+#check CatLib.FusionMultiplicity.Rules.modularIdeal_ne_top_iff_finite

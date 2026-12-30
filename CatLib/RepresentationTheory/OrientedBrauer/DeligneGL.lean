@@ -51,9 +51,7 @@ theorem dimension_iff (X Y : C) [ExactPairing X Y] :
     HasDimension t X ↔ crossingClosure X Y = t • 𝟙 (𝟙_ C) := by
   refine ⟨?_,fun h => ⟨Y,inferInstance,h⟩⟩
   rintro ⟨Z,_,h⟩
-  obtain ⟨j,hj,hj'⟩ := dualIso (Y := Y) (Y' := Z) (Iso.refl X)
-  rw [← h, crossingClosure, crossingClosure, ← hj, Category.assoc,
-    BraidedCategory.braiding_naturality_assoc, hj']
+  exact (crossingClosure_congr (Y := Y) (Y' := Z) (Iso.refl X)).trans h
 
 theorem dimension_positive (t : k) : HasDimension t (positive t none) :=
   ⟨negative t none,inferInstance,circle t none⟩

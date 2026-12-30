@@ -29,25 +29,25 @@ include h in
 theorem superEntry_exchange (i j p q : Bool)
     (φ : Dual k (F.obj X)) (x : F.obj X) (ψ : Dual k (F.obj Y)) (y : F.obj Y) :
     superEntry z i j φ x * superEntry z p q ψ y =
-      sign ((i && p) ^^ (j && q)) (superEntry z p q ψ y * superEntry z i j φ x) := by
+      BoolSign.oriented ((i && p) ^^ (j && q)) (superEntry z p q ψ y * superEntry z i j φ x) := by
   let a := (part z X j).hom x
   let b := (part z Y q).hom y
   let f := φ.comp (part z X i).hom
   let g := ψ.comp (part z Y p).hom
   have l : ((F.map (β_ X Y).hom).hom.dualMap (tensorForm F Y X g f)) =
-      sign (i && p) (tensorForm F X Y f g) := by
+      BoolSign.oriented (i && p) (tensorForm F X Y f g) := by
     rw [tensorForm_eq,tensorForm_eq]
     exact h.cross_covectors φ ψ i p
   have r : (F.map (β_ X Y).hom).hom ((μ F X Y).hom (a ⊗ₜ[k] b)) =
-      sign (j && q) ((μ F Y X).hom (b ⊗ₜ[k] a)) := h.cross_vectors x y j q
+      BoolSign.oriented (j && q) ((μ F Y X).hom (b ⊗ₜ[k] a)) := h.cross_vectors x y j q
   have w := relation F (β_ X Y).hom (tensorForm F Y X g f) ((μ F X Y).hom (a ⊗ₜ[k] b))
   rw [l,r] at w
   let m := (bilinear F (X ⊗ Y)).flip ((μ F X Y).hom (a ⊗ₜ[k] b))
   let n := bilinear F (Y ⊗ X) (tensorForm F Y X g f)
-  change m (sign (i && p) (tensorForm F X Y f g)) =
-    n (sign (j && q) ((μ F Y X).hom (b ⊗ₜ[k] a))) at w
+  change m (BoolSign.oriented (i && p) (tensorForm F X Y f g)) =
+    n (BoolSign.oriented (j && q) ((μ F Y X).hom (b ⊗ₜ[k] a))) at w
   rw [sign_map,sign_map] at w
-  have e := congrArg (sign (i && p)) w
+  have e := congrArg (BoolSign.oriented (i && p)) w
   rw [sign_sign,sign_sign,Bool.xor_self] at e
   unfold superEntry
   rw [coeff_mul_coeff,coeff_mul_coeff]
@@ -60,7 +60,7 @@ local notation "Z" => parityCharacter h.square
 theorem superMul_entry (i j p q : Bool)
     (φ : Dual k (F.obj X)) (x : F.obj X) (ψ : Dual k (F.obj Y)) (y : F.obj Y) :
     (Z).superMul (superEntry z i j φ x) (superEntry z p q ψ y) =
-      sign (p && (i ^^ j)) (superEntry z i j φ x * superEntry z p q ψ y) := by
+      BoolSign.oriented (p && (i ^^ j)) (superEntry z i j φ x * superEntry z p q ψ y) := by
   rw [(Z).superMul_of_degree (entry_degree h i j φ x),(entry_left h p q ψ y).power_apply]
   exact sign_map (LinearMap.mul k (Q) (superEntry z i j φ x)) _ _
 

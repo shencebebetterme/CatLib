@@ -97,7 +97,7 @@ private theorem large_five (mass : 3/4 ≤ d.E.mass + d.H.mass)
     have val := d.e_ratio_bound eq
     have ub : d.H.mass * d.E.hi ≤ 4 :=
       (mul_le_mul wh t d.E.hi_pos.le (by norm_num)).trans (by norm_num)
-    have nn := (mul_pos (mass_pos d.H) d.E.hi_pos).le
+    have nn := (mul_pos d.H.mass_pos d.E.hi_pos).le
     nlinarith only [val,pow_le_pow_left₀ nn ub 2,show (18:ℝ) ≤ d.U by exact_mod_cast h]
   have sg := (d.sq_gap eq).1
   have rt : Real.sqrt 5 * Real.sqrt 5 = 5 := Real.mul_self_sqrt (by norm_num)

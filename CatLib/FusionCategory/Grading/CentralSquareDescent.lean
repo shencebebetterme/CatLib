@@ -20,6 +20,7 @@ crossing equation.
 @[expose] public section
 noncomputable section
 namespace CatLib.PreservesHalfBraiding
+open TensorFunctor (factorComposite factorComposite_hom_app)
 open CategoryTheory MonoidalCategory RelativeHalfBraiding TwoCategory.Gray Limits
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -47,12 +48,12 @@ theorem Over.congr (a : F' ≅ F) [a.hom.IsMonoidal] (h : Over F J K b c) : Over
 
 /-- Factor a monoidal comparison through a fully faithful output functor. -/
 theorem exists_paste_right {j : K ⋙ G ≅ L} [G.Faithful] [G.Full] [j.hom.IsMonoidal]
-    (e : J ⋙ F ⋙ G ≅ L) [e.hom.IsMonoidal] : ∃ i : J ⋙ F ≅ K, i.hom.IsMonoidal ∧ paste i j = e := by
+    (e : J ⋙ F ⋙ G ≅ L) [e.hom.IsMonoidal] : ∃ i : J ⋙ F ≅ K, i.hom.IsMonoidal ∧ factorComposite i j = e := by
   let w := Functor.associator J F G ≪≫ e ≪≫ j.symm
   let : w.hom.IsMonoidal := inferInstanceAs (NatTrans.IsMonoidal
     ((Functor.associator J F G).hom ≫ e.hom ≫ j.inv))
   obtain ⟨i,⟨hi,hw⟩,_⟩ := existsUnique_monoidalIso_of_whiskerRight G w
-  have eq : paste i j = e := by
+  have eq : factorComposite i j = e := by
     apply Iso.ext
     change (Functor.associator J F G).inv ≫ Functor.whiskerRight i.hom G ≫ j.hom = _
     rw [hw]
@@ -61,11 +62,11 @@ theorem exists_paste_right {j : K ⋙ G ≅ L} [G.Faithful] [G.Full] [j.hom.IsMo
 
 /-- Factor out the first marking isomorphism of a composite. -/
 theorem exists_paste_left {i : J ⋙ F ≅ K} [i.hom.IsMonoidal]
-    (e : J ⋙ F ⋙ G ≅ L) [e.hom.IsMonoidal] : ∃ j : K ⋙ G ≅ L, j.hom.IsMonoidal ∧ paste i j = e := by
+    (e : J ⋙ F ⋙ G ≅ L) [e.hom.IsMonoidal] : ∃ j : K ⋙ G ≅ L, j.hom.IsMonoidal ∧ factorComposite i j = e := by
   let j := Functor.isoWhiskerRight i.symm G ≪≫ Functor.associator J F G ≪≫ e
-  have eq : paste i j = e := by
+  have eq : factorComposite i j = e := by
     ext T
-    simp only [paste_app,j,Iso.trans_hom,NatTrans.comp_app,Functor.isoWhiskerRight_hom,
+    simp only [factorComposite_hom_app,j,Iso.trans_hom,NatTrans.comp_app,Functor.isoWhiskerRight_hom,
       Functor.whiskerRight_app,Iso.symm_hom,← G.map_comp_assoc,Iso.hom_inv_id_app,
       G.map_id,Category.id_comp]
     simp
@@ -80,7 +81,7 @@ theorem Over.comp_right_iff [G.Faithful] [G.Full] [j.hom.IsMonoidal]
     rw [← eq] at h
     exact ⟨i,hi,h.of_comp_right q⟩
   · rintro ⟨i,_,h⟩
-    exact ⟨paste i j,inferInstance,h.trans q⟩
+    exact ⟨factorComposite i j,inferInstance,h.trans q⟩
 
 end
 
@@ -95,7 +96,7 @@ variable {B A : Type*} [Category* B] [Category* A] [Preadditive A]
     {b : ∀ T, HalfBraiding (J.obj T)} {c : ∀ T, HalfBraiding (K.obj T)}
     {d : ∀ T, HalfBraiding (L.obj T)}
 
-theorem of_comp_left (h : PreservesHalfBraiding (R.functor ⋙ G) (paste i j) b d)
+theorem of_comp_left (h : PreservesHalfBraiding (R.functor ⋙ G) (factorComposite i j) b d)
     (q : PreservesHalfBraiding R.functor i b c) : PreservesHalfBraiding G j c d := by
   apply of_square
   intro T y
@@ -120,6 +121,6 @@ theorem Over.comp_left_iff [MonoidalCategory B] [J.Monoidal] [K.Monoidal] [L.Mon
     rw [← eq] at h
     exact ⟨j,hj,of_comp_left R h q⟩
   · rintro ⟨j,_,h⟩
-    exact ⟨paste i j,inferInstance,q.trans h⟩
+    exact ⟨factorComposite i j,inferInstance,q.trans h⟩
 
 end CatLib.PreservesHalfBraiding

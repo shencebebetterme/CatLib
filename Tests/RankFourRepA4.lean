@@ -28,7 +28,7 @@ example : IsBraidedEquivalent ℂ (Model false) (FDRep ℂ (alternatingGroup (Fi
 example (b : Bool) : twistScalar ℂ (triality b).ribbon (labels b 1) =
     if b then -1 else 1 := by
   rw [triplet_twist]
-  cases b <;> simp [spin]
+  cases b <;> simp [BoolSign.sign]
 
 example : IsMugerNondegenerate (Plane true) ∧ ¬ IsMugerNondegenerate (Plane false) := by
   simp [plane_nondegenerate_iff]
@@ -50,7 +50,7 @@ example (F : FDRep ℂ Three ⥤ C) [F.Braided] [F.Additive] [F.Linear ℂ] [F.F
   let := braidedFusion F (embedding_central h F)
   change IsBraidedEquivalent ℂ (Modules F) (Plane true) ↔ _
   rw [regular_quotient_iff h F r,symmetric_iff h r]
-  rcases sq_eq_one_iff.mp (twist_sq h r) with t|t <;> norm_num [spin,t]
+  rcases sq_eq_one_iff.mp (twist_sq h r) with t|t <;> norm_num [BoolSign.sign,t]
 
 #print axioms CatLib.RankFour.RepA4.braided_normal_form
 #print axioms CatLib.RankFour.RepA4.ribbon_iff

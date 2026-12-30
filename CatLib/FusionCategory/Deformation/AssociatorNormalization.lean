@@ -20,12 +20,13 @@ agree, so a single rescaling of the tensor comparison removes both.
 
 @[expose] public section
 noncomputable section
+universe z
 namespace CatLib.FusionMultiplicity.Rules
 open CategoryTheory MonoidalCategory FusionChannels
 open CatLib.FusionMultiplicity.Rules.Recoupling
 
-variable {I M k : Type} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
-    {N : Rules I M} {C : Type*} [Category.{0} C] [FusionCategory k C]
+variable {I : Type z} {M : Type} {k : Type z} [Fintype I] [DecidableEq I] [Fintype M] [DecidableEq M] [Field k]
+    {N : Rules I M} {C : Type*} [Category.{z} C] [FusionCategory k C]
 local notation "L" => GradedVec.line k
 
 /-- Scalar of an automorphism of a line, defined by `f(1) = c • 1`. -/

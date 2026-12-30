@@ -27,7 +27,7 @@ set_option backward.isDefEq.respectTransparency false
 variable {C : Type*} [Category* C] [Abelian C] [Linear ℂ C] [MonoidalCategory C]
   [RightRigidCategory C] (j : 𝟭 C ≅ doubleDual C)
 
-def signScalar (b : Bool) : ℂ := if b then -1 else 1
+export CatLib.BoolSign (signScalar)
 
 /-- A simple downstairs can be lifted with either choice of sign. -/
 abbrev uniform (b : Bool) (X : C) : SphericalCover (fourthSquare j) := Signs.uniform ℂ j b X

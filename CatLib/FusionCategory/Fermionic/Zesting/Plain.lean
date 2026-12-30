@@ -43,8 +43,7 @@ def prod (X Y : P) : P where
   obj := X.obj ⊗ Y.obj
   odd := X.odd ^^ Y.odd
   degree := by
-    have e : sign (X.odd ^^ Y.odd) = sign X.odd * sign Y.odd := by
-      cases X.odd <;> cases Y.odd <;> simp [sign]
+    have e := BoolSign.sign_xor X.odd Y.odd
     rw [e]
     exact X.degree.tensor_right Y.degree
 

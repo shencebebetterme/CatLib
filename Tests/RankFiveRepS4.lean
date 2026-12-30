@@ -29,7 +29,7 @@ example (P : Realization ℂ (table_laws .repS4)) (σ : ℂ ≃+* ℂ) :
 
 example : ¬ IsTensorEquivalent ℂ (RepS4.Model true) (RepS4.Model false) := by
   rw [RepS4.tensor_model_iff (RepS4.model_table true).choose_spec,RepS4.model_parameter]
-  norm_num [RankFour.RepA4.spin]
+  norm_num [BoolSign.sign]
 
 example : IsTensorEquivalent ℂ (RepS4.Model false) (FDRep ℂ IntegralRule.repS4.group) := by
   rw [RepS4.tensor_ordinary_iff (RepS4.model_table false).choose_spec,RepS4.model_parameter]

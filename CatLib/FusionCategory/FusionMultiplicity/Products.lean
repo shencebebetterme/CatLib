@@ -44,6 +44,12 @@ def homFromLine (c : I) (X : GradedVec k I) : (GradedVec.line k c ⟶ X) ≃ₗ[
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
+/-- The map from a homogeneous line represented by a vector sends the line's
+canonical generator to that vector. -/
+theorem Rules.line_map {a : I} {X : GradedVec k I} (x : Fiber X a) :
+    component ((homFromLine a X).symm x) a (lineOne a) = x :=
+  (homFromLine a X).apply_symm_apply x
+
 private theorem finrank_line (a b : I) :
     Module.finrank k (Fiber (GradedVec.line k a) b) = if a = b then 1 else 0 := by
   by_cases h : a = b

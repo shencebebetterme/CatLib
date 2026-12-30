@@ -31,7 +31,7 @@ variable {C : Type*} [Category* C] [MonoidalCategory C] {A : C} [MonObj A]
   [∀ X : C, PreservesColimitsOfSize.{0,0} (tensorRight X)]
 
 attribute [scoped instance] bimodPreadditive bimod_forget_additive
-attribute [local instance] bimod_forget_faithful
+attribute [local instance] Bimod.forget_faithful
 variable [Preadditive C] [MonoidalPreadditive C]
 
 section

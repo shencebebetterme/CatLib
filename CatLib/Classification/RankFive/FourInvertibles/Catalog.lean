@@ -55,7 +55,7 @@ private def index (ρ : I) : Label H → I
   | .duality => ρ
 
 include mem in
-omit [DecidableEq H] in
+omit [DecidableEq H] [Fintype (SimpleClass C)] in
 private theorem index_injective : Function.Injective (index f ρ) := by
   rintro (a|_) (b|_) e
   · exact congrArg Label.grp (Multiplicative.ofAdd.injective

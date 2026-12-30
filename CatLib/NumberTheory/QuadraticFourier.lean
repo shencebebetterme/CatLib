@@ -5,6 +5,7 @@ Created: 2026-12-30 06:16:51 +08:00
 -/
 module
 
+public import CatLib.Algebra.BoolSign
 public import CatLib.NumberTheory.QuadraticEmbeddings
 public import Mathlib.Logic.Equiv.Bool
 public import Mathlib.NumberTheory.DirichletCharacter.Basic
@@ -27,10 +28,7 @@ set_option backward.isDefEq.respectTransparency false
 /-- The identity and the nontrivial quadratic action. -/
 def embeddings (τ : ℂ ≃+* ℂ) (b : Bool) := if b then τ else RingEquiv.refl ℂ
 
-/-- The nontrivial character of a group of order two. -/
-def weight (b : Bool) : ℂ := if b then -1 else 1
-
-theorem weight_norm (b) : ‖weight b‖ = 1 := by cases b <;> simp [weight]
+theorem weight_norm (b) : ‖BoolSign.signScalar b‖ = 1 := by cases b <;> simp [BoolSign.signScalar]
 
 variable {K : IntermediateField ℚ ℂ} {τ : ℂ ≃+* ℂ}
 
@@ -51,22 +49,22 @@ theorem orbit_of_sign [FiniteDimensional ℚ K]
       ((Algebra.norm ℚ x:ℚ):ℂ) = (x:ℂ)*τ x)
     {σ : ℂ ≃+* ℂ} {a : ℂ}
     (act : (a = 1 ∧ ∀ z ∈ K, σ z = z) ∨ (a = -1 ∧ ∀ z ∈ K, σ z = τ z)) :
-    ∃ π : Equiv.Perm Bool, (∀ b, weight b = a * weight (π b)) ∧
+    ∃ π : Equiv.Perm Bool, (∀ b, BoolSign.signScalar b = a * BoolSign.signScalar (π b)) ∧
       ∀ (b : Bool) (z : ℂ), z ∈ K → σ (embeddings τ b z) = embeddings τ (π b) z := by
   rcases act with ⟨v,h⟩|⟨v,h⟩
   · refine ⟨Equiv.refl _,fun b => by simp [v],fun b z mem => ?_⟩
     cases b
     · exact h _ mem
     · exact h _ (trace_conjugate pair mem).1
-  · refine ⟨Equiv.boolNot,fun b => by cases b <;> simp [weight,v,Equiv.boolNot],fun b z mem => ?_⟩
+  · refine ⟨Equiv.boolNot,fun b => by cases b <;> simp [BoolSign.signScalar,v,Equiv.boolNot],fun b z mem => ?_⟩
     cases b
     · exact h _ mem
     · exact (h _ (trace_conjugate pair mem).1).trans (trace_conjugate pair mem).2
 
 theorem norm_inv_sum (τ : ℂ ≃+* ℂ) (z : ℂ) :
-    ‖∑ b, weight b * (embeddings τ b z)⁻¹‖^2 = ‖z⁻¹ - (τ z)⁻¹‖^2 := by
+    ‖∑ b, BoolSign.signScalar b * (embeddings τ b z)⁻¹‖^2 = ‖z⁻¹ - (τ z)⁻¹‖^2 := by
   rw [Fintype.sum_bool]
-  simp [embeddings,weight,sub_eq_neg_add]
+  simp [embeddings,BoolSign.signScalar,sub_eq_neg_add]
 
 /-- Decreasing the conductor under divisibility weakens the reciprocal
 conductor bound, including its common-factor correction. -/

@@ -5,14 +5,14 @@ Created: 2026-12-30 02:18:05 +08:00
 -/
 module
 
-public import CatLib.FusionCategory.Grothendieck.EquivalentTables
+public import CatLib.TensorCategory.Semisimple.MarkingTransport
 public import CatLib.FusionCategory.Grothendieck.TableRealization
 public import CatLib.TensorCategory.CategorificationClasses
 public import CatLib.TensorCategory.Functor.Equivalence.Laws
 
 /-! # Markings of a fusion category by a fixed fusion table
 
-A linear tensor equivalence transports a chosen numbering. If the table
+A tensor equivalence transports a chosen numbering. If the table
 admits only the identity permutation, an arbitrary equivalence already
 carries each labelled simple to the simple with the same label. The
 marked and unmarked equivalence relations then agree.
@@ -99,17 +99,11 @@ omit [IsAlgClosed k] in
 theorem marking_unit : P.indices u = fusionUnitClass k :=
   P.indices_unitClass l.basis_unit
 
-variable (E : C ≌ D) [E.functor.Additive] [E.functor.Linear k] [E.functor.Monoidal]
-
-/-- Push forward the based-ring identification along an equivalence. -/
-def mapMarking : Categorification l.basedRingData k D :=
-  (Realization.ofTable k l D _
-    ((categoryTable_of_equivalence (k := k) E P.indices).trans (l.marking_table P))).identification
+variable (E : C ≌ D) [E.functor.Monoidal]
 
 theorem map_indices (h : t.HasTrivialAutomorphisms) :
     P.indices.trans (SimpleClass.equivOfEquivalence E) = Q.indices :=
-  h.numbering_unique ((categoryTable_of_equivalence (k := k) E P.indices).trans (l.marking_table P))
-    (l.marking_table Q)
+  h.numbering_unique (l.marking_table (P.transport E)) (l.marking_table Q)
 
 theorem map_simple (h : t.HasTrivialAutomorphisms) (i : Fin n) :
     Nonempty (E.functor.obj (P.indices i).rep ≅ (Q.indices i).rep) := by

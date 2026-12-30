@@ -69,6 +69,7 @@ theorem pointed_image (ff : ((P).property.ι ⋙ Center.forget C).FullyFaithful)
     exact S.unit
   · exact ⟨⟨z.rep,((P).simple_rep _).mpr inv⟩,⟨j⟩⟩
 
+omit [Fintype (SimpleClass (Center C))] in
 /-- The only invertible simple classes of the center are the tensor unit
 and the unique lift of the nontrivial invertible simple. -/
 theorem central_invertible_iff {z : L} (inv : IsTensorInvertible z.rep)
