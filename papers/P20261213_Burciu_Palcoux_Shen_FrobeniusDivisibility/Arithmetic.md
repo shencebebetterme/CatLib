@@ -205,14 +205,13 @@ without a curve mapping onto the fundamental group.
 
 In the [open model](../../integrations/gln/OpenBraidTests.lean) the
 cohomological comparison already provides enough curves to prove
-[density](../../integrations/gln/TowerDensity.lean). On the base,
-the horizontal curve maps onto the geometric group and its Frobenius
-lift generates the procyclic quotient. At each base test the closure
-of the images of the vertical points contains the entire fiber, by
-Chebotarev on that curve. Openness of the projection gives density
-on the total space. The point case of the tower is excluded since
-[writhe modulo t + 1](../../CatLib/FusionCategory/Frobenius/BraidQuotient.lean)
-detects a square of an Artin generator for every coloring.
+[density](../../integrations/gln/TowerDensity.lean). The tower starts with a
+point and the positive powers of its arithmetic Frobenius, or with
+a curve and all its good places. The former gives density by
+procyclicity and the latter by Chebotarev. At each base test the
+closure of the images of the vertical points contains the entire
+fiber by Chebotarev on that curve. Openness of the projection gives
+density on the total space.
 
 By density, choose a test in every conjugacy class of a given finite
 quotient, and raise each to a power preserving its class so that the
@@ -472,12 +471,32 @@ and compactness give a common finite extension.
 
 At a [base point of degree d](../../integrations/gln/PointCurves.lean),
 the [vertical curve](../../integrations/gln/VerticalFamily.lean)
-compares Frobenius on Vᴹ and H¹(M, V). The former is pure and the
-latter has eigenvalues of norm at most q^(−d/2). Use induction on the
-first term and a single geometrically surjective curve in the base on
-the last term. This [proves equality](../../integrations/gln/CohomologyTower.lean)
-of the ordinary H¹ spectra of norm at least q^(−1/2) for matching pure
-systems in such a tower.
+has constant field of size q^d. A point of relative degree m on that
+curve enters the total space with degree dm. For a pure system the
+fiber comparison gives matching polynomials on Vᴹ and on H¹(M, V).
+The former is pure and the latter has eigenvalues of norm at most
+q^(−d/2). To treat the latter in the exact sequence we need the
+largest eigenvalues on geometric invariants for mixed systems on
+the base.
+
+For coefficients bounded by R^n at degree n, the
+[normalized point sums](../../integrations/gln/CurveMoments.lean)
+compute the power traces on Vᴹ minus those on H¹(M, V). At a
+degree-d base point the bounds on these two spaces are R^d and
+(R/√q)^d. [Sum on the base](../../integrations/gln/VerticalMoments.lean)
+by induction. Taking invariants twice gives the
+[total invariant space](../../CatLib/FusionCategory/Frobenius/FiberFixed.lean).
+All corrections from first cohomology have strictly smaller radius.
+The resulting [signed power sums](../../CatLib/FusionCategory/Frobenius/LeadingTerms.lean)
+therefore determine every invariant eigenvalue of norm R, including
+multiplicities. The additive map from point traces to these sums is
+the same at both coefficient places.
+
+Apply this to the H¹ of the fibers with R = 1/√q, and use the pure
+comparison by induction on Vᴹ. Together these
+[prove equality](../../integrations/gln/CohomologyTower.lean)
+of the ordinary H¹ spectra of norm at least 1/√q for matching pure
+systems in such a tower. No horizontal test curves are required.
 
 ## From the open group to the quotient
 

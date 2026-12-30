@@ -58,7 +58,7 @@ theorem RigidityGeometry.carries (hp : ℓ ≠ p) (ht : m ≠ p) (hq : 1 < q)
   rcases test with test | test
   · intro ρ τ c d eq rigid
     have comp : F.source.ComparesFirst ι.toRingHom μ.toRingHom E a (middleRadius q) :=
-      tower.compares (κ := ι) (ι := μ) hp ht (Nat.zero_lt_of_lt hq) F.source
+      tower.compares (κ := ι) (ι := μ) hp ht hq F.source
     have := F.finite_target pts comp c d eq
     refine test.rigid F.target ht d
       (F.exclude_middle_of_pure a kernel hq pts ?_ comp c d eq rigid)
@@ -72,7 +72,7 @@ theorem RigidityGeometry.carries (hp : ℓ ≠ p) (ht : m ≠ p) (hq : 1 < q)
   have := finite_adicH1 (φ := μ.toRingHom) (α := pull (pull (τ.linHom τ) v) l)
     S.dense ((G.cont d.cont.linHom).comp G.source.continuous)
   refine F.rigidity_of_pure G S cop a kernel hq pts ?_
-    (tower.compares (κ := ι) (ι := μ) hp ht (Nat.zero_lt_of_lt hq) F.source)
+    (tower.compares (κ := ι) (ι := μ) hp ht hq F.source)
     z same hn f kill c d eq rigid ?_
   · intro x hx
     obtain ⟨b,e,m⟩ := per x hx

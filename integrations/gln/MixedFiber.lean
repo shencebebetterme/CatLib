@@ -74,19 +74,12 @@ theorem mixed_expansion (th : CurveTheorems) (hp : ℓ ≠ p)
 variable [T2Space A] [IsTopologicalGroup A] [CompactSpace M] [T2Space M]
   (N : NormalInclusion i)
 
-theorem mixed_bound (th : CurveTheorems) (hp : ℓ ≠ p)
-    (c : PlaceContinuous κ.toRingHom ρ) (e : FiniteCoefficients κ ρ)
-    (hr : 0 ≤ R) (bound : C.Bounded ρ R)
-    [FiniteDimensional ℂ (adicH1 κ.toRingHom (pull ρ i))] :
-    ∀ z ∈ (C.h1 N c F).charpoly.roots, Nat.card C.k * ‖z‖ ^ 2 ≤ R ^ 2 := by
+omit [T2Space M] in
+theorem invariant_bound (hp : ℓ ≠ p) (hr : 0 ≤ R) (bound : C.Bounded ρ R) :
+    ∀ z ∈ (C.h0 N ρ F).charpoly.roots, ‖z‖ ≤ R := by
   obtain ⟨S,b⟩ := Submodule.exists_isCompl (pull ρ i).invariants
   obtain ⟨v,hv,s,hs,g,hg,k⟩ := bound
   rw [roots_of_character_sum (N.character b)] at k
-  have q : FiniteCoefficients κ (N.quotient b) := e.map (Diagonal.projectEnd b.symm) (fun _ => rfl)
-  have u : C.Bounded (N.quotient b) R :=
-    ⟨v,hv,s,hs,g,hg,fun x hx => k _ (Multiset.mem_add.mpr (.inr hx))⟩
-  refine F.h1_estimate N th hp c e b ?_
-    (F.mixed_expansion th hp (N.quotient_continuous b c) q hr u).some
   have hB : IsFunctionFieldCharPrimeToEll ℓ p C.k C.K :=
     ⟨Fact.out,hp,inferInstance,inferInstance,C.global⟩
   obtain ⟨_,eq⟩ := p0 ℓ p C.k C.K hB F.r F.size
@@ -104,6 +97,21 @@ theorem mixed_bound (th : CurveTheorems) (hp : ℓ ≠ p)
   rw [Polynomial.mem_roots (C.h0 N ρ F ^ v.deg).charpoly_monic.ne_zero,
     ← End.hasEigenvalue_iff_isRoot_charpoly]
   exact hz.pow v.deg
+
+theorem mixed_bound (th : CurveTheorems) (hp : ℓ ≠ p)
+    (c : PlaceContinuous κ.toRingHom ρ) (e : FiniteCoefficients κ ρ)
+    (hr : 0 ≤ R) (bound : C.Bounded ρ R)
+    [FiniteDimensional ℂ (adicH1 κ.toRingHom (pull ρ i))] :
+    ∀ z ∈ (C.h1 N c F).charpoly.roots, Nat.card C.k * ‖z‖ ^ 2 ≤ R ^ 2 := by
+  have inv := F.invariant_bound N hp hr bound
+  obtain ⟨S,b⟩ := Submodule.exists_isCompl (pull ρ i).invariants
+  obtain ⟨v,hv,s,hs,g,hg,k⟩ := bound
+  rw [roots_of_character_sum (N.character b)] at k
+  have q : FiniteCoefficients κ (N.quotient b) := e.map (Diagonal.projectEnd b.symm) (fun _ => rfl)
+  have u : C.Bounded (N.quotient b) R :=
+    ⟨v,hv,s,hs,g,hg,fun x hx => k _ (Multiset.mem_add.mpr (.inr hx))⟩
+  exact F.h1_estimate N th hp c e b inv
+    (F.mixed_expansion th hp (N.quotient_continuous b c) q hr u).some
 
 theorem leading_comparison (th : CurveTheorems) (hp : ℓ ≠ p) (ht : t ≠ p)
     (c : PlaceContinuous κ.toRingHom ρ) (e : FiniteCoefficients κ ρ)

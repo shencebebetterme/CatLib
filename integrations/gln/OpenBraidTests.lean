@@ -38,22 +38,20 @@ structure OpenBraidTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
   disks : ∀ x ∈ mark G t '' S, DiskCurve M A U Z p ℓ x
   detection : Dense Z.forward → Detection U.embed (projectPoints Z (M.push A U)).forward t (t^e) U.lift
 
-theorem OpenBraidTests.dense (h : OpenBraidTests M A U Z p ℓ)
-    (nt : Nontrivial (primeCompletion G t)) : Dense Z.forward := by
+theorem OpenBraidTests.dense (h : OpenBraidTests M A U Z p ℓ) : Dense Z.forward := by
   obtain ⟨E,T,mem⟩ := h.vertical
-  have d := T.dense (generates_over A) A.inclusion nt
+  have d := T.dense (generates_over A) A.inclusion
   let i := Homeomorph.inv A.Total
   apply (i.surjective.denseRange.dense_image i.continuous d).mono
   rintro _ ⟨_,⟨⟨x,n⟩,m,rfl⟩,rfl⟩
   exact mem x n m
 
-theorem OpenBraidTests.marked [Fact t.Prime] (h : OpenBraidTests M A U Z p ℓ)
-    (nt : Nontrivial (primeCompletion G t)) :
+theorem OpenBraidTests.marked [Fact t.Prime] (h : OpenBraidTests M A U Z p ℓ) :
     MarkedTests M A U (projectPoints Z (M.push A U)) p ℓ := by
   obtain ⟨E,T,mem⟩ := h.vertical
-  refine ⟨OpenConstruction.marked h.listed (h.through.finite h.listed (h.dense nt)) h.tower
+  refine ⟨OpenConstruction.marked h.listed (h.through.finite h.listed h.dense) h.tower
     (fun x hx => (h.disks x hx).inertia),⟨E,T,?_⟩,
-    fun x hx => (h.disks x hx).boundary,h.detection (h.dense nt)⟩
+    fun x hx => (h.disks x hx).boundary,h.detection h.dense⟩
   intro x d m
   exact ⟨_,mem x d m,map_inv _ _⟩
 
@@ -71,7 +69,7 @@ theorem OpenConfigurationTests.marked (h : OpenConfigurationTests) : Configurati
   intro I n hn w r e ℓ hr he prime
   refine (h hn w r e ℓ hr he prime).mono fun p ⟨hp,f⟩ => ⟨hp,f.mono ?_⟩
   rintro t ⟨ht,ι,L,A,U,Z,test⟩
-  exact ⟨ht,ι,L,A,U,_,test.marked (prime_braid_nontrivial ht.out (by omega) w)⟩
+  exact ⟨ht,ι,L,A,U,_,test.marked⟩
 
 theorem theorem11_of_open_tests (arithmetic : OpenConfigurationTests) (three : RemainingCenterBraids)
     (sec : ∀ r, 3 ≤ r → PentagonTests r)

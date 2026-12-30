@@ -6,11 +6,12 @@ Created: 2026-12-31 01:42:05 +08:00
 import integrations.gln.CohomologyTower
 import integrations.gln.Density
 import Mathlib.Topology.Algebra.Group.OpenMapping
+import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 import CatLib.FusionCategory.Frobenius.ArithmeticKernel
 
 /-! # Chebotarev in the geometric tower
 
-The horizontal curve has dense Frobenius images on the base. Each
+The first stage has dense Frobenius images by procyclicity or Chebotarev. Each
 vertical curve above a test in the base gives the entire fiber over it
 in the closure. This gives density on the open space itself.
 -/
@@ -98,20 +99,40 @@ theorem VerticalFamily.dense (h : VerticalFamily S D E p q) (d : Dense (Frobeniu
     obtain ⟨z,rfl⟩ := C.onto b
     have k : C.map z.val = x*(C.map F.lift)⁻¹ := (C.lift z).symm.trans hb
     have w := t.closure_map (z.val * F.lift)
-    rwa [map_mul,k,inv_mul_cancel_right] at w
+    rw [map_mul,k,inv_mul_cancel_right] at w
+    refine closure_mono ?_ w
+    rintro _ ⟨⟨y,n⟩,l,rfl⟩
+    exact ⟨(y,d*n),l,rfl⟩
   exact fun x => closure_minimal full isClosed_closure
     (show x ∈ closure (f ⁻¹' (FrobeniusImages E)) by
       rw [← o.preimage_closure_eq_closure_preimage S.cont]
       exact d _)
 
+open Filter in
+theorem GeneratesOver.dense_powers [Subsingleton B] (h : GeneratesOver j a)
+    (m : ∀ n : ℕ, 0 < n → (a^n,n) ∈ D) : Dense (FrobeniusImages D) := by
+  let H := (Subgroup.zpowers a).topologicalClosure
+  have geo : j.range ≤ H := by
+    rintro _ ⟨b,rfl⟩
+    rw [Subsingleton.elim b 1,map_one]
+    exact H.one_mem
+  intro x
+  have e := h H isClosed_closure geo
+    ((Subgroup.zpowers a).le_topologicalClosure (Subgroup.mem_zpowers _)) x
+  rw [mem_closure_iff_clusterPt]
+  refine ClusterPt.mono (mapClusterPt_atTop_pow_iff_mem_topologicalClosure_zpowers.mpr e)
+    (le_principal_iff.mpr ?_)
+  exact Filter.mem_map.mpr ((eventually_gt_atTop (0 : ℕ)).mono
+    fun n hn => ⟨(a^n,n),m n hn,rfl⟩)
+
 theorem CohomologyTower.dense (h : CohomologyTower p q j D a) (gen : GeneratesOver j a)
-    (norm : NormalInclusion j) (nt : Nontrivial B) : Dense (FrobeniusImages D) := by
-  cases h with
-  | point => exact (not_nontrivial B nt).elim
-  | curve C F b tests =>
+    (norm : NormalInclusion j) : Dense (FrobeniusImages D) := by
+  induction h with
+  | point m => exact gen.dense_powers m
+  | @curve B A j D C F b tests =>
     have hor : Horizontal j D p (j b * C.map F.lift) := by
       exact ⟨_,_,j,MonoidHom.id _,C,F,b,norm,continuous_id,rfl,rfl,tests⟩
     exact hor.dense gen
-  | step S v h _ => exact v.dense (h.dense (gen.project S))
+  | step S v _ ih => exact v.dense (ih (gen.project S) S.base)
 
 end CatLib.Frobenius.Gln

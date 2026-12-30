@@ -48,7 +48,7 @@ STAGES = {
         "CurveCocycles", "CurveTrace", "TraceFormula", "CurveComparison", "CurveRigidity",
         "ConstantField", "CurveSeries", "OpenWeights", "CurveZeta", "BlockFields",
         "FiberTrace", "FiberWeights", "MixedBounds", "MixedFiber", "CurveWeights",
-        "PointCurves", "VerticalFamily", "CohomologyTower",
+        "PointCurves", "CurveMoments", "VerticalFamily", "VerticalMoments", "CohomologyTower",
         "SliceCompanions", "FiniteSlicing", "InertiaDescent", "OpenCompanions",
         "SectionResidues", "TowerResidues", "CurveResidues",
         "GaloisWeights", "CoverWeights", "InertiaPowers", "CurveDuality",

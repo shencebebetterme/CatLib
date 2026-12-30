@@ -126,8 +126,13 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
 * [CohomologyTower](CohomologyTower.lean) proves the leading H¹ comparison
   up a tower of split geometric extensions. It requires arithmetic
   actions on the same fibers, [vertical curves](VerticalFamily.lean)
-  over the tested points, and a geometrically surjective test curve in
-  each base. The section need not commute with Frobenius. The groups
+  over the tested points and all positive powers of Frobenius at a
+  zero-dimensional base. A point of relative degree m on a fiber over
+  degree d contributes in degree dm. [Summing](CurveMoments.lean)
+  first in the fibers and then [on the base](VerticalMoments.lean)
+  identifies the leading invariant spectra even for mixed coefficients.
+  Thus no horizontal curve is required. The section need not commute
+  with Frobenius. The groups
   are profinite. [Krasner's lemma and Baire category](../../CatLib/FusionCategory/Frobenius/CompactCoefficients.lean)
   supply finite coefficient fields without a generation hypothesis.
   This result concerns the open groups before imposing inertia powers.
@@ -224,11 +229,13 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.GeometricQuotient \
   CatLib.FusionCategory.Frobenius.CompactCoefficients \
   CatLib.FusionCategory.Frobenius.FrobeniusLifts \
+  CatLib.FusionCategory.Frobenius.MomentFormula \
   CatLib.FusionCategory.Frobenius.PowerRigidity \
   CatLib.FusionCategory.Frobenius.CoverDuality \
   CatLib.FusionCategory.Frobenius.FiniteDetection \
   CatLib.FusionCategory.Frobenius.BraidQuotient \
   Mathlib.Topology.Algebra.Group.OpenMapping \
+  Mathlib.Topology.Algebra.Group.SubmonoidClosure \
   CatLib.FusionCategory.Frobenius.CompletedPlace \
   CatLib.FusionCategory.Frobenius.CyclotomicFrobenius
 work=$(mktemp -d)

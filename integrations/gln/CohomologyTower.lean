@@ -3,14 +3,14 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 22:52:13 +08:00
 -/
-import integrations.gln.VerticalFamily
+import integrations.gln.VerticalMoments
 import CatLib.FusionCategory.Frobenius.FrobeniusLifts
 
 /-! # Leading cohomology spectra in a tower of curves
 
 The tower is specified entirely by groups, maps, point tests and curves.
-For each step, a geometrically surjective test curve in the base detects
-the invariant contribution from degree one of the fibers.
+Summing along all fibers gives a single map that recovers the leading
+invariant spectrum. This supplies the invariant comparison at every step.
 -/
 
 noncomputable section
@@ -48,32 +48,53 @@ section of the exact sequence on the geometric groups. -/
 inductive CohomologyTower (p q : ℕ) : {B A : ProfiniteGrp.{0}} → (B →* A) →
     Set (A × ℕ) → A → Prop where
   | point {B A : ProfiniteGrp.{0}} [Subsingleton B] {j : B →* A}
-      {D : Set (A × ℕ)} {a : A} : CohomologyTower p q j D a
+      {D : Set (A × ℕ)} {a : A} (powers : ∀ n : ℕ, 0 < n → (a^n,n) ∈ D) :
+      CohomologyTower p q j D a
   | curve {B A : ProfiniteGrp.{0}} {j : B →* A} {D : Set (A × ℕ)}
       (C : AffineCurve j p) (F : C.Constants) (b : B) (tests : C.Points D) :
       CohomologyTower p q j D (j b * C.map F.lift)
   | step {M B Q A U : ProfiniteGrp.{0}} {i : M →* B} {π : B →* Q}
       {j : B →* A} {k : Q →* U} {f : A →* U} {D : Set (A × ℕ)}
       {E : Set (U × ℕ)} {a : A} (S : FiberSequence j k i π f)
-      (vertical : VerticalFamily S D E p q) (horizontal : Horizontal k E p (f a))
+      (vertical : VerticalFamily S D E p q)
       (base : CohomologyTower p q k E (f a)) : CohomologyTower p q j D a
 
-theorem CohomologyTower.compares (hp : ℓ ≠ p) (ht : t ≠ p) (hq : 0 < q)
+/-- A single additive map works for every coefficient prime different
+from the residue characteristic. -/
+theorem CohomologyTower.moments (hp : ℓ ≠ p) (hq : 1 < q)
+    {a : A} (H : CohomologyTower p q j D a) :
+    ∃ P : PointSumMap D, ∀ {t : ℕ} [Fact t.Prime] {ι : ℂ ≃+* PadicAlgCl t}, t ≠ p →
+      ∀ N : NormalInclusion j, N.Recovers ι.toRingHom P a := by
+  induction H with
+  | @point B A _ j D a powers =>
+    have m : (a,1) ∈ D := by simpa only [pow_one] using powers 1 Nat.one_pos
+    exact ⟨_,fun {_} _ {_} _ N => N.recovers_point _ m⟩
+  | curve C F b tests =>
+    exact ⟨_,fun {_} _ {_} ht N => AffineCurve.recovers F hp N tests b ht⟩
+  | @step M B Q A U i π j k f D E a T vertical _ ih =>
+    obtain ⟨P,u⟩ := ih
+    obtain ⟨g,v⟩ := vertical.sum_exists hp hq P a
+    exact ⟨g,fun {_} _ {_} ht _ => v ht (u ht T.base)⟩
+
+theorem CohomologyTower.compares (hp : ℓ ≠ p) (ht : t ≠ p) (hq : 1 < q)
     {a : A} (H : CohomologyTower p q j D a) (N : NormalInclusion j) :
     N.ComparesFirst κ.toRingHom ι.toRingHom D a (middleRadius q) := by
   induction H with
-  | point => exact N.trivial_first _ _ _ _ _
+  | point _ => exact N.trivial_first _ _ _ _ _
   | curve C F b tests =>
     exact NormalInclusion.ComparesFirst.lift
       (AffineCurve.compares_first (κ := κ) (ι := ι) N F hp ht tests _) b
-  | step T vertical horizontal _ ih =>
-    exact vertical.induction_step hp ht hq (ih T.base)
-      (horizontal.compares T.base hp ht (middleRadius_pos hq))
+  | step T vertical base ih =>
+    obtain ⟨_,w⟩ := base.moments hp hq
+    exact vertical.induction_step hp ht (Nat.zero_lt_of_lt hq) (ih T.base)
+      (NormalInclusion.Recovers.compares T.base (w hp T.base) (w ht T.base)
+        (middleRadius_pos (Nat.zero_lt_of_lt hq)))
 
 open Lean in
 run_cmd do
   for name in [``compact_coefficients, ``AffineCurve.finite_cycles,
-    ``VerticalFamily.induction_step, ``Horizontal.compares, ``CohomologyTower.compares] do
+    ``AffineCurve.moment_trace, ``AffineCurve.recovers, ``VerticalFamily.sum_exists,
+    ``CohomologyTower.moments, ``VerticalFamily.induction_step, ``Horizontal.compares, ``CohomologyTower.compares] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 22:50:53 +08:00
 -/
-import integrations.gln.PointCurves
+import integrations.gln.CurveMoments
 import CatLib.FusionCategory.Frobenius.FiberInduction
 
 /-! # Vertical curves in a family
@@ -33,7 +33,7 @@ structure VerticalFamily (S : FiberSequence j k i π f) (D : Set (A × ℕ))
     (E : Set (U × ℕ)) (p q : ℕ) : Prop where
   nonempty : E.Nonempty
   curve : ∀ u d, (u,d) ∈ E → ∃ (C : AffineCurve (j.comp i) p) (F : C.Constants),
-    Nat.card C.k = q^d ∧ f (C.map F.lift) = u ∧ C.Points D
+    Nat.card C.k = q^d ∧ f (C.map F.lift) = u ∧ C.Points (overDegree D d)
 
 namespace VerticalFamily
 
@@ -52,7 +52,7 @@ theorem invariants (hp : ℓ ≠ p) (a : PureOver D ρ) : PureOver E (S.directZe
   obtain ⟨C,F,_,rfl,h⟩ := H.curve u d m
   unfold PureAt
   rw [S.directZero_comp]
-  exact F.invariant_pure S.fiber hp (h.pure a)
+  exact F.invariant_pure S.fiber hp (h.pure (fun g m hx => a g (d*m) hx))
 
 include H in
 theorem bounded (hp : ℓ ≠ p) (hq : 0 < q)
@@ -63,7 +63,7 @@ theorem bounded (hp : ℓ ≠ p) (hq : 0 < q)
   obtain ⟨C,F,b,rfl,h⟩ := H.curve u d m
   rw [S.directOne_comp]
   intro z hz
-  have e := F.h1_bound S.fiber curveTheorems hp c (compact_coefficients c) (h.pure a) z hz
+  have e := F.h1_bound S.fiber curveTheorems hp c (compact_coefficients c) (h.pure (fun g m hx => a g (d*m) hx)) z hz
   rw [b,Nat.cast_pow] at e
   exact middleRadius_pow hq e
 
@@ -81,7 +81,8 @@ theorem matching (hp : ℓ ≠ p) (ht : t ≠ p)
     obtain ⟨C,F,_,rfl,z⟩ := H.curve u n m
     rw [S.directZero_comp,S.directZero_comp,S.directOne_comp,S.directOne_comp]
     exact F.spectra S.fiber hp ht c (compact_coefficients c) d (compact_coefficients d)
-      (z.pure a) (z.pure b) (z.matching h)
+      (z.pure fun g m hx => a g (n*m) hx) (z.pure fun g m hx => b g (n*m) hx)
+      (z.matching fun g m hx => h g (n*m) hx)
   exact ⟨fun u d m => (e u d m).1,fun u d m => (e u d m).2⟩
 
 include H in
