@@ -14,26 +14,26 @@ construct WZW categories, classify fusion rings and prove new theorems about top
 
 | [Browse theorems](results/README.md) | [Explore research papers](papers/README.md) | [Read EGNO](books/Etingof_Tensor_Categories/Coverage.md#coverage-by-chapter) |
 | --- | --- | --- |
-| **55 subjects** organized by mathematical question | **175 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
+| **56 subjects** organized by mathematical question | **175 indexed papers** with Lean readers | **99.75%** of numbered results have direct Lean checks |
 
 [Mathematical highlights](docs/MathematicalHighlights.md) · [Try CatLib](#try-catlib) · [Proof coverage](#proof-coverage-and-verification) · [Install](#build-catlib) · [Choose an import](docs/UsingCatLib.md)
 
 <!-- core-stats -->
 | Core modules | Definitions | Theorems and lemmas | Lines of Lean code |
 | ---: | ---: | ---: | ---: |
-| **18,691** | **37,499** | **98,297** | **1,706,233** |
+| **21,268** | **42,079** | **111,719** | **1,887,331** |
 
 <details>
-<summary>Inside the core library and the 21,125 Lean files in the repository</summary>
+<summary>Inside the core library and the 23,907 Lean files in the repository</summary>
 
 | Core directory | Modules | Core directory | Modules |
 | --- | ---: | --- | ---: |
-| [FusionCategory](CatLib/FusionCategory/) | 5,187 | [Modular](CatLib/Modular/) | 793 |
-| [TensorCategory](CatLib/TensorCategory/) | 3,208 | [RepresentationTheory](CatLib/RepresentationTheory/) | 393 |
-| [CategoryTheory](CatLib/CategoryTheory/) | 2,106 | [GroupTheory](CatLib/GroupTheory/) | 374 |
-| [TwoCategory](CatLib/TwoCategory/) | 1,486 | [Classification](CatLib/Classification/) | 373 |
-| [HopfAlgebra](CatLib/HopfAlgebra/) | 1,470 | [BraidGroup](CatLib/BraidGroup/) | 313 |
-| [Models](CatLib/Models/) | 1,068 | [OperatorAlgebra](CatLib/OperatorAlgebra/) | 273 |
+| [FusionCategory](CatLib/FusionCategory/) | 5,966 | [Models](CatLib/Models/) | 1,354 |
+| [TensorCategory](CatLib/TensorCategory/) | 3,401 | [Modular](CatLib/Modular/) | 861 |
+| [CategoryTheory](CatLib/CategoryTheory/) | 2,205 | [GroupTheory](CatLib/GroupTheory/) | 405 |
+| [TwoCategory](CatLib/TwoCategory/) | 1,514 | [RepresentationTheory](CatLib/RepresentationTheory/) | 393 |
+| [HopfAlgebra](CatLib/HopfAlgebra/) | 1,470 | [NumberTheory](CatLib/NumberTheory/) | 320 |
+| [Classification](CatLib/Classification/) | 1,363 | [BraidGroup](CatLib/BraidGroup/) | 319 |
 
 Core counts cover CatLib/ only. Definitions include abbreviations. The script counts
 explicit declarations in source files and excludes blank and comment-only lines.
