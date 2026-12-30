@@ -51,6 +51,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [InertiaTransfer](InertiaTransfer.lean) shows that bounded inertia
   relations survive a change of coefficients. [FiniteTame](FiniteTame.lean)
   applies this to all ranks, including at the original coefficient prime.
+* [BoundaryWeights](BoundaryWeights.lean) proves purity at any lift of
+  geometric Frobenius at an omitted place of bounded inertia. Use
+  [evaluation on the regular twist](../../CatLib/FusionCategory/Frobenius/InertiaWeights.lean)
+  and finite determinant. The boundary tests for rigidity and the tests
+  on the detecting sphere can be obtained by iterating this operation,
+  without requiring companion identities at the boundary.
 * [Slicing](Slicing.lean) supplies the curves for gluing from the same
   family used for the degree bound. Finite lists of [point classes](../../CatLib/FusionCategory/Frobenius/PointClasses.lean)
   must be compatible with powers under extension of the constant field.
@@ -152,7 +158,7 @@ lake build papers.P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility.Main \
   CatLib.FusionCategory.Frobenius.ArithmeticCover \
   CatLib.FusionCategory.Frobenius.PrimeToInclusion \
   CatLib.FusionCategory.Frobenius.PointClasses \
-  CatLib.FusionCategory.Frobenius.RegularTwist \
+  CatLib.FusionCategory.Frobenius.InertiaWeights \
   CatLib.FusionCategory.Frobenius.TorsionCover \
   CatLib.FusionCategory.Frobenius.CurveExpansion \
   CatLib.FusionCategory.Frobenius.GeometricQuotient \

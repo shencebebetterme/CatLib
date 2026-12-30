@@ -37,7 +37,7 @@ structure MarkedTests (M : MarkedFrobenius S r t) (A : M.OpenAction e)
     ∀ x d, (x,d) ∈ E → (M.push A U x)⁻¹ ∈ X.forward
   boundary : ∀ x ∈ mark G t '' S, ∃ b,
     frobeniusPower M.openAction e x = b*x^(t^e)*b⁻¹ ∧
-    ((U.embed (M.projection b))⁻¹ * U.lift)⁻¹ ∈ X.forward
+    BoundaryPoint t X.forward ((U.embed (M.projection b))⁻¹ * U.lift)⁻¹
   sphere : DetectingSphere U.embed X.forward t (t^e) U.lift
 
 /-- The tower field can also be supplied by `LocalPair.ordered_tower`. -/

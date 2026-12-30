@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 23:20:28 +08:00
 -/
 import integrations.gln.SphereWeights
+import integrations.gln.BoundaryWeights
 
 /-! # Transfer of rigidity from geometric presentations
 
@@ -28,7 +29,7 @@ def DetectingSphere (k : Q →* U) (X : Set U) (p q : ℕ) (a : U) : Prop :=
     (u : M →* Q) (v : H →* U) (G : FrobeniusMap l k u v) (S : SpherePresentation I M p)
     (z : H) (n : ℕ), (∃ b, v z = k b * a) ∧ 0 < n ∧
       G.source.Peripheral z S.punctures q ∧ (∀ x ∈ S.punctures, u (x^n) = 1) ∧
-      CurveCover l (v ⁻¹' X) p q z
+      CurveCover l (v ⁻¹' {x | BoundaryPoint p X x}) p q z
 
 /-- Geometric tests for transfer of rigidity, with residue characteristic
 `p` and field size `q`. The open tests use arithmetic Frobenius. The
@@ -37,7 +38,7 @@ def RigidityGeometry (k : Q →* U) (X : Set U) (p q : ℕ) : Prop :=
   ∃ (B A : ProfiniteGrp.{0}) (j : B →* A) (s : B →* Q) (t : A →* U)
     (F : FrobeniusMap j k s t) (D : Set B) (r : ℕ) (E : Set (A × ℕ)) (a : A),
     PowerKernel s D r ∧ (∀ x d, (x,d) ∈ E → (t x)⁻¹ ∈ X) ∧
-    (∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ (t ((j b)⁻¹*a))⁻¹ ∈ X) ∧
+    (∀ x ∈ D, ∃ b, F.source.action a x = b*x^q*b⁻¹ ∧ BoundaryPoint p X (t ((j b)⁻¹*a))⁻¹) ∧
     CohomologyTower p q j E a ∧ DetectingSphere k X p q (t a)
 
 variable [T2Space Q] [CompactSpace Q] [T2Space U] [IsTopologicalGroup U]
@@ -54,15 +55,18 @@ theorem RigidityGeometry.carries (hp : ℓ ≠ p) (ht : m ≠ p) (hq : 1 < q)
   intro ρ τ c d eq rigid
   have := finite_adicH1 (φ := μ.toRingHom) (α := pull (pull (τ.linHom τ) v) l)
     S.dense ((G.cont d.cont.linHom).comp G.source.continuous)
-  apply F.rigidity G S cop a kernel hq pts per
+  refine F.rigidity_of_pure G S cop a kernel hq pts ?_
     (tower.compares (κ := ι) (ι := μ) hp ht (Nat.zero_lt_of_lt hq) F.source)
-    z same hn f kill c d eq rigid
+    z same hn f kill c d eq rigid ?_
+  · intro x hx
+    obtain ⟨b,e,m⟩ := per x hx
+    exact ⟨b,e,m.pure hp c.cont c.det c.pure⟩
   apply cover.bound G.source ht (G.cont d.cont.linHom)
-  exact fun x hx => (d.pure (v x) hx).adjoint
+  exact fun x hx => (BoundaryPoint.pure ht d.cont d.det d.pure (x := v x) hx).adjoint
 
 open Lean in
 run_cmd do
-  for name in [``CurveCover.bound, ``FrobeniusMap.rigidity, ``RigidityGeometry.carries] do
+  for name in [``CurveCover.bound, ``FrobeniusMap.rigidity_of_pure, ``RigidityGeometry.carries] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

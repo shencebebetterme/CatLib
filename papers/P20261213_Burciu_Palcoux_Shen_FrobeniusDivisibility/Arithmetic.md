@@ -380,6 +380,18 @@ The tower comparison and injectivity of inflation give the
 [same exclusion on Q](../../CatLib/FusionCategory/Frobenius/OpenRigidity.lean)
 for the target.
 
+For this step only the source needs to be pure at b⁻¹a. The
+[boundary weight theorem](../../integrations/gln/BoundaryWeights.lean)
+allows such tests to come from the omitted places of another curve.
+Suppose the inertia image there has bounded exponent. Take a finite
+quotient detecting torsion of that exponent in the representation.
+After raising Frobenius to the order of the finite quotient it fixes
+all cosets. Each eigenvector then [lifts by evaluation](../../CatLib/FusionCategory/Frobenius/InertiaWeights.lean)
+to an eigenvector in the inertia invariants of the regular twist.
+The gln bound on the local factor gives norm at most one. The determinant
+has finite order, so every norm is one. This works for any Frobenius
+lift and can be iterated along several boundary strata.
+
 It remains to show that any nonzero deformation on Q would have precisely
 the excluded weight. A [second test](../../CatLib/FusionCategory/Frobenius/SphereDetection.lean)
 uses a punctured sphere surjecting on Q with finite-order meridians in Q.
@@ -452,8 +464,8 @@ The missing arithmetic step is to realize geometric tests on the groups
 above. These include finite lists of point classes, a family of curves
 of controlled genus and ramification through each fixed point and
 every sufficiently high degree point, a tower for congruences, a
-tower before imposing powers, the point
-classes at the boundary and a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
+tower before imposing powers, the boundary
+specializations and a [detecting sphere](../../integrations/gln/RigidityGeometry.lean).
 The ordered cover handles the descent of the congruences. For H¹
 comparison on the colored group we still need to control which classes
 on the ordered group descend.
