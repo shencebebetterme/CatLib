@@ -67,7 +67,7 @@ theorem constant_twist [Finite ka] (hK : B.IsFunField ka K) (v : P ka K)
   have eq' : χ g⁻¹ = 1 := Units.ext eq
   rwa [map_inv,inv_eq_one] at eq'
 
-private theorem prod_unit (e : PadicAlgCl p →+* PadicAlgCl ℓ) {s : Multiset (PadicAlgCl p)}
+private theorem prod_unit {L : Type} [NormedField L] (e : PadicAlgCl p →+* L) {s : Multiset (PadicAlgCl p)}
     (h : ∀ x ∈ s, ‖e x‖ = 1) : ‖e s.prod‖ = 1 := by
   induction s using Multiset.induction_on with
   | empty => simp
@@ -78,7 +78,7 @@ private theorem prod_unit (e : PadicAlgCl p →+* PadicAlgCl ℓ) {s : Multiset 
 variable [Finite ka] {d : ℕ}
 
 omit [Finite ka] in
-private theorem scalar_unit (e : PadicAlgCl p →+* PadicAlgCl ℓ)
+private theorem scalar_unit {L : Type} [NormedField L] (e : PadicAlgCl p →+* L)
     {τ : Gal K p d} (h : τ.IsIrreducibleFiniteOrderDet ka) {g : GK K}
     {a : PadicAlgCl p} {n : ℕ} (hn : 0 < n)
     (u : ∀ x ∈ (τ.ρ g).val.charpoly.roots.map (a ^ n * ·), ‖e x‖ = 1) :
@@ -98,8 +98,8 @@ private theorem scalar_unit (e : PadicAlgCl p →+* PadicAlgCl ℓ)
 
 /-- The full list of summands with the unit condition at the target
 prime, obtained from any one positive-degree element. -/
-theorem decompose (k0 : K0) (hK : B.IsFunField ka K) (hp : (p : ka) ≠ 0)
-    (e : PadicAlgCl p →+* PadicAlgCl ℓ)
+theorem decompose {L : Type} [NormedField L] (k0 : K0) (hK : B.IsFunField ka K) (hp : (p : ka) ≠ 0)
+    (e : PadicAlgCl p →+* L)
     (σ : Gal K p d) (f : (σ.Ram ka).Finite)
     {g : GK K} {n : ℕ} (hn : 0 < n) (act : ActsAsPowerOnRootsOfUnity (Nat.card ka ^ n) g)
     (u : ∀ x ∈ (σ.ρ g⁻¹).val.charpoly.roots, ‖e x‖ = 1) :

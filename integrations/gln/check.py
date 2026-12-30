@@ -57,6 +57,7 @@ STAGES = {
         "LocalFrobenius", "LocalModels", "BraidLabels", "PrimeSubgroup", "Ordering",
         "MarkedTests", "DiskCurves", "Interpolation", "TowerDensity", "OpenBraidTests",
         "PolynomialCuts", "PolynomialLines", "BranchTests", "FinitePlaces", "LocalKummer",
+        "FrobeniusCover", "CurveBaseChange", "CurvePure", "CoverAgreement", "RamifiedFrobenius",
         "Transverse", "CollisionBranches", "LineDetection", "ColoredTests", "GeometricCharts",
         "GeometricTests",
     ]),
