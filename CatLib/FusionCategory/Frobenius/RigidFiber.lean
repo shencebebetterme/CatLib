@@ -60,7 +60,26 @@ structure RigidTests (A : ArithmeticAction φ) (X : FrobeniusPoints A.Total) : P
     (∀ x ∈ X.forward, (π x).charpoly = (τ x).charpoly) → τ.IsIrreducible
   rigidity : CarriesRigidity V A.embed X.forward κ ι
 
+variable (V κ ι) in
+/-- Common output of the constructions using surjective curves and
+the constructions using a separate curve for each finite quotient. -/
+structure RealizedTests (A : ArithmeticAction φ) (X : FrobeniusPoints A.Total) : Prop where
+  dense : Dense X.forward
+  companion : ∀ ρ : Representation ℂ A.Total V,
+    PlaceContinuous κ.toRingHom ρ → ρ.IsIrreducible → determinantFinite ρ →
+    (∀ x ∈ X.forward, PureAt ρ x) ∧
+    ∃ τ : Representation ℂ A.Total V, PlaceContinuous ι.toRingHom τ ∧ τ.IsIrreducible ∧
+      determinantFinite τ ∧ ∀ x ∈ X.forward, (ρ x).charpoly = (τ x).charpoly
+  rigidity : CarriesRigidity V A.embed X.forward κ ι
+
 variable [IsTopologicalGroup B] [T2Space B] [Group.FG G] {s : geometric S r →* B}
+
+theorem RigidTests.realized {i : G →* B} (h : RigidTests V κ ι A X) (d : DenseRange i) :
+    RealizedTests V κ ι A X := by
+  refine ⟨h.curves.dense,?_,h.rigidity⟩
+  intro ρ c ir det
+  obtain ⟨τ,t,_,dτ,e⟩ := h.curves.companion d X.powers c ir det (h.near ρ c ir det)
+  exact ⟨h.curves.pure d c ir det ι,τ,t,h.irreducible ρ τ c ir det t e,dτ,e⟩
 
 theorem OnCovers.admissible (h : OnCovers q s) (u : Comparison q s) (hq : ℓ.Coprime q)
     (hr : 0 < r) {σ : Representation ℂ B V} (g : Geometric ι.toRingHom σ) :
@@ -74,7 +93,7 @@ theorem OnCovers.admissible (h : OnCovers q s) (u : Comparison q s) (hq : ℓ.Co
   obtain ⟨v,hv⟩ := g.rig a ca
   exact ⟨v,fun x => (hv _).trans (e x)⟩
 
-theorem RigidTests.matches (h : RigidTests V κ ι A X) (covers : OnCovers q s)
+theorem RealizedTests.matches (h : RealizedTests V κ ι A X) (covers : OnCovers q s)
     (u : Comparison q s) (hq : ℓ.Coprime q) (hr : 0 < r)
     {σ : Representation ℂ G V} (adm : Admissible S r σ)
     {ρ : Representation ℂ A.Total V}
@@ -86,12 +105,9 @@ theorem RigidTests.matches (h : RigidTests V κ ι A X) (covers : OnCovers q s)
       (fun g hg => by rw [MonoidHom.comp_apply,project_power S r hg,map_one])
       (src.restrict.symm ▸ adm)
   have ir := irreducible_of_pull A.embed a.irr
-  obtain ⟨τ,t,_,det,z⟩ := h.curves.companion u.dense X.powers src.cont ir src.det
-    (h.near ρ src.cont ir src.det)
-  have i := ArithmeticAction.geometric_irreducible h.curves.dense
-    (κ := κ.toRingHom) src.cont a.irr t (h.irreducible ρ τ src.cont ir src.det t z)
-    (fun x hx => character_of_charpoly (z x hx))
-  have p := h.curves.pure u.dense src.cont ir src.det ι
+  obtain ⟨p,τ,t,it,det,z⟩ := h.companion ρ src.cont ir src.det
+  have i := ArithmeticAction.geometric_irreducible h.dense
+    (κ := κ.toRingHom) src.cont a.irr t it (fun x hx => character_of_charpoly (z x hx))
   have r' := h.rigidity ρ τ ⟨src.cont,a.irr,src.det,p⟩
     ⟨t,i,det,fun x hx => by unfold PureAt; rw [← z x hx]; exact p x hx⟩ z a.rig
   have b : Geometric ι.toRingHom (pull τ A.embed) :=
@@ -100,13 +116,22 @@ theorem RigidTests.matches (h : RigidTests V κ ι A X) (covers : OnCovers q s)
   exact ⟨τ,congrArg character src.restrict,src.cont,t,det,v.irr,⟨_,v,rfl⟩,
     fun x hx => character_of_charpoly (z x hx)⟩
 
+theorem RigidTests.matches (h : RigidTests V κ ι A X) (covers : OnCovers q s)
+    (u : Comparison q s) (hq : ℓ.Coprime q) (hr : 0 < r)
+    {σ : Representation ℂ G V} (adm : Admissible S r σ)
+    {ρ : Representation ℂ A.Total V}
+    (src : Source (A.embed.comp (s.comp (project S r))) κ.toRingHom σ ρ) :
+    ∃ τ : Representation ℂ A.Total V, Matches (A.embed.comp (s.comp (project S r)))
+      X.forward κ.toRingHom ι.toRingHom (family V S r) ρ τ (character σ) := by
+  exact (h.realized u.dense).matches covers u hq hr adm src
+
 variable (V ι) in
 def RigidInput (S : Set G) (r : ℕ) : Prop :=
   ∃ᶠ p : ℕ in atTop, ∃ (_ : Fact p.Prime) (κ : ℂ ≃+* PadicAlgCl p),
     ∃ᶠ q : ℕ in atTop, ∃ (B : ProfiniteGrp) (s : geometric S r →* B) (φ : B ≃ₜ* B),
       q.Prime ∧ Continuous s ∧ Function.Surjective s ∧ OnCovers q s ∧
       ∀ A : ArithmeticAction (frobeniusPower φ (period V S r)),
-        ∃ X : FrobeniusPoints A.Total, RigidTests V κ ι A X
+        ∃ X : FrobeniusPoints A.Total, RealizedTests V κ ι A X
 
 theorem RigidInput.bound (h : RigidInput V ι S r) (hr : 0 < r)
     {σ : Representation ℂ G V} (adm : Admissible S r σ) :
@@ -119,7 +144,7 @@ theorem RigidInput.bound (h : RigidInput V ι S r) (hr : 0 < r)
     (Nat.not_dvd_of_pos_of_lt (Fact.out : ℓ.Prime).pos gt)).symm
   obtain ⟨A⟩ := ArithmeticAction.exists_of_dense _ u.dense (frobeniusPower φ (period V S r))
   obtain ⟨X,f⟩ := test A
-  refine bounded (V := V) (κ := κ.toRingHom) (A.normal u.dense) f.curves.dense
+  refine bounded (V := V) (κ := κ.toRingHom) (A.normal u.dense) f.dense
     (family_finite V S hr) ?_ ⟨σ,adm,rfl⟩
   rintro _ ⟨π,a,rfl⟩
   obtain ⟨ρ,src⟩ := u.arithmetic hr good (suit hq) φ A a

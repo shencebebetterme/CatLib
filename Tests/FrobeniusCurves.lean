@@ -6,6 +6,7 @@ Created: 2026-12-30 19:31:15 +08:00
 import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
 import CatLib.FusionCategory.Frobenius.SimpleWeights
 import CatLib.FusionCategory.Frobenius.PointClasses
+import CatLib.FusionCategory.Frobenius.FiniteCurveGluing
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -69,6 +70,14 @@ example (X : FrobeniusPoints A) (cover : X.Exhaustive)
     ∃ E : IntermediateField ℚ ℂ, FiniteDimensional ℚ E ∧ ∀ x ∈ X.forward, character ρ x ∈ E :=
   FrobeniusPoints.trace_field cover pure rankin.determined
 
+example [CompactSpace A] [TotallyDisconnectedSpace A] {ℓ : ℕ} [Fact ℓ.Prime]
+    {e : ℂ ≃+* PadicAlgCl ℓ} (d : FiniteCurveData e.toRingHom D ρ)
+    (E : IntermediateField ℚ ℂ) [FiniteDimensional ℚ E] (field : ∀ x ∈ D, character ρ x ∈ E)
+    (pow : ∀ x ∈ D, ∀ n : ℕ, 0 < n → x^n ∈ D) (det : determinantFinite ρ) :
+    ∃ τ : Representation ℂ A V, PlaceContinuous e.toRingHom τ ∧ τ.IsIrreducible ∧
+      determinantFinite τ ∧ ∀ x ∈ D, (ρ x).charpoly = (τ x).charpoly :=
+  d.companion E field pow det
+
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
@@ -79,6 +88,9 @@ run_cmd do
       ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
       ``EnoughCurves.unitsAt,
       ``nonzero_on_coset, ``ArithmeticAction.geometric_irreducible, ``adicMatrices.irreducible,
+      ``TraceRankBound.reconstruct, ``traceRankBound_of_quotients, ``irreducible_mod,
+      ``CosetUniform.adic, ``FullMod.conj, ``FiniteCurveData.uniform, ``FiniteCurveData.glue,
+      ``FiniteCurveData.companion, ``RigidTests.realized, ``RealizedTests.matches,
       ``irreducible_on_tests, ``OnCovers.admissible, ``RigidTests.matches, ``RigidInput.bound,
       ``CatLib.Frobenius.Sphere.configuration_of_rigid,
       ``SpectralTest.cancel, ``WeightExpansion.dimensions_of_limit, ``finite_adicH1,
