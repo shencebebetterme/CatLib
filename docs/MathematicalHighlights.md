@@ -352,15 +352,15 @@ faithful grading has [at least two simple classes](../CatLib/FusionCategory/Grad
 This gives a lower bound of $2^{r+1}$. Direct Ising gluing reaches
 [rank 24 at height one](../papers/P20261216_Shen_PivotalHeight/Impl/Existence.lean),
 the minimum within that construction. With the two symplectic factors fixed and a
-pointed third factor, [rank $24\cdot 2^r$](../papers/P20261216_Shen_PivotalHeight/Impl/SmallRanks.lean)
-is attained for every $r\geq 0$. All $2^r$ pivots have slope order $2^r$.
+pointed third factor, the [construction](../papers/P20261216_Shen_PivotalHeight/Impl/SmallRanks.lean) attains rank $24\cdot 2^r$
+for every $r\geq 0$. All $2^r$ pivots have slope order $2^r$.
 
 ### The nonpivotal construction
 
 The [Lin–Wang–Zheng example](../papers/P20261213_Lin_Wang_Zheng_PivotalAndSpherical/README.md) combines [WZW realization](#from-lie-theory-to-fusion-multiplicities), [condensation](#condensation-and-the-witt-group) and Galois conjugation.
 Start with $\mathcal S=W(\mathfrak{sp}_6,4)$, a WZW category with 35 simple classes.
 Its nontrivial invertible simple $J$ satisfies $J^2=1$ and has trivial self-braiding.
-Condense the [algebra $\mathbf 1\oplus J$](../CatLib/Models/WZW/SymplecticFour/Local.lean)
+Condense the [algebra](../CatLib/Models/WZW/SymplecticFour/Local.lean) $\mathbf 1\oplus J$
 and call the local category $\mathcal E$.
 
 For a suitable Galois automorphism $\gamma$, the construction forms
@@ -388,11 +388,11 @@ then gives a pivotal category of four times the rank that admits no spherical st
 
 An object of $Z(\mathcal C)$ is an object of $\mathcal C$ together with a coherent way
 to move past every other object. Forgetting this half-braiding gives a functor $U$.
-CatLib constructs its [right adjoint $I$](../CatLib/FusionCategory/Center/Induction.lean) and computes
+CatLib constructs its [right adjoint](../CatLib/FusionCategory/Center/Induction.lean) $I$ and computes
 
-$$
+```math
 U I(V)\simeq\bigoplus_{i\in\mathrm{Irr}(\mathcal C)} X_i\otimes V\otimes X_i^*.
-$$
+```
 
 For example, the endomorphism space of $I(\mathbf 1)$ has dimension equal to the rank
 of $\mathcal C$. With the twist induced by a spherical structure, every simple constituent
@@ -400,7 +400,7 @@ of this object has twist one. These [induction formulas](../results/CenterInduct
 constrain the possible decomposition of the induced unit before one knows the whole center.
 
 The center is [nondegenerate and braided](../results/ModularCategories.lean), with
-$\mathrm{FPdim}\,Z(\mathcal C)=\mathrm{FPdim}(\mathcal C)^2$.
+$\mathrm{FPdim}(Z(\mathcal C))=\mathrm{FPdim}(\mathcal C)^2$.
 A spherical structure on $\mathcal C$ makes the center modular. Moreover, the
 [Morita criterion](../CatLib/FusionCategory/Center/MoritaCriterion.lean) identifies precisely
 what the braided center remembers.
@@ -635,10 +635,10 @@ The second Frobenius–Schur indicator of a simple object is zero for a non-self
 simple and $+1$ or $-1$ for a self-dual simple. In a spherical fusion category one can
 read it from the twist of central induction.
 
-$$
+```math
 \mathrm{tr}\left(\theta_{I(V)}^2\right)
 =\dim(\mathcal C)\,\nu_2(V).
-$$
+```
 
 The [higher indicators](../results/IndicatorsAndCongruence.lean) use rotation on invariant
 tensor spaces. Rotation through $m$ steps on an $m$-fold tensor power is the identity,
@@ -701,11 +701,11 @@ inverse identities for $F,G$ and for the crossings, the triangle, the pentagon a
 both hexagons. Two more equations connect these unknowns to the prescribed matrices.
 Write $u$ for the vacuum and $\theta_i=T_i^{-1}$ in CatLib's convention.
 
-$$
+```math
 \theta_i\theta_j R_{ij}^l R_{ji}^l=\theta_l I_{N_{ij}^l},
 \qquad
 \theta_i R_{i i^*}^{u}=S_{ui} F^i_{i,i^*,i}[u,u].
-$$
+```
 
 The first equation specifies the **entire double braiding** on each multiplicity
 space. A trace would lose that information. In the second equation the vacuum
@@ -723,7 +723,7 @@ into properness of the ideal.
 **Scope.** The integral basis in `ModularDatum` forces characteristic zero.
 With [multiplicities and duality fixed separately](../CatLib/Modular/FixedMultiplicity.lean),
 the test also works in positive characteristic and allows singular $S$ for ribbon
-realizations. For [raw $S,T$](../CatLib/Modular/JointIdeal.lean), the theorem
+realizations. For [raw matrices](../CatLib/Modular/JointIdeal.lean) $S,T$, the theorem
 quantifies over possible integer multiplicities. It supplies no uniform bound on that
 search. Over a general field, [properness gives symbols over a finite extension](../CatLib/FusionCategory/Deformation/FiniteSymbols.lean).
 
@@ -774,7 +774,7 @@ $$
 
 Choosing a base splitting identifies the domain with a nonabelian $H^1(G,K)$.
 For **each individual splitting** with vanishing obstruction, the isomorphism
-classes of coherent actions form a [torsor for $H^2(G,A)$](../CatLib/Modular/CoherentFibers.lean).
+classes of coherent actions form a [torsor](../CatLib/Modular/CoherentFibers.lean) for $H^2(G,A)$.
 The quotient by conjugation suffices for existence. Classifying the actions on the
 fixed category retains the individual splittings.
 
@@ -857,14 +857,14 @@ realizes the continuous range, including an inclusion of infinite index.
 ### Conformal blocks in every genus
 
 The [handle construction](../CatLib/ModularFunctor/HandleBlocks.lean) expresses
-the state space of a closed genus-$g$ surface as a space of morphisms from
+the state space of a closed surface of genus $g$ as a space of morphisms from
 the tensor unit. Write $s$ for the normalized modular matrix and $0$ for the
 unit label. The [surface Verlinde theorem](../results/ConformalBlocksAndModularFunctors.lean)
 gives
 
-$$
+```math
 \dim V(\Sigma_g)=\sum_a s_{0a}^{\,2-2g}.
-$$
+```
 
 At genus one every summand is one, so the torus dimension is the rank.
 At genus two the same formula sums the inverse squares of the vacuum row entries.
@@ -912,11 +912,11 @@ module bicategory.
 Choose a simple $X_c$ in each component $c$. The [Douglas–Reutter dimension](../CatLib/TwoCategory/Structural/Dimension/README.md)
 of the underlying finite semisimple 2-category is
 
-$$
+```math
 \dim(\mathcal B)=
 \sum_{c\in\pi_0(\mathcal B)}
 \frac{1}{\dim\!\left(\mathrm{End}_{\mathcal B}(X_c)\right)}.
-$$
+```
 
 Here the denominator is the **intrinsic categorical dimension** of a fusion category.
 Linked simples have Morita-equivalent endomorphism categories, so the sum is independent
