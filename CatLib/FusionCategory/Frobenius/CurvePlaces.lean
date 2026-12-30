@@ -32,6 +32,24 @@ variable {A Γ G B V : Type} [Group A] [Group Γ] [Group G] [Group B]
 def PureAt (ρ : Representation ℂ A V) (x : A) : Prop :=
   ∀ z ∈ (ρ x).charpoly.roots, ‖z‖ = 1
 
+/-- Weight zero for every complex embedding of the coefficient field. -/
+def AbsolutelyPureAt (ρ : Representation ℂ A V) (x : A) : Prop :=
+  ∀ z ∈ (ρ x).charpoly.roots, ∀ σ : ℂ ≃ₐ[ℚ] ℂ, ‖σ z‖ = 1
+
+theorem AbsolutelyPureAt.pureAt {ρ : Representation ℂ A V} {x : A}
+    (h : AbsolutelyPureAt ρ x) : PureAt ρ x :=
+  fun z hz => h z hz 1
+
+theorem AbsolutelyPureAt.pow {ρ : Representation ℂ A V} {x : A}
+    (h : AbsolutelyPureAt ρ x) {n : ℕ} (hn : 0 < n) : AbsolutelyPureAt ρ (x^n) := by
+  intro z hz σ
+  rw [map_pow,Polynomial.mem_roots (LinearMap.charpoly_monic _).ne_zero,
+    ← End.mem_spectrum_iff_isRoot_charpoly,spectrum.map_pow_of_pos _ hn] at hz
+  obtain ⟨w,hw,rfl⟩ := hz
+  rw [End.mem_spectrum_iff_isRoot_charpoly,
+    ← Polynomial.mem_roots (LinearMap.charpoly_monic _).ne_zero] at hw
+  rw [map_pow,norm_pow,h w hw σ,one_pow]
+
 theorem PureAt.pow {ρ : Representation ℂ A V} {x : A} (h : PureAt ρ x)
     {n : ℕ} (hn : 0 < n) : PureAt ρ (x^n) := by
   intro z hz
@@ -95,12 +113,12 @@ structure Curve.FunctionField (C : Curve D) (p ℓ : ℕ) [Fact p.Prime] [Fact �
     ∃ g ∈ places.frobenius v, ∃ m : ℕ, 0 < m ∧ g^m = a
   transfer : places.RootTransfer p ℓ
 
-theorem Curve.FunctionField.lift [Group.FG G] {s : G →* B} (d : DenseRange s)
+theorem Curve.FunctionField.absolute [Group.FG G] {s : G →* B} (d : DenseRange s)
     {C : Curve D'} (F : C.FunctionField p ℓ) (surj : Function.Surjective C.map)
     {κ : ℂ ≃+* PadicAlgCl p} (ι : ℂ ≃+* PadicAlgCl ℓ)
     {ρ : Representation ℂ A'.Total V} (c : PlaceContinuous κ.toRingHom ρ)
     (ir : ρ.IsIrreducible) (det : determinantFinite ρ) :
-    C.Lift ι.toRingHom ρ ∧ ∀ a ∈ C.points, PureAt ρ (C.map a) := by
+    C.Lift ι.toRingHom ρ ∧ ∀ a ∈ C.points, AbsolutelyPureAt ρ (C.map a) := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ A'.Total) ρ.asModule
   let M := adicMatrices κ (pull ρ C.map)
   have ram : (F.places.ramified M).Finite := F.finite.subset fun v hv e =>
@@ -122,14 +140,25 @@ theorem Curve.FunctionField.lift [Group.FG G] {s : G →* B} (d : DenseRange s)
     exact (powers_of_charpoly poly m).symm
   obtain ⟨v,u,g,hg,m,hm,rfl⟩ := F.points a ha
   rw [map_pow C.map]
-  apply PureAt.pow _ hm
-  intro z hz
-  have pure := (h v (F.places.unramified_matrices u κ ρ) g hg).2 κ.symm.toRingHom (κ z)
-  rw [RingEquiv.toRingHom_eq_coe,RingEquiv.coe_toRingHom,RingEquiv.symm_apply_apply] at pure
+  apply AbsolutelyPureAt.pow _ hm
+  intro z hz σ
+  have pure := (h v (F.places.unramified_matrices u κ ρ) g hg).2
+    (σ.toRingHom.comp κ.symm.toRingHom) (κ z)
+  change κ z ∈ (M g).val.charpoly.roots → ‖σ (κ.symm (κ z))‖ = 1 at pure
+  rw [RingEquiv.symm_apply_apply] at pure
   apply pure
   change κ z ∈ (matrixPlace V κ (ρ (C.map g))).charpoly.roots
   rw [matrixPlace.charpoly,(IsAlgClosed.splits _).roots_map]
   exact Multiset.mem_map.mpr ⟨z,hz,rfl⟩
+
+theorem Curve.FunctionField.lift [Group.FG G] {s : G →* B} (d : DenseRange s)
+    {C : Curve D'} (F : C.FunctionField p ℓ) (surj : Function.Surjective C.map)
+    {κ : ℂ ≃+* PadicAlgCl p} (ι : ℂ ≃+* PadicAlgCl ℓ)
+    {ρ : Representation ℂ A'.Total V} (c : PlaceContinuous κ.toRingHom ρ)
+    (ir : ρ.IsIrreducible) (det : determinantFinite ρ) :
+    C.Lift ι.toRingHom ρ ∧ ∀ a ∈ C.points, PureAt ρ (C.map a) := by
+  obtain ⟨t,u⟩ := F.absolute d surj ι c ir det
+  exact ⟨t, fun a ha => (u a ha).pureAt⟩
 
 /-- Curves through any prescribed pair, with surjective arithmetic
 fundamental group map. The curve and points are independent of the
@@ -158,12 +187,17 @@ theorem EnoughCurves.data (h : EnoughCurves D' p ℓ) (d : DenseRange s)
   obtain ⟨C,u,a,b,⟨F⟩⟩ := h.through x hx y hy
   exact ⟨C,a,b,(F.lift d u ι c ir det).1⟩
 
+theorem EnoughCurves.absolute (h : EnoughCurves D' p ℓ) (d : DenseRange s)
+    (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
+    (ι : ℂ ≃+* PadicAlgCl ℓ) : ∀ x ∈ D', AbsolutelyPureAt ρ x := by
+  intro x hx
+  obtain ⟨C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through x hx x hx
+  exact (F.absolute d u ι c ir det).2 a ha
+
 theorem EnoughCurves.pure (h : EnoughCurves D' p ℓ) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
     (ι : ℂ ≃+* PadicAlgCl ℓ) : ∀ x ∈ D', PureAt ρ x := by
-  intro x hx
-  obtain ⟨C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through x hx x hx
-  exact (F.lift d u ι c ir det).2 a ha
+  exact fun x hx => (h.absolute d c ir det ι x hx).pureAt
 
 /-- Starting with Frobenius roots on curves and congruences near one,
 obtain a semisimple companion on the ambient arithmetic group. -/

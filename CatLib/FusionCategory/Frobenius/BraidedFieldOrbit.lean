@@ -68,4 +68,14 @@ theorem algebraic_of_finite_conjugates (K : Type*) [Field K] [Algebra K k]
   exact (Set.infinite_range_of_injective (show Function.Injective (fun m : ℕ => z + ↑m)
     from fun _ _ eq => Nat.cast_injective (add_left_cancel eq))) (h.subset hsub)
 
+/-- A complex number whose conjugates stay in a bounded set is algebraic. -/
+theorem algebraic_of_bounded_conjugates (z : ℂ) (M : ℝ)
+    (h : ∀ σ : ℂ ≃ₐ[ℚ] ℂ, ‖σ z‖ ≤ M) : IsAlgebraic ℚ z := by
+  by_contra ht
+  obtain ⟨m,hm⟩ := exists_nat_gt (M + ‖z‖)
+  obtain ⟨σ,eq⟩ := translate ht m
+  have le := (norm_sub_le (σ z) z).trans (add_le_add_left (h σ) ‖z‖)
+  rw [eq,add_sub_cancel_left,Complex.norm_natCast] at le
+  exact hm.not_ge le
+
 end CatLib.Frobenius.ColoredBraid

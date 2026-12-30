@@ -6,7 +6,7 @@ Created: 2026-12-30 20:16:55 +08:00
 module
 
 public import CatLib.FusionCategory.Frobenius.FiberCongruence
-public import CatLib.FusionCategory.Frobenius.ArithmeticWeights
+public import CatLib.FusionCategory.Frobenius.RankinMoments
 
 /-! # Inducting over projections with curve fibers
 
@@ -68,5 +68,21 @@ theorem FiberTests.of_towers
   refine ⟨curves,fun ρ c ir det => ?_,source,target⟩
   obtain ⟨h,E,_,field⟩ := towers ρ c ir det
   exact h.near E field
+
+/-- Deduce the common field and all the congruences from point lists
+and estimates on curve L-functions. -/
+theorem FiberTests.of_estimates {Γ : Type} [Group Γ] [Group.FG Γ] {s : Γ →* B}
+    (d : DenseRange s) (curves : EnoughCurves X.forward p ℓ)
+    (cover : X.Exhaustive)
+    (tests : ∀ ρ : Representation ℂ A.Total V, PlaceContinuous κ.toRingHom ρ →
+      ρ.IsIrreducible → determinantFinite ρ →
+      FiberTower (A := ProfiniteGrp.of A.Total) ι.toRingHom X.forward ρ ∧
+      X.RankinTests (character ρ))
+    (source : X.Weights V A.embed κ) (target : X.Weights V A.embed ι) :
+    FiberTests V κ ι A X := by
+  refine of_towers curves (fun ρ c ir det => ?_) source target
+  obtain ⟨tower,rankin⟩ := tests ρ c ir det
+  exact ⟨tower,FrobeniusPoints.trace_field cover (curves.absolute d c ir det ι)
+    rankin.determined⟩
 
 end CatLib.Frobenius.External.Companion

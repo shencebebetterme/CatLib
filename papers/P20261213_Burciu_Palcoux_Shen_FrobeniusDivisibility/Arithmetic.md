@@ -135,8 +135,29 @@ ball. At most the square of the rank many translates suffice to
 [test a trace congruence](../../CatLib/FusionCategory/Frobenius/TraceNeighborhood.lean).
 The resulting bound on the index and finite generation of the geometric
 fiber yield one neighborhood valid on all fibers. Induction along the
-sections gives the required congruence. Constructing these lifts and
-proving the common number field assertion remain separate tasks.
+sections gives the required congruence.
+
+### One number field for the traces
+
+[Absolute purity](../../CatLib/FusionCategory/Frobenius/CurvePlaces.lean)
+bounds the complex conjugates of each Frobenius root under all field
+automorphisms. This gives algebraicity. Assume the finite point lists
+see every forward test up to conjugation. To obtain a
+[common number field](../../CatLib/FusionCategory/Frobenius/ForwardTraceField.lean),
+it suffices to show that a conjugate trace function cannot first differ
+from the original in arbitrarily large degree. This uses the bounded
+degree argument of [Esnault and Kerz, §6](https://arxiv.org/pdf/1208.0128).
+
+For a point of degree m+b take a curve also passing through an auxiliary
+point of fixed degree b with nonzero trace. Compare the
+[Rankin–Selberg moments](../../CatLib/FusionCategory/Frobenius/RankinMoments.lean)
+of the system paired with its dual, before and after conjugating the
+first factor. Their degree m sums agree. The diagonal poles contribute
+at least q^m in absolute value. If the number of reciprocal zeros grows
+at most linearly in m and their norms are at most √q, the mixed sum must
+also have a pole. Its twist is trivial both in degree b and in degree m,
+so the two traces agree in degree m+b. `FiberTests.of_estimates` combines
+these estimates with the tower of curve lifts.
 
 ## From weights to integrality
 

@@ -49,6 +49,12 @@ example {B : ProfiniteGrp} {T : Set B} {π : Representation ℂ B V}
     (field : ∀ x ∈ T, character π x ∈ E) : NearIdentity e.toRingHom T π :=
   tower.near E field
 
+example (X : FrobeniusPoints A) (cover : X.Exhaustive)
+    (pure : ∀ x ∈ X.forward, AbsolutelyPureAt ρ x)
+    (rankin : X.RankinTests (character ρ)) :
+    ∃ E : IntermediateField ℚ ℂ, FiniteDimensional ℚ E ∧ ∀ x ∈ X.forward, character ρ x ∈ E :=
+  FrobeniusPoints.trace_field cover pure rankin.determined
+
 open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
@@ -57,6 +63,9 @@ run_cmd do
       ``EnoughCurves.companion, ``EnoughCurves.pure,
       ``trace_samples, ``trace_quotients, ``uniform_fiber_traces,
       ``NearIdentity.of_trace_field, ``FiberTower.near, ``FiberTests.of_towers,
+      ``EnoughCurves.absolute, ``AbsolutelyPureAt.algebraic, ``FrobeniusPoints.trace_field,
+      ``PolarSum.detects, ``RankinComparison.fixed, ``FrobeniusPoints.RankinTests.determined,
+      ``FiberTests.of_estimates,
       ``FrobeniusPoints.Weights.formula, ``FiberTests.transfer,
       ``FiniteFieldInput.specialization, ``integral_of_finite_fields,
       ``CatLib.Frobenius.Sphere.configuration_of_finite_fields] do
