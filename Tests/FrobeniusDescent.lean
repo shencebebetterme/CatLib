@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 18:40:20 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.ArithmeticDescent
+import CatLib.FusionCategory.Frobenius.ReductionDescent
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for the arithmetic descent of rigid representations. -/
@@ -29,11 +30,15 @@ example (hr : 0 < r) (n : ℕ) (φ : geometric S r ≃ₜ* geometric S r) :
         ∃ ρ : Representation ℂ A.Total V, Source (A.embed.comp (project S r)) κ.toRingHom π ρ :=
   simultaneous_descent V S hr n φ
 
+example (hr : 0 < r) (κ : ℂ ≃+* PadicAlgCl p) :
+    ∀ᶠ q : ℕ in Filter.atTop, q.Prime → Suitable V S r κ q :=
+  eventually_suitable V κ S hr
+
 open Lean in
 run_cmd do
   for name in [``extend_bounded, ``GoodPrime.geometric, ``extend_cocycle,
       ``parabolic_iff_continuous, ``frobenius_intertwiner, ``bounded_normalizer,
-      ``extend_action, ``simultaneous_descent] do
+      ``extend_action, ``simultaneous_descent, ``eventually_suitable, ``Comparison.arithmetic] do
     for ax in ← collectAxioms name do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "{name} depends on {ax}"

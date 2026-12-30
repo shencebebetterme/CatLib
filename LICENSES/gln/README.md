@@ -21,4 +21,10 @@ use finitely many generators to control continuous maps to finite groups.
 extend a discrete action through profinite completion, using the induced
 permutations of the finite sets of homomorphisms.
 
+[ProPrimeElements.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/PadicSection/EigenvalueCount/ProPrimeElements.lean)
+extracts a pro-prime part of a Galois element by compactness.
+[PrimeToKernel](../../CatLib/FusionCategory/Frobenius/PrimeToKernel.lean) adapts this argument
+to lift a nontrivial prime-order class in a finite quotient of an
+arbitrary profinite group and deduces a kernel criterion for specialization.
+
 The adapted proofs use CatLib's pinned dependencies. No gln build or additional Lake package is required.

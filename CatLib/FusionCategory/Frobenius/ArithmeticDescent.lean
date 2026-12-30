@@ -25,20 +25,6 @@ variable {G P V : Type} [Group G] [Group P] [TopologicalSpace P]
   {κ : ℂ →+* PadicAlgCl p} {φ : P ≃ₜ* P}
   {σ : Representation ℂ P V} {T : Representation ℂ ProInt V}
 
-private theorem closed_equal {X : Type} [TopologicalSpace X] {u v : X → V}
-    (hu : PlaceContinuous κ u) (hv : PlaceContinuous κ v) :
-    IsClosed {x | u x = v x} := by
-  have e : {x | u x = v x} = ⋂ f : Dual ℂ V, {x | κ (f (u x)) = κ (f (v x))} := by
-    ext x
-    simp only [mem_iInter,mem_ofPred_eq]
-    refine ⟨fun h f => by rw [h],fun h => ?_⟩
-    by_contra ne
-    obtain ⟨f,hf⟩ := Projective.exists_dual_eq_one ℂ (sub_ne_zero.mpr ne)
-    rw [map_sub,κ.injective (h f),sub_self] at hf
-    exact zero_ne_one hf
-  rw [e]
-  exact isClosed_iInter fun f => isClosed_eq (hu f) (hv f)
-
 variable [FiniteDimensional ℂ V]
 
 theorem FrobeniusOperator.compatible (h : FrobeniusOperator σ κ φ T)
@@ -47,7 +33,7 @@ theorem FrobeniusOperator.compatible (h : FrobeniusOperator σ κ φ T)
   suffices ∀ y, T z * σ y = σ (A.act z y) * T z from this x
   apply proInt_induction (C := fun w => ∀ y, T w * σ y = σ (A.act w y) * T w)
   · simp only [ofPred_forall]
-    exact isClosed_iInter fun y => closed_equal (h.cont.mul (.const _))
+    exact isClosed_iInter fun y => PlaceContinuous.closed_equal (h.cont.mul (.const _))
       ((c.comp (A.cont.comp (continuous_id.prodMk (continuous_const (y := y))))).mul h.cont)
   · intro y
     rw [map_one,map_one,one_mul,mul_one]
