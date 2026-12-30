@@ -869,6 +869,17 @@ The comparison need not intertwine Frobenius or identify individual
 meridians. The theorem also assumes the categorical inputs
 `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
 
+The [field version](../../integrations/gln/GenericQuotients.lean)
+`Gln.theorem11_of_tame_charts` retains the first two inputs and replaces
+the last by `FieldComparison`. This asks that absence of eigenvalues
+of modulus at least 1 / √q on geometric H¹ pass to a matching pure
+system over a different coefficient field. Both systems are unramified
+on the given principal open of affine space. One may work on the
+absolute Galois group of its function field. The
+[descent of the bound](../../integrations/gln/GenericBounds.lean)
+uses the vanishing on point inertia and needs no finiteness hypothesis
+on the cohomology of that field.
+
 ### Alternative reductions
 
 The [optional gln build](../../integrations/gln/README.md) proves the

@@ -17,8 +17,20 @@ and the [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAc
 directly from the finite-field chart. The comparison with the braid
 group requires no Frobenius equivariance or additional inertia tests.
 
+The [reduction over function fields](GenericQuotients.lean) gives
+`theorem11_of_tame_charts`. It replaces the cohomology tower with a
+comparison of strict weight bounds for pure systems on polynomial
+function fields. The comparison is a hypothesis in that theorem.
+
 In `CatLib.Frobenius.Gln` the following results have been checked.
 
+* [GenericPoint](GenericPoint.lean) and [GenericMap](GenericMap.lean)
+  identify the point tests and the geometric kernel when passing from
+  the absolute Galois group to the affine group. [GenericBounds](GenericBounds.lean)
+  proves that a strict weight bound holds on the full open group
+  exactly when it holds at the generic point. [CurveBounds](CurveBounds.lean)
+  uses finite generation on the braid side to get finiteness on the
+  quotient where the detection argument needs it.
 * [DivisorFrobenius](DivisorFrobenius.lean) gives the tame Frobenius
   relation for inertia at a principal divisor on a factorial affine chart.
   [ResidueArcs](ResidueArcs.lean), [RefinedValuations](RefinedValuations.lean)

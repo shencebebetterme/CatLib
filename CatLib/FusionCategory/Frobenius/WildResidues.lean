@@ -96,6 +96,28 @@ variable {ρ τ : Representation ℂ U V} [T2Space U] [IsTopologicalGroup U] [Co
   [T2Space Q] [FiniteDimensional ℂ V] {m : ℕ} [Fact m.Prime] {μ : ℂ ≃+* PadicAlgCl m}
   {X : Set U} {E : Set (A × ℕ)} (F : FrobeniusMap j k s t)
 
+omit [T2Space U] [CompactSpace Q] in
+/-- Purity at one lift per relation gives the bound on the larger group. -/
+theorem below_of_relations (a : A) (h : TameKernel p s D) (hp : m.Coprime p) (hq : 1 < q)
+    (per : ∀ x ∈ D, ∃ (b : B) (n : ℕ), 0 < n ∧
+      Primary p (((j x)^(q^n))⁻¹ * (j b * a^n * j x * (j b * a^n)⁻¹)) ∧
+      PureAt ρ (t (j b * a^n)))
+    (c : PlaceContinuous μ.toRingHom ρ)
+    (rigid : RigidOn k μ ρ) :
+    F.source.Below (F.cont c.linHom) a (middleRadius q) := by
+  intro l x ev
+  obtain ⟨z,rfl⟩ := adicCocycles.onto x
+  by_contra! large
+  have m := F.mem_range_of_residues h hp z (fun y hy => by
+    obtain ⟨b,n,hn,e,u⟩ := per y hy
+    refine F.source.wild_vanish hp (F.cont c.linHom) ev hq large ?_ hn e u.adjoint
+    change (ρ.linHom ρ) (t (j y)) = 1
+    rw [F.commute,h.kill _ hy,map_one,map_one])
+  obtain ⟨w,hw⟩ := m
+  rw [RigidOn,pull_linHom,continuousRigid_iff] at rigid
+  have zero : w = 0 := Subtype.ext ((Submodule.eq_bot_iff _).mp rigid _ w.property)
+  exact ev.2 (hw.symm.trans (by rw [zero,map_zero]))
+
 /-- Testing any generating set in the kernel suffices. There is
 no fixed exponent or degree in this version. -/
 theorem exclude_wild (a : A) (h : TameKernel p s D) (hp : ℓ.Coprime p) (hq : 1 < q)
@@ -117,18 +139,7 @@ theorem exclude_wild (a : A) (h : TameKernel p s D) (hp : ℓ.Coprime p) (hq : 1
     (F.projections c) (F.projections d) (pure pts c) (pure pts d) poly
   apply F.below_descends
   apply NormalInclusion.SameFirst.below F.source same
-  intro l x ev
-  obtain ⟨z,rfl⟩ := adicCocycles.onto x
-  by_contra! large
-  have m := F.mem_range_of_residues h hp z (fun y hy => by
-    obtain ⟨b,n,hn,e,u⟩ := per y hy
-    refine F.source.wild_vanish hp (F.cont c.cont.linHom) ev hq large ?_ hn e u.adjoint
-    change (ρ.linHom ρ) (t (j y)) = 1
-    rw [F.commute,h.kill _ hy,map_one,map_one])
-  obtain ⟨w,hw⟩ := m
-  rw [RigidOn,pull_linHom,continuousRigid_iff] at rigid
-  have zero : w = 0 := Subtype.ext ((Submodule.eq_bot_iff _).mp rigid _ w.property)
-  exact ev.2 (hw.symm.trans (by rw [zero,map_zero]))
+  exact F.below_of_relations a h hp hq per c.cont rigid
 
 end FrobeniusMap
 

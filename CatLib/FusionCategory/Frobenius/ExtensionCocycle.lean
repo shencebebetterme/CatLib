@@ -126,11 +126,12 @@ private theorem coboundary_law (z : adicCocycles κ β) (w : B → V)
 
 /-- Every invariant first cohomology class of a fiber extends. The
 representative can be chosen to restrict to the original cocycle. -/
-theorem extend [FiniteDimensional ℂ V] [FiniteDimensional ℂ (adicCocycles κ β)]
-    (hP : InvariantProjections α)
+theorem extend_with_projection [FiniteDimensional ℂ V] [FiniteDimensional ℂ (adicCocycles κ β)]
+    {P : End ℂ V}
+    (m : ∀ v, P v ∈ (β).invariants) (f : ∀ v ∈ (β).invariants, P v = v)
+    (e : ∀ b v, P (α b v) = α b (P v))
     (z : adicCocycles κ β) (h : mkClass κ β z ∈ ((E).h1 c₀).invariants) :
     ∃ y : adicCocycles κ α, ∀ m, eval (i m) y = eval m z := by
-  obtain ⟨P,m,f,e⟩ := S.projections hP
   obtain ⟨T,inj,t⟩ := S.solution c m f z h
   let w := fun b => T ((E).z1 κ b z - z, P (eval (S.left b) z))
   have d (b) : delta c₀ (w b) = (E).z1 κ b z - z := (t b).1
@@ -152,6 +153,13 @@ theorem extend [FiniteDimensional ℂ V] [FiniteDimensional ℂ (adicCocycles κ
   apply Prod.ext
   · exact (d (i x)).trans (S.inner_change c₀ x z)
   exact (p (i x)).trans (by rw [S.left_incl]; try rfl)
+
+theorem extend [FiniteDimensional ℂ V] [FiniteDimensional ℂ (adicCocycles κ β)]
+    (hP : InvariantProjections α)
+    (z : adicCocycles κ β) (h : mkClass κ β z ∈ ((E).h1 c₀).invariants) :
+    ∃ y : adicCocycles κ α, ∀ m, eval (i m) y = eval m z := by
+  obtain ⟨P,m,f,e⟩ := S.projections hP
+  exact S.extend_with_projection c m f e z h
 
 end FiberGroup
 

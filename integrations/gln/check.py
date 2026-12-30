@@ -66,6 +66,7 @@ STAGES = {
         "ResidueArcs", "RefinedValuations", "DivisorCenters", "DivisorFrobenius",
         "DivisorialKummer", "PointKummer", "GeometricPoint", "GeometricPolynomial",
         "IndicatorDerivative", "PointNeighborhood", "PointVanishing", "PointWeights",
+        "GenericPoint", "GenericMap", "GenericBounds", "CurveBounds", "GenericQuotients",
     ]),
 }
 FLAGS = [
