@@ -11,10 +11,9 @@ public import CatLib.FusionCategory.Frobenius.AdicCohomology
 /-! # From curves to the arithmetic group
 
 This is the descent and gluing step of Drinfeld, *On a conjecture
-of Deligne*, §§4.1–4.3. Instead of the finite determining set or
-compactness of a space of representations over a fixed local field,
-we use a uniform estimate for traces on cosets. Only curves through
-pairs of points and congruences of the trace at the identity are used.
+of Deligne*, §§4.1–4.3. We use a uniform estimate for
+traces on cosets. Two curves meeting at a common auxiliary test
+suffice for the comparison.
 -/
 
 @[expose] public section
@@ -46,11 +45,37 @@ def Curve.Lift (C : Curve D) (ι : ℂ →+* K) (ρ : Representation ℂ A V) : 
   ∃ τ : Representation ℂ C.group V, PlaceContinuous ι τ ∧
     ∀ z ∈ C.points, character τ z = character ρ (C.map z)
 
+/-- Join two given tests to a common third test in any prescribed
+neighborhood of the first one. In applications the third test can
+then be chosen to have sufficiently large degree. -/
+def CommonTests (D : Set A) (R : A → A → Prop) : Prop :=
+  ∀ x ∈ D, ∀ y ∈ D, ∀ N : OpenNormalSubgroup A,
+    ∃ z, x⁻¹ * z ∈ N ∧ R x z ∧ R y z
+
+variable {R T : A → A → Prop}
+
+theorem CommonTests.of_pairs (h : ∀ x ∈ D, ∀ y ∈ D, R x y) : CommonTests D R := by
+  intro x hx y hy N
+  exact ⟨x,by rw [inv_mul_cancel]; exact N.one_mem,h x hx x hx,h y hy x hx⟩
+
+theorem CommonTests.mono (h : CommonTests D R) (f : ∀ x y, R x y → T x y) :
+    CommonTests D T := by
+  intro x hx y hy N
+  obtain ⟨z,hz,a,b⟩ := h x hx y hy N
+  exact ⟨z,hz,f _ _ a,f _ _ b⟩
+
+theorem CommonTests.one (h : CommonTests D R) (x) (hx : x ∈ D) : ∃ z, R x z := by
+  obtain ⟨z,_,a,_⟩ := h x hx x hx ⟨⟨⊤,isOpen_univ⟩,inferInstance⟩
+  exact ⟨z,a⟩
+
+/-- Two tests on a common curve carrying a lift. -/
+def LiftedPair (ι : ℂ →+* K) (D : Set A) (ρ : Representation ℂ A V) (x y : A) : Prop :=
+  ∃ C : Curve D, x ∈ C.map '' C.points ∧ y ∈ C.map '' C.points ∧ C.Lift ι ρ
+
 structure CurveData (ι : ℂ →+* K) (D : Set A) (ρ : Representation ℂ A V) : Prop where
   near : NearIdentity ι D ρ
   onto : ∃ C : Curve D, Function.Surjective C.map ∧ C.Lift ι ρ
-  pairs : ∀ x ∈ D, ∀ y ∈ D, ∃ C : Curve D, x ∈ C.map '' C.points ∧
-    y ∈ C.map '' C.points ∧ C.Lift ι ρ
+  pairs : CommonTests D (LiftedPair ι D ρ)
 
 namespace Curve
 
@@ -153,19 +178,29 @@ theorem dense (h : CurveData ι D ρ) : Dense D := by
 theorem uniform (h : CurveData ι D ρ) {ε : ℝ} (pos : 0 < ε) :
     ∃ N : OpenNormalSubgroup A, ∀ x ∈ D, ∀ y ∈ D, x⁻¹ * y ∈ N →
       ‖ι (character ρ y) - ι (character ρ x)‖ ≤ ε := by
-  obtain ⟨δ,p,estimate⟩ := uniform_coset_trace V ι pos
+  obtain ⟨δ,p,estimate⟩ := uniform_coset_trace V ι (half_pos pos)
   obtain ⟨N,bd⟩ := h.near δ p
+  have compare (x y) (pair : LiftedPair ι D ρ x y) (m : x⁻¹ * y ∈ N) :
+      ‖ι (character ρ y) - ι (character ρ x)‖ ≤ ε / 2 := by
+    obtain ⟨C,⟨a,ha,rfl⟩,⟨b,hb,rfl⟩,τ,c,e⟩ := pair
+    have k : a⁻¹ * b ∈ N.toSubgroup.comap C.map := by
+      change C.map (a⁻¹ * b) ∈ N.toSubgroup
+      rw [map_mul,map_inv]
+      exact m
+    have t := estimate C.group (N.toSubgroup.comap C.map) τ c (Curve.near c e bd) a _ k
+    rw [mul_inv_cancel_left,e b hb,e a ha] at t
+    exact t.le
   refine ⟨N,?_⟩
-  intro x hx y hy
-  obtain ⟨C,⟨a,ha,rfl⟩,⟨b,hb,rfl⟩,τ,c,e⟩ := h.pairs x hx y hy
-  intro m
-  have k : a⁻¹ * b ∈ N.toSubgroup.comap C.map := by
-    change C.map (a⁻¹ * b) ∈ N.toSubgroup
-    rw [map_mul,map_inv]
-    exact m
-  have t := estimate C.group (N.toSubgroup.comap C.map) τ c (Curve.near c e bd) a _ k
-  rw [mul_inv_cancel_left,e b hb,e a ha] at t
-  exact t.le
+  intro x hx y hy m
+  obtain ⟨z,k,a,b⟩ := h.pairs x hx y hy N
+  have u : y⁻¹ * z ∈ N := by
+    have v : (x⁻¹ * y)⁻¹ * (x⁻¹ * z) ∈ N := N.mul_mem (N.inv_mem m) k
+    simpa [mul_assoc] using v
+  have s := compare y z b u
+  rw [norm_sub_rev] at s
+  have r := dist_triangle (ι (character ρ y)) (ι (character ρ z)) (ι (character ρ x))
+  simp only [dist_eq_norm] at r
+  exact r.trans ((add_le_add s (compare x z a k)).trans (le_of_eq (add_halves ε)))
 
 /-- Descent and gluing of companions using only one- and two-point
 tests on curves. -/

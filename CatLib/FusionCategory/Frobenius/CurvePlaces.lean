@@ -174,17 +174,17 @@ theorem Curve.FunctionField.lift [Group.FG G] {s : G →* B} (d : DenseRange s)
   obtain ⟨t,u⟩ := F.absolute d surj ι c ir det
   exact ⟨t, fun a ha => (u a ha).pureAt⟩
 
-/-- Curves through any prescribed pair, with surjective arithmetic
-fundamental group map. The curve and points are independent of the
-coefficient system. -/
+/-- Join tests through a common auxiliary point on two curves.
+Each curve maps surjectively on arithmetic fundamental groups, and
+the choice is independent of the coefficient system. -/
 structure EnoughCurves (D : Set A) (p ℓ : ℕ) [Fact p.Prime] [Fact ℓ.Prime] : Prop where
   nonempty : D.Nonempty
-  through : ∀ x ∈ D, ∀ y ∈ D, ∃ C : Curve D, Function.Surjective C.map ∧
+  through : CommonTests D fun x y => ∃ C : Curve D, Function.Surjective C.map ∧
     x ∈ C.map '' C.points ∧ y ∈ C.map '' C.points ∧ Nonempty (C.FunctionField p ℓ)
 
 theorem EnoughCurves.dense (h : EnoughCurves D p ℓ) : Dense D := by
   obtain ⟨x,hx⟩ := h.nonempty
-  obtain ⟨C,u,_⟩ := h.through x hx x hx
+  obtain ⟨_,C,u,_⟩ := h.through.one x hx
   exact (u.denseRange.dense_image C.cont C.dense).mono (mapsTo_iff_image_subset.mp C.test)
 
 variable [Group.FG G] {s : G →* B} {κ : ℂ ≃+* PadicAlgCl p}
@@ -195,10 +195,10 @@ theorem EnoughCurves.data (h : EnoughCurves D' p ℓ) (d : DenseRange s)
     (near : NearIdentity ι.toRingHom D' ρ) : CurveData ι.toRingHom D' ρ := by
   refine ⟨near,?_,?_⟩
   · obtain ⟨x,hx⟩ := h.nonempty
-    obtain ⟨C,u,_,_,⟨F⟩⟩ := h.through x hx x hx
+    obtain ⟨_,C,u,_,_,⟨F⟩⟩ := h.through.one x hx
     exact ⟨C,u,(F.lift d u ι c ir det).1⟩
-  intro x hx y hy
-  obtain ⟨C,u,a,b,⟨F⟩⟩ := h.through x hx y hy
+  apply h.through.mono
+  rintro x y ⟨C,u,a,b,⟨F⟩⟩
   exact ⟨C,a,b,(F.lift d u ι c ir det).1⟩
 
 /-- A companion on each surjective test curve controls the sizes at the
@@ -207,7 +207,7 @@ theorem EnoughCurves.unitsAt (h : EnoughCurves D' p ℓ) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
     (ι : ℂ ≃+* PadicAlgCl ℓ) : ∀ x ∈ D', UnitsAt ι.toRingHom ρ x := by
   intro x hx
-  obtain ⟨C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through x hx x hx
+  obtain ⟨_,C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through.one x hx
   obtain ⟨τ,t,l⟩ := (F.polynomials d u ι c ir det).1
   intro z hz
   rw [l a ha] at hz
@@ -217,7 +217,7 @@ theorem EnoughCurves.absolute (h : EnoughCurves D' p ℓ) (d : DenseRange s)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : ρ.IsIrreducible) (det : determinantFinite ρ)
     (ι : ℂ ≃+* PadicAlgCl ℓ) : ∀ x ∈ D', AbsolutelyPureAt ρ x := by
   intro x hx
-  obtain ⟨C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through x hx x hx
+  obtain ⟨_,C,u,⟨a,ha,rfl⟩,_,⟨F⟩⟩ := h.through.one x hx
   exact (F.absolute d u ι c ir det).2 a ha
 
 theorem EnoughCurves.pure (h : EnoughCurves D' p ℓ) (d : DenseRange s)

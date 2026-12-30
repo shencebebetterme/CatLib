@@ -5,6 +5,7 @@ Created: 2026-12-30 19:31:15 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.FiniteFieldReduction
 import CatLib.FusionCategory.Frobenius.SimpleWeights
+import CatLib.FusionCategory.Frobenius.PointClasses
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent and gluing of curve companions. -/
@@ -16,6 +17,16 @@ variable {A V : Type} [Group A] [TopologicalSpace A] [T2Space A] [IsTopologicalG
   {K : Type} [NormedField K] {ι : ℂ →+* K} {D : Set A} {ρ : Representation ℂ A V}
 
 example [CompactSpace A] (h : PlaceContinuous ι ρ) (g : A) : UnitsAt ι ρ g := h.unitsAt g
+
+example [CompactSpace A] (L : PointClasses A) (R : A → A → Prop)
+    (h : ∀ x ∈ L.forward, ∀ᶠ n : ℕ in Filter.atTop,
+      ∀ z ∈ L.points n, ∀ y, IsConj z y → R x y) :
+    CommonTests L.forward R := L.common h
+
+example (near : NearIdentity ι D ρ)
+    (onto : ∃ C : Curve D, Function.Surjective C.map ∧ C.Lift ι ρ)
+    (pairs : ∀ x ∈ D, ∀ y ∈ D, LiftedPair ι D ρ x y) : CurveData ι D ρ :=
+  ⟨near,onto,CommonTests.of_pairs pairs⟩
 
 example (h : CurveData ι D ρ) (pow : ∀ a ∈ D, ∀ n : ℕ, 0 < n → a^n ∈ D)
     (det : determinantFinite ρ) :
@@ -62,7 +73,8 @@ open Lean in
 run_cmd do
   for name in [``invariant_basis, ``linear_semisimplification, ``trace_on_coset,
       ``boundedSequences.residue, ``uniform_coset_trace, ``Curve.factor,
-      ``Curve.factor_of_generators, ``Curve.descend, ``CurveData.glue,
+      ``Curve.factor_of_generators, ``Curve.descend, ``CurveData.uniform, ``CurveData.glue,
+      ``CommonTests.of_pairs, ``PointClasses.high, ``PointClasses.common,
       ``ArithmeticAction.curve_coefficients, ``adicMatrices.span, ``Curve.FunctionField.lift,
       ``PlaceBounded.unitsAt, ``PlaceContinuous.unitsAt, ``Curve.FunctionField.polynomials,
       ``EnoughCurves.unitsAt,
