@@ -106,6 +106,7 @@ STAGES = {
         "BraidPresentations", "PureProjection", "OrderedProjection", "OrderedChart",
         "OrderedWeights",
         "FrobeniusDivisibility",
+        "Consequences", "ModuleCategories",
     ]),
 }
 FLAGS = [
