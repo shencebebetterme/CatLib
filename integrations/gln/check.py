@@ -93,6 +93,7 @@ STAGES = {
         "IntegralPoints", "RefinementMonodromy", "GeometricSurjection",
         "ConfigurationIntegrality",
         "CyclicVanishing", "SimpleNormalization", "NormalizedPurity", "MarkedWeights", "QuotientGap", "CyclicSplitting",
+        "MarkedTripod", "TripodCentralizer", "TripodFrobenius",
     ]),
 }
 FLAGS = [
