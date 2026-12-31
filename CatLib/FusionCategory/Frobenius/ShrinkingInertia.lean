@@ -99,16 +99,22 @@ structure Bounds (V : ValuationSubring ℂ) (H : Subgroup (Equiv.Perm (Fin n))) 
     walk T (γ.map (forget H).continuous) = 1
 
 include U P in
-theorem bounded_reading (st : Invariant x H L)
+theorem bounded_record (st : Invariant x H L)
     (full : Full k x H) (through : Through L π) (sur : Surjective π)
     (unram : Unramified h hn L π) :
+    let _ := scalarTower P.params P.layer.le
+    let lab := labels full (stable A B st) P
+    let _ := lab.scalar.action
     ∃ V : ValuationSubring ℂ, (p : IsLocalRing.ResidueField V) = 0 ∧
-      ∃ T : Reading (Colored H) Q, Bounds V H m T := by
+      ∃ q : (stable A B st).action.range →* Q,
+        Bounds V H m (record (lab.regular (marking H) A.pos) q) := by
   obtain ⟨V,sc,zero⟩ := Shrinking.valuation p (WittVector.irreducible p (k := k)).not_isUnit
   obtain ⟨q,s,e⟩ := project_group A B U st through sur
   let lab := labels full (stable A B st) P
-  obtain ⟨T,onto,along⟩ := lab.reading (marking H) A.pos q s
-  refine ⟨V,zero,T,onto,?_,?_⟩
+  let _ := scalarTower P.params P.layer.le
+  let _ := lab.scalar.action
+  obtain ⟨onto,along⟩ := lab.recorded (marking H) A.pos q s
+  refine ⟨V,zero,q,onto,?_,?_⟩
   · intro b γ Z d
     obtain ⟨⟨_,g,rfl⟩,ends,pow⟩ := along γ
     obtain ⟨i,prio⟩ := priority Z
@@ -128,6 +134,15 @@ theorem bounded_reading (st : Invariant x H L)
   change q ((stable A B st).action.rangeRestrict (ordered h hn g H)) ^ 1 = 1
   rw [e,pow_one]
   exact unram _ (interior h hn) _ atPoint
+
+include U P in
+theorem bounded_reading (st : Invariant x H L)
+    (full : Full k x H) (through : Through L π) (sur : Surjective π)
+    (unram : Unramified h hn L π) :
+    ∃ V : ValuationSubring ℂ, (p : IsLocalRing.ResidueField V) = 0 ∧
+      ∃ T : Reading (Colored H) Q, Bounds V H m T := by
+  obtain ⟨V,zero,q,hq⟩ := bounded_record A B U P st full through sur unram
+  exact ⟨V,zero,_,hq⟩
 
 end Diagonal
 

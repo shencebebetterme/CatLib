@@ -51,8 +51,11 @@ theorem Realized.regular (P : Realized m e v ρ D S) (pos : 0 < m) :
   exact P.scalar.regular P.local_projection P.onto P.orbit (P.layer.free_point pos)
 
 include M in
-theorem Labels.reading (pos : 0 < m) (π : Q →* N) (sur : Surjective π) :
-    ∃ T : Reading X N, (∀ x, Surjective (read T x)) ∧
+theorem Labels.recorded (pos : 0 < m) (π : Q →* N) (sur : Surjective π) :
+    let _ := scalarTower P.params P.layer.le
+    let _ := A.scalar.action
+    let T := record (A.regular M pos) π
+    (∀ x, Surjective (read T x)) ∧
       ∀ {x : Space n} (p : Path x x), ∃ g : P.layer.group,
         (∀ {y : Space n} {d : Path y y} {r : Path x y}, Fills r d p r → Endpoint P d g.val) ∧
         ∀ j : ℕ, π ⟨g.val,A.contains g.property⟩ ^ j = 1 → walk T (p.map M.loc.continuous) ^ j = 1 := by
@@ -62,7 +65,7 @@ theorem Labels.reading (pos : 0 < m) (π : Q →* N) (sur : Surjective π) :
   let _ := P.scalar.action
   let C := A.regular M pos
   let D := P.regular pos
-  refine ⟨record C π,record_surj C π sur,fun {x} p => ?_⟩
+  refine ⟨record_surj C π sur,fun {x} p => ?_⟩
   let g := Transport.loops D (pick D x) (op (FundamentalGroup.fromPath (.mk p)))
   have h : Moves D p g := loop_moves D p _
   refine ⟨g,fun {y d r} a => ?_,fun j e => ?_⟩
@@ -75,6 +78,16 @@ theorem Labels.reading (pos : 0 < m) (π : Q →* N) (sur : Surjective π) :
     apply record_power C π _ e
     refine from_lift C l ?_ z
     exact congrArg (q ∘ ·) b
+
+include M in
+theorem Labels.reading (pos : 0 < m) (π : Q →* N) (sur : Surjective π) :
+    ∃ T : Reading X N, (∀ x, Surjective (read T x)) ∧
+      ∀ {x : Space n} (p : Path x x), ∃ g : P.layer.group,
+        (∀ {y : Space n} {d : Path y y} {r : Path x y}, Fills r d p r → Endpoint P d g.val) ∧
+        ∀ j : ℕ, π ⟨g.val,A.contains g.property⟩ ^ j = 1 → walk T (p.map M.loc.continuous) ^ j = 1 := by
+  let _ := scalarTower P.params P.layer.le
+  let _ := A.scalar.action
+  exact ⟨_,A.recorded M pos π sur⟩
 
 end Diagonal
 

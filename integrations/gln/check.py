@@ -91,6 +91,7 @@ STAGES = {
         "BraidMonodromy",
         "IntegralOrders", "LineModels",
         "GeometricSurjection",
+        "IntegralPoints",
     ]),
 }
 FLAGS = [

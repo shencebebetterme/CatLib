@@ -51,13 +51,17 @@ theorem coloredLoop_braid (p : Path (origin n).val (origin n).val) :
 
 variable {w} (hn : 0 < n) {T : Reading (Colored (colorPerm w)) Q}
 
+def braidImage (hn : 0 < n) (T : Reading (Colored (colorPerm w)) Q) : stabilizer w →* Q :=
+  (read (T.pull (slice (colorPerm w) hn)) (basePoint w)).comp (configurationBraids w).symm.toMonoidHom
+
 include hn in
-theorem Bounds.braid (B : Bounds V (colorPerm w) m T)
+theorem Bounds.image (B : Bounds V (colorPerm w) m T)
     (good : Good V (origin n).val) :
-    ∃ π : stabilizer w →* Q, Surjective π ∧ ∀ b ∈ twists (stabilizer w), π b ^ m = 1 := by
+    Surjective (braidImage hn T) ∧ ∀ b ∈ twists (stabilizer w), braidImage hn T b ^ m = 1 := by
   let U := T.pull (slice (colorPerm w) hn)
   let r := read U (basePoint w)
-  refine ⟨r.comp (configurationBraids w).symm.toMonoidHom,
+  unfold braidImage
+  refine ⟨
     (B.surjective hn good).comp (configurationBraids w).symm.surjective,?_⟩
   intro b hb
   by_cases e : b.val = 1
@@ -70,6 +74,12 @@ theorem Bounds.braid (B : Bounds V (colorPerm w) m T)
     (Intermediate.continuous_mark (colorPerm w))) ^ m = 1
   rw [Path.map_trans,Path.map_trans,walk_trans,walk_trans,← Path.map_symm,
     walk_symm,conj_pow,B.rotate hn ha ga,mul_one,mul_inv_cancel]
+
+include hn in
+theorem Bounds.braid (B : Bounds V (colorPerm w) m T)
+    (good : Good V (origin n).val) :
+    ∃ π : stabilizer w →* Q, Surjective π ∧ ∀ b ∈ twists (stabilizer w), π b ^ m = 1 :=
+  ⟨_,B.image hn good⟩
 
 end Diagonal
 
