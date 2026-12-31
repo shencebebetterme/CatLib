@@ -1,6 +1,6 @@
 # Configuration spaces and the companion argument in §4
 
-[Lean reader](Main.lean) · [Main proof guide](README.md) · [From weights to Theorem 1.1](WeightedProof.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
+[Lean reader](Main.lean) · [Main proof guide](README.md) · [From weights to Theorem 1.1](WeightedProof.md) · [Ordered cohomology](OrderedCohomology.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
 
 The [optional gln build](../../integrations/gln/README.md#reproduce) proves
 [`Gln.configuration_integrality`](../../integrations/gln/ConfigurationIntegrality.lean)

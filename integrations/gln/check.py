@@ -109,6 +109,7 @@ STAGES = {
         "Consequences", "ModuleCategories",
         "OrderedCohomology",
         "PeriodicCohomology",
+        "UniformCohomology",
     ]),
 }
 FLAGS = [

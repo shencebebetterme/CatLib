@@ -30,6 +30,12 @@ both follow from a single assignment of a vector to each parenthesization.
 | `Growth.WeightedPentagons` | [`Gln.Tripod.weighted_pentagons`](../../integrations/gln/WeightedPentagons.lean) | Splitting on three blocks and changes of fusion bases |
 | `Growth.OrderedWeights` | [`Gln.ordered_weights`](../../integrations/gln/OrderedWeights.lean) | A common action on all the marked intervals of an ordered word |
 
+The [two-input version](Main.lean) `theorem11_of_ordered_weights`
+extracts the tripod test from the [one-strand instance](../../CatLib/FusionCategory/Frobenius/WeightedDiskGeometry.lean)
+of the ordered action. For the separate tripod theorem the number of
+strands is immaterial. Only its two-generator word and weight bounds
+are needed.
+
 The [arithmetic guide](Arithmetic.md) gives the first proof, including
 [specialization on covers](Arithmetic.md#comparison-on-covers), and the
 [three-strand argument](Arithmetic.md#three-strands-from-a-marked-frobenius).
@@ -314,9 +320,12 @@ Esnault–Groechenig theorem with quasi-unipotent monodromy. For the other
 two inputs we proved the conclusions on the diagonal systems. The
 [universal tests](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
 `PentagonTests` and `RemainingBoundary` range over other representations
-too. Those stronger statements are open in this development.
+too. The [ordered cohomology guide](OrderedCohomology.md) gives the
+uniform results for these representations, including every finite image
+and every semisimple system with rigid simple summands. It specifies
+the remaining questions for systems with no periodic comparison.
 
-The ordinary [reader](Main.lean) checks all implications from the three
+The ordinary [reader](Main.lean) checks all implications from the two
 arithmetic inputs using CatLib and its regular dependencies. The
 [separate build](../../integrations/gln/README.md#reproduce) checks the
 inputs and the unconditional applications. Its axiom checks accept only

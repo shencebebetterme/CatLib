@@ -61,6 +61,12 @@ The cyclic construction also handles semisimple systems with a finite
 orbit under a suitable Frobenius operator. The proof of the local
 splittings uses the weight filtration and global semisimplicity.
 
+[UniformCohomology](UniformCohomology.lean) gives one functional per
+twist level for all lengths, ranks, ribbon categories and markings. The
+same choice works on arbitrary finite images and semisimple systems
+with rigid simple summands. See the [ordered cohomology guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/OrderedCohomology.md)
+for the more general return condition and the remaining universal questions.
+
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The [braid comparison](BraidComparison.lean)
@@ -480,7 +486,7 @@ independent cohomology applications.
 
 ```lean
 import integrations.gln.ModuleCategories
-import integrations.gln.PeriodicCohomology
+import integrations.gln.UniformCohomology
 
 open CatLib CatLib.Frobenius CategoryTheory
 
@@ -497,6 +503,7 @@ example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
 #print axioms Gln.finite_boundary
 #print axioms Gln.rigid_pentagon
 #print axioms Gln.rigid_boundary
+#print axioms Gln.uniform_diagonal
 ```
 
 ```sh
