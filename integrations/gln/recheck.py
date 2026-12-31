@@ -69,6 +69,14 @@ THEOREMS = (
     "Modular.coefficients", "Modular.trace_integral",
     "Modular.points", "Modular.closed_points",
     "Modular.all_lengths", "Modular.ordered",
+    "inertial_relations", "finite_branch",
+    "Branch.unit_separates", "Branch.unit_above",
+    "Branch.quotient_root", "Branch.unramified_root",
+    "Branch.power_fixed", "Branch.inertial_unit",
+    "Branch.size", "Branch.separate",
+    "Branch.isolate", "LocalFactors.at_puncture",
+    "LocalFactors.all_ranks", "LocalFactors.unipotent",
+    "LocalFactors.unipotent_iff",
 )
 
 
@@ -95,7 +103,7 @@ def main():
                             "integrations.gln.PentagonVariations",
                             "integrations.gln.WeakDimensions",
                             "integrations.gln.MixedCohomology",
-                            "integrations.gln.ModularAutomorphy",
+                            "integrations.gln.ModularAutomorphy", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

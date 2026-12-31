@@ -44,7 +44,10 @@ STAGES = {
     "density": ([DENSITY, *INTERFACES], ["CurveTransfer", "FunctionFields", "Density"]),
     "full": ([LANGLANDS, BRAIDS, SERRE, RIEMANN, *LOCAL], [
         "CurveTransfer", "FunctionFields", "Density", "Rankin",
-        "InertiaSums", "InertiaRanks", "InertiaTransfer", "FiniteTame", "CurvePoints", "Slicing",
+        "InertiaSums", "InertiaRanks", "InertiaTransfer", "FiniteTame",
+        "InertialMonodromy", "FiniteBranchSet", "KummerDirections", "KummerKernels",
+        "KummerDepth", "IsolatingCover", "InertiaDimensions", "CompanionUnipotence",
+        "CurvePoints", "Slicing",
         "Euler", "ZetaGenus", "RankinBounds", "DegreeCurves", "Main",
         "Blocks", "Twist", "Reducible", "Vertical", "CurveTower", "Irreducible", "Geometry",
         "CurveCocycles", "CurveTrace", "TraceFormula", "CurveComparison", "CurveRigidity",
