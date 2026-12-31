@@ -3,6 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-31 06:10:05 +08:00
 -/
+import CatLib.FusionCategory.Frobenius.CompositeValuation
 import integrations.gln.ResidueArcs
 
 /-! # Refining a valuation at a point of a divisor
@@ -24,44 +25,7 @@ namespace Valuations
 variable {K L Ω : Type} [Field K] [Field L] [Field Ω]
 variable (W : ValuationSubring Ω) (V : ValuationSubring (ResidueField W))
 
-def refineAt : ValuationSubring Ω where
-  carrier := {x | ∃ h : x ∈ W, residue W ⟨x,h⟩ ∈ V}
-  zero_mem' := ⟨zero_mem W, by change residue W 0 ∈ V; rw [map_zero]; exact zero_mem V⟩
-  one_mem' := ⟨one_mem W, by change residue W 1 ∈ V; rw [map_one]; exact one_mem V⟩
-  add_mem' := by
-    rintro x y ⟨hx,u⟩ ⟨hy,v⟩
-    exact ⟨add_mem hx hy,(map_add (residue W) ⟨x,hx⟩ ⟨y,hy⟩).symm ▸ add_mem u v⟩
-  neg_mem' := by
-    rintro x ⟨hx,u⟩
-    exact ⟨neg_mem hx,(map_neg (residue W) ⟨x,hx⟩).symm ▸ neg_mem u⟩
-  mul_mem' := by
-    rintro x y ⟨hx,u⟩ ⟨hy,v⟩
-    exact ⟨mul_mem hx hy,(map_mul (residue W) ⟨x,hx⟩ ⟨y,hy⟩).symm ▸ mul_mem u v⟩
-  mem_or_inv_mem' := by
-    intro x
-    have small (z : Ω) (hz : W.valuation z < 1) :
-        ∃ h : z ∈ W, residue W ⟨z,h⟩ ∈ V := by
-      refine ⟨(W.valuation_le_one_iff _).mp hz.le,?_⟩
-      rw [show residue W _ = 0 from (residue_eq_zero_iff _).mpr
-        ((W.valuation_lt_one_iff _).mpr hz)]
-      exact zero_mem V
-    by_cases a : W.valuation x < 1
-    · exact Or.inl (small x a)
-    by_cases b : W.valuation x⁻¹ < 1
-    · exact Or.inr (small _ b)
-    rw [SpecializationValuationComparison.lt_iff,not_or,not_not] at a b
-    rw [inv_inv] at b
-    rcases V.mem_or_inv_mem (residue W ⟨x,b.2⟩) with t | t
-    · exact Or.inl ⟨b.2,t⟩
-    have e : residue W ⟨x,b.2⟩ * residue W ⟨x⁻¹,a.2⟩ = 1 := by
-      rw [← map_mul,show (⟨x,b.2⟩ : W) * ⟨x⁻¹,a.2⟩ = 1 from Subtype.ext (mul_inv_cancel₀ a.1),
-        map_one]
-    exact Or.inr ⟨a.2,(eq_inv_of_mul_eq_one_right e).symm ▸ t⟩
-
-theorem finer : refineAt W V ≤ W := fun _ h => h.choose
-
-theorem refineAt_mem (x : W) : x.val ∈ refineAt W V ↔ residue W x ∈ V :=
-  ⟨fun ⟨_,h⟩ => h,fun t => ⟨x.property,t⟩⟩
+export ValuedDescent (refineAt finer refineAt_mem)
 
 def onResidue : refineAt W V →+* V :=
   ((residue W).comp ((refineAt W V).inclusion W (finer W V))).codRestrict V

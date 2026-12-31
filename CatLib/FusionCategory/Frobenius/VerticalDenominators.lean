@@ -56,28 +56,28 @@ theorem integral_multiple {A : Type} [CommRing A] (f : A →+* N) (U D : Subring
   exact ⟨a,a.2,RingHom.IsIntegralElem.of_comp (f := f.codRestrict D right)
     (g := D.subtype) h⟩
 
-namespace Tests
-variable (t : Tests V z ρ D b W) [Finite G]
-include t
-
-theorem clear (m : x ∈ bounded ρ W) :
+theorem clear_bounded [Finite G] (gal : Over ρ (fixedField k z))
+    (ind : AlgebraicIndependent k z) (g : Gauss V W z) (incl : poly (scalar V N) z ≤ D)
+    (m : x ∈ bounded ρ W) :
     ∃ a : MvPolynomial J V, W.valuation (atVars V z a) = 1 ∧ atVars V z a * x ∈ integralRing D := by
   let U := bounded ρ W ⊓ invariants ρ
   have i : x ∈ integralRing U := by
     have : Finite (bounded_stable (ρ := ρ) (W := W)).action.range :=
       Finite.of_surjective _ (MonoidHom.rangeRestrict_surjective _)
     exact bounded_stable.integral inf_le_left rfl m
-  apply integral_multiple (atVars V z) U D (atVars_inj _ t.ind)
-      (fun a => ⟨t.inside (t.chart.le ⟨a,rfl⟩),fixed_atVars t.over _⟩)
-      (fun a => t.chart.le ⟨a,rfl⟩) _ _ i
+  apply integral_multiple (atVars V z) U D (atVars_inj _ ind)
+      (fun a => ⟨(bounded_fixed (fixed_atVars gal a)).mpr (g.integral a),fixed_atVars gal _⟩)
+      (fun a => incl ⟨a,rfl⟩) _ _ i
   · intro a n
-    have e := fixed_atVars (V := V) t.over a
+    have e := fixed_atVars (V := V) gal a
     have f : (atVars V z a)⁻¹ ∈ invariants ρ := fun g => by rw [map_inv₀,e g]
     exact ⟨(bounded_fixed f).mpr (by rw [← W.valuation_le_one_iff,map_inv₀,n,inv_one]),f⟩
   intro x m
-  exact t.gauss.fraction ((t.over.fixed x).mp m.2) (bounded_le m.1)
+  exact g.fraction ((gal.fixed x).mp m.2) (bounded_le m.1)
 
-end Tests
+theorem Tests.clear (t : Tests V z ρ D b W) [Finite G] (m : x ∈ bounded ρ W) :
+    ∃ a : MvPolynomial J V, W.valuation (atVars V z a) = 1 ∧ atVars V z a * x ∈ integralRing D :=
+  clear_bounded t.over t.ind t.gauss t.chart.le m
 
 namespace Tests
 variable (t : Tests V z ρ D b W) [Finite G]
