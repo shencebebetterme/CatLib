@@ -31,15 +31,13 @@ variable {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl ℓ} {ρ : Representation ℂ (P p) V}
     {u : (End ℂ V)ˣ} {v : V} {M : ℕ} {m : ProfiniteInt₃} {f : F2}
 
-/-- Two Frobenius lower bounds and a splitting criterion. The geometric
-group may be infinite and the two marked inertia operators need not have
-the same order. A common positive multiple is sufficient. -/
-theorem Realized.weights (r : Realized p m f) (hp : ℓ ≠ p)
+/-- Only the second lower bound needs a torsion hypothesis at one. -/
+theorem Realized.zero_weights (r : Realized p m f) (hp : ℓ ≠ p)
     (c : PlaceContinuous κ.toRingHom ρ) (s : Spanning ρ v) (b : u.val v = v)
-    (pos : 0 < M) (x : ρ (proj p fx)^M = 1) (y : ρ (proj p fy)^M = 1)
+    (pos : 0 < M) (x : ρ (proj p fx)^M = 1)
     (i : ∀ g, u.val * ρ (proj p g) = ρ (proj p (act m f g)) * u.val) :
     (∀ z ∈ u.val.charpoly.roots, 1 ≤ ‖z‖) ∧
-    (∀ z ∈ (ρ (proj p f) * u.val).charpoly.roots, 1 ≤ ‖z‖) ∧
+    (ρ (proj p fy)^M = 1 → ∀ z ∈ (ρ (proj p f) * u.val).charpoly.roots, 1 ≤ ‖z‖) ∧
     ((∀ z ∈ u.val.charpoly.roots, ‖z‖ ≤ 1) → ρ.IsSemisimpleRepresentation) := by
   obtain ⟨j,π,A,field,fin,char,F,t,_,d,⟨R⟩⟩ := r
   have q (w : P p) : u.val * ρ w = ρ (F w) * u.val := by
@@ -52,7 +50,6 @@ theorem Realized.weights (r : Realized p m f) (hp : ℓ ≠ p)
     obtain ⟨g,v,rfl⟩ := off_inert hp m
     rw [w,R.outside g v,map_one]
   have l := point hp R w t.zero c pos x (zero_at A) R.zero fr
-  have l' := point hp R w t.one c pos y (one_at A) R.one fr'
   let H := GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK (RatFunc A)))
   have eq : Set.range (pull τ H.subtype) = Set.range ρ := by
     ext z
@@ -75,19 +72,33 @@ theorem Realized.weights (r : Realized p m f) (hp : ℓ ≠ p)
     exact h g
   obtain ⟨lo,ss⟩ := cyclic_curve (κ := κ) RatFuncLinearPrimes.isFunField hp cuts_finite cut_exists ct off l
   have la := lo cy a l
-  have lh := lo cy h l'
-  unfold Lower at la lh
+  unfold Lower at la
   rw [ma] at la
-  rw [mh] at lh
-  refine ⟨la,lh,fun upper => ?_⟩
+  refine ⟨la,fun y => ?_,fun upper => ?_⟩
+  · have lh := lo cy h (point hp R w t.one c pos y (one_at A) R.one fr')
+    unfold Lower at lh
+    rwa [mh] at lh
   have pure : PureAt τ a := by rw [PureAt,ma]; exact fun z hz => le_antisymm (upper z hz) (la z hz)
   have sem : (pull τ H.subtype).IsSemisimpleRepresentation := ss pure
   rwa [semisimple_iff_trace_separates,eq,← semisimple_iff_trace_separates] at sem
 
+/-- Two Frobenius lower bounds and a splitting criterion. The geometric
+group may be infinite and the two marked inertia operators need not have
+the same order. A common positive multiple is sufficient. -/
+theorem Realized.weights (r : Realized p m f) (hp : ℓ ≠ p)
+    (c : PlaceContinuous κ.toRingHom ρ) (s : Spanning ρ v) (b : u.val v = v)
+    (pos : 0 < M) (x : ρ (proj p fx)^M = 1) (y : ρ (proj p fy)^M = 1)
+    (i : ∀ g, u.val * ρ (proj p g) = ρ (proj p (act m f g)) * u.val) :
+    (∀ z ∈ u.val.charpoly.roots, 1 ≤ ‖z‖) ∧
+    (∀ z ∈ (ρ (proj p f) * u.val).charpoly.roots, 1 ≤ ‖z‖) ∧
+    ((∀ z ∈ u.val.charpoly.roots, ‖z‖ ≤ 1) → ρ.IsSemisimpleRepresentation) := by
+  obtain ⟨lo,hi,ss⟩ := r.zero_weights hp c s b pos x i
+  exact ⟨lo,hi y,ss⟩
+
 open Lean in
 run_cmd do
   for name in [``geo_special, ``off_inert, ``point,
-      ``Realized.weights] do
+      ``Realized.zero_weights, ``Realized.weights] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

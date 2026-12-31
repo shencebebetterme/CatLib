@@ -56,9 +56,10 @@ theorem of_lift (hp : p.Prime) (h : Mark j π) (a : IsGrothendieckTeichmullerPai
 
 /-- A prescribed finite torsion order can be fixed at the same time as
 an arbitrary open condition at the identity in the free profinite group. -/
-theorem near (hp : p.Prime) {U : Set F2} (o : IsOpen U) (u : 1 ∈ U) (M : ℕ)
+theorem near_powers (hp : p.Prime) {U : Set F2} (o : IsOpen U) (u : 1 ∈ U) (M : ℕ)
     (pos : 0 < M) :
-    ∃ m f, IsGrothendieckTeichmullerPair m f ∧ (∃ b, m = b^M) ∧ f ∈ U ∧ Realized p m f := by
+    ∃ m f, IsGrothendieckTeichmullerPair m f ∧ (∃ b, m = b^M) ∧ f ∈ U ∧ Realized p m f ∧
+      ∀ k : ℕ, 0 < k → ∃ m' f', Realized p m' f' ∧ ∀ g, act m' f' g = (act m f)^[k] g := by
   have : Fact p.Prime := ⟨hp⟩
   let j : Qb →+* ℂ := (IsAlgClosed.lift (R := ℚ) (S := Qb) (M := ℂ)).toRingHom
   obtain ⟨π,h⟩ := (iso j).1
@@ -66,12 +67,37 @@ theorem near (hp : p.Prime) {U : Set F2} (o : IsOpen U) (u : 1 ∈ U) (M : ℕ)
   obtain ⟨τ,r,l,_⟩ := Braids.isometric_frobenius ι
   obtain ⟨V,σ,c,b,z⟩ := LocalPlace.frobenius j ι τ r l
   obtain ⟨n,m,f,pn,a,i,w,d⟩ := small_power h σ o u M pos
-  exact ⟨m,f,a,w,d,of_lift hp h a V c z n pn i⟩
+  refine ⟨m,f,a,w,d,of_lift hp h a V c z n pn i,?_⟩
+  obtain ⟨s,b,l,_,mul,_⟩ := (iso j).2 π h
+  have pair (τ) : IsGrothendieckTeichmullerPair (s τ).1 (s τ).2 :=
+    b.mapsTo (mem_univ _)
+  have eq : s (σ^n) = (m,f) := (((main' j).2 π h).1 (σ^n)).unique
+    ⟨pair _,l _⟩ ⟨a,i⟩
+  have one : s 1 = (1,1) := (((main' j).2 π h).1 1).unique
+    ⟨pair _,l _⟩ ⟨trivial_pair,trivial_ind π⟩
+  intro k hk
+  refine ⟨_,_,of_lift hp h (pair _) V c z (n*k) (Nat.mul_pos pn hk) (l _),?_⟩
+  intro g
+  rw [pow_mul]
+  clear hk
+  induction k with
+  | zero => rw [pow_zero,one]; exact trivial_action g
+  | succ k ih =>
+    rw [pow_succ',mul,eq,Function.iterate_succ_apply']
+    exact congrArg (act m f) ih
+
+/-- A prescribed finite torsion order can be fixed at the same time as
+an arbitrary open condition at the identity in the free profinite group. -/
+theorem near (hp : p.Prime) {U : Set F2} (o : IsOpen U) (u : 1 ∈ U) (M : ℕ)
+    (pos : 0 < M) :
+    ∃ m f, IsGrothendieckTeichmullerPair m f ∧ (∃ b, m = b^M) ∧ f ∈ U ∧ Realized p m f := by
+  obtain ⟨m,f,a,w,d,b,_⟩ := near_powers hp o u M pos
+  exact ⟨m,f,a,w,d,b⟩
 
 open Lean in
 run_cmd do
   for name in [``small_power, ``fixes_torsion, ``of_lift,
-      ``near] do
+      ``near_powers, ``near] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
