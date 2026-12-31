@@ -24,22 +24,30 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1200000
 set_option synthInstance.maxSize 4096
 
-variable {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C]
+universe u
+variable {k : Type u} [Field k] [CharZero k] [IsAlgClosed k]
+    {C : Type (u+1)} [Category.{u} C] [BraidedFusionCategory k C]
 
-/-- Every algebraic system of tensor coordinates over ℂ also has
+/-- Every algebraic system of tensor coordinates over `k` also has
 algebraic crossings in the *same* frames. -/
-theorem eventually_braided_numberField (P : AlgebraicTensorCoordinates ℂ C) :
-    ∀ᶠ S : Finset (algebraicClosure ℚ ℂ) in atTop, P.BraidedOver (fieldOfScalars S) := by
-  have := FiniteAbelianCategory.finite_simples (k := ℂ) (C := C)
+theorem eventually_braided_coordinates (P : AlgebraicTensorCoordinates k C) :
+    ∀ᶠ S : Finset (algebraicClosure ℚ k) in atTop, P.BraidedOver (fieldOfScalars S) := by
+  have := FiniteAbelianCategory.finite_simples (k := k) (C := C)
   obtain ⟨T,h⟩ := P.eventually_definedOver.exists
   let := numberField_fieldOfScalars T
   have a (i j : SimpleClass C) :
-      ((simple ℂ i).tensor P.binary (simple ℂ j)).Defined
-        ((simple ℂ j).tensor P.binary (simple ℂ i)) (β_ i.rep j.rep).hom :=
+      ((simple k i).tensor P.binary (simple k j)).Defined
+        ((simple k j).tensor P.binary (simple k i)) (β_ i.rep j.rep).hom :=
     BraidedField.crossing_defined h (Framed.simple _ C i) (Framed.simple _ C j)
   filter_upwards [P.eventually_definedOver, eventually_all.mpr fun i =>
     eventually_all.mpr fun j => (a i j).eventually_iso] with S t b
   exact ⟨t,b⟩
+
+/-- Specialization to a complex braided fusion category. -/
+theorem eventually_braided_numberField {C : Type 1} [Category.{0} C] [BraidedFusionCategory ℂ C]
+    (P : AlgebraicTensorCoordinates ℂ C) :
+    ∀ᶠ S : Finset (algebraicClosure ℚ ℂ) in atTop, P.BraidedOver (fieldOfScalars S) :=
+  eventually_braided_coordinates P
 
 /-- All crossing and tensor coordinates descend to a single split braided
 form whose comparison induces scalar extension on Hom spaces. -/

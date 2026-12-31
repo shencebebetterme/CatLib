@@ -60,23 +60,32 @@ theorem braid_naturality (g : GroupOn n) :
 
 omit [IsAlgClosed k] in
 include x in
+theorem braid_entries (i : SimpleClass B) {T : C} (u : T ≅ a.F.obj i.rep)
+    [Fintype I] [DecidableEq I] (b : Basis I K (i.rep ⟶ word X n)) :
+    ∃ c : Basis I k (T ⟶ word U n), ∀ (g : GroupOn n) p q,
+      LinearMap.toMatrix c c (actionOn k U T n g) p q =
+        a.field (LinearMap.toMatrix b b (actionOn K X i.rep n g) p q) := by
+  obtain ⟨c,hc,ce⟩ := extend_columns a i b
+  let E := Linear.homCongr k u.symm (powerComparison a x n).symm
+  refine ⟨c.map E,?_⟩
+  intro g p q
+  have e : actionOn k U T n g (E (c q)) =
+      E (a.F.map (actionOn K X i.rep n g (b q))) := by
+    rw [hc]
+    change E (a.F.map (b q)) ≫ move U g = E (a.F.map (b q ≫ move X g))
+    simp only [E,Linear.homCongr_apply,Iso.symm_inv,Iso.symm_hom]
+    simp only [Category.assoc,Functor.map_comp,braid_naturality]
+  rw [LinearMap.toMatrix_apply,LinearMap.toMatrix_apply,Basis.map_apply,
+    e,Basis.map_repr,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply,ce]
+
+omit [IsAlgClosed k] in
+include x in
 theorem splitting_iff [CharZero K] [CharZero k] (i : SimpleClass B) {T : C}
     (u : T ≅ a.F.obj i.rep) {G : Type*} [Monoid G] (j : G →* GroupOn n) :
     (Representation.IsSemisimpleRepresentation ((actionOn K X i.rep n).comp j)) ↔
     Representation.IsSemisimpleRepresentation ((actionOn k U T n).comp j) := by
   let b := finBasis K (i.rep ⟶ word X n)
-  obtain ⟨c,hc,ce⟩ := extend_columns a i b
-  let E := Linear.homCongr k u.symm (powerComparison a x n).symm
-  apply matrix_base_change a.field _ _ b (c.map E)
-  intro g p q
-  have e : actionOn k U T n (j g) (E (c q)) =
-      E (a.F.map (actionOn K X i.rep n (j g) (b q))) := by
-    rw [hc]
-    change E (a.F.map (b q)) ≫ move U (j g) = E (a.F.map (b q ≫ move X (j g)))
-    simp only [E,Linear.homCongr_apply,Iso.symm_inv,Iso.symm_hom]
-    simp only [Category.assoc,Functor.map_comp,braid_naturality]
-  rw [LinearMap.toMatrix_apply,LinearMap.toMatrix_apply,Basis.map_apply,
-    MonoidHom.comp_apply,e,Basis.map_repr,LinearEquiv.trans_apply,LinearEquiv.symm_apply_apply,ce]
-  rfl
+  obtain ⟨c,e⟩ := braid_entries a x n i u b
+  exact matrix_base_change a.field _ _ b c (fun g => e (j g))
 
 end CatLib.Frobenius.Fields
