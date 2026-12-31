@@ -116,6 +116,7 @@ STAGES = {
         "PentagonVariations", "BraidLattices", "WeakDimensions",
         "MixedCohomology",
         "ThirdCusp", "CyclotomicCusp", "ThreePointFiniteness",
+        "ClosedPointTraces",
     ]),
 }
 FLAGS = [

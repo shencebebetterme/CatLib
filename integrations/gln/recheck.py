@@ -61,6 +61,8 @@ THEOREMS = (
     "arithmetic_tower", "all_lengths_of_simple_traces",
     "pentagon_tests_of_simple_traces", "remaining_boundary_of_simple_traces",
     "universal_sections_of_simple_traces", "ordered_of_simple_traces",
+    "point_density", "simple_of_points",
+    "all_lengths_of_points", "ordered_of_points",
 )
 
 
@@ -87,7 +89,7 @@ def main():
                             "integrations.gln.PentagonVariations",
                             "integrations.gln.WeakDimensions",
                             "integrations.gln.MixedCohomology",
-                            "integrations.gln.ThreePointFiniteness",
+                            "integrations.gln.ClosedPointTraces",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
