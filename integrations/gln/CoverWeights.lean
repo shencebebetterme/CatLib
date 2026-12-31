@@ -64,6 +64,37 @@ variable [Fact p.Prime] [Finite k] [CharP k p]
   {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   {κ : ℂ ≃+* PadicAlgCl ℓ} {ρ : Representation ℂ (GK K) V}
 
+theorem cover_weights_degree [CompactSpace (GeometricGaloisSubgroup₇ p H)] [Finite F]
+    (L : NormalInclusion (Δ).subtype) (o : IsOpen (H : Set (GK K))) (ker : f.ker = H)
+    (hK : B.IsFunField k K) (hp : ℓ ≠ p) (few : Z.Finite) (hw : below w ∈ Z)
+    (nt : below w ≠ ⊤) (a : GK K) (pow : ∀ x ∈ kSet (K := K) p, a x = x ^ Nat.card k)
+    {b : GK K} {e : ℕ} (hb : ∃ g : Γ, b = g.val * a^e)
+    {n : ℕ} (ha : f (b^n) = 1) (off : InertiaOff₂ Z ⊆ H)
+    (c : PlaceContinuous κ.toRingHom ρ) (unr : ∀ g ∈ InertiaOff₂ Z, ρ g = 1)
+    (pure : ∀ w, IsPlaceOff Z w → ∀ g, FrobAt g w → PureAt ρ g)
+    {D : Set Δ} (sub : ∀ g : Δ, g.val ∈ InertiaOff₂ Z → g ∈ D) :
+    WeightSource ((Nat.card k ^ e)^n)
+      ((L.coefficients ρ).h1 (κ := κ.toRingHom) (c.comp L.continuous) (b^n))
+      (vanishingClasses κ.toRingHom (pull ρ (Δ).subtype) D) := by
+  have h : IsFunctionFieldCharPrimeToEll ℓ p k K := ⟨Fact.out,hp,inferInstance,inferInstance,hK⟩
+  have : CompactSpace Γ := geo_compact h (H := ⊤) isOpen_univ
+  have d := regularTwist.cont f c (by rw [ker]; exact o)
+  have u := geo_kernel p o ker
+  have N := geo_normal p (⊤ : Subgroup (GK K))
+  refine u.weights (D := {g | g.val ∈ InertiaOff₂ Z}) N L c d b ha ?_ ?_
+  · intro g m b
+    obtain ⟨v,hv,z⟩ := stable_off h Z g.val m b.val
+    have j := ge_in h hv.1 z (off ⟨v,hv,z⟩)
+    exact ⟨⟨_,j⟩,sub _ ⟨v,hv,z⟩,rfl⟩
+  have W := galois_weights N hK hp few ⟨_,hw,nt⟩ a pow d
+    (fun g m => regularTwist.trivial f (unr _ m) ((MonoidHom.mem_ker).mp (ker.symm ▸ off m)))
+    (fun v m g k => regularTwist.pure f (pure _ m g k))
+  refine W.map LinearMap.id e ?_ (fun x h => ⟨x,h,rfl⟩)
+  obtain ⟨g,rfl⟩ := hb
+  intro x
+  rw [map_mul,show g.val = (Γ).subtype g from rfl,N.h1_trivial d,one_mul,map_pow]
+  rfl
+
 theorem cover_weights_off [CompactSpace (GeometricGaloisSubgroup₇ p H)] [Finite F]
     (L : NormalInclusion (Δ).subtype) (o : IsOpen (H : Set (GK K))) (ker : f.ker = H)
     (hK : B.IsFunField k K) (hp : ℓ ≠ p) (few : Z.Finite) (hw : below w ∈ Z)
@@ -75,20 +106,10 @@ theorem cover_weights_off [CompactSpace (GeometricGaloisSubgroup₇ p H)] [Finit
     WeightSource ((Nat.card k)^n)
       ((L.coefficients ρ).h1 (κ := κ.toRingHom) (c.comp L.continuous) (a^n))
       (vanishingClasses κ.toRingHom (pull ρ (Δ).subtype) D) := by
-  have h : IsFunctionFieldCharPrimeToEll ℓ p k K := ⟨Fact.out,hp,inferInstance,inferInstance,hK⟩
-  have : CompactSpace Γ := geo_compact h (H := ⊤) isOpen_univ
-  have d := regularTwist.cont f c (by rw [ker]; exact o)
-  have u := geo_kernel p o ker
-  have N := geo_normal p (⊤ : Subgroup (GK K))
-  refine u.weights (D := {g | g.val ∈ InertiaOff₂ Z}) N L c d a ha ?_ ?_
-  · intro g m b
-    obtain ⟨v,hv,z⟩ := stable_off h Z g.val m b.val
-    have j := ge_in h hv.1 z (off ⟨v,hv,z⟩)
-    exact ⟨⟨_,j⟩,sub _ ⟨v,hv,z⟩,rfl⟩
-  refine galois_weights N hK hp few ⟨_,hw,nt⟩ a pow d ?_ ?_
-  · intro g m
-    exact regularTwist.trivial f (unr _ m) ((MonoidHom.mem_ker).mp (ker.symm ▸ off m))
-  exact fun v m g b => regularTwist.pure f (pure _ m g b)
+  have e : ∃ g : Γ, a = g.val * a^1 := ⟨1,by simp⟩
+  simpa only [pow_one] using
+    cover_weights_degree L o ker hK hp few hw nt a pow e ha off c unr pure sub
+
 
 theorem cover_weights [CompactSpace (GeometricGaloisSubgroup₇ p H)] [Finite F]
     (L : NormalInclusion (Δ).subtype) (o : IsOpen (H : Set (GK K))) (ker : f.ker = H)
@@ -108,7 +129,7 @@ theorem cover_weights [CompactSpace (GeometricGaloisSubgroup₇ p H)] [Finite F]
 
 open Lean in
 run_cmd do
-  for name in [``cover_weights_off, ``cover_weights] do
+  for name in [``cover_weights_degree, ``cover_weights_off, ``cover_weights] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

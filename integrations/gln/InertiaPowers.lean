@@ -9,8 +9,7 @@ import AnabelianGeometry.Foundations.FundamentalGroups.Cusps.InertiaLemmas
 
 /-! # The Frobenius relation at one geometric puncture
 
-The puncture lies over a rational place and Frobenius fixes the
-chosen lift. Its wild error remains primary inside the open cover.
+Frobenius fixes the chosen lift of the puncture. Its wild error remains primary inside the open cover.
 -/
 
 noncomputable section
@@ -53,25 +52,32 @@ theorem other_stable (h : IsFunctionFieldCharPrimeToEll ℓ p k K)
   rw [L.conjugate]
   exact conjugate_inertia h nt m _
 
-theorem primary_error [Fact p.Prime] [Finite k] [CharP k p]
+theorem primary_error_at {q : ℕ} [Fact p.Prime] [Finite k] [CharP k p]
     (hK : B.IsFunField k K) (L : NormalInclusion (Δ).subtype) (nt : w ≠ ⊤)
-    (aw : FrobAt a w) (card : Nat.card (IsLocalRing.ResidueField (below w)) = Nat.card k)
+    (aw : FrobAt a w) (card : Nat.card (IsLocalRing.ResidueField (below w)) = q)
     {t : Δ} (it : InertAt t.val w) :
-    Primary p ((t ^ Nat.card k)⁻¹ * L.action a t) := by
+    Primary p ((t ^ q)⁻¹ * L.action a t) := by
   have : CompactSpace (GK K) := absoluteGaloisCompact_holds K
   have : CharP K p := charP_of_injective_algebraMap (algebraMap k K).injective p
   have m := isWildInertia_pow_inv_mul_frobenius_conj it.1 it.2 aw.1 aw.2
   rw [card] at m
   apply Primary.subgroup
-  change Primary p ((Δ).subtype ((t ^ Nat.card k)⁻¹ * L.action a t))
+  change Primary p ((Δ).subtype ((t ^ q)⁻¹ * L.action a t))
   rw [map_mul,map_inv,map_pow,L.conjugate]
   apply (primary_iff _).mpr
   exact fun N => AffineCurveCorrespondences.WildInertiaFrobenius.wildPro p hK w nt _ m N
     (N.isOpen.mem_nhds N.one_mem)
 
+theorem primary_error [Fact p.Prime] [Finite k] [CharP k p]
+    (hK : B.IsFunField k K) (L : NormalInclusion (Δ).subtype) (nt : w ≠ ⊤)
+    (aw : FrobAt a w) (card : Nat.card (IsLocalRing.ResidueField (below w)) = Nat.card k)
+    {t : Δ} (it : InertAt t.val w) :
+    Primary p ((t ^ Nat.card k)⁻¹ * L.action a t) := by
+  exact primary_error_at hK L nt aw card it
+
 open Lean in
 run_cmd do
-  for name in [``other_stable, ``primary_error] do
+  for name in [``other_stable, ``primary_error_at, ``primary_error] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

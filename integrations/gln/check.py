@@ -73,6 +73,7 @@ STAGES = {
         "DivisorialKummer", "PointKummer", "GeometricPoint", "GeometricPolynomial",
         "IndicatorDerivative", "PointNeighborhood", "PointVanishing", "PointWeights",
         "ParabolicCurve",
+        "TameInertiaGenerator", "InertiaInvariantWeights", "TameEigenclasses",
         "GenericPoint", "GenericMap", "GenericBounds", "CurveBounds", "GenericQuotients",
         "RationalValuation", "FieldProjection", "RationalSection", "PolynomialProjection",
         "DirectImages", "RelativeBounds", "FieldInduction", "StrictCurve",

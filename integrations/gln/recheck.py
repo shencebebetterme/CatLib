@@ -88,6 +88,12 @@ THEOREMS = (
     "marked_tower", "marked_curve",
     "cover_weights_off", "galois_lower_local",
     "galois_local_weight",
+    "pro_prime_iff", "inertia_spans",
+    "inertia_generator", "LocalFactors.fixed_at",
+    "cover_weights_degree", "primary_error_at",
+    "galois_lower_at", "galois_weight_at",
+    "galois_parabolic", "galois_is_local",
+    "galois_weight_iff_local",
 )
 
 
@@ -118,6 +124,7 @@ def main():
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
+                            "integrations.gln.TameEigenclasses",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
