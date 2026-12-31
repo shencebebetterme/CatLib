@@ -9,6 +9,7 @@ import CatLib.FusionCategory.Frobenius.HomogeneousFractions
 import CatLib.FusionCategory.Frobenius.ChartInertia
 import CatLib.FusionCategory.Frobenius.WittAtlas
 import CatLib.FusionCategory.Frobenius.OpenEtale
+import CatLib.FusionCategory.Frobenius.ComplexWitt
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for lifting sections of finite covers. -/
@@ -34,7 +35,8 @@ run_cmd do
       ``two_charts, ``Levels.unit_root, ``Frames.atlas, ``Frames.uniq,
       ``Stable.galois, ``Symmetries.group, ``Symmetries.integral, ``Witt.base,
       ``Frames.local_coord, ``Symmetries.inertia, ``Symmetries.open_free,
-      ``FixedBase.open_eq, ``Center.point, ``FreeAction.etale, ``OpenLift.etale] do
+      ``FixedBase.open_eq, ``Center.point, ``FreeAction.etale, ``OpenLift.etale,
+      ``Witt.geometric, ``Witt.complex] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
