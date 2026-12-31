@@ -53,6 +53,14 @@ open CategoryTheory Sphere FusionCenter
 def OrderedWeights : Prop :=
   ∀ r n, 0 < r → 0 < n → Association.WeightedOrdered r n
 
+/-- The two-generator test is already part of an ordered action.
+The one-strand instance suffices to extract the weighted word. -/
+theorem OrderedWeights.pentagons (a : OrderedWeights) : WeightedPentagons := by
+  intro ℓ _ κ p hp ne r hr U op one
+  obtain ⟨D,t⟩ := a r 1 hr Nat.one_pos
+  obtain ⟨f,m,σ,w⟩ := t ℓ κ p hp ne U op one
+  exact ⟨f,m,w.coherent.pentagon,w.weighted⟩
+
 theorem disk_rigidity (h : WeightedPentagons) (a : OrderedWeights) : Palcoux.DiskRigidity := by
   intro M _ _ _ r _
   exact Association.disk_geometry M r

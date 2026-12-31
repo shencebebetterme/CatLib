@@ -13,8 +13,8 @@ public import CatLib.FusionCategory.Frobenius.Divisibility
 · [Earlier reductions](V2.md) · [Companion paper](../P20261216_Burciu_Palcoux_SmallIndices/README.md)
 · [Configuration spaces and the companion argument](Arithmetic.md)
 
-The [arithmetic proof](WeightedProof.md) of Theorem 1.1 uses the three
-inputs of `theorem11_of_weighted_actions`. The [separate GLN build](../../integrations/gln/README.md)
+The [arithmetic proof](WeightedProof.md) of Theorem 1.1 uses the two
+inputs of `theorem11_of_ordered_weights`. The [separate GLN build](../../integrations/gln/README.md)
 proves them and exports `CatLib.Frobenius.Gln.theorem11` and its consequences.
 The alternative reduction `theorem11_full_of_references` states the four
 geometric hypotheses of the paper explicitly.
@@ -42,7 +42,14 @@ theorem theorem11_of_weighted_actions (eg : Sphere.ConfigurationIntegrality)
     (tripod : Growth.WeightedPentagons) (ordered : Growth.OrderedWeights) : Theorem11 :=
   fun C _ _ => Growth.divisibility eg tripod ordered C
 
+/-- The one-strand instance of the ordered action already supplies the
+tripod test. Configuration integrality and the ordered weights suffice. -/
+theorem theorem11_of_ordered_weights (eg : Sphere.ConfigurationIntegrality)
+    (ordered : Growth.OrderedWeights) : Theorem11 :=
+  theorem11_of_weighted_actions eg ordered.pentagons ordered
+
 #print axioms theorem11_of_weighted_actions
+#print axioms theorem11_of_ordered_weights
 #check Growth.Association.detection
 #check Growth.Association.five
 #check Growth.pure_braids

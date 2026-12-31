@@ -55,15 +55,17 @@ variable {w : Fin n → I} (σ : Representation ℂ (Colored r w) (𝟙_ C ⟶ w
     (act : ∀ g v, σ (projection r _ g) v = v ≫ coloredMove F w g)
 
 include act in
-theorem prepared (hr : 0 < r) (R : RibbonStructure C)
+theorem preparation_bounds (hr : 0 < r) (R : RibbonStructure C)
     (ht : R.θ.hom.app (⨁ F) = 𝟙 _) (ss : MixedSplitting C) :
-    ∃ (ℓ : ℕ) (_ : Fact ℓ.Prime) (κ : ℂ ≃+* PadicAlgCl ℓ),
-      ∀ x, Prepared κ (σ.dual.comp (Cuts.chartMap r w x)) := by
+    ∃ A : Set ℂ, A.Finite ∧ ∀ (ℓ : ℕ) [Fact ℓ.Prime] (κ : ℂ ≃+* PadicAlgCl ℓ),
+      (∀ x ∈ A, ‖κ x‖ ≤ 1) → ∀ x, Prepared κ (σ.dual.comp (Cuts.chartMap r w x)) := by
   have := External.stabilizer_fg w
   have : Group.FG (Colored r w) := Group.fg_of_surjective (projection_surjective r (stabilizer w))
   have := ordered_fg r n
-  obtain ⟨ℓ,hℓ,j,M,b,u⟩ := adjusted_action σ R
-  refine ⟨ℓ,hℓ,j,fun x => ?_⟩
+  obtain ⟨A,m,t⟩ := adjustment_bounds σ R
+  refine ⟨A,m,?_⟩
+  intro ℓ hℓ j y₀ x
+  obtain ⟨M,b,u⟩ := t ℓ j y₀
   let l := Cuts.chartMap r w x
   obtain ⟨τ,p,k⟩ := extend_bounded j (σ.comp l) (b.comp l)
   have c : PlaceContinuous j.toRingHom τ := p
@@ -74,6 +76,16 @@ theorem prepared (hr : 0 < r) (R : RibbonStructure C)
   obtain ⟨G⟩ := v h
   obtain ⟨U,t⟩ := framed σ act x y R.toBraidingTwist ht c h G
   exact t.dual
+
+include act in
+theorem prepared (hr : 0 < r) (R : RibbonStructure C)
+    (ht : R.θ.hom.app (⨁ F) = 𝟙 _) (ss : MixedSplitting C) :
+    ∃ (ℓ : ℕ) (_ : Fact ℓ.Prime) (κ : ℂ ≃+* PadicAlgCl ℓ),
+      ∀ x, Prepared κ (σ.dual.comp (Cuts.chartMap r w x)) := by
+  obtain ⟨S,m,t⟩ := preparation_bounds σ act hr R ht ss
+  obtain ⟨ℓ,u,κ,v⟩ := BoundedPlace.finite S m
+  exact ⟨ℓ,u,κ,t ℓ κ v⟩
+
 end Cable
 
 
