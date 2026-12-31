@@ -31,6 +31,50 @@ variable {n r ℓ p k : ℕ} [Fact ℓ.Prime] {κ : ℂ ≃+* PadicAlgCl ℓ}
 def Returns (α : completion G →ₜ* completion G) (R : Representation ℂ (completion G) V) : Prop :=
   ∃ k : ℕ, 0 < k ∧ ∃ U : End ℂ V, IsUnit U ∧ ∀ g, U * R g = R (α^[k] g) * U
 
+def translate (α : completion G →ₜ* completion G)
+    (R : Representation ℂ (completion G) V) (i : ℕ) : Representation ℂ G V :=
+  (R.comp (Pencil.power α.toMonoidHom i)).comp (External.Companion.incl G)
+
+theorem translate_apply (i : ℕ) (g : G) :
+    translate α R i g = R (α^[i] (External.Companion.incl G g)) := by
+  rw [translate,MonoidHom.comp_apply,MonoidHom.comp_apply,Pencil.power_iterate]
+  rfl
+
+/-- Equality of two discrete characters gives a return of the character
+on the completion, after cancelling the initial iterates. -/
+theorem trace_return {i j : ℕ} (ij : i < j) (c : PlaceContinuous κ.toRingHom R)
+    (a : Surjective α) (h : character (translate α R i) = character (translate α R j))
+    (g : completion G) : character R g = character R (α^[j-i] g) := by
+  have eq (x) : character R (α^[i] x) = character R (α^[j] x) :=
+    ((c.map (LinearMap.trace ℂ V)).comp (α.continuous.iterate i)).dense_ext
+      ((c.map (LinearMap.trace ℂ V)).comp (α.continuous.iterate j)) (incl_dense G)
+      (fun g => by
+        have m := congrFun h g
+        rw [character,character,translate_apply,translate_apply] at m
+        exact m) x
+  obtain ⟨x,rfl⟩ := a.iterate i g
+  rw [← iterate_add_apply,Nat.sub_add_cancel ij.le]
+  exact eq x
+
+theorem trace_return_of_finite (c : PlaceContinuous κ.toRingHom R) (a : Surjective α)
+    (h : (Set.range fun i => character (translate α R i)).Finite) :
+    ∃ k : ℕ, 0 < k ∧ ∀ g, character R g = character R (α^[k] g) := by
+  obtain ⟨i,j,ij,e⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem
+    (f := fun i => character (translate α R i))
+    (fun i => Set.mem_range_self (f := fun i => character (translate α R i)) i) h
+  exact ⟨_,Nat.sub_pos_of_lt ij,trace_return ij c a e⟩
+
+theorem simple_of_trace_return [FiniteDimensional ℂ V] (i : R.IsIrreducible) (hk : 0 < k)
+    (t : ∀ g, character R g = character R (α^[k] g)) : Returns α R := by
+  obtain ⟨L,_,e⟩ := special_intertwiner R (R.comp (Pencil.power α.toMonoidHom k))
+    i (fun g => by
+      change character R g = character R (Pencil.power α.toMonoidHom k g)
+      rw [Pencil.power_iterate]; exact t g)
+  refine ⟨k,hk,L.val,L.isUnit,fun g => ?_⟩
+  have u := e g
+  rw [MonoidHom.comp_apply,Pencil.power_iterate] at u
+  exact u
+
 variable [Group.FG G] [FiniteDimensional ℂ V]
 
 /-- On the discrete generators every translate belongs to the finite
@@ -50,31 +94,13 @@ theorem AdjointRigid.returns_trace (h : AdjointRigid (R.comp (External.Companion
   let Q (j) := (R.comp (t j).toMonoidHom).comp (External.Companion.incl G)
   have d (j) : AdjointRigid (Q j) := h.precomp c (α := t j) (by
     rw [b]; exact a.iterate _)
-  have l : (Set.range (fun i => character (Q i))).Finite :=
-    CharacterFamily.finite_range (S := ∅) Q d (by simp)
-  obtain ⟨i,j,ij,e⟩ := Set.Finite.exists_lt_map_eq_of_forall_mem
-    (f := fun i => character (Q i)) (fun i => Set.mem_range_self (f := fun i => character (Q i)) i) l
-  have eq (x) : character R (t i x) = character R (t j x) :=
-    c.map (LinearMap.trace ℂ V) |>.comp (t i).continuous |>.dense_ext
-      ((c.map (LinearMap.trace ℂ V)).comp (t j).continuous) (incl_dense G)
-      (fun g => congrFun e g) x
-  refine ⟨j-i,by omega,fun g => ?_⟩
-  obtain ⟨x,rfl⟩ := a.iterate i g
-  rw [← iterate_add_apply,Nat.sub_add_cancel ij.le,← b,← b]
-  exact eq x
+  exact trace_return_of_finite c a (CharacterFamily.finite_range (S := ∅) Q d (by simp))
 
 theorem AdjointRigid.simple_return (h : AdjointRigid (R.comp (External.Companion.incl G)))
     (c : PlaceContinuous κ.toRingHom R) (a : Surjective α)
     (i : Representation.IsIrreducible (R.comp (External.Companion.incl G))) : Returns α R := by
   obtain ⟨k,pos,t⟩ := h.returns_trace c a
-  obtain ⟨L,_,e⟩ := special_intertwiner R (R.comp (Pencil.power α.toMonoidHom k))
-    (irreducible_of_pull (External.Companion.incl G) i) (fun g => by
-      change character R g = character R (Pencil.power α.toMonoidHom k g)
-      rw [Pencil.power_iterate]; exact t g)
-  refine ⟨k,pos,L.val,L.isUnit,fun g => ?_⟩
-  have u := e g
-  rw [MonoidHom.comp_apply,Pencil.power_iterate] at u
-  exact u
+  exact simple_of_trace_return (irreducible_of_pull (External.Companion.incl G) i) pos t
 
 end Association
 
