@@ -444,6 +444,55 @@ the [degree is eventually divisible](../../CatLib/FusionCategory/Frobenius/Limit
 by every prescribed positive integer. The unit eigenvalues give the
 congruence with the rank.
 
+### Extending the congruence across the open
+
+The generic group may have finite quotients ramified at points of
+the open. To [descend the estimate](../../integrations/gln/AffineCongruence.lean)
+to its unramified quotient, fix a precision. Choose a finite quotient Q
+controlling traces near the identity in the generic group. Shrink to
+a nonempty principal open E where Q is unramified. The
+[uniform coset estimate](../../CatLib/FusionCategory/Frobenius/UniformCosetTrace.lean)
+and Chebotarev show that a curve companion has congruent traces
+on any two elements having conjugate images in Q, provided the
+[curve maps onto Q](../../integrations/gln/CurvePrecision.lean).
+
+Choose such a curve through two specified points of E of different
+degrees by [interpolation](../../CatLib/FusionCategory/Frobenius/CurveSamples.lean).
+For equal degrees, compare both to a third point of higher degree in
+the same conjugacy class. This assigns a [trace residue](../../integrations/gln/CurveTraceClasses.lean)
+to each element of Q. The translations preserving all residues form
+a [normal subgroup](../../CatLib/FusionCategory/Frobenius/TraceClasses.lean).
+By density, the residues agree with the companion on every curve mapping
+onto Q. In particular the subgroup contains the image of inertia at
+every point of such a curve over the original open.
+
+The [curve criterion](../../integrations/gln/FullCurves.lean) proves that
+the quotient by this subgroup is unramified over the original open.
+Here is the local argument. For a function on the normalization
+fixed by the subgroup, separability gives an
+[equation](../../CatLib/FusionCategory/Frobenius/SeparableEquation.lean)
+expressing it in terms of its t-power iterates, with a denominator
+on the base. Use curves whose coordinates are prescribed powers of
+the parameter plus high t-powers. They can meet all the Frobenius
+classes of Q while also passing through any fixed geometric point.
+At the latter point [ramification index one](../../integrations/gln/ArcIndex.lean)
+gives a uniformizer. [Taylor expansion](../../integrations/gln/ArcTests.lean)
+then controls the coefficients of each additive arc. Testing the
+[denominators](../../CatLib/FusionCategory/Frobenius/CurveDenominators.lean)
+gives regularity on the original open. These
+[arcs separate](../../CatLib/FusionCategory/Frobenius/ArcUnramified.lean)
+functions on the normalization, so point inertia fixes every invariant.
+
+Finally take a curve through the desired point, which may lie outside
+E. Its [companion](../../integrations/gln/CurveWitness.lean) still has
+the prescribed characteristic polynomial there. The
+[descended quotient](../../integrations/gln/TraceDescent.lean) therefore
+controls traces at every point of the original open.
+[`Gln.affine_companion`](../../integrations/gln/AffineCompanion.lean)
+constructs a companion for every irreducible continuous system with
+finite determinant and a common prime-to-t bound on inertia orders
+on curves. The companion has the same bound.
+
 ### Sections at punctures
 
 The [tangential version](../../integrations/gln/TangentialTower.lean)
@@ -883,15 +932,13 @@ within each color, so it [preserves the ordering subgroup](../../CatLib/FusionCa
 
 ## Remaining arithmetic input
 
-For [`Gln.theorem11_of_tame_configurations`](../../integrations/gln/FieldComparison.lean)
-choose arbitrarily large residue primes t. For each coloring, power r
-and extension degree e the required data are as follows.
-
-* A continuous surjection from the completed braid power quotient onto
-  the geometric power quotient of the colored chart that preserves
-  [prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
-* A [congruence tower](../../integrations/gln/OrderedSystems.lean) on
-  the ordered chart for the r-th power projection.
+For [`Gln.theorem11_of_braid_comparisons`](../../integrations/gln/BraidComparison.lean)
+the remaining arithmetic input is a geometric comparison. For each
+coloring, power r and extension degree e, choose arbitrarily large
+residue primes t and a field of size t^e. The completed braid power
+quotient must surject continuously onto the geometric power quotient
+of the colored chart, preserving
+[prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
 
 The comparison need not intertwine Frobenius or identify individual
 meridians. The theorem also assumes the categorical inputs
@@ -1027,5 +1074,7 @@ quadratic configuration over the field with three elements. The
 [ordering client](../../Tests/FrobeniusOrdering.lean) checks the Galois
 action, ordered subgroups, collision lines and Kummer descent. The
 [chart client](../../Tests/FrobeniusCharts.lean) checks the arithmetic
-projection and ordered power relations. These clients
+projection and ordered power relations. The [evaluation client](../../Tests/FrobeniusEvaluations.lean)
+checks the simultaneous residue equations and limits. The [arc client](../../Tests/FrobeniusArcs.lean)
+checks the local criterion and descent of trace residues. These clients
 reject axioms outside the usual Lean foundations.

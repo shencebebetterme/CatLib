@@ -8,13 +8,20 @@ also describe the reduction available with CatLib's ordinary imports.
 
 ## What this proves
 
-The [reduction using polynomial function fields](FieldComparison.lean)
-gives `CatLib.Frobenius.Gln.theorem11_of_tame_configurations`. It
-**remains conditional** on comparison on finite covers, a congruence
-tower on the ordered chart and three categorical inputs. The proof constructs the arithmetic group
+The [configuration theorem](BraidComparison.lean) gives
+`CatLib.Frobenius.Gln.theorem11_of_braid_comparisons`. It **remains
+conditional** on the geometric braid comparison on finite covers and
+three categorical inputs. The proof constructs the arithmetic group
 and the [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The comparison with the braid
 group requires no Frobenius equivariance or additional inertia tests.
+
+[`Gln.affine_companion`](AffineCompanion.lean) proves the companion
+theorem on a principal open of affine space with finite determinant
+and a uniform prime-to-characteristic bound on inertia orders on
+curves. [Descent by inertia](FullSystems.lean) applies it to the
+configuration quotient. This removes the congruence tower assumed by
+`theorem11_of_tame_configurations`.
 
 The [earlier reduction](CurveQuotients.lean) also requires a cohomology
 tower on the colored chart. [Field comparison](FieldComparison.lean)
@@ -87,8 +94,9 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   Chebotarev on a principal open of affine space and proves density
   on any continuous unramified quotient. [AffineSystems](AffineSystems.lean)
   gives the common trace field, purity and units for irreducible systems
-  with finite determinant and bounded tame ramification. Gluing on
-  this group still requires the congruence near the identity.
+  with finite determinant and bounded tame ramification. For the full
+  open group [AffineCongruence](AffineCongruence.lean) supplies the
+  remaining estimate for gluing.
 * `trace_field` gives one number field for all the forward traces if the
   point lists are exhaustive and the curves satisfy the conditions in
   [CurvePoints](CurvePoints.lean). Maps may have finite tame inertia
@@ -275,6 +283,10 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   near the identity of the generic Galois group without a tower. It uses
   [tame covers of a line](FrobeniusOnLines.lean), [bounded arithmetic
   quotients](LineCongruence.lean) and [limits of point lifts](GenericLimits.lean).
+  [Interpolation](FullCurves.lean) and [local expansions](ArcTests.lean)
+  detect point inertia using curves surjecting onto a finite quotient.
+  This lets [TraceDescent](TraceDescent.lean) extend the estimate to
+  the whole open.
   The proof and hypotheses are described in the
   [arithmetic guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#a-trace-congruence-at-the-generic-point).
 * [GeometricTests](GeometricTests.lean) gives

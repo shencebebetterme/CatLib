@@ -78,6 +78,8 @@ STAGES = {
         "ControlledCompanion", "LineExceptions", "LineSpecialization", "BoundedSystem", "LineCongruence",
         "SegmentCongruence", "PointPairs", "FixedAnchor", "TraceLimits", "GenericLimits", "GenericCongruence",
         "ArcCenters", "ArcRestriction", "ArcIndex", "ArcElements", "ArcTests", "FullCurves",
+        "CurveWitness", "CurvePrecision", "CurveTraceClasses", "TraceDescent", "AffineCongruence", "AffineCompanion",
+        "FullSystems", "BraidComparison",
     ]),
 }
 FLAGS = [
