@@ -33,6 +33,14 @@ semisimple quasi-Hopf algebras. The proofs also cover simple modules
 in arbitrary universes and full matrix quotients over any
 characteristic-zero field. See the [field transfer](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md#characteristic-zero).
 
+[BraidLattices](BraidLattices.lean) proves `Gln.corollary45_charZero`
+with one number field for all colorings, including reducible inputs and
+outputs. The braid action splits on every finite-index subgroup preserving
+the coloring. [WeakDimensions](WeakDimensions.lean) gives the 1-Isaacs
+quotient for every pivot and character, bounds FP dimensions in weakly
+integral categorifications, and proves quasi-Hopf divisibility directly
+from the fusion table.
+
 [`CatLib.Frobenius.Gln.configuration_integrality`](ConfigurationIntegrality.lean)
 proves [`Sphere.ConfigurationIntegrality`](../../CatLib/FusionCategory/Frobenius/Configuration.lean)
 unconditionally. It gives a stable integral span for every irreducible
@@ -82,6 +90,9 @@ in number fields. For the boundary test a single braid lifts both branches,
 and [Frobenius respects changes of marking](OrderedReorders.lean) up to pure
 conjugation. A counterexample would force infinitely many trace values at
 one fixed word among failures with the same local conjugacy classes.
+[PentagonVariations](PentagonVariations.lean) proves the analogous
+criterion for both parts of the pentagon test, including compatibility
+of the primitives for all five faces.
 
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
@@ -502,8 +513,9 @@ applications and the characteristic-zero extensions.
 
 ```lean
 import integrations.gln.ModuleCategories
-import integrations.gln.NumberFields
-import integrations.gln.FieldDivisibility
+import integrations.gln.PentagonVariations
+import integrations.gln.WeakDimensions
+import integrations.gln.BraidLattices
 import integrations.gln.QuasiHopfDegrees
 
 open CatLib CatLib.Frobenius CategoryTheory
@@ -519,7 +531,15 @@ example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
     [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType k H :=
   Gln.frobeniusType_charZero k H
 
+example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    (C : Type*) [Category* C] [BraidedFusionCategory k C] (X S : C) (n : ℕ) :
+    Representation.IsSemisimpleRepresentation (braidMultiplicityAction k X S n) :=
+  Gln.braid_splitting_charZero k X S n
+
 #print axioms Gln.theorem11_charZero
+#print axioms Gln.corollary45_charZero
+#print axioms Gln.one_isaacs_charZero
+#print axioms Gln.quasi_degree_via_table
 #print axioms Gln.corollary13_module_charZero
 #print axioms Gln.theorem11_intrinsic
 #print axioms Gln.theorem12
@@ -531,6 +551,7 @@ example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 #print axioms Gln.uniform_diagonal
 #print axioms Gln.number_pentagon_iff
 #print axioms Gln.remaining_discrete_iff
+#print axioms Gln.pentagon_discrete_iff
 ```
 
 ```sh

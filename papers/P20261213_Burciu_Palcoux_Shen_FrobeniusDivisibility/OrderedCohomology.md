@@ -176,6 +176,38 @@ to finiteness of the set of traces at each word. Consequently some
 with the same image algebra and each interval twist conjugate to
 the original one.
 
+## How a pentagon obstruction moves
+
+The two orientations of each side must give the prescribed differences
+of the **same** five primitives. To transport this condition, a
+[single walk](../../CatLib/FusionCategory/Frobenius/FiveSubstitutions.lean)
+provides ten comparisons between the five-point action and a
+[surjective substitution](../../CatLib/FusionCategory/Frobenius/FourSubstitution.lean)
+on the completed four-point group. In particular, semisimplicity on a
+side is [unchanged](../../CatLib/FusionCategory/Frobenius/EdgeSubstitution.lean)
+along the orbit.
+
+For a compatible system after substitution, push its functional
+[along the four-point map](../../CatLib/FusionCategory/Frobenius/SubstitutedWeights.lean).
+Conjugating a cocycle changes a primitive by an affine correction. The
+[coboundary rule](../../CatLib/FusionCategory/Frobenius/FrameNormalization.lean)
+leaves the projection of this correction onto the invariant space.
+It is [equal at both ends](../../CatLib/FusionCategory/Frobenius/FrameDifferences.lean)
+of a side because the two loops have finite order. The corrections
+therefore cancel in the difference, and compatibility [pulls back](../../CatLib/FusionCategory/Frobenius/FivePullback.lean).
+Thus a failure persists along every forward iterate. A periodic system
+would admit compatible primitives, so a failure forces variation of a
+trace at one fixed word.
+
+To express the obstruction by finite data, take
+[finite repetitions](../../CatLib/FusionCategory/Frobenius/FiveFailure.lean)
+of the five-point representation. A failed set of simultaneous linear
+equations gives one failed span test on such a repetition. The
+[trace of the repetition](../../CatLib/FusionCategory/Frobenius/SpecializedPentagonFault.lean)
+is the number of copies times the original trace. Specialization
+[preserves the image algebra](../../CatLib/FusionCategory/Frobenius/SpecializedImages.lean)
+even for reducible representations, and keeps this obstruction.
+
 ## Reduction to number fields
 
 An [algebraic point](../../CatLib/FusionCategory/Frobenius/AlgebraicPoints.lean)
@@ -211,6 +243,10 @@ These stronger questions are independent of the proof of Theorem 1.1.
   on one five-point cocycle, one four-point cocycle and one coboundary.
   The field for a sample contains the entries of both actions, both
   cocycles and the auxiliary vector. No simultaneous choice is left.
+  Equivalently, [Gln.pentagon_discrete_iff](../../integrations/gln/PentagonVariations.lean)
+  asks that, at each word, only finitely many traces occur among such
+  failures of a fixed rank with fixed image algebra and interval conjugacy
+  classes. In this criterion the span test may use finite repetitions.
 * For level $r\ge 3$, [RemainingBoundary](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
   in all lengths at least six is [equivalent](../../CatLib/FusionCategory/Frobenius/NumberFieldBoundary.lean)
   to joint detection for simple number-field systems on full sets of

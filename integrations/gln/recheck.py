@@ -38,6 +38,15 @@ THEOREMS = (
     "quasi_matrix_degree_dvd", "corollary13_module_charZero",
     "corollary13_charZero", "quasiHopf_frobeniusType_charZero",
     "norm_divisibility_charZero", "theorem11_charZero",
+    "infinite_edge_traces", "infinite_pentagon_traces",
+    "pentagon_discrete_iff", "braid_splitting_charZero",
+    "finite_index_braids_charZero", "colored_braids_charZero",
+    "colored_subgroup_charZero", "braid_spectrum_charZero",
+    "colored_spectrum_charZero", "colored_lattice_charZero",
+    "corollary45_charZero", "one_isaacs_charZero",
+    "weak_dimension_charZero", "corollary13_basedRing_charZero",
+    "simple_dimension_dvd_charZero", "based_degree_dvd_charZero",
+    "quasi_degree_via_table",
 )
 
 
@@ -61,8 +70,9 @@ def main():
         print(f"Exporting {len(names)} results with their dependencies", flush=True)
         with export.open("wb") as out:
             subprocess.run([tools / "leanexport", "integrations.gln.ModuleCategories",
-                            "integrations.gln.NumberFields",
-                            "integrations.gln.FieldDivisibility",
+                            "integrations.gln.PentagonVariations",
+                            "integrations.gln.WeakDimensions",
+                            "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
         if not export.stat().st_size:

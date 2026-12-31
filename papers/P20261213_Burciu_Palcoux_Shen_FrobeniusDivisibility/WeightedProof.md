@@ -350,6 +350,28 @@ simple module.
 * [`Gln.quasiHopf_frobeniusType_charZero` and `Gln.corollary13_module_charZero`](../../integrations/gln/QuasiHopfDegrees.lean)
   give Corollary 1.3 over the same fields.
 
+There is a second proof over algebraically closed fields. The
+[fusion table](../../CatLib/FusionCategory/Frobenius/WeakFieldDimensions.lean)
+has a complex realization with the same FP dimensions. In the weakly
+integral case this realization is pseudo-unitary. The resulting FP
+quotient gives divisibility in the original based ring and, applied to
+the table of the module category of a semisimple quasi-Hopf algebra,
+[ordinary divisibility](../../CatLib/FusionCategory/Frobenius/QuasiWeakDimensions.lean)
+of the simple degree. [WeakDimensions](../../integrations/gln/WeakDimensions.lean)
+also proves 1-Isaacs, allowing any virtual class in the numerator.
+
+[Corollary 4.5](../../integrations/gln/BraidLattices.lean) extends to
+the same fields. A common braided form identifies the
+[matrices of the crossings](../../CatLib/FusionCategory/Frobenius/SemilinearBraids.lean)
+in bases obtained by transporting inclusions and their dual projections.
+Complete reducibility is a [trace pairing test](../../CatLib/FusionCategory/Frobenius/TraceBaseChange.lean)
+on finite sums, so it passes in both directions. This works on every
+finite-index subgroup preserving the colors. The common form descends
+to a [split braided category over one number field](../../CatLib/FusionCategory/Frobenius/SplitBraidDescent.lean)
+before any palette or word is specified. The integral traces provide
+a [full invariant projective lattice](../../CatLib/FusionCategory/Frobenius/BraidFieldLattice.lean)
+in each realization over that field.
+
 ## Scope of the comparison
 
 The original [four reference inputs](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean)

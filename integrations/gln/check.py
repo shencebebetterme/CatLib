@@ -113,6 +113,7 @@ STAGES = {
         "OrderedReorders",
         "NumberFields",
         "Kaplansky", "QuasiHopfDegrees", "FieldDivisibility",
+        "PentagonVariations", "BraidLattices", "WeakDimensions",
     ]),
 }
 FLAGS = [
