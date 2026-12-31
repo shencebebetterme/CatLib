@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-31 08:06:00 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.EvaluationParameters
+import CatLib.FusionCategory.Frobenius.SimultaneousResidues
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent of evaluation spaces. -/
@@ -28,7 +29,9 @@ example (u : Ultrafilter T) (h : T → K →+* K)
 open Lean in
 run_cmd do
   for name in [``Evaluation.Recovered.coordinates, ``Evaluation.closed, ``Evaluation.closed_image,
-      ``Evaluation.parameters, ``Evaluation.Equations.limit, ``Evaluation.uniform_of_parameters] do
+      ``Evaluation.parameters, ``Evaluation.Equations.limit, ``Evaluation.uniform_of_parameters,
+      ``Evaluation.power_expansion, ``Evaluation.Samples.equations, ``Evaluation.control,
+      ``Evaluation.Control.simultaneous] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
