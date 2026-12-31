@@ -6,6 +6,8 @@ Created: 2026-12-31 09:58:21 +08:00
 import CatLib.FusionCategory.Frobenius.FormalCharts
 import CatLib.FusionCategory.Frobenius.SectionCharts
 import CatLib.FusionCategory.Frobenius.HomogeneousFractions
+import CatLib.FusionCategory.Frobenius.ChartInertia
+import CatLib.FusionCategory.Frobenius.WittAtlas
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for lifting sections of finite covers. -/
@@ -28,7 +30,9 @@ run_cmd do
       ``layer_le, ``successive, ``witt, ``witt_zero,
       ``Atlas.lift,
       ``complete_span, ``Coefficients.invariant, ``FixedBase.equality, ``Atlas.local_surj,
-      ``two_charts] do
+      ``two_charts, ``Levels.unit_root, ``Frames.atlas, ``Frames.uniq,
+      ``Stable.galois, ``Symmetries.group, ``Symmetries.integral, ``Witt.base,
+      ``Frames.local_coord, ``Symmetries.inertia] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

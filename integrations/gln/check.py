@@ -83,6 +83,7 @@ STAGES = {
         "FullSystems", "BraidComparison",
         "FractionSections", "CechCorrections", "GradedGenerators", "ChartFractions", "BoundedSections", "SerreLifting",
         "SectionRelations", "RationalCorrections", "HighSections", "AlgebraicCharts",
+        "LiftedCovers",
     ]),
 }
 FLAGS = [

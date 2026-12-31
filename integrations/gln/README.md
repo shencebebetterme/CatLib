@@ -40,6 +40,10 @@ that the lifted invariant functions on each open are exactly the
 polynomials in the chart ratios with coefficients in the lifted
 constant ring. It also proves surjectivity of reduction and
 divisibility by the uniformizer in the lifted chart ring.
+[LiftedCovers](LiftedCovers.lean) proves integrality and identifies
+the effective deck groups for compatible actions fixing the specified
+coordinate powers. The [inertia test](../../CatLib/FusionCategory/Frobenius/ChartInertia.lean)
+specializes a stabilizer along a reduction of a point.
 Constructing the atlas for the braid comparison and identifying its
 finite covers are further steps.
 
