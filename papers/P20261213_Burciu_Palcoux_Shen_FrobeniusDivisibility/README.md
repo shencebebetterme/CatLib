@@ -12,14 +12,15 @@
 
 The [optional gln build](../../integrations/gln/README.md#reproduce) proves
 [configuration integrality](../../integrations/gln/ConfigurationIntegrality.lean)
-in full. The [arithmetic guide](Arithmetic.md) explains how specialization
-controls the disk powers and prime-to-characteristic quotients on covers.
+and [three-strand semisimplicity](../../integrations/gln/CenterBraids.lean).
+The [arithmetic guide](Arithmetic.md) explains the specialization on covers
+and the use of a [marked Frobenius](Arithmetic.md#three-strands-from-a-marked-frobenius)
+to split the two twists on every mixed block.
 
-Theorem 1.1 remains conditional on three inputs. `Gln.theorem11_intrinsic_of_remaining_geometry`
-gives the three ratios for every simple object assuming
-[three-strand semisimplicity in the remaining centers](../../CatLib/FusionCategory/Frobenius/RemainingCenters.lean),
-[the five-point pentagon and higher boundary detection](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean).
-`Gln.theorem11_of_remaining_geometry` gives the universal statement in standard universes.
+Theorem 1.1 remains conditional on two inputs.
+`Gln.theorem11_intrinsic_of_hodge_boundary` gives the three ratios for every
+simple object assuming [the five-point pentagon and higher boundary detection](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean).
+`Gln.theorem11_of_hodge_boundary` gives the universal statement in standard universes.
 
 ## A proof without the four geometric hypotheses in special cases
 
@@ -1195,7 +1196,7 @@ Each row names a **hypothesis** of the theorem. The [axiom audit](../../Tests/Fr
 
 **Scope of the comparison.** The proof uses the Artin group of the disk with colors and its explicit sphere quotient. In the Hodge inputs, integrals of closed forms are represented by their additive values on paths in a chamber. The hypotheses include the correspondence between algebraic maps of stacks and those paths, twists and frame rotations. In the arithmetic input, the smooth variety is modeled by the configuration of points in the plane unordered within colors. In place of constructing a compactification, Lean specifies its local groups and the injection of middle-extension cohomology into ordinary cohomology with locally trivial image. The degeneration curves and the Leray comparison are part of this specification. Deriving these comparisons from the geometry is additional work even if one grants the published theorem statements verbatim.
 
-**Remaining cases.** The [reader](Main.lean) proves `theorem11_standard_of_remaining` with the following narrower hypotheses. With gln the first three rows suffice. [`Gln.periodic_local_bounds`](../../integrations/gln/ConfigurationIntegrality.lean) supplies the entire fourth row.
+**Remaining cases.** The [reader](Main.lean) proves `theorem11_standard_of_remaining` with the following narrower hypotheses. With gln the middle two rows suffice. [`Gln.remaining_center_braids`](../../integrations/gln/CenterBraids.lean) supplies the three-strand test in the first row and [`Gln.periodic_local_bounds`](../../integrations/gln/ConfigurationIntegrality.lean) supplies the fourth row.
 
 | Input | Proved in Lean | Still needed for this reduction |
 | --- | --- | --- |

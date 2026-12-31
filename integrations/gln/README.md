@@ -14,19 +14,26 @@ unconditionally. It gives a stable integral span for every irreducible
 parabolically rigid complex representation of a colored braid group with
 finite determinant and finite orders on disk twists.
 
-The paper's Theorem 1.1, in the form
-`Gln.theorem11_of_remaining_geometry`, **remains conditional** on
+[`Gln.remaining_center_braids`](CenterBraids.lean) proves the entire
+three-strand condition in the ordinary reader. In fact, `Gln.mixed_braids`
+allows three different simple inputs in a ribbon fusion category, and
+`Gln.block_traces` gives the trace test on every four-label block.
+The [marked tripod](TripodWeights.lean) supplies the two weight estimates
+in [`Gln.Tripod.weighted_pentagons`](WeightedPentagons.lean). The
+[recoupling argument](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#three-strands-from-a-marked-frobenius)
+then proves the splitting, including for infinite braid images.
 
-* [`RemainingCenterBraids`](../../CatLib/FusionCategory/Frobenius/RemainingCenters.lean)
-  for three-strand blocks in modular centers,
+The paper's Theorem 1.1, in the form
+`Gln.theorem11_of_hodge_boundary`, **remains conditional** on
+
 * [`PentagonTests r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
   for levels r ≥ 3, and
 * [`RemainingBoundary n r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
   for n ≥ 6 and r ≥ 3.
 
-The same [module](ConfigurationIntegrality.lean) exports
-`Gln.theorem11_intrinsic_of_remaining_geometry` for arbitrary object
-and morphism universes. With the same three hypotheses it proves
+The same [module](CenterBraids.lean) exports
+`Gln.theorem11_intrinsic_of_hodge_boundary` for arbitrary object
+and morphism universes. With the same two hypotheses it proves
 integrality of $D^2/|X|^2$, $D/|X|$ and $D/d_p(X)$ for each pivot p.
 `Gln.periodic_local_bounds` discharges the local trace tests in the
 ordinary reader.
@@ -400,7 +407,7 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   comparison on covers. [Geometry](Geometry.lean) and [Main](Main.lean)
   allow other proofs of rigidity or the congruence condition.
 
-[ConfigurationIntegrality](ConfigurationIntegrality.lean), [Main](Main.lean)
+[CenterBraids](CenterBraids.lean), [ConfigurationIntegrality](ConfigurationIntegrality.lean), [Main](Main.lean)
 and the intermediate proofs check the transitive
 axioms of the imported Langlands theorem, the curve results and their
 applications to the paper.
