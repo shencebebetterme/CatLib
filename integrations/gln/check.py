@@ -37,11 +37,12 @@ BRAID_CLIENTS = [
     "BraidPermutation", "ColoredAction", "BraidFrobenius",
 ]
 SERRE = "AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishing"
+RIEMANN = "AnabelianGeometry.RiemannExistence.Assembly.Main"
 STAGES = {
     "braids": ([BRAIDS], BRAID_CLIENTS),
     "curves": (INTERFACES, ["CurveTransfer", "FunctionFields"]),
     "density": ([DENSITY, *INTERFACES], ["CurveTransfer", "FunctionFields", "Density"]),
-    "full": ([LANGLANDS, BRAIDS, SERRE, *LOCAL], [
+    "full": ([LANGLANDS, BRAIDS, SERRE, RIEMANN, *LOCAL], [
         "CurveTransfer", "FunctionFields", "Density", "Rankin",
         "InertiaSums", "InertiaRanks", "InertiaTransfer", "FiniteTame", "CurvePoints", "Slicing",
         "Euler", "ZetaGenus", "RankinBounds", "DegreeCurves", "Main",
@@ -85,6 +86,7 @@ STAGES = {
         "SectionRelations", "RationalCorrections", "HighSections", "AlgebraicCharts",
         "LiftedCovers",
         "OpenLifting",
+        "ConnectedPoints", "PointExtension", "LiftedMonodromy", "TameMonodromy",
     ]),
 }
 FLAGS = [

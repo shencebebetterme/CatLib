@@ -49,8 +49,21 @@ proves freeness of the action off the boundary, and proves that the
 lift of a cover with such charts is finite étale there. The
 [étaleness criterion](../../CatLib/FusionCategory/Frobenius/OrbitEtale.lean)
 uses a dual system for the trace pairing of a free finite action.
-Constructing the atlas for the braid comparison and identifying its
-finite covers are further steps.
+For Witt vectors with algebraically closed residue field the
+[geometric generic fiber](../../CatLib/FusionCategory/Frobenius/GeometricLift.lean)
+of a subring containing the constants is integral. For countably
+infinite residue field [the coefficients can be taken in ℂ](../../CatLib/FusionCategory/Frobenius/ComplexWitt.lean).
+[ConnectedPoints](ConnectedPoints.lean) uses gln's Riemann existence
+theorem to turn a continuous idempotent into an element of this
+domain. Thus the complex cover is connected.
+[PointExtension](PointExtension.lean) identifies its points with
+homomorphisms from the lifted ring having the chosen restriction to
+the constants. [TameMonodromy](TameMonodromy.lean) combines the lifts
+and the complex covering for a smooth base with locally path-connected
+complex points. The fundamental group maps onto the effective group
+on a special fiber chart. Constructing the atlas for the braid
+comparison, imposing the twist relations and comparing finite covers
+in the opposite direction are further steps.
 
 The [earlier reduction](CurveQuotients.lean) also requires a cohomology
 tower on the colored chart. [Field comparison](FieldComparison.lean)
