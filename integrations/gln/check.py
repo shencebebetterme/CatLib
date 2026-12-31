@@ -117,6 +117,7 @@ STAGES = {
         "MixedCohomology",
         "ThirdCusp", "CyclotomicCusp", "ThreePointFiniteness",
         "ClosedPointTraces",
+        "ModularRepresentatives", "ModularSupport", "ModularValues", "ModularEigenvalues", "ModularAutomorphy",
     ]),
 }
 FLAGS = [

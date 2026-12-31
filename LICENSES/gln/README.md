@@ -155,6 +155,21 @@ on all Artin generators in the construction of the
 with the same [Artin identification](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/GrothendieckTeichmuller/Part03.lean)
 for each Grothendieck–Teichmüller pair.
 
+## Modular cusp forms
+
+[ModularRepresentatives](../../integrations/gln/ModularRepresentatives.lean)
+uses the pairing in
+[AdelicFourier/Part01.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/HarmonicAnalysis/AdelicFourier/Part01.lean)
+to prove invertibility of the cardinality of the representative sets.
+[ModularSupport](../../integrations/gln/ModularSupport.lean) and the
+vanishing lemma adapt
+[FiniteSupport.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/AutomorphicForms/CuspFormsGLn/FiniteSupport.lean)
+using the finite cusp sum for general coefficient fields.
+[ModularValues](../../integrations/gln/ModularValues.lean) uses
+[ReductionTheory/Part01.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Adeles/ReductionTheory/Part01.lean)
+to pass from degree classes to values, translating by powers of a
+central uniformizer.
+
 ## Relative cohomology
 
 [RelativeTrace](../../integrations/gln/RelativeTrace.lean) adapts

@@ -63,6 +63,12 @@ THEOREMS = (
     "universal_sections_of_simple_traces", "ordered_of_simple_traces",
     "point_density", "simple_of_points",
     "all_lengths_of_points", "ordered_of_points",
+    "Modular.representatives", "Modular.vanishing",
+    "Modular.support", "Modular.fixed_degree",
+    "Modular.values", "Modular.hecke_integral",
+    "Modular.coefficients", "Modular.trace_integral",
+    "Modular.points", "Modular.closed_points",
+    "Modular.all_lengths", "Modular.ordered",
 )
 
 
@@ -89,7 +95,7 @@ def main():
                             "integrations.gln.PentagonVariations",
                             "integrations.gln.WeakDimensions",
                             "integrations.gln.MixedCohomology",
-                            "integrations.gln.ClosedPointTraces",
+                            "integrations.gln.ModularAutomorphy",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
