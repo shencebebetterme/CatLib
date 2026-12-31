@@ -47,6 +47,13 @@ THEOREMS = (
     "weak_dimension_charZero", "corollary13_basedRing_charZero",
     "simple_dimension_dvd_charZero", "based_degree_dvd_charZero",
     "quasi_degree_via_table",
+    "abelian_boundary", "abelian_pentagon",
+    "mixed_fan", "interpolable_fan",
+    "interpolable_boundary", "interpolable_at_place",
+    "mixed_sections", "Tripod.Realized.finite",
+    "testing_tower", "all_lengths_of_three_point",
+    "pentagon_tests_of_three_point", "remaining_boundary_of_three_point",
+    "universal_sections_of_three_point", "ordered_of_three_point",
 )
 
 
@@ -72,6 +79,8 @@ def main():
             subprocess.run([tools / "leanexport", "integrations.gln.ModuleCategories",
                             "integrations.gln.PentagonVariations",
                             "integrations.gln.WeakDimensions",
+                            "integrations.gln.MixedCohomology",
+                            "integrations.gln.ThreePointFiniteness",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
