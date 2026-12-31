@@ -92,6 +92,7 @@ STAGES = {
         "IntegralOrders", "LineModels",
         "IntegralPoints", "RefinementMonodromy", "GeometricSurjection",
         "ConfigurationIntegrality",
+        "CyclicVanishing", "SimpleNormalization", "NormalizedPurity", "MarkedWeights", "QuotientGap", "CyclicSplitting",
     ]),
 }
 FLAGS = [

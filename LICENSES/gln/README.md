@@ -118,6 +118,14 @@ adapt the local factorization and the standard étale presentation from
 [KummerCover.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/BranchLocusPurity/KummerCover.lean)
 to the chosen point and the minimal polynomial of a separating element.
 
+## Purity for cyclic systems
+
+[SimpleNormalization](../../integrations/gln/SimpleNormalization.lean)
+adapts the comparison with the rank-one determinant on an affine chart
+from [Degree.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/GaloisRepresentations/FiniteDeterminantTwist/Degree.lean).
+Using the whole irreducible system gives an equality of matrices that
+can be used at ramified points.
+
 ## Relative cohomology
 
 [RelativeTrace](../../integrations/gln/RelativeTrace.lean) adapts
