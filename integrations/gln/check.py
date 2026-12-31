@@ -36,11 +36,12 @@ BRAID_CLIENTS = [
     "BraidWords", "TeichmullerPairs", "CyclotomicAction", "BraidAction",
     "BraidPermutation", "ColoredAction", "BraidFrobenius",
 ]
+SERRE = "AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishing"
 STAGES = {
     "braids": ([BRAIDS], BRAID_CLIENTS),
     "curves": (INTERFACES, ["CurveTransfer", "FunctionFields"]),
     "density": ([DENSITY, *INTERFACES], ["CurveTransfer", "FunctionFields", "Density"]),
-    "full": ([LANGLANDS, BRAIDS, *LOCAL], [
+    "full": ([LANGLANDS, BRAIDS, SERRE, *LOCAL], [
         "CurveTransfer", "FunctionFields", "Density", "Rankin",
         "InertiaSums", "InertiaRanks", "InertiaTransfer", "FiniteTame", "CurvePoints", "Slicing",
         "Euler", "ZetaGenus", "RankinBounds", "DegreeCurves", "Main",
@@ -80,6 +81,7 @@ STAGES = {
         "ArcCenters", "ArcRestriction", "ArcIndex", "ArcElements", "ArcTests", "FullCurves",
         "CurveWitness", "CurvePrecision", "CurveTraceClasses", "TraceDescent", "AffineCongruence", "AffineCompanion",
         "FullSystems", "BraidComparison",
+        "FractionSections", "CechCorrections", "GradedGenerators", "ChartFractions", "BoundedSections", "SerreLifting",
     ]),
 }
 FLAGS = [
@@ -102,7 +104,7 @@ def prepare(checkout, src):
     with TemporaryDirectory(dir=src.parent) as temp:
         stage = Path(temp) / "src"
         stage.mkdir()
-        cmd = ["git", "-C", checkout, "archive", REVISION, "AnabelianGeometry", "ForMathlib"]
+        cmd = ["git", "-C", checkout, "archive", REVISION, "AnabelianGeometry", "AlgebraicGeometry", "ForMathlib"]
         with subprocess.Popen(cmd, stdout=subprocess.PIPE) as archive:
             with tarfile.open(fileobj=archive.stdout, mode="r|") as files:
                 files.extractall(stage, filter="data")
@@ -125,7 +127,7 @@ def graph(src, roots):
             continue
         path = src / module_path(name, ".lean")
         imports = IMPORT.findall(path.read_text(encoding="utf-8"))
-        local = {m for m in imports if m.startswith(("AnabelianGeometry.", "ForMathlib."))}
+        local = {m for m in imports if m.startswith(("AnabelianGeometry.", "AlgebraicGeometry.", "ForMathlib."))}
         unknown = {m for m in imports if m not in local and m.split(".")[0] not in
                    {"Mathlib", "Lean", "Batteries", "Std", "Qq", "Aesop"}}
         if unknown:

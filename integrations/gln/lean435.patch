@@ -744,3 +744,46 @@
 @@ -179 +179 @@
 -  refine induction_on_adjoin_finset S (fun K => ∃ ψ : K →+* ultrapowerField,
 +  refine induction_on_adjoin_finset S (F := kk) (motive := fun K => ∃ ψ : K →+* ultrapowerField,
+--- a/AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/ProjectiveSpace/CechGradedModule.lean
++++ b/AlgebraicGeometry/CurvesAndAbelianSchemes/Definitions/ProjectiveSpace/CechGradedModule.lean
+@@ -4,0 +5 @@
++set_option backward.isDefEq.respectTransparency false
+--- a/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/CohomologyOfProduct.lean
++++ b/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/CohomologyOfProduct.lean
+@@ -8,0 +9 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -408,0 +410 @@
++set_option backward.isDefEq.respectTransparency false
+--- a/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/PresentationKernelFinite.lean
++++ b/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/PresentationKernelFinite.lean
+@@ -8,0 +9 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -357,0 +359 @@
++set_option backward.isDefEq.respectTransparency false
+--- a/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/SerreVanishing.lean
++++ b/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/SerreVanishing.lean
+@@ -14,0 +15 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -661,0 +663 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -671,0 +674 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -718,0 +722 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -728,0 +733 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -1478,0 +1484 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -1488,0 +1495 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -1731,0 +1739 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -1743,0 +1752 @@
++set_option backward.isDefEq.respectTransparency false
+@@ -1927,0 +1937 @@
++set_option backward.isDefEq.respectTransparency false
+--- a/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/TwistCohomologyComparison.lean
++++ b/AlgebraicGeometry/CurvesAndAbelianSchemes/Theorems/Schemes/ProjectiveSpaceCech/TwistCohomologyComparison.lean
+@@ -403 +403 @@
+-        _ = ∑ j ∈ e.support, (e j : ℤ) := by simp [Finsupp.degree]
++        _ = ∑ j ∈ e.support, (e j : ℤ) := by change ((∑ j ∈ e.support, e j : ℕ) : ℤ) = _; rw [Nat.cast_sum]

@@ -23,6 +23,18 @@ curves. [Descent by inertia](FullSystems.lean) applies it to the
 configuration quotient. This removes the congruence tower assumed by
 `theorem11_of_tame_configurations`.
 
+For the remaining comparison, [SerreLifting](SerreLifting.lean) proves
+that sections of sufficiently high degree lift over a complete ring.
+It takes a [finite cover](../../CatLib/FusionCategory/Frobenius/ProjectiveBounds.lean)
+of projective charts with [compatible local lifts](../../CatLib/FusionCategory/Frobenius/FormalCharts.lean).
+[BoundedSections](BoundedSections.lean) identifies local sections with
+the Čech fractions of a finitely generated graded module.
+[CechCorrections](CechCorrections.lean) uses the vanishing of first
+cohomology to correct a lift by one power of the residue characteristic.
+The vanishing itself comes from gln's proof of Serre vanishing.
+Constructing the atlas for the braid comparison and identifying its
+finite covers are further steps.
+
 The [earlier reduction](CurveQuotients.lean) also requires a cohomology
 tower on the colored chart. [Field comparison](FieldComparison.lean)
 removes that input by comparing strict weight bounds on geometric H¹
@@ -335,7 +347,7 @@ python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 
 The `--targets` command lists the imports to build with Lake. It accepts
 the same `--stage` choices as the checker.
 
-The default stage `full` builds 19,373 upstream modules and the local
+The default stage `full` builds 19,382 upstream modules and the local
 proofs. It is a large build. Allow several hours and ample space for
 the private artifacts. Use `-j` to limit simultaneous Lean processes.
 The same command reuses completed modules, with per-module logs under
@@ -355,7 +367,7 @@ The directory must be outside both checkouts.
 ## Why there is a separate build
 
 The pinned gln revision uses Lean 4.34.1. CatLib uses Lean 4.35.0.
-[check.py](check.py) reads the two relevant source trees from the pinned
+[check.py](check.py) reads the relevant source trees from the pinned
 Git object, applies [lean435.patch](lean435.patch) to a private copy and
 compiles the transitive imports of the chosen stage. It uses CatLib's
 Mathlib. The patch adjusts proof scripts, names and explicit coercions
