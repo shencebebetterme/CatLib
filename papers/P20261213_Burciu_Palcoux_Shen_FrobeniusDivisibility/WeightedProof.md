@@ -310,6 +310,46 @@ category. Pseudo-unitarity there suffices by `Gln.strong_of_pseudoUnitary`.
 The general Frobenius–Perron conjecture for arbitrary fusion categories
 is a separate question.
 
+## Characteristic zero
+
+For an algebraically closed field $k$ of characteristic zero,
+[`Gln.theorem11_charZero`](../../integrations/gln/FieldDivisibility.lean)
+gives the intrinsic square, $D/z$ for **either** square root $z$ of the
+squared norm, and $D/d_p(X)$ for every pivot $p$. The universes of the
+field, objects and morphisms are arbitrary.
+
+A [monoidal functor](../../CatLib/FusionCategory/Frobenius/SemilinearNorm.lean)
+that acts on scalar endomorphisms of the unit by a field embedding
+preserves the two cup–cap scalars. This lets us pass to a
+[countable field of definition](../../CatLib/FusionCategory/Frobenius/FieldDivisibility.lean)
+and then shrink the field. In the resulting [number-field form](../../CatLib/FusionCategory/Frobenius/RecouplingDivisibility.lean),
+the inverse squared norm at each label is the product of two vacuum
+entries. Evaluating those entries in $k$ and in $\mathbb C$ compares
+the individual squared norms and their sum $D$. The argument
+does not require an embedding $k\to\mathbb C$. For the pivotal
+quotient, the [finite order of the slope](../../CatLib/FusionCategory/Frobenius/PivotalDivisibility.lean)
+gives integrality after multiplying the intrinsic square by
+$d_p(X^*)/d_p(X)$.
+
+For Corollary 1.3 one can instead specialize a **single simple degree**.
+A simple of dimension $n$ over an algebraically closed field gives a
+[full matrix quotient](../../CatLib/HopfAlgebra/Descent/MatrixQuotients.lean)
+of size $n$. Keep the structure constants, the coefficients of a
+normalized integral, the quotient matrices and preimages of the
+matrix units in one finitely generated algebra. A complex point keeps
+the dimension of the algebra, semisimplicity and surjectivity of the
+quotient. For the [quasi-Hopf case](../../CatLib/HopfAlgebra/Descent/Quasi/Specialize.lean)
+the same model carries the associator, its inverse and the antipode
+data. Hence the complex result gives the numerical divisibility
+$n\mid\dim_k H$. The matrix-quotient version only needs characteristic
+zero. Algebraic closedness is used in obtaining the quotient for every
+simple module.
+
+* [`Gln.frobeniusType_charZero` and `Gln.simple_degree_dvd_charZero`](../../integrations/gln/Kaplansky.lean)
+  give Kaplansky’s sixth conjecture in characteristic zero.
+* [`Gln.quasiHopf_frobeniusType_charZero` and `Gln.corollary13_module_charZero`](../../integrations/gln/QuasiHopfDegrees.lean)
+  give Corollary 1.3 over the same fields.
+
 ## Scope of the comparison
 
 The original [four reference inputs](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean)

@@ -33,6 +33,11 @@ THEOREMS = (
     "infinite_fan_traces", "infinite_face_traces", "infinite_number_traces",
     "number_pentagon_iff", "remaining_numbers_iff", "remaining_discrete_iff",
     "ordered_discrete_iff",
+    "matrix_degree_dvd", "simple_degree_dvd_charZero",
+    "kaplanskySixth_charZero", "frobeniusType_charZero",
+    "quasi_matrix_degree_dvd", "corollary13_module_charZero",
+    "corollary13_charZero", "quasiHopf_frobeniusType_charZero",
+    "norm_divisibility_charZero", "theorem11_charZero",
 )
 
 
@@ -56,7 +61,9 @@ def main():
         print(f"Exporting {len(names)} results with their dependencies", flush=True)
         with export.open("wb") as out:
             subprocess.run([tools / "leanexport", "integrations.gln.ModuleCategories",
-                            "integrations.gln.NumberFields", "--", *names],
+                            "integrations.gln.NumberFields",
+                            "integrations.gln.FieldDivisibility",
+                            "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
         if not export.stat().st_size:
             raise RuntimeError("empty Lean export")

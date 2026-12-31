@@ -112,6 +112,7 @@ STAGES = {
         "UniformCohomology",
         "OrderedReorders",
         "NumberFields",
+        "Kaplansky", "QuasiHopfDegrees", "FieldDivisibility",
     ]),
 }
 FLAGS = [

@@ -23,6 +23,16 @@ lattices over one number field and Corollary 1.3, including
 [ModuleCategories](ModuleCategories.lean) gives Theorems 1.2 and 1.4,
 the local quotients and the component and double coset applications.
 
+[FieldDivisibility](FieldDivisibility.lean) gives
+`Gln.theorem11_charZero` over any algebraically closed field of
+characteristic zero, with either square root and every pivot.
+[Kaplansky](Kaplansky.lean) gives `Gln.frobeniusType_charZero` for
+finite-dimensional semisimple Hopf algebras over such fields.
+[QuasiHopfDegrees](QuasiHopfDegrees.lean) gives the same result for
+semisimple quasi-Hopf algebras. The proofs also cover simple modules
+in arbitrary universes and full matrix quotients over any
+characteristic-zero field. See the [field transfer](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md#characteristic-zero).
+
 [`CatLib.Frobenius.Gln.configuration_integrality`](ConfigurationIntegrality.lean)
 proves [`Sphere.ConfigurationIntegrality`](../../CatLib/FusionCategory/Frobenius/Configuration.lean)
 unconditionally. It gives a stable integral span for every irreducible
@@ -487,12 +497,14 @@ The directory must be outside both checkouts.
 The `--keep` switch saves the import path in `$work/build/gln-full.leanpath`
 and retains the compacted local imports when needed. Save the following
 as `Example.lean` using the ordinary Lean file format without a `module`
-header. The first import includes the paper results. The second adds the
-independent cohomology applications.
+header. The imports include the paper results, the independent cohomology
+applications and the characteristic-zero extensions.
 
 ```lean
 import integrations.gln.ModuleCategories
 import integrations.gln.NumberFields
+import integrations.gln.FieldDivisibility
+import integrations.gln.QuasiHopfDegrees
 
 open CatLib CatLib.Frobenius CategoryTheory
 
@@ -502,6 +514,13 @@ example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
     [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType ℂ H :=
   Gln.hopf_frobeniusType H
 
+example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
+    (H : Type*) [Ring H] [HopfAlgebra k H] [FiniteDimensional k H]
+    [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType k H :=
+  Gln.frobeniusType_charZero k H
+
+#print axioms Gln.theorem11_charZero
+#print axioms Gln.corollary13_module_charZero
 #print axioms Gln.theorem11_intrinsic
 #print axioms Gln.theorem12
 #print axioms Gln.theorem14
