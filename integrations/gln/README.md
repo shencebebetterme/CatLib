@@ -32,6 +32,14 @@ the Čech fractions of a finitely generated graded module.
 [CechCorrections](CechCorrections.lean) uses the vanishing of first
 cohomology to correct a lift by one power of the residue characteristic.
 The vanishing itself comes from gln's proof of Serre vanishing.
+[HighSections](HighSections.lean) also applies it to the graded
+relations, so every bounded function on the base in sufficiently high
+degree has a homogeneous polynomial representative.
+[AlgebraicCharts](AlgebraicCharts.lean) uses completeness to prove
+that the lifted invariant functions on each open are exactly the
+polynomials in the chart ratios with coefficients in the lifted
+constant ring. It also proves surjectivity of reduction and
+divisibility by the uniformizer in the lifted chart ring.
 Constructing the atlas for the braid comparison and identifying its
 finite covers are further steps.
 

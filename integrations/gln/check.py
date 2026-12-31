@@ -82,6 +82,7 @@ STAGES = {
         "CurveWitness", "CurvePrecision", "CurveTraceClasses", "TraceDescent", "AffineCongruence", "AffineCompanion",
         "FullSystems", "BraidComparison",
         "FractionSections", "CechCorrections", "GradedGenerators", "ChartFractions", "BoundedSections", "SerreLifting",
+        "SectionRelations", "RationalCorrections", "HighSections", "AlgebraicCharts",
     ]),
 }
 FLAGS = [

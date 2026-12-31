@@ -4,6 +4,8 @@ Authors: shence
 Created: 2026-12-31 09:58:21 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.FormalCharts
+import CatLib.FusionCategory.Frobenius.SectionCharts
+import CatLib.FusionCategory.Frobenius.HomogeneousFractions
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for lifting sections of finite covers. -/
@@ -24,7 +26,9 @@ run_cmd do
   for name in [``Expanded.mul, ``Independent.kill, ``divide_step,
       ``divide_layer, ``levels, ``Levels.invert,
       ``layer_le, ``successive, ``witt, ``witt_zero,
-      ``Atlas.lift] do
+      ``Atlas.lift,
+      ``complete_span, ``Coefficients.invariant, ``FixedBase.equality, ``Atlas.local_surj,
+      ``two_charts] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
