@@ -93,20 +93,25 @@ theorem size {x : N} (hx : x ∈ IntermediateField.adjoin k (range z)) :
   obtain ⟨d,hd⟩ := h.constant_size b
   exact ⟨c/d,by rw [map_div₀,map_div₀,map_div₀,hc,hd]⟩
 
-theorem scales {G : Type} [Group G] {ρ : G →* RingAut N} [IsAlgClosed k]
-    [Algebra.IsAlgebraic (IntermediateField.adjoin k (range z)) N]
-    (fixed : ∀ a : k, algebraMap k N a ∈ invariants ρ) : Scales ρ W := by
-  intro x
+theorem scale [IsAlgClosed k] [Algebra.IsAlgebraic (IntermediateField.adjoin k (range z)) N] (x : N) :
+    ∃ a : k, W.valuation x = W.valuation (algebraMap k N a) := by
   by_cases e : x = 0
-  · exact ⟨0,Subring.zero_mem _,by rw [e]⟩
+  · exact ⟨0,by simp [e]⟩
   obtain ⟨m,a,p,t⟩ := ValuedDescent.value_power
     (Algebra.IsAlgebraic.isAlgebraic (R := IntermediateField.adjoin k (range z)) x) e W
   obtain ⟨b,eb⟩ := h.size a.2
   obtain ⟨c,r⟩ := IsAlgClosed.exists_pow_nat_eq b p
-  refine ⟨_,fixed c,?_⟩
+  refine ⟨c,?_⟩
   apply (pow_left_inj₀ zero_le zero_le p.ne').mp
   rw [← map_pow,t,← map_pow,← map_pow,r]
   exact eb
+
+theorem scales {G : Type} [Group G] {ρ : G →* RingAut N} [IsAlgClosed k]
+    [Algebra.IsAlgebraic (IntermediateField.adjoin k (range z)) N]
+    (fixed : ∀ a : k, algebraMap k N a ∈ invariants ρ) : Scales ρ W := by
+  intro x
+  obtain ⟨c,e⟩ := h.scale x
+  exact ⟨_,fixed c,e⟩
 
 end Gauss
 
