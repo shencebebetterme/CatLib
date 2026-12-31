@@ -11,9 +11,18 @@ public import CatLib.FusionCategory.Frobenius
 
 open CatLib CatLib.Frobenius
 
-/-! ## General divisibility and its hypotheses -/
+/-! ## General divisibility
 
--- The general reduction takes four explicit geometric inputs. The braided and pointed
+The GLN build proves the inputs to the following reductions and exports
+`CatLib.Frobenius.Gln.theorem11_intrinsic`. See
+[the proof guide](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md).
+-/
+
+#check Growth.divisibility
+#check Growth.pure_braids
+#check Growth.uniform_lattices
+
+-- The reference reduction takes four explicit geometric inputs. The braided and pointed
 -- cases in results.ArithmeticOfDimensions are independent of these inputs.
 #check Palcoux.proposition41_of_references
 #check Palcoux.central_bounds_of_references

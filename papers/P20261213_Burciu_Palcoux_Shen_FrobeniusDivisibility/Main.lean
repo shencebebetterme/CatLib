@@ -13,8 +13,11 @@ public import CatLib.FusionCategory.Frobenius.Divisibility
 · [Earlier reductions](V2.md) · [Companion paper](../P20261216_Burciu_Palcoux_SmallIndices/README.md)
 · [Configuration spaces and the companion argument](Arithmetic.md)
 
-Theorem 1.1 uses the four explicit geometric hypotheses in
-`theorem11_full_of_references`, including the comparisons with group coordinates.
+The [arithmetic proof](WeightedProof.md) of Theorem 1.1 uses the three
+inputs of `theorem11_of_weighted_actions`. The [separate GLN build](../../integrations/gln/README.md)
+proves them and exports `CatLib.Frobenius.Gln.theorem11` and its consequences.
+The alternative reduction `theorem11_full_of_references` states the four
+geometric hypotheses of the paper explicitly.
 References [6], [13], [14] in v4 correspond to [7], [15], [16] in v2.
 The namespace `Palcoux` and earlier theorem names are retained for compatibility.
 -/
@@ -30,6 +33,20 @@ open CategoryTheory FusionCenter
 universes is `divisibility_of_standard`. -/
 def Theorem11 : Prop :=
   ∀ (C : Type 1) [Category.{0} C] [FusionCategory ℂ C], Divisibility C
+
+/-- The three inputs supplied in the GLN build. In the second and third
+inputs one only needs arithmetic actions on the tripod and on ordered
+configurations. They give simultaneous periods and boundary detection
+on the coefficient systems used in Proposition 4.1. -/
+theorem theorem11_of_weighted_actions (eg : Sphere.ConfigurationIntegrality)
+    (tripod : Growth.WeightedPentagons) (ordered : Growth.OrderedWeights) : Theorem11 :=
+  fun C _ _ => Growth.divisibility eg tripod ordered C
+
+#print axioms theorem11_of_weighted_actions
+#check Growth.Association.detection
+#check Growth.Association.five
+#check Growth.pure_braids
+#check Growth.uniform_lattices
 
 /-- The entire quantified proposition, using [6], [13], [14] in
 the coordinates specified by the four input propositions. -/
@@ -2044,8 +2061,8 @@ and the sum over the rectangular block gives (9.3).
 /-! ## §9.3. Exchange of factors, (9.4)–(9.5) and Theorem 1.2
 
 The exchange construction realizes (9.4) for all simples at once.
-Pseudo-unitarity gives (9.5). Theorem 1.2 takes the action and the four
-reference inputs to Theorem 1.1.
+Pseudo-unitarity gives (9.5). Theorem 1.2 below uses the reference reduction.
+`Gln.theorem12` applies the GLN proof to the same exchange construction.
 -/
 
 #check Linking.canonical
@@ -2090,7 +2107,8 @@ reference inputs to Theorem 1.1.
 
 The restricted exchange construction supplies the categorical quotient.
 The FP implications assume strong Frobenius for the smaller category.
-Pseudo-unitarity of that category suffices under the four reference inputs.
+`Gln.strong_of_pseudoUnitary` discharges this assumption for a pseudo-unitary
+subcategory in the separate build.
 -/
 
 #check Local.theorem1_4_of_references
@@ -2147,8 +2165,8 @@ Pseudo-unitarity of that category suffices under the four reference inputs.
 /-! ## Additional statements in §§1–8
 
 The historical v3 comparison is in [V3.md](V3.md).
-The four reference inputs are explicit arguments to Corollary 4.5 and
-the 1-Isaacs implication. The homology comparison and the transfer of
+The reference versions of Corollary 4.5 and the 1-Isaacs implication below
+have counterparts `Gln.corollary45` and `Gln.one_isaacs` in the separate build. The homology comparison and the transfer of
 norms are independent of them.
 -/
 

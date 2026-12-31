@@ -53,6 +53,7 @@ public import CatLib.FusionCategory.Frobenius.PairedGram
 public import CatLib.FusionCategory.Frobenius.TowerObstruction
 public import CatLib.FusionCategory.Frobenius.TraceCriteria
 public import CatLib.FusionCategory.Frobenius.UniformBraidLattice
+public import CatLib.FusionCategory.Frobenius.WeightedBraidSplitting
 public import CatLib.FusionCategory.Frobenius.WordCovers
 public import CatLib.NumberTheory.UltrametricDeterminant
 
@@ -60,6 +61,10 @@ public import CatLib.NumberTheory.UltrametricDeterminant
 
 * `Frobenius.Divisibility` is the intrinsic assertion of Theorem 1.1
   of Burciu, Palcoux and Shen (v4).
+* `Frobenius.Growth.divisibility` reduces it to configuration integrality
+  and two weighted actions. The separate GLN build proves these inputs
+  and exports `CatLib.Frobenius.Gln.theorem11_intrinsic` in
+  `integrations.gln.FrobeniusDivisibility`.
 * `Frobenius.divisibility_of_braided` and `Frobenius.divisibility_of_pointed`
   establish special cases.
 * `Frobenius.divisibility_of_nilpotent` proves the result by successive
