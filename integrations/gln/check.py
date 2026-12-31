@@ -96,6 +96,7 @@ STAGES = {
         "MarkedTripod", "TripodCentralizer", "TripodFrobenius",
         "SmallTeichmuller", "MarkedCongruence",
         "TripodConstants", "TripodPlaces", "TripodInertia", "TripodWeights",
+        "WordPentagon", "WeightedPentagons",
     ]),
 }
 FLAGS = [

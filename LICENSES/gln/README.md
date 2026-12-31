@@ -139,6 +139,11 @@ from [Degree.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20f
 Using the whole irreducible system gives an equality of matrices that
 can be used at ramified points.
 
+[WordPentagon](../../integrations/gln/WordPentagon.lean) adapts the lift
+of the three Artin generators in
+[Cabling.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/GroupTheory/BraidRelations/Cabling.lean)
+to a profinite group and expresses the five terms using double crossings.
+
 ## Relative cohomology
 
 [RelativeTrace](../../integrations/gln/RelativeTrace.lean) adapts
