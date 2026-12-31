@@ -1,0 +1,82 @@
+"""Export the Frobenius proof and its dependencies and check them outside the elaborator."""
+
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+ROOT = Path(__file__).resolve().parents[2]
+THEOREMS = (
+    "configuration_integrality", "braid_comparison", "remaining_center_braids",
+    "mixed_braids", "ordered_weights", "five_periods",
+    "disk_detection", "disk_rigidity", "proposition41",
+    "theorem11", "theorem11_intrinsic", "divisibility",
+    "pure_braids", "braid_splitting", "corollary45",
+    "central_bounds", "theorem11_full", "one_isaacs",
+    "proposition91", "corollary13_basedRing", "corollary13_quasiHopf",
+    "kaplanskySixth", "corollary13_module", "quasiHopf_frobeniusType",
+    "hopf_frobeniusType", "simple_degree_dvd", "strong_of_pseudoUnitary",
+    "theorem12", "local_module", "corollary102",
+    "local_module_pseudoUnitary", "theorem14_pseudoUnitary", "integer_quotient",
+    "theorem14", "equation1_2", "equation10_6_integral",
+    "corollary10_7_simple", "prepared_pentagon", "finite_pentagon",
+    "prepared_fan", "finite_fan", "finite_boundary",
+    "ordered_boundary_of_exceptional", "remaining_of_exceptional",
+)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--work", type=Path, required=True,
+                        help="work directory from a successful check.py --keep")
+    parser.add_argument("-j", "--jobs", type=int, default=4, help="workers per external checker")
+    args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    work = args.work.resolve()
+    path = (work / "gln-full.leanpath").read_text(encoding="utf-8").rstrip("\n")
+    env = dict(os.environ, LEAN_PATH=path, LEAN_ABORT_ON_PANIC="1")
+    prefix = subprocess.check_output(["lean", "--print-prefix"], cwd=ROOT, text=True).strip()
+    tools = Path(prefix) / "bin"
+    names = [f"CatLib.Frobenius.Gln.{name}" for name in THEOREMS]
+
+    with TemporaryDirectory(dir=work) as tmp:
+        export = Path(tmp) / "proof.ndjson"
+        print(f"Exporting {len(names)} results with their dependencies", flush=True)
+        with export.open("wb") as out:
+            subprocess.run([tools / "leanexport", "integrations.gln.ModuleCategories",
+                            "integrations.gln.OrderedCohomology", "--", *names],
+                           check=True, env=env, cwd=ROOT, stdout=out)
+        if not export.stat().st_size:
+            raise RuntimeError("empty Lean export")
+
+        # Both checkers consume the same proof terms. Neither loads project oleans.
+        print("Checking with Con-Ron", flush=True)
+        subprocess.run([tools / "con-ron", "--verified", f"--jobs={args.jobs}", export],
+                       check=True, cwd=ROOT)
+        print("Checking with Nanoda", flush=True)
+        config = Path(tmp) / "nanoda.json"
+        config.write_text(json.dumps({
+            "export_file_path": str(export),
+            "use_stdin": False,
+            "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"],
+            "unpermitted_axiom_hard_error": True,
+            "num_threads": args.jobs,
+            "nat_extension": True,
+            "string_extension": True,
+            "pp_to_stdout": True,
+            "print_axioms": True,
+            "print_success_message": True,
+        }), encoding="utf-8")
+        subprocess.run([tools / "nanoda_bin", config], check=True, cwd=ROOT)
+        print("Both checkers accepted the export", flush=True)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

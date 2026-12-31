@@ -1,12 +1,27 @@
 # Galois actions and function fields for Frobenius divisibility
 
-[ConfigurationIntegrality.lean](ConfigurationIntegrality.lean) uses the proofs in
+[Theorem 1.1 and Proposition 4.1](FrobeniusDivisibility.lean) are proved
+without external hypotheses using
 [constantterm/gln at 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451).
-This build is optional. The [paper](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean)
-and [arithmetic guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md)
-also describe the reduction available with CatLib's ordinary imports.
+The [proof guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md)
+follows the argument from the arithmetic actions to all three ratios.
+This separate build leaves the dependencies of the
+[ordinary reader](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean)
+unchanged.
 
 ## What this proves
+
+[`CatLib.Frobenius.Gln.theorem11`](FrobeniusDivisibility.lean)
+has type `CatLib.Frobenius.Palcoux.Theorem11`. The intrinsic version
+`Gln.theorem11_intrinsic` proves integrality of $D^2/|X|^2$, $D/|X|$
+and $D/d_p(X)$ for every pivotal structure $p$, allowing arbitrary object
+and morphism universes.
+
+[Consequences](Consequences.lean) includes all-degree braid splitting,
+lattices over one number field and Corollary 1.3, including
+`Gln.hopf_frobeniusType` for semisimple complex Hopf algebras.
+[ModuleCategories](ModuleCategories.lean) gives Theorems 1.2 and 1.4,
+the local quotients and the component and double coset applications.
 
 [`CatLib.Frobenius.Gln.configuration_integrality`](ConfigurationIntegrality.lean)
 proves [`Sphere.ConfigurationIntegrality`](../../CatLib/FusionCategory/Frobenius/Configuration.lean)
@@ -23,20 +38,20 @@ in [`Gln.Tripod.weighted_pentagons`](WeightedPentagons.lean). The
 [recoupling argument](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#three-strands-from-a-marked-frobenius)
 then proves the splitting, including for infinite braid images.
 
-The paper's Theorem 1.1, in the form
-`Gln.theorem11_of_hodge_boundary`, **remains conditional** on
+The [ordered action](OrderedWeights.lean) gives a single word on all
+the intervals of a marked configuration. [Compatible primitives](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md#one-primitive-at-each-tree)
+give `Gln.five_periods` and `Gln.disk_detection` on the diagonal systems
+of the paper, hence `Gln.disk_rigidity`. This suffices for Theorem 1.1.
+[The alternative reduction](CenterBraids.lean)
+`Gln.theorem11_of_hodge_boundary` takes
+[`PentagonTests` and `RemainingBoundary`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
+for general systems. The arithmetic proof avoids these stronger conditions.
 
-* [`PentagonTests r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
-  for levels r ≥ 3, and
-* [`RemainingBoundary n r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
-  for n ≥ 6 and r ≥ 3.
-
-The same [module](CenterBraids.lean) exports
-`Gln.theorem11_intrinsic_of_hodge_boundary` for arbitrary object
-and morphism universes. With the same two hypotheses it proves
-integrality of $D^2/|X|^2$, $D/|X|$ and $D/d_p(X)$ for each pivot p.
-`Gln.periodic_local_bounds` discharges the local trace tests in the
-ordinary reader.
+[OrderedCohomology](OrderedCohomology.lean) separately proves the pentagon
+and boundary tests for all finite images. The same four-point section works
+for every finite image on a given space, including cocycles that do not
+factor through the finite image. For a fixed coefficient place, the
+pentagon and the fan criterion also hold for prepared systems.
 
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
@@ -407,8 +422,8 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   comparison on covers. [Geometry](Geometry.lean) and [Main](Main.lean)
   allow other proofs of rigidity or the congruence condition.
 
-[CenterBraids](CenterBraids.lean), [ConfigurationIntegrality](ConfigurationIntegrality.lean), [Main](Main.lean)
-and the intermediate proofs check the transitive
+[FrobeniusDivisibility](FrobeniusDivisibility.lean), [Consequences](Consequences.lean),
+[ModuleCategories](ModuleCategories.lean) and the intermediate proofs check the transitive
 axioms of the imported Langlands theorem, the curve results and their
 applications to the paper.
 Only `propext`, `Classical.choice` and `Quot.sound` are accepted. Hypotheses
@@ -424,7 +439,7 @@ contain the pinned commit. Its working tree can be on another revision.
 lake build $(python integrations/gln/check.py --targets)
 work=$(mktemp -d)
 git clone --no-checkout https://github.com/constantterm/gln.git "$work/gln"
-python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" -j 4
+python integrations/gln/check.py --checkout "$work/gln" --work "$work/build" --keep -j 4
 ```
 
 The `--targets` command lists the imports to build with Lake. It accepts
@@ -447,6 +462,56 @@ The directory must be outside both checkouts.
 * `--stage full` includes the proofs of the function-field theorems and the
   connection to Theorem 1.1.
 
+### Use the theorems in a downstream file
+
+The `--keep` switch saves the import path in `$work/build/gln-full.leanpath`
+and retains the compacted local imports when needed. Save the following
+as `Example.lean` using the ordinary Lean file format without a `module`
+header. The first import includes the paper results. The second adds the
+independent cohomology applications.
+
+```lean
+import integrations.gln.ModuleCategories
+import integrations.gln.OrderedCohomology
+
+open CatLib CatLib.Frobenius CategoryTheory
+
+example : Palcoux.Theorem11 := Gln.theorem11
+
+example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
+    [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType ℂ H :=
+  Gln.hopf_frobeniusType H
+
+#print axioms Gln.theorem11_intrinsic
+#print axioms Gln.theorem12
+#print axioms Gln.theorem14
+#print axioms Gln.finite_pentagon
+#print axioms Gln.finite_boundary
+```
+
+```sh
+LEAN_PATH="$(cat "$work/build/gln-full.leanpath")" lean -DautoImplicit=false Example.lean
+```
+
+Keep the referenced build directories in place. After editing any input,
+rerun Lake and `check.py --keep` to refresh the path and its contents.
+The GLN dependency graph is cached. The integration files are recompiled
+in order each time.
+
+### Independent verification
+
+After the full build with `--keep`, [recheck.py](recheck.py) uses the
+pinned toolchain's `leanexport` to export the headline theorems and their
+transitive dependencies into one temporary file. It checks the same file
+with Con-Ron in verified mode and Nanoda with only `propext`,
+`Classical.choice` and `Quot.sound` permitted. This requires the
+checker binaries in the Lean installation and several additional GB of
+temporary space.
+
+```sh
+python integrations/gln/recheck.py --work "$work/build" -j 4
+```
+
 ## Why there is a separate build
 
 The pinned gln revision uses Lean 4.34.1. CatLib uses Lean 4.35.0.
@@ -463,7 +528,7 @@ makes a separate copy of the imported private data and interpreter
 entries using Lean's module serialization API. It reloads each module
 and compares names, constants, values including opaque bodies, and
 imports. The full build also does this for the transitive local
-imports, in a fresh temporary directory on each run. Modules with the Lean module header use the ordinary split
-artifacts. The switches `--pack` and `--no-pack` override detection.
+imports, freshly on each run. Modules with the Lean module header
+use the ordinary split artifacts. The switches `--pack` and `--no-pack` override detection.
 Neither checkout, its dependencies nor the kernel settings need to
 be changed by the checker.

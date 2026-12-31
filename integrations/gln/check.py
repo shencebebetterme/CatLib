@@ -107,6 +107,7 @@ STAGES = {
         "OrderedWeights",
         "FrobeniusDivisibility",
         "Consequences", "ModuleCategories",
+        "OrderedCohomology",
     ]),
 }
 FLAGS = [
@@ -294,6 +295,8 @@ def main():
     parser.add_argument("-j", "--jobs", type=int, default=4, help="parallel Lean processes")
     parser.add_argument("--pack", action=argparse.BooleanOptionalAction, default=None,
                         help="compact Mathlib and local modules for legacy imports on Linux")
+    parser.add_argument("--keep", action="store_true",
+                        help="save the import path and local cache for downstream files")
     parser.add_argument("--targets", action="store_true",
                         help="print the Lake imports of the selected clients and exit")
     args = parser.parse_args()
@@ -349,14 +352,30 @@ def main():
         compile_module(lean, env, src, lib, logs, name, True)
 
     build(deps, upstream, lib, args.jobs)
-    with TemporaryDirectory(dir=base) as local:
+    with TemporaryDirectory(dir=base) as tmp:
+        local = Path(tmp) / "local"
         if args.pack and args.stage == "full":
-            pack_local(lean, paths, Path(local), args.jobs, clients)
-            classic["LEAN_PATH"] = local + os.pathsep + classic["LEAN_PATH"]
+            pack_local(lean, paths, local, args.jobs, clients)
+            classic["LEAN_PATH"] = str(local) + os.pathsep + classic["LEAN_PATH"]
         for client in clients:
             name = f"integrations.gln.{client}"
             compile_module(lean, classic, ROOT, lib, logs, name, False)
             print(f"Checked {name}", flush=True)
+
+        if args.keep:
+            # Publish the fresh local cache only after all client proofs pass.
+            search = classic["LEAN_PATH"].split(os.pathsep)
+            if local.is_dir():
+                saved = base / f"{args.stage}-local"
+                if saved.exists():
+                    saved.rename(Path(tmp) / "previous")
+                local.rename(saved)
+                search[0] = str(saved)
+            path = work / f"gln-{args.stage}.leanpath"
+            pending = Path(tmp) / "leanpath"
+            pending.write_text(os.pathsep.join(search) + "\n", encoding="utf-8")
+            pending.replace(path)
+            print(f"Saved LEAN_PATH for downstream Lean files in {path}", flush=True)
 
 
 if __name__ == "__main__":
