@@ -27,7 +27,7 @@ variable {A B V K : Type} [Group A] [TopologicalSpace A] [T2Space A] [IsTopologi
     [AddCommGroup V] [Module ℂ V] [NormedField K] {κ : ℂ →+* K}
     {j : B →* A} {ρ : Representation ℂ A V} {D : Set B} {q r : ℕ} {a : A}
 
-theorem middleRadius_gt_one_div (h : 1 < q) {l : ℂ} (e : ‖(q : ℂ) * l‖ = 1) :
+theorem middleRadius_gt_of_mul_le (h : 1 < q) {l : ℂ} (e : ‖(q : ℂ) * l‖ ≤ 1) :
     ‖l‖ < middleRadius q := by
   have p := Nat.zero_lt_of_lt h
   rw [norm_mul,Complex.norm_natCast] at e
@@ -37,12 +37,17 @@ theorem middleRadius_gt_one_div (h : 1 < q) {l : ℂ} (e : ‖(q : ℂ) * l‖ =
     rw [mul_one]
     calc
       _ = (q * ‖l‖ : ℝ)^2 := by ring
-      _ < _ := by rw [e,one_pow]; exact m
+      _ ≤ (1 : ℝ)^2 := pow_le_pow_left₀ (by positivity) e _
+      _ < _ := by rw [one_pow]; exact m
   have b : ‖l‖ ^ 2 < middleRadius q ^ 2 := by
     apply lt_of_mul_lt_mul_left _ (Nat.cast_nonneg q)
     rw [middleRadius_sq p]
     exact a
   exact lt_of_pow_lt_pow_left₀ 2 (middleRadius_pos p).le b
+
+theorem middleRadius_gt_one_div (h : 1 < q) {l : ℂ} (e : ‖(q : ℂ) * l‖ = 1) :
+    ‖l‖ < middleRadius q :=
+  middleRadius_gt_of_mul_le h e.le
 
 namespace NormalInclusion
 
