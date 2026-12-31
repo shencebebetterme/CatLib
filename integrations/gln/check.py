@@ -104,6 +104,7 @@ STAGES = {
         "OneCusp", "PencilSplitting",
         "ShiftedLetters", "TranslatedAction", "PureIntervals", "OrderedAction",
         "BraidPresentations", "PureProjection", "OrderedProjection", "OrderedChart",
+        "OrderedWeights",
     ]),
 }
 FLAGS = [
