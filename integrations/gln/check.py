@@ -74,6 +74,8 @@ STAGES = {
         "ProjectionModel", "RelativeSpreading", "RelativeFormula", "RelativeEigenvalues",
         "RelativeWeights", "RelativeMatching", "RelativeComparison", "FieldComparison",
         "OrdersOnCurves", "LineLocations", "MarkedCover", "CurveValues", "SeparatingFunctions", "UnramifiedLift", "FrobeniusOnLines",
+        "FiniteGaloisChange", "ConstantLine", "LineRamification", "LineFrobenius", "LineLift", "FiniteLineQuotients",
+        "ControlledCompanion", "LineExceptions", "LineSpecialization", "BoundedSystem", "LineCongruence",
     ]),
 }
 FLAGS = [

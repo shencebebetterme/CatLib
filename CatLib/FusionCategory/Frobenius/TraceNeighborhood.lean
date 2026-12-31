@@ -95,13 +95,13 @@ private theorem samples_open [IsTopologicalGroup P]
 variable (V) in
 /-- Uniform bound for the index of an open normal subgroup preserving
 the trace on all cosets to a given precision. -/
-theorem trace_quotients (κ : ℂ →+* K) {U : Set K} (b : TotallyBounded U)
+theorem trace_stabilizers (κ : ℂ →+* K) {U : Set K} (b : TotallyBounded U)
     (pos : 0 < ε) :
     ∃ n : ℕ, ∀ {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P]
       [IsTopologicalGroup P] (ρ : Representation ℂ P V), PlaceContinuous κ ρ →
       (∀ x, κ (character ρ x) ∈ U) → ∃ N : OpenNormalSubgroup P,
       Nat.card (P ⧸ N.toSubgroup) ≤ n ∧
-      ∀ x ∈ N, ∀ t, dist (κ (character ρ (x*t))) (κ (character ρ t)) ≤ ε := by
+      ∀ x, x ∈ N ↔ ∀ t, dist (κ (character ρ (x*t))) (κ (character ρ t)) ≤ ε := by
   classical
   obtain ⟨T,fin,cover⟩ := Metric.totallyBounded_iff.mp b ε pos
   let := fin.fintype
@@ -116,7 +116,7 @@ theorem trace_quotients (κ : ℂ →+* K) {U : Set K} (b : TotallyBounded U)
   obtain ⟨I,_,u,d,s⟩ := trace_samples c
   let N := residueKernel f pos
   have op : IsOpen (N : Set P) := samples_open (u := u) pos ct fun x y => s x y ε pos.le
-  refine ⟨⟨⟨N,op⟩,residueKernel_normal pos cyc⟩,?_,fun _ hx => hx⟩
+  refine ⟨⟨⟨N,op⟩,residueKernel_normal pos cyc⟩,?_,fun _ => Iff.rfl⟩
   have near : ∀ x, ∃ t : T, dist (f x) t.val ≤ ε := by
     intro x
     obtain ⟨t,ht,e⟩ := Set.mem_iUnion₂.mp (cover (h x))
@@ -140,6 +140,20 @@ theorem trace_quotients (κ : ℂ →+* K) {U : Set K} (b : TotallyBounded U)
   rw [Nat.card_eq_fintype_card,Fintype.card_fun]
   exact (Nat.pow_le_pow_left (Nat.le_succ _) _).trans
     (Nat.pow_le_pow_right (Nat.succ_pos _) d)
+
+variable (V) in
+theorem trace_quotients (κ : ℂ →+* K) {U : Set K} (b : TotallyBounded U)
+    (pos : 0 < ε) :
+    ∃ n : ℕ, ∀ {P : Type} [Group P] [TopologicalSpace P] [CompactSpace P]
+      [IsTopologicalGroup P] (ρ : Representation ℂ P V), PlaceContinuous κ ρ →
+      (∀ x, κ (character ρ x) ∈ U) → ∃ N : OpenNormalSubgroup P,
+      Nat.card (P ⧸ N.toSubgroup) ≤ n ∧
+      ∀ x ∈ N, ∀ t, dist (κ (character ρ (x*t))) (κ (character ρ t)) ≤ ε := by
+  obtain ⟨n,h⟩ := trace_stabilizers V κ b pos
+  refine ⟨n,?_⟩
+  intro P _ _ _ _ ρ c m
+  obtain ⟨N,a,e⟩ := h ρ c m
+  exact ⟨N,a,fun x => (e x).mp⟩
 
 variable {Γ F : Type} [Group Γ] [Group.FG Γ] [Group F] [TopologicalSpace F]
   {s : Γ →* F}
