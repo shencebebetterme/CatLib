@@ -22,8 +22,8 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 670000
 
 open groupCohomology Sphere Hodge Hodge.Weighted
-variable {r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r 5) V}
+variable {r n : ℕ} (Q : Packets n) {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r n) V}
   {μ ν : Hodge.Weighted.Weights (Ordered r 4)}
 
 open External
@@ -34,21 +34,21 @@ namespace Table
 local instance : Fintype Side := Fintype.ofFinite _
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {κ : ℂ ≃+* PadicAlgCl ℓ}
-  {R : Point κ → Representation ℂ (Ordered r 5) V} {S : Set (Ordered r 5)}
+  {R : Point κ → Representation ℂ (Ordered r n) V} {S : Set (Ordered r n)}
 
 
-abbrev Input (S : Set (Ordered r 5)) (V : Type) := (S → V) × V
+abbrev Input (S : Set (Ordered r n)) (V : Type) := (S → V) × V
 
 variable (a : Reader R S) (φ : Point κ)
 
-def data (x : Input S V) (g : Ordered r 5) : V := a.read φ g x.1
+def data (x : Input S V) (g : Ordered r n) : V := a.read φ g x.1
 
-def equations (i : Ordered r 5 × Ordered r 5) : Input S V →ₗ[ℂ] V :=
+def equations (i : Ordered r n × Ordered r n) : Input S V →ₗ[ℂ] V :=
   ((a.read φ (i.1*i.2) - ((R φ i.1).comp (a.read φ i.2) + a.read φ i.1))).comp
     (LinearMap.fst _ _ _)
 
 def rhs : Input S V →ₗ[ℂ] Output V where
-  toFun x := target (R φ) (data a φ x) x.2
+  toFun x := target Q (R φ) (data a φ x) x.2
   map_add' v w := by
     funext i
     cases i <;> simp [target,data,diff,map_add,add_sub_add_comm]
@@ -57,7 +57,7 @@ def rhs : Input S V →ₗ[ℂ] Output V where
     cases i <;> simp [target,data,diff,map_smul,smul_sub]
 
 def coefficient (g : Ordered r 4) : Input S V →ₗ[ℂ] Output V where
-  toFun x := column (R φ) (data a φ x) x.2 g
+  toFun x := column Q (R φ) (data a φ x) x.2 g
   map_add' v w := by
     funext i
     cases i <;> simp [column,data,diff,map_add,add_sub_add_comm]
@@ -65,8 +65,8 @@ def coefficient (g : Ordered r 4) : Input S V →ₗ[ℂ] Output V where
     funext i
     cases i <;> simp [column,data,diff,map_smul,smul_sub]
 
-def vertices (ρ : Representation ℂ (Ordered r 5) V) : (Flag → V) →ₗ[ℂ] Output V where
-  toFun := auxiliary ρ
+def vertices (ρ : Representation ℂ (Ordered r n) V) : (Flag → V) →ₗ[ℂ] Output V where
+  toFun := auxiliary Q ρ
   map_add' v w := by
     funext i
     cases i <;> simp [auxiliary,diff,map_add,add_sub_add_comm]
@@ -81,24 +81,27 @@ theorem equations_iff (x : Input S V) :
   exact ⟨fun e g h => sub_eq_zero.mp (e (g,h)),
     fun e i => sub_eq_zero.mpr (e i.1 i.2)⟩
 
-include a in
-theorem feasible :
-    Feasible (equations a φ) (vertices (R φ)) (coefficient a φ) (rhs a φ) ↔
-      ∃ μ : Hodge.Weighted.Weights (Ordered r 4), FaceConditions μ (R φ) := by
-  unfold Feasible
-  apply exists_congr
-  intro μ
-  rw [← iff_conditions]
+variable [Finite S]
+
+theorem solves (μ : Hodge.Weighted.Weights (Ordered r 4)) :
+    Solves μ (defects (equations a φ) (vertices Q (R φ))) (coefficient Q a φ) (rhs Q a φ) ↔
+      FaceConditions Q μ (R φ) := by
+  rw [solves_defects,← iff_conditions]
   constructor
   · intro h b z
     let x : Input S V := (restrict (V := V) b S,z)
     have e : data a φ x = b.val := funext fun g => a.eval φ g b
     have k := h x ((equations_iff a φ x).mpr (e.symm ▸ b.2))
-    change ∃ u, target _ (data a φ x) z = lift μ (column _ (data a φ x) z) + auxiliary _ u at k
+    change ∃ u, target Q _ (data a φ x) z = lift μ (column Q _ (data a φ x) z) + auxiliary Q _ u at k
     rw [e] at k
     exact k
   intro h x e
   exact h ⟨_,(equations_iff a φ x).mp e⟩ x.2
+
+theorem feasible :
+    Feasible (equations a φ) (vertices Q (R φ)) (coefficient Q a φ) (rhs Q a φ) ↔
+      ∃ μ : Hodge.Weighted.Weights (Ordered r 4), FaceConditions Q μ (R φ) := by
+  exact exists_congr fun μ => (solves_defects μ _ _ _ _).symm.trans (solves Q a φ μ)
 
 end Table
 

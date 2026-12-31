@@ -94,10 +94,10 @@ theorem edge (h : Summand A B) {d : Packets n} (k : EdgeSemisimple B d) :
 
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
-theorem chambers (h : Summand A B) (s : Hodge.Weighted.System μ V) (t : Chambers μ B) :
-    Chambers μ A := by
-  refine ⟨s,fun d => ?_⟩
-  obtain ⟨e,l⟩ := (Hodge.compatible_iff _ _ _).mp (t.solve d)
+theorem compatible (h : Summand A B) (s : Hodge.Weighted.System μ V)
+    (w : Hodge.Weighted.System μ W) {d : Packets n} (t : Hodge.Compatible w.forms B d) :
+    Hodge.Compatible s.forms A d := by
+  obtain ⟨e,l⟩ := (Hodge.compatible_iff _ _ _).mp t
   refine (Hodge.compatible_iff _ _ _).mpr ⟨h.edge e,fun z => ?_⟩
   obtain ⟨i,p,a,b,c⟩ := h
   let w : cocycles₁ (Rep.of B) :=
@@ -115,6 +115,10 @@ theorem chambers (h : Summand A B) (s : Hodge.Weighted.System μ V) (t : Chamber
   rw [← map_sub,γ,map_sub,lift_map,lift_map]
   exact congrArg₂ (· - ·) (congrArg (lift μ) (funext fun _ => a _))
     (congrArg (lift μ) (funext fun _ => a _))
+
+theorem chambers (h : Summand A B) (s : Hodge.Weighted.System μ V) (t : Chambers μ B) :
+    Chambers μ A :=
+  ⟨s,fun d => h.compatible s t.system (t.solve d)⟩
 
 end Summand
 

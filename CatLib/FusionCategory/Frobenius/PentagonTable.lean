@@ -17,14 +17,15 @@ both generators. All rows share a single scalar functional.
 @[expose] public section
 noncomputable section
 namespace CatLib.Frobenius.Growth.Torus
+open Association.Move
 open Module Filter Topology Function Set
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 670000
 
 open groupCohomology Sphere Hodge Hodge.Weighted
-variable {r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r 5) V}
+variable {r n : ℕ} (Q : Packets n) {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r n) V}
   {μ ν : Hodge.Weighted.Weights (Ordered r 4)}
 
 open External
@@ -37,22 +38,22 @@ local instance : Fintype Side := Fintype.ofFinite _
 abbrev Index := Side ⊕ Direction
 abbrev Output (V : Type) := Index → V × V × V
 
-def target (ρ : Representation ℂ (Ordered r 5) V) (b : Ordered r 5 → V)
+def target (ρ : Representation ℂ (Ordered r n) V) (b : Ordered r n → V)
     (z : V) : Output V
-  | .inl f => (b (x r f),b (y r f),0)
-  | .inr i => (b (route r i (Four.zero r)),diff ρ z (route r i (Four.zero r)),
-      diff ρ z (route r i (Four.one r)))
+  | .inl f => (b (leftLoop Q r f),b (rightLoop Q r f),0)
+  | .inr i => (b (route Q r i (Four.zero r)),diff ρ z (route Q r i (Four.zero r)),
+      diff ρ z (route Q r i (Four.one r)))
 
-def column (ρ : Representation ℂ (Ordered r 5) V) (b : Ordered r 5 → V)
+def column (ρ : Representation ℂ (Ordered r n) V) (b : Ordered r n → V)
     (z : V) (g : Ordered r 4) : Output V
-  | .inl f => (0,0,b (side r f g) - b (side r f (Four.turnPair r g)))
+  | .inl f => (0,0,b (onSide Q r f g) - b (onSide Q r f (Four.turnPair r g)))
   | .inr i =>
-    let τ := ρ.comp (route r i)
-    (diff τ (b (route r i g)) (Four.zero r),diff τ (diff τ z g) (Four.zero r),
+    let τ := ρ.comp (route Q r i)
+    (diff τ (b (route Q r i g)) (Four.zero r),diff τ (diff τ z g) (Four.zero r),
       diff τ (diff τ z g) (Four.one r))
 
-def auxiliary (ρ : Representation ℂ (Ordered r 5) V) (u : Flag → V) : Output V
-  | .inl f => (diff ρ (u (Weighted.first f)) (x r f),diff ρ (u (last f)) (y r f),
+def auxiliary (ρ : Representation ℂ (Ordered r n) V) (u : Flag → V) : Output V
+  | .inl f => (diff ρ (u (Weighted.first f)) (leftLoop Q r f),diff ρ (u (last f)) (rightLoop Q r f),
       u (last f) - u (Weighted.first f))
   | .inr _ => 0
 
@@ -63,9 +64,9 @@ theorem diff_lift (μ : Hodge.Weighted.Weights (Ordered r 4))
   rw [lift_sub,lift_map]
 
 theorem edge {b : cocycles₁ (Rep.of ρ)} {z : V} {u : Flag → V} :
-    (∀ f : Side, target ρ b z (.inl f) =
-      lift μ (fun g => column ρ b z g (.inl f)) + auxiliary ρ u (.inl f)) ↔
-      Corners μ ρ b u := by
+    (∀ f : Side, target Q ρ b z (.inl f) =
+      lift μ (fun g => column Q ρ b z g (.inl f)) + auxiliary Q ρ u (.inl f)) ↔
+      AtCorners Q μ ρ b u := by
   apply forall_congr'
   intro f
   simp only [target,column,auxiliary,Sample.lift_prod,show (fun _ : Ordered r 4 => (0:V)) = 0
@@ -80,11 +81,11 @@ theorem edge {b : cocycles₁ (Rep.of ρ)} {z : V} {u : Flag → V} :
   abel
 
 theorem local_test {b : cocycles₁ (Rep.of ρ)} {z : V} {u : Flag → V} {i : Direction} :
-    target ρ b z (.inr i) = lift μ (fun g => column ρ b z g (.inr i)) +
-        auxiliary ρ u (.inr i) ↔
-      diff ρ (lift μ (fun g => b (route r i g))) (route r i (Four.zero r)) =
-        b (route r i (Four.zero r)) ∧
-      ∀ j, let τ := ρ.comp (route r i)
+    target Q ρ b z (.inr i) = lift μ (fun g => column Q ρ b z g (.inr i)) +
+        auxiliary Q ρ u (.inr i) ↔
+      diff ρ (lift μ (fun g => b (route Q r i g))) (route Q r i (Four.zero r)) =
+        b (route Q r i (Four.zero r)) ∧
+      ∀ j, let τ := ρ.comp (route Q r i)
            diff τ (lift μ (diff τ z)) (endpoint r j) = diff τ z (endpoint r j) := by
   simp only [target,column,auxiliary,Sample.lift_prod,diff_lift,add_zero,Prod.mk.injEq]
   refine and_congr eq_comm ⟨fun h j => ?_,fun h => ⟨(h false).symm,(h true).symm⟩⟩
@@ -94,7 +95,7 @@ theorem local_test {b : cocycles₁ (Rep.of ρ)} {z : V} {u : Flag → V} {i : D
 
 theorem iff_conditions :
     (∀ (b : cocycles₁ (Rep.of ρ)) (z : V), ∃ u,
-      target ρ b z = lift μ (column ρ b z) + auxiliary ρ u) ↔ FaceConditions μ ρ := by
+      target Q ρ b z = lift μ (column Q ρ b z) + auxiliary Q ρ u) ↔ FaceConditions Q μ ρ := by
   simp only [Sample.lift_pi,funext_iff,Pi.add_apply,Sum.forall,edge,local_test]
   constructor
   · intro h

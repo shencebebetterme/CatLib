@@ -86,16 +86,21 @@ theorem ss_at (a : Aligned f δ) (q : Ordered r 4 →* Ordered r n)
   change ρ g * ρ (σ (extend q z)) = ρ (extend q (δ z)) * ρ g
   rw [← map_mul,← map_mul,intertwines a q t]
 
+theorem packet_edges (a : Aligned f δ) (t : Testing κ p r n D f σ)
+    (c : PlaceContinuous κ.toRingHom ρ) (Q : Packets n) :
+    EdgeSemisimple (discrete (ρ.comp σ.toMonoidHom)) Q ↔ EdgeSemisimple (discrete ρ) Q := by
+  obtain ⟨m,b⟩ := turns t Q
+  constructor <;> intro s i j k e
+  · exact (ss_at a _ (b.side ⟨(i,j,k),e⟩) c).mp (s e)
+  exact (ss_at a _ (b.side ⟨(i,j,k),e⟩) c).mpr (s e)
+
 variable {D₅ : Pencil.Chart Growth.first (GroupOf r 5)} {σ₅ : GroupOf r 5 →ₜ* GroupOf r 5}
   {R : Representation ℂ (GroupOf r 5) V}
 
 theorem edges (a : Aligned f δ) (t : Testing κ p r 5 D₅ f σ₅) (c : PlaceContinuous κ.toRingHom R) :
     EdgeSemisimple (discrete (R.comp σ₅.toMonoidHom)) Five.chart ↔
-      EdgeSemisimple (discrete R) Five.chart := by
-  obtain ⟨m,b⟩ := five_turns t
-  constructor <;> intro s i j k e
-  · exact (ss_at a _ (b.side ⟨(i,j,k),e⟩) c).mp (s e)
-  exact (ss_at a _ (b.side ⟨(i,j,k),e⟩) c).mpr (s e)
+      EdgeSemisimple (discrete R) Five.chart :=
+  packet_edges a t c Five.chart
 
 end Move
 

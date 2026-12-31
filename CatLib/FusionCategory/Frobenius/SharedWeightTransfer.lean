@@ -4,8 +4,7 @@ Authors: shence
 Created: 2027-01-01 03:38:13 +08:00
 -/
 module
-public import CatLib.FusionCategory.Frobenius.OrbitDefects
-public import CatLib.FusionCategory.Frobenius.WeightedLifts
+public import CatLib.FusionCategory.Frobenius.GenericWeightEquations
 
 /-! # Specialization of one weight shared by every solution
 
@@ -45,29 +44,8 @@ def columns (L : I → X →ₗ[ℂ] Z) (B : U →ₗ[ℂ] Y)
 theorem feasible_iff (L : I → X →ₗ[ℂ] Z) (B : U →ₗ[ℂ] Y)
     (C : G → X →ₗ[ℂ] Y) (D : X →ₗ[ℂ] Y) :
     Feasible L B C D ↔ D ∈ Submodule.span ℂ (range (columns L B C)) := by
-  have e : range (columns L B C) = range C ∪ range (defects L B) := by
-    ext x
-    constructor
-    · rintro ⟨g|i,rfl⟩
-      · exact Or.inl (mem_range_self g)
-      exact Or.inr (mem_range_self i)
-    rintro (⟨g,rfl⟩|⟨i,rfl⟩)
-    · exact ⟨.inl g,rfl⟩
-    exact ⟨.inr i,rfl⟩
-  have ap (μ : Hodge.Weighted.Weights G) (x : X) :
-      lift μ C x = lift μ (fun g => C g x) := lift_map μ C (LinearMap.applyₗ x)
-  rw [e,Submodule.span_union,Submodule.mem_sup]
-  constructor
-  · rintro ⟨μ,h⟩
-    refine ⟨_,lift_mem_span μ C,D - lift μ C,(defects_iff ..).mpr ?_,by abel⟩
-    intro x hx
-    obtain ⟨u,w⟩ := h x hx
-    exact ⟨u,by rw [LinearMap.sub_apply,ap,w,add_sub_cancel_left]⟩
-  rintro ⟨M,m,N,n,rfl⟩
-  obtain ⟨a,h⟩ := Finsupp.mem_span_range_iff_exists_finsupp.mp m
-  refine ⟨weight a,fun x hx => ?_⟩
-  obtain ⟨u,k⟩ := (defects_iff ..).mp n x hx
-  exact ⟨u,by rw [LinearMap.add_apply,k,← ap,(weighted_sum a C).trans h]⟩
+  unfold Feasible
+  exact (exists_congr (fun μ => (solves_defects μ L B C D).symm)).trans solves_iff
 
 theorem feasible_transfer (L : Point κ → I → X →ₗ[ℂ] Z)
     (B : Point κ → U →ₗ[ℂ] Y) (C : Point κ → G → X →ₗ[ℂ] Y) (D : Point κ → X →ₗ[ℂ] Y)

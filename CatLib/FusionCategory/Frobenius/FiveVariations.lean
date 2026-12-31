@@ -38,16 +38,10 @@ variable {D₅ : Pencil.Chart Growth.first (GroupOf r 5)} {σ₅ : GroupOf r 5 �
 theorem iterate (hr : 0 < r) (a : Aligned f δ) (t : Testing κ p r 5 D₅ f σ₅)
     (c : PlaceContinuous κ.toRingHom R) (h : ¬ AtPlace κ (discrete R)) (j : ℕ) :
     ¬ AtPlace κ (translate σ₅ R j) := by
-  induction j with
-  | zero => exact h
-  | succ j ih =>
-    have e : Pencil.power σ₅.toMonoidHom (j+1) =
-        (Pencil.power σ₅.toMonoidHom j).comp σ₅.toMonoidHom := by
-      apply MonoidHom.ext
-      intro x
-      rw [Pencil.power_iterate,MonoidHom.comp_apply,Pencil.power_iterate,iterate_succ_apply]
-    rw [translate,e]
-    exact fun b => ih (reflect hr a t (Orbit.cont c σ₅ j ⟨j,by omega⟩) b)
+  rintro ⟨e,μ,b,k⟩
+  have u : LocalSolution κ μ Five.chart (translate σ₅ R j) := ⟨e,b,k⟩
+  have v := u.iterate hr a t c
+  exact h ⟨v.edge,_,v.basic,v.solve⟩
 
 def LocalType (A B : Representation ℂ (Ordered r 5) V) : Prop :=
   B.IsSemisimpleRepresentation ∧

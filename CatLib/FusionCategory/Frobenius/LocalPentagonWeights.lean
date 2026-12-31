@@ -23,16 +23,16 @@ set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 670000
 
 open groupCohomology Sphere Hodge Hodge.Weighted
-variable {r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r 5) V}
+variable {r n : ℕ} {Q : Packets n} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r n) V}
   {μ ν : Hodge.Weighted.Weights (Ordered r 4)}
 
-open External
+open External Association.Move
 
 
 abbrev Direction := Side × Bool
 
-def route (r : ℕ) (i : Direction) := (side r i.1).comp (orient r i.2)
+def route (Q : Packets n) (r : ℕ) (i : Direction) := (onSide Q r i.1).comp (orient r i.2)
 
 def endpoint (r : ℕ) : Bool → Ordered r 4
   | false => Four.zero r
@@ -51,40 +51,40 @@ theorem extend_endpoints {w z : V}
   exact funext fun g => le (Subgroup.mem_top g)
 
 omit [FiniteDimensional ℂ V] in
-theorem route_ss (e : EdgeSemisimple ρ Five.chart) (i : Direction) :
-    Representation.IsSemisimpleRepresentation (ρ.comp (route r i)) := by
+theorem route_ss (e : EdgeSemisimple ρ Q) (i : Direction) :
+    Representation.IsSemisimpleRepresentation (ρ.comp (route Q r i)) := by
   rcases i with ⟨j,_|_⟩
   · exact e j.2
-  exact Four.ss_reverse (fun _ : Unit => ρ.comp (side r j)) () (e j.2)
+  exact Four.ss_reverse (fun _ : Unit => ρ.comp (onSide Q r j)) () (e j.2)
 
-structure FaceConditions (μ : Hodge.Weighted.Weights (Ordered r 4))
-    (ρ : Representation ℂ (Ordered r 5) V) : Prop where
+structure FaceConditions (Q : Packets n) (μ : Hodge.Weighted.Weights (Ordered r 4))
+    (ρ : Representation ℂ (Ordered r n) V) : Prop where
   start : ∀ (b : cocycles₁ (Rep.of ρ)) (i : Direction),
-    diff ρ (lift μ (fun g => b (route r i g))) (route r i (Four.zero r)) =
-      b (route r i (Four.zero r))
+    diff ρ (lift μ (fun g => b (route Q r i g))) (route Q r i (Four.zero r)) =
+      b (route Q r i (Four.zero r))
   solve : ∀ (z : V) (i : Direction) (j : Bool),
-    let τ := ρ.comp (route r i)
+    let τ := ρ.comp (route Q r i)
     diff τ (lift μ (diff τ z)) (endpoint r j) = diff τ z (endpoint r j)
-  corners : ∀ b : cocycles₁ (Rep.of ρ), ∃ u, Corners μ ρ b u
+  corners : ∀ b : cocycles₁ (Rep.of ρ), ∃ u, AtCorners Q μ ρ b u
 
 theorem FaceConditions.adjust (hr : 0 < r) (h : Hodge.Weighted.System ν V)
-    (e : EdgeSemisimple ρ Five.chart) (k : FaceConditions μ ρ) :
+    (e : EdgeSemisimple ρ Q) (k : FaceConditions Q μ ρ) :
     Hodge.Weighted.System (Correction.adjust μ ν) V ∧
-    ∀ b : cocycles₁ (Rep.of ρ), ∃ u, Corners (Correction.adjust μ ν) ρ b u := by
+    ∀ b : cocycles₁ (Rep.of ρ), ∃ u, AtCorners Q (Correction.adjust μ ν) ρ b u := by
   refine ⟨Correction.system h μ,fun b => ?_⟩
   obtain ⟨u,m⟩ := k.corners b
   have keep (i : Direction) :
-      lift (Correction.adjust μ ν) (fun g => b (route r i g)) =
-        lift μ (fun g => b (route r i g)) :=
+      lift (Correction.adjust μ ν) (fun g => b (route Q r i g)) =
+        lift μ (fun g => b (route Q r i g)) :=
     Correction.preserve hr h (route_ss e i) (Boundary.restrict b _) (k.start b i)
-      (fun z => extend_endpoints (σ := ρ.comp (route r i)) (k.solve z i))
+      (fun z => extend_endpoints (σ := ρ.comp (route Q r i)) (k.solve z i))
   refine ⟨u,fun f => ⟨(m f).1,(m f).2.1,?_⟩⟩
   exact (m f).2.2.trans (congrArg₂ (· - ·) (keep (f,false)).symm (keep (f,true)).symm)
 
 theorem conditions (h : Hodge.Weighted.System μ V)
-    (e : EdgeSemisimple ρ Five.chart)
-    (k : ∀ b : cocycles₁ (Rep.of ρ), ∃ u, Corners μ ρ b u) :
-    FaceConditions μ ρ :=
+    (e : EdgeSemisimple ρ Q)
+    (k : ∀ b : cocycles₁ (Rep.of ρ), ∃ u, AtCorners Q μ ρ b u) :
+    FaceConditions Q μ ρ :=
   ⟨fun b i => h.start _ (route_ss e i) (Boundary.restrict b _),
     fun z i j => congrFun (h.norm _ (route_ss e i) z).solve (endpoint r j),k⟩
 
@@ -93,19 +93,11 @@ open External.Companion External.Companion.Weights Association
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {κ : ℂ ≃+* PadicAlgCl ℓ}
 
-theorem FaceConditions.at_place (κ : ℂ ≃+* PadicAlgCl ℓ) (hr : 0 < r)
-    (e : EdgeSemisimple ρ Five.chart) (k : FaceConditions μ ρ) :
-    Move.AtPlace κ ρ := by
-  obtain ⟨ν,w⟩ := Growth.Coordinates.all_ranks hr κ id
-  obtain ⟨v,u⟩ := k.adjust hr (w.system hr V) e
-  exact ⟨e,_,Move.basic_of_system κ v,u⟩
-
-theorem at_place_iff (hr : 0 < r) (h : PlaceBounded κ.toRingHom ρ) :
-    Move.AtPlace κ ρ ↔ EdgeSemisimple ρ Five.chart ∧
-      ∃ μ : Hodge.Weighted.Weights (Ordered r 4), FaceConditions μ ρ := by
+theorem of_basic (a : Move.Basic κ μ V) (e : EdgeSemisimple ρ Q)
+    (h : PlaceBounded κ.toRingHom ρ)
+    (f : ∀ b : cocycles₁ (Rep.of ρ), ∃ u, AtCorners Q μ ρ b u) :
+    FaceConditions Q μ ρ := by
   have := ordered_fg r 4
-  refine ⟨?_,fun ⟨e,_,k⟩ => k.at_place κ hr e⟩
-  rintro ⟨e,μ,a,f⟩
   have sol (τ : Representation ℂ (Ordered r 4) V) (s : τ.IsSemisimpleRepresentation)
       (l : PlaceBounded κ.toRingHom τ) :
       (∀ b : cocycles₁ (Rep.of τ), diff τ (lift μ b.val) (Four.zero r) = b (Four.zero r)) ∧
@@ -116,7 +108,26 @@ theorem at_place_iff (hr : 0 < r) (h : PlaceBounded κ.toRingHom ρ) :
     obtain ⟨B,k,y⟩ := extend_cocycle c b
     rw [show b = Boundary.restrict B (External.Companion.incl _) from Subtype.ext (funext y).symm]
     exact a.start π c m B k
-  have j (i) := sol _ (route_ss e i) (h.comp (route r i))
-  exact ⟨e,μ,fun b i => (j i).1 (Boundary.restrict b _),
+  have j (i) := sol _ (route_ss e i) (h.comp (route Q r i))
+  exact ⟨fun b i => (j i).1 (Boundary.restrict b _),
     fun z i k => congrFun ((j i).2 z).solve (endpoint r k),f⟩
+
+section
+variable {ρ : Representation ℂ (Ordered r 5) V}
+
+theorem FaceConditions.at_place (κ : ℂ ≃+* PadicAlgCl ℓ) (hr : 0 < r)
+    (e : EdgeSemisimple ρ Five.chart) (k : FaceConditions Five.chart μ ρ) :
+    Move.AtPlace κ ρ := by
+  obtain ⟨ν,w⟩ := Growth.Coordinates.all_ranks hr κ id
+  obtain ⟨v,u⟩ := k.adjust hr (w.system hr V) e
+  exact ⟨e,_,Move.basic_of_system κ v,u⟩
+
+theorem at_place_iff (hr : 0 < r) (h : PlaceBounded κ.toRingHom ρ) :
+    Move.AtPlace κ ρ ↔ EdgeSemisimple ρ Five.chart ∧
+      ∃ μ : Hodge.Weighted.Weights (Ordered r 4), FaceConditions Five.chart μ ρ := by
+  refine ⟨?_,fun ⟨e,_,k⟩ => k.at_place κ hr e⟩
+  rintro ⟨e,μ,a,f⟩
+  exact ⟨e,μ,of_basic a e h f⟩
+
+end
 end CatLib.Frobenius.Growth.Torus

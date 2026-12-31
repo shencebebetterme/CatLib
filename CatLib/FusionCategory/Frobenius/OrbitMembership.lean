@@ -72,17 +72,31 @@ theorem rank_test [FiniteDimensional ℂ X] (u : I → X) (x : X) :
   rw [Submodule.eq_of_le_of_finrank_eq le e]
   exact Submodule.subset_span ⟨none,rfl⟩
 
-theorem membership [FiniteDimensional ℂ X] {u : Point κ → I → X} {x : Point κ → X}
+theorem generic_test [FiniteDimensional ℂ X] {u : Point κ → I → X} {x : Point κ → X}
     (h : ∀ i, Varies (fun φ => u φ i)) (a : Varies x) :
-    ∃ m χ, x (atTime κ m) ∈ Submodule.span ℂ (range (u (atTime κ m))) ↔
-      x (atRoots κ χ) ∈ Submodule.span ℂ (range (u (atRoots κ χ))) := by
+    ∃ P : Prop, Generic fun φ => x φ ∈ Submodule.span ℂ (range (u φ)) ↔ P := by
   have k (i : Option I) : Varies (fun φ => appendVector (u φ) (x φ) i) := by
     cases i
     · exact a
     exact h _
-  obtain ⟨_,p⟩ := rank_open (u := u) h
-  obtain ⟨_,q⟩ := rank_open (u := fun φ => appendVector (u φ) (x φ)) k
-  obtain ⟨m,χ,⟨b,c⟩,d,e⟩ := (p.and q).pair
-  exact ⟨m,χ,by rw [rank_test,rank_test,b,c,d,e]⟩
+  obtain ⟨d,p⟩ := rank_open (u := u) h
+  obtain ⟨e,q⟩ := rank_open (u := fun φ => appendVector (u φ) (x φ)) k
+  exact ⟨d=e,(p.and q).mono fun φ t => by rw [rank_test,t.1,t.2]⟩
+
+theorem membership [FiniteDimensional ℂ X] {u : Point κ → I → X} {x : Point κ → X}
+    (h : ∀ i, Varies (fun φ => u φ i)) (a : Varies x) :
+    ∃ m χ, x (atTime κ m) ∈ Submodule.span ℂ (range (u (atTime κ m))) ↔
+      x (atRoots κ χ) ∈ Submodule.span ℂ (range (u (atRoots κ χ))) := by
+  obtain ⟨_,t⟩ := generic_test (u := u) h a
+  obtain ⟨m,χ,b,c⟩ := t.pair
+  exact ⟨m,χ,b.trans c.symm⟩
+
+theorem generic_membership [FiniteDimensional ℂ X] {u : Point κ → I → X} {x : Point κ → X}
+    (h : ∀ i, Varies (fun φ => u φ i)) (a : Varies x)
+    (e : ∀ χ, x (atRoots κ χ) ∈ Submodule.span ℂ (range (u (atRoots κ χ)))) :
+    Generic fun φ => x φ ∈ Submodule.span ℂ (range (u φ)) := by
+  obtain ⟨_,t⟩ := generic_test (u := u) h a
+  obtain ⟨_,χ,_,y⟩ := t.pair
+  exact t.mono fun _ k => k.mpr (y.mp (e χ))
 
 end CatLib.Frobenius.Growth.Torus

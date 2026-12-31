@@ -13,14 +13,15 @@ public import CatLib.FusionCategory.Frobenius.AperiodicTests
 @[expose] public section
 noncomputable section
 namespace CatLib.Frobenius.Growth.Torus
+open Association.Move
 open Module Filter Topology Function Set
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 670000
 
 open groupCohomology Sphere Hodge Hodge.Weighted
-variable {r : ℕ} {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
-  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r 5) V}
+variable {r n : ℕ} (Q : Packets n) {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
+  {σ : Representation ℂ (Ordered r 4) V} {ρ : Representation ℂ (Ordered r n) V}
   {μ ν : Hodge.Weighted.Weights (Ordered r 4)}
 
 open External
@@ -31,62 +32,67 @@ namespace Table
 local instance : Fintype Side := Fintype.ofFinite _
 
 variable {ℓ : ℕ} [Fact ℓ.Prime] {κ : ℂ ≃+* PadicAlgCl ℓ}
-  {R : Point κ → Representation ℂ (Ordered r 5) V} {S : Set (Ordered r 5)}
+  {R : Point κ → Representation ℂ (Ordered r n) V} {S : Set (Ordered r n)}
 
 
-theorem varies_diff (h : VariesAction R) (g : Ordered r 5) {u : Point κ → V}
+theorem varies_diff (h : VariesAction R) (g : Ordered r n) {u : Point κ → V}
     (a : Varies u) : Varies (fun φ => diff (R φ) (u φ) g) :=
   (Varies.linear (f := fun φ => R φ g) (h g) a).sub a
 
+theorem varies_equations (a : Reader R S) (h : VariesAction R) (i) (v) : Varies (fun φ => equations a φ i v) :=
+  (a.varies (i.1*i.2) v.1).sub
+    ((Varies.linear (f := fun φ => R φ i.1) (h i.1) (a.varies i.2 v.1)).add
+      (a.varies i.1 v.1))
+
 theorem varies_coeff (a : Reader R S) (h : VariesAction R) (g : Ordered r 4)
-    (x : Input S V) : Varies (fun φ => coefficient a φ g x) := by
+    (x : Input S V) : Varies (fun φ => coefficient Q a φ g x) := by
   refine Varies.pi fun i => ?_
   rcases i with f|i
   · exact (Varies.const (0 : V)).prod ((Varies.const (0 : V)).prod
-      ((a.varies (side r f g) x.1).sub (a.varies (side r f (Four.turnPair r g)) x.1)))
-  let w := route r i
+      ((a.varies (onSide Q r f g) x.1).sub (a.varies (onSide Q r f (Four.turnPair r g)) x.1)))
+  let w := route Q r i
   have d := varies_diff h (w g) (Varies.const x.2)
   exact (varies_diff h (w (Four.zero r)) (a.varies (w g) x.1)).prod
     ((varies_diff h (w (Four.zero r)) d).prod (varies_diff h (w (Four.one r)) d))
 
 theorem varies_target (a : Reader R S) (h : VariesAction R) (v : Input S V) :
-    Varies (fun φ => rhs a φ v) := by
+    Varies (fun φ => rhs Q a φ v) := by
   refine Varies.pi fun i => ?_
   rcases i with f|i
-  · exact (a.varies (x r f) v.1).prod ((a.varies (y r f) v.1).prod (Varies.const (0:V)))
-  let w := route r i
+  · exact (a.varies (leftLoop Q r f) v.1).prod ((a.varies (rightLoop Q r f) v.1).prod (Varies.const (0:V)))
+  let w := route Q r i
   exact (a.varies (w (Four.zero r)) v.1).prod
     ((varies_diff h (w (Four.zero r)) (Varies.const v.2)).prod
       (varies_diff h (w (Four.one r)) (Varies.const v.2)))
 
 theorem varies_vertices (h : VariesAction R) (u : Flag → V) :
-    Varies (fun φ => vertices (R φ) u) := by
+    Varies (fun φ => vertices Q (R φ) u) := by
   refine Varies.pi fun i => ?_
   rcases i with f|i
-  · exact (varies_diff h (x r f) (Varies.const (u (Weighted.first f)))).prod
-      ((varies_diff h (y r f) (Varies.const (u (last f)))).prod
+  · exact (varies_diff h (leftLoop Q r f) (Varies.const (u (Weighted.first f)))).prod
+      ((varies_diff h (rightLoop Q r f) (Varies.const (u (last f)))).prod
         (Varies.const (u (last f) - u (Weighted.first f))))
   exact Varies.const (0 : V × V × V)
 
 open External.Companion External.Companion.Weights Association
 
 theorem transfer (h : VariesAction R) :
-    ∃ m χ, (∃ μ, FaceConditions μ (R (atTime κ m))) ↔
-      ∃ μ, FaceConditions μ (R (atRoots κ χ)) := by
-  have := ordered_fg r 5
+    ∃ m χ, (∃ μ, FaceConditions Q μ (R (atTime κ m))) ↔
+      ∃ μ, FaceConditions Q μ (R (atRoots κ χ)) := by
+  have := ordered_fg r n
   obtain ⟨S,gen,fin⟩ := Monoid.fg_iff.mp (Group.fg_iff_monoid_fg.mp this)
   have := fin.to_subtype
   obtain ⟨a⟩ := exists_reader h gen
-  have l (i) (v) : Varies (fun φ => equations a φ i v) :=
-    (a.varies (i.1*i.2) v.1).sub
-      ((Varies.linear (f := fun φ => R φ i.1) (h i.1) (a.varies i.2 v.1)).add
-        (a.varies i.1 v.1))
-  obtain ⟨m,χ,w⟩ := feasible_transfer (equations a) (fun φ => vertices (R φ))
-    (coefficient a) (rhs a) l (varies_vertices h) (varies_coeff a h) (varies_target a h)
-  exact ⟨m,χ,by rw [← feasible a,← feasible a]; exact w⟩
+  obtain ⟨m,χ,w⟩ := feasible_transfer (equations a) (fun φ => vertices Q (R φ))
+    (coefficient Q a) (rhs Q a) (varies_equations a h) (varies_vertices Q h) (varies_coeff Q a h) (varies_target Q a h)
+  exact ⟨m,χ,by rw [← feasible Q a,← feasible Q a]; exact w⟩
+
+section
+variable {ρ : Representation ℂ (Ordered r 5) V}
+  {R : Point κ → Representation ℂ (Ordered r 5) V}
 
 theorem finite (w : WeightedOrdered r 5) (hr : 0 < r)
-    (h : (range ρ).Finite) : ∃ μ, FaceConditions μ ρ := by
+    (h : (range ρ).Finite) : ∃ μ, FaceConditions Five.chart μ ρ := by
   have a : PeriodicComparison ρ := by
     by_contra k
     exact PeriodicComparison.infinite w k h
@@ -101,10 +107,11 @@ theorem finite (w : WeightedOrdered r 5) (hr : 0 < r)
 
 theorem torsion (w : WeightedOrdered r 5) (hr : 0 < r) (h : VariesAction R)
     (t : ∀ χ, (range (R (atRoots κ χ))).Finite) :
-    ∃ m μ, FaceConditions μ (R (atTime κ m)) := by
-  obtain ⟨m,χ,e⟩ := transfer h
+    ∃ m μ, FaceConditions Five.chart μ (R (atTime κ m)) := by
+  obtain ⟨m,χ,e⟩ := transfer Five.chart h
   exact ⟨m,e.mpr (finite w hr (t χ))⟩
 
+end
 end Table
 
 end CatLib.Frobenius.Growth.Torus
