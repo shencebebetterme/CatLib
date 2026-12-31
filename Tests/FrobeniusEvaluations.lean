@@ -4,7 +4,7 @@ Authors: shence
 Created: 2026-12-31 08:06:00 +08:00
 -/
 import CatLib.FusionCategory.Frobenius.EvaluationParameters
-import CatLib.FusionCategory.Frobenius.SimultaneousResidues
+import CatLib.FusionCategory.Frobenius.LimitDegrees
 import Lean.Util.CollectAxioms
 
 /-! Regression checks for descent of evaluation spaces. -/
@@ -31,7 +31,8 @@ run_cmd do
   for name in [``Evaluation.Recovered.coordinates, ``Evaluation.closed, ``Evaluation.closed_image,
       ``Evaluation.parameters, ``Evaluation.Equations.limit, ``Evaluation.uniform_of_parameters,
       ``Evaluation.power_expansion, ``Evaluation.Samples.equations, ``Evaluation.control,
-      ``Evaluation.Control.simultaneous] do
+      ``Evaluation.Control.simultaneous, ``Evaluation.ready_segment, ``Evaluation.divides_eventually,
+      ``Evaluation.unit_multiple] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

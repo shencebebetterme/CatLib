@@ -415,6 +415,35 @@ The resulting bound on the index and finite generation of the geometric
 fiber yield one neighborhood valid on all fibers. Induction along the
 sections gives the required congruence.
 
+### A trace congruence at the generic point
+
+There is also a [proof on the generic Galois group](../../integrations/gln/GenericCongruence.lean)
+of any principal affine open over a finite field. It assumes a continuous
+system with bounded, tame orders of inertia on curves. Its pure Frobenius
+classes have unit eigenvalues at the target place and their traces there
+lie in one totally bounded set.
+
+Suppose Frobenius elements tend to the identity along an ultrafilter.
+Their residue field actions eventually fix the reduction of each
+integral function. Thus in the limit they fix an
+[algebraically closed field of parameters](../../CatLib/FusionCategory/Frobenius/EvaluationParameters.lean)
+containing the point coordinates. Join each point to a fixed one by
+[a line](../../CatLib/FusionCategory/Frobenius/SegmentParameters.lean).
+The roots of the equation for the excluded hypersurface on that line
+give the extra marks. They too have limit values in this field.
+
+At fixed precision the traces on all curve companions admit
+[finite quotients of bounded order](../../integrations/gln/BoundedSystem.lean).
+For covers of the line of bounded degree and with the prescribed tame
+ramification, the [power equations](../../CatLib/FusionCategory/Frobenius/SimultaneousResidues.lean)
+for evaluations admit a uniform test on finitely many samples.
+The [divisor argument](../../integrations/gln/FrobeniusOnLines.lean)
+and [arithmetic descent](../../integrations/gln/LineCongruence.lean)
+then compare the traces at the two endpoints. At the fixed endpoint
+the [degree is eventually divisible](../../CatLib/FusionCategory/Frobenius/LimitDegrees.lean)
+by every prescribed positive integer. The unit eigenvalues give the
+congruence with the rank.
+
 ### Sections at punctures
 
 The [tangential version](../../integrations/gln/TangentialTower.lean)

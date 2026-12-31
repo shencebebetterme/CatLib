@@ -76,6 +76,7 @@ STAGES = {
         "OrdersOnCurves", "LineLocations", "MarkedCover", "CurveValues", "SeparatingFunctions", "UnramifiedLift", "FrobeniusOnLines",
         "FiniteGaloisChange", "ConstantLine", "LineRamification", "LineFrobenius", "LineLift", "FiniteLineQuotients",
         "ControlledCompanion", "LineExceptions", "LineSpecialization", "BoundedSystem", "LineCongruence",
+        "SegmentCongruence", "PointPairs", "FixedAnchor", "TraceLimits", "GenericLimits", "GenericCongruence",
     ]),
 }
 FLAGS = [

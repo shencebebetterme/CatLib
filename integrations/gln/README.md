@@ -271,6 +271,12 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   The [resulting tests](ChartCurves.lean) need no separate comparisons
   of local inertia. The two towers and comparison on covers are still
   needed to apply this method to braid groups.
+* [GenericCongruence](GenericCongruence.lean) proves the trace estimate
+  near the identity of the generic Galois group without a tower. It uses
+  [tame covers of a line](FrobeniusOnLines.lean), [bounded arithmetic
+  quotients](LineCongruence.lean) and [limits of point lifts](GenericLimits.lean).
+  The proof and hypotheses are described in the
+  [arithmetic guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#a-trace-congruence-at-the-generic-point).
 * [GeometricTests](GeometricTests.lean) gives
   `theorem11_of_geometric_tests`. It derives the [chart tests](GeometricCharts.lean)
   from a geometric comparison compatible with Frobenius up to
