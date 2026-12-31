@@ -94,6 +94,7 @@ STAGES = {
         "ConfigurationIntegrality",
         "CyclicVanishing", "SimpleNormalization", "NormalizedPurity", "MarkedWeights", "QuotientGap", "CyclicSplitting",
         "MarkedTripod", "TripodCentralizer", "TripodFrobenius",
+        "SmallTeichmuller", "MarkedCongruence",
     ]),
 }
 FLAGS = [
