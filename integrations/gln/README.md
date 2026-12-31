@@ -67,6 +67,12 @@ same choice works on arbitrary finite images and semisimple systems
 with rigid simple summands. See the [ordered cohomology guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/OrderedCohomology.md)
 for the more general return condition and the remaining universal questions.
 
+[NumberFields](NumberFields.lean) reduces those questions to coefficients
+in number fields. For the boundary test a single braid lifts both branches,
+and [Frobenius respects changes of marking](OrderedReorders.lean) up to pure
+conjugation. A counterexample would force infinitely many trace values at
+one fixed word among failures with the same local conjugacy classes.
+
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The [braid comparison](BraidComparison.lean)
@@ -486,7 +492,7 @@ independent cohomology applications.
 
 ```lean
 import integrations.gln.ModuleCategories
-import integrations.gln.UniformCohomology
+import integrations.gln.NumberFields
 
 open CatLib CatLib.Frobenius CategoryTheory
 
@@ -504,6 +510,8 @@ example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
 #print axioms Gln.rigid_pentagon
 #print axioms Gln.rigid_boundary
 #print axioms Gln.uniform_diagonal
+#print axioms Gln.number_pentagon_iff
+#print axioms Gln.remaining_discrete_iff
 ```
 
 ```sh

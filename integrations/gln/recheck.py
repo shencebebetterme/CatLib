@@ -30,6 +30,9 @@ THEOREMS = (
     "adjoint_of_failure", "remaining_of_aperiodic",
     "uniform_ordered", "recurrent_chambers", "chambers_at_place",
     "uniform_sections", "uniform_diagonal",
+    "infinite_fan_traces", "infinite_face_traces", "infinite_number_traces",
+    "number_pentagon_iff", "remaining_numbers_iff", "remaining_discrete_iff",
+    "ordered_discrete_iff",
 )
 
 
@@ -53,7 +56,7 @@ def main():
         print(f"Exporting {len(names)} results with their dependencies", flush=True)
         with export.open("wb") as out:
             subprocess.run([tools / "leanexport", "integrations.gln.ModuleCategories",
-                            "integrations.gln.UniformCohomology", "--", *names],
+                            "integrations.gln.NumberFields", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
         if not export.stat().st_size:
             raise RuntimeError("empty Lean export")

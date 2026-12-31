@@ -110,6 +110,8 @@ STAGES = {
         "OrderedCohomology",
         "PeriodicCohomology",
         "UniformCohomology",
+        "OrderedReorders",
+        "NumberFields",
     ]),
 }
 FLAGS = [
