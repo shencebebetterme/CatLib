@@ -44,6 +44,11 @@ divisibility by the uniformizer in the lifted chart ring.
 the effective deck groups for compatible actions fixing the specified
 coordinate powers. The [inertia test](../../CatLib/FusionCategory/Frobenius/ChartInertia.lean)
 specializes a stabilizer along a reduction of a point.
+[OpenLifting](OpenLifting.lean) selects a chart using a valuation,
+proves freeness of the action off the boundary, and proves that the
+lift of a cover with such charts is finite étale there. The
+[étaleness criterion](../../CatLib/FusionCategory/Frobenius/OrbitEtale.lean)
+uses a dual system for the trace pairing of a free finite action.
 Constructing the atlas for the braid comparison and identifying its
 finite covers are further steps.
 

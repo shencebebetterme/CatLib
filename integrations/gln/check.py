@@ -84,6 +84,7 @@ STAGES = {
         "FractionSections", "CechCorrections", "GradedGenerators", "ChartFractions", "BoundedSections", "SerreLifting",
         "SectionRelations", "RationalCorrections", "HighSections", "AlgebraicCharts",
         "LiftedCovers",
+        "OpenLifting",
     ]),
 }
 FLAGS = [
