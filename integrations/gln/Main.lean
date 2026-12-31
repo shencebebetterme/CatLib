@@ -69,7 +69,7 @@ end
 theorem configuration (h : PeriodicInput) : Sphere.ConfigurationIntegrality :=
   Sphere.configuration_of_finite_fields (periodic_of_LC purityMain_LC h)
 
-theorem theorem11 (arithmetic : PeriodicInput) (three : RemainingCenterBraids)
+theorem theorem11_of_periodic_input (arithmetic : PeriodicInput) (three : RemainingCenterBraids)
     (sec : ∀ r, 3 ≤ r → PentagonTests r)
     (inj : ∀ n r, 6 ≤ n → 3 ≤ r → RemainingBoundary n r) : Palcoux.Theorem11 :=
   Palcoux.theorem11_standard_of_finite_fields (periodic_of_LC purityMain_LC arithmetic)
@@ -81,7 +81,7 @@ run_cmd do
       ``LocalFactors.rank, ``LocalFactors.dimensions, ``LocalFactors.preserve,
       ``LocalFactors.inertia, ``LocalFactors.transfer_rank, ``FiniteTame.wild,
       ``ZetaBound.of_genus, ``curveTheorems, ``trace_field, ``tests_of_curves,
-      ``theorem11] do
+      ``theorem11_of_periodic_input] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
