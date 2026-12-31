@@ -20,10 +20,11 @@ or a reduction with explicit hypotheses.
 
 * **A question answered.** [Basak and Gelaki, Questions 3.4 and 3.12](P20220215_Basak_Gelaki_FiniteFactorizations/README.md)
   give two examples where the Lean development proves statements posed as questions.
-* **A theorem with inputs.** [Burciu, Palcoux and Shen](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md)
-  separate unconditional divisibility results from a general reduction with four
-  geometric inputs. The [arithmetic guide](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md)
-  and [optional function-field build](../integrations/gln/README.md) trace these dependencies.
+* **An arithmetic proof.** The [separate GLN build](../integrations/gln/README.md)
+  proves the main results of [Burciu, Palcoux and Shen](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md).
+  The [proof guide](P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md)
+  explains how the arithmetic argument supplies the cohomology statements
+  needed in the general case.
 * **A source comparison.** The [expansion tracker](../docs/papers/Expansion.md) records
   source corrections, hypotheses, remaining gaps and commands for auditing individual readers.
 

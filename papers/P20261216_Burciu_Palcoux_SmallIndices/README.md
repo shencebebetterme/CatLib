@@ -16,7 +16,7 @@ The original theorem names follow [Frobenius divisibility v3](../P20261213_Burci
 | Proposition 5.2 and Corollary 5.3 | `Local.proposition10_8` gives Galois conjugacy for sums through four. `Local.corollary10_9_categorical` and `Local.corollary10_9_fp_iff` cover subcategory indices through five. |
 | Theorem 6.1 | `theorem12_1` handles connected Frobenius algebras. `index_of_semisimple_regular` needs only the two regular modules to be semisimple. Both use the same restriction matrix and allow any unital algebra map. `theorem12_1_realization` realizes every value below four. |
 | Corollary 6.2 | `corollary12_2` gives well-ordering and the topological conclusions for subsets of the common index set. |
-| Corollary 12.1 | `Linking.Induction.equation10_6` gives the equality. Its integrality and `Local.corollary10_7_simple_of_references` use the geometric inputs of the [divisibility paper](../P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md). |
+| Corollary 12.1 | `Linking.Induction.equation10_6` gives the equality. The [GLN applications](../../integrations/gln/ModuleCategories.lean) `Gln.equation10_6_integral` and `Gln.corollary10_7_simple` give the integrality statements without extra hypotheses. |
 
 For example, the FP quotient of Proposition 4.2 is the normalized mass of one component for the two-sided action. Summing the squares of the simple dimensions identifies the squared normalization factor at the unit with the global FP dimension. The general mass theorem then gives integrality and the restriction below four simultaneously.
 

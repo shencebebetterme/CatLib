@@ -286,7 +286,8 @@ dimension ratio below four in the discrete series $4\cos^2(\pi/n)$ for integers 
 
 The [Frobenius divisibility reader](../results/FrobeniusDivisibility.lean) also covers local
 masses and the well-ordering of index values. The [proof guide](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md)
-lists the four geometric inputs used in the general divisibility reduction.
+describes the reference hypotheses and links to the separate
+[arithmetic proof](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md) of general divisibility.
 
 ### Frobenius spectra from asymptotic traces
 
@@ -318,7 +319,9 @@ insert any polynomial in $z$ into the sum. Lagrange interpolation isolates a sin
 eigenvalue, even on the boundary $|z|=R$. This lets the [rigidity argument](../CatLib/FusionCategory/Frobenius/SimpleWeights.lean)
 compare leading weights without knowing the entire error term. The
 [arithmetic guide](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md)
-records which geometric inputs the general divisibility theorem still requires.
+derives configuration integrality and the first braid splitting result.
+The [full proof](../integrations/gln/FrobeniusDivisibility.lean) uses the same
+arithmetic action to establish compatible periods and boundary detection.
 
 ## Pivotal structures
 

@@ -1,6 +1,6 @@
 # Configuration spaces and the companion argument in §4
 
-[Lean reader](Main.lean) · [Main proof guide](README.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
+[Lean reader](Main.lean) · [Main proof guide](README.md) · [From weights to Theorem 1.1](WeightedProof.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
 
 The [optional gln build](../../integrations/gln/README.md#reproduce) proves
 [`Gln.configuration_integrality`](../../integrations/gln/ConfigurationIntegrality.lean)
@@ -13,15 +13,13 @@ stable finitely generated abelian subgroup spanning the representation.
 [Three-strand semisimplicity](../../integrations/gln/CenterBraids.lean)
 also holds without additional assumptions. The [proof](#three-strands-from-a-marked-frobenius)
 uses a different application of gln's results on Galois actions and weights.
-Thus `Gln.theorem11_of_hodge_boundary` needs only
-[`PentagonTests` and `RemainingBoundary`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean).
-The same two hypotheses give all three ratios in Theorem 1.1 via
-`Gln.theorem11_intrinsic_of_hodge_boundary`, in arbitrary universes.
-With ordinary CatLib imports,
-`Palcoux.theorem11_standard_of_finite_fields` also takes
-[`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
-The gln proof constructs the needed companions, compares cohomology and
-establishes [comparison on covers](#comparison-on-covers).
+The [ordered action](../../integrations/gln/OrderedWeights.lean)
+then gives [compatible primitives](WeightedProof.md) for all markings
+of the diagonal, proving the pentagon and detection needed in §4.
+[`Gln.theorem11_intrinsic`](../../integrations/gln/FrobeniusDivisibility.lean)
+gives all three ratios of Theorem 1.1 without further conditions, in
+arbitrary universes. The arithmetic proof constructs the companions,
+compares cohomology and establishes [comparison on covers](#comparison-on-covers).
 
 ## From configurations to disk words
 
@@ -1243,7 +1241,9 @@ Applying it to spherical centers supplies the full remaining trace test.
 ## The two cohomology questions
 
 The arithmetic word pentagon above is an identity in a profinite
-group. The separate [five-point test](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
+group. For the diagonal systems, [periods from the same primitives](WeightedProof.md#the-two-cohomology-conclusions)
+turn that identity into the required equality of periods and yield
+detection of cohomology. The separate [five-point test](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
 asks for compatible primitives of twisted cocycles. For any positive
 level, [`Hodge.Weighted.finite_iff`](../../CatLib/FusionCategory/Frobenius/FinitePentagon.lean)
 is an equivalent formulation. It requires semisimplicity on the edges
@@ -1254,7 +1254,10 @@ $10\dim V$, impose the [commutant equations](../../CatLib/FusionCategory/Frobeni
 and match endpoint and corner values. The [common choice proof](../../CatLib/FusionCategory/Frobenius/WeightedPentagon.lean)
 explains why separate solutions suffice even though the original
 representatives must be natural in the coefficient system.
-Solvability in general and higher boundary detection remain open here.
+Solvability and higher boundary detection for arbitrary systems remain
+open here. They are the hypotheses of the alternative
+`Gln.theorem11_of_hodge_boundary`. The [proof of Theorem 1.1](../../integrations/gln/FrobeniusDivisibility.lean)
+uses neither universal statement.
 
 ## Checks
 
@@ -1291,7 +1294,16 @@ back to positive characteristic. The [cyclic weights](../../Tests/FrobeniusCycli
 [regular braids](../../Tests/FrobeniusRegularBraids.lean),
 [three-strand](../../Tests/FrobeniusThreeStrands.lean) and
 [five-point](../../Tests/FrobeniusIntrinsicPentagon.lean) clients check
-the other reductions. These clients and the final gln checks for
-[integrality](../../integrations/gln/ConfigurationIntegrality.lean) and
-[center braids](../../integrations/gln/CenterBraids.lean)
-reject axioms outside the usual Lean foundations.
+the other reductions.
+
+The [ordered splitting](../../Tests/FrobeniusOrderedSplitting.lean),
+[cocycle weights](../../Tests/FrobeniusCocycleWeights.lean),
+[spectral primitives](../../Tests/FrobeniusSpectralPrimitives.lean),
+[rotation periods](../../Tests/FrobeniusRotationPeriods.lean),
+[simultaneous potentials](../../Tests/FrobeniusSimultaneousPotentials.lean),
+[marked periods](../../Tests/FrobeniusMarkedPeriods.lean),
+[weighted disks](../../Tests/FrobeniusWeightedDisks.lean) and
+[all braid degrees](../../Tests/FrobeniusWeightedBraids.lean) clients
+check the steps of the [arithmetic proof](WeightedProof.md).
+The [final GLN checks](../../integrations/gln/README.md#reproduce) reject
+axioms outside the usual Lean foundations.

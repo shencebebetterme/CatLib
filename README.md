@@ -184,11 +184,14 @@ field, trivial intersection forces the product of a simple from each to be simpl
 Equality in the Frobenius–Perron dimension bound then characterizes
 [exact factorization](docs/MathematicalHighlights.md#exact-factorization).
 
-The arithmetic work on Frobenius divisibility includes a
-[recovery theorem for asymptotic traces](docs/MathematicalHighlights.md#frobenius-spectra-from-asymptotic-traces).
+The [separate GLN build](integrations/gln/README.md#reproduce) proves
+[Frobenius divisibility](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md)
+for every complex fusion category. In particular, for each simple module over a
+finite-dimensional semisimple complex quasi-Hopf algebra, the module dimension
+[divides the algebra dimension](integrations/gln/Consequences.lean).
+The arithmetic argument includes a [recovery theorem for asymptotic traces](docs/MathematicalHighlights.md#frobenius-spectra-from-asymptotic-traces).
 For a finite spectrum, an error of order $o(R^n)$ leaves every coefficient at
-modulus $R$ or above uniquely determined. The [paper guide](papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/README.md)
-separates these proofs from the geometric inputs to the general reduction.
+modulus $R$ or above uniquely determined.
 
 ## Try CatLib
 

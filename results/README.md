@@ -49,7 +49,7 @@ records exactly which structures each equivalence preserves.
 | [Classification by dimension](DimensionAndSolvability.lean) | The Ising exception at dimension four, prime-power nilpotence and the categorical Burnside theorem |
 | [Spectral methods](SpectralMethods.lean) | Bounds from eigenvalues, traces and moments |
 | [Arithmetic of dimensions](ArithmeticOfDimensions.lean) | Galois action, formal codegrees, d-numbers and divisibility criteria |
-| [Frobenius divisibility and indices](FrobeniusDivisibility.lean) | Hypotheses of the general reduction, local masses, the seven subcategory indices up to five and the Jones spectrum |
+| [Frobenius divisibility and indices](FrobeniusDivisibility.lean) | [Arithmetic proof](../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/WeightedProof.md), local masses, the seven subcategory indices up to five and the Jones spectrum |
 | [Subfactors](Subfactors.lean) | Finite-index bases, the Jones index and values below four |
 
 ## Centers and modularity
