@@ -19,7 +19,7 @@ open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     [IsIntegrallyClosed (MvPolynomial J k)]
     {π : (NormalExtension.generic (MvPolynomial J k)).G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -64,7 +64,7 @@ def Precision (t : ℕ) [Fact t.Prime] [CharP k t] (D E : R₀) (π : (M₀).G �
       ∀ x y, IsConj (C.map x) (C.map y) →
         dist (ι (character τ x)) (ι (character τ y)) ≤ δ
 
-variable (T : System t D π κ ι ρ S r)
+variable (T : System t D π κ ι ρ S)
 
 include T in
 theorem System.precision (b : ∃ d, Nonempty (Point D t d)) (pos : 0 < δ) :

@@ -80,6 +80,11 @@ THEOREMS = (
     "FiniteTame.tame", "CurveTame.of_inertia",
     "CurveTame.wildFree", "LocalFactors.transfer_tame",
     "LocalFactors.transfer_tame_rank",
+    "controlled_tame", "CurveMap.primary",
+    "CurveMap.lift_inertia", "CurveMap.tame_quotient",
+    "CurveMap.test", "CurveMap.unipotent",
+    "CurveMap.tame", "slicing_of_tame",
+    "affine_tame_companion",
 )
 
 
@@ -108,6 +113,7 @@ def main():
                             "integrations.gln.MixedCohomology",
                             "integrations.gln.ModularAutomorphy", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
+                            "integrations.gln.AffineTameness",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

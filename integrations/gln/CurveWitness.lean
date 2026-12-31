@@ -22,7 +22,7 @@ open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     [IsIntegrallyClosed (MvPolynomial J k)]
     {π : (NormalExtension.generic (MvPolynomial J k)).G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -60,7 +60,7 @@ theorem good_node {d : ℕ+} (x : Point E t d) (le : D ∣ E)
   rw [Affine.pullback_value B.gen ev]
   exact ne_zero_of_dvd_ne_zero x.property (map_dvd _ le)
 
-variable (T : System t D π κ ι ρ S r)
+variable (T : System t D π κ ι ρ S)
 
 include T in
 theorem System.witness (le : D ∣ E) (nz : MvPolynomial.aeval f E ≠ 0)

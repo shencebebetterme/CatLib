@@ -19,7 +19,7 @@ namespace TameLine
 open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     {M : NormalExtension (MvPolynomial J k)} {π : M.G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -60,7 +60,7 @@ theorem Residual.powers (m : Residual M D d x g) {d' : ℕ+} {j : ℕ}
   | zero => rw [pow_zero,one_smul,pow_zero,pow_one]
   | succ j ih => rw [pow_succ',mul_smul,fr,ih,← pow_mul,pow_succ]
 
-variable (T : System t D π κ ι ρ S r)
+variable (T : System t D π κ ι ρ S)
 
 omit [Finite J] in
 include T in

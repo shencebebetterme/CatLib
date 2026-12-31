@@ -19,7 +19,7 @@ open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     [IsIntegrallyClosed (MvPolynomial J k)]
     {π : (NormalExtension.generic (MvPolynomial J k)).G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -30,7 +30,7 @@ local notation "R₀" => MvPolynomial J k
 local notation "M₀" => NormalExtension.generic R₀
 local notation "G₀" => FractionFieldGaloisGroup R₀
 local notation "S₀" => LocalSystemEquidistribution.Ab R₀
-variable {U : Type} {u : Ultrafilter U} (T : System t D π κ ι ρ S r)
+variable {U : Type} {u : Ultrafilter U} (T : System t D π κ ι ρ S)
 
 include T in
 theorem System.generic_near (b : ∃ d, Nonempty (Point D t d)) :

@@ -19,7 +19,7 @@ open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     [IsIntegrallyClosed (MvPolynomial J k)]
     {π : (NormalExtension.generic (MvPolynomial J k)).G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -37,7 +37,7 @@ def values (t : ℕ) [Fact t.Prime] [CharP k t] (u : (M₀).Unramified E q)
   {z | ∃ (d : ℕ+) (x : Point E t d), IsConj ((u.classes t).frob d x) a ∧
     ι (reading π ρ (evalPoint x)) = z}
 
-variable [Finite Q] [DiscreteTopology Q] (T : System t D π κ ι ρ S r)
+variable [Finite Q] [DiscreteTopology Q] (T : System t D π κ ι ρ S)
     (u : (NormalExtension.generic (MvPolynomial J k)).Unramified E q)
     (c : Continuous q) (onto : Function.Surjective q) (ne : E ≠ 0) (le : D ∣ E)
     (prec : Precision t D E π ι ρ q δ)

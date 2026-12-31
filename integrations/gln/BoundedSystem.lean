@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-31 08:42:24 +08:00
 -/
 import integrations.gln.LineSpecialization
+import integrations.gln.WildRestrictions
 
 /-! # Bounded quotients of all curve companions at one precision -/
 
@@ -18,22 +19,20 @@ namespace TameLine
 open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     {M : NormalExtension (MvPolynomial J k)} {π : M.G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
 
 structure System (t : ℕ) [Fact t.Prime] [CharP k t] (D : MvPolynomial J k) (π : M.G →* A)
     (κ : ℂ ≃+* PadicAlgCl p) (ι : ℂ ≃+* PadicAlgCl ℓ)
-    (ρ : Representation ℂ A V) (S : Set (PadicAlgCl ℓ)) (r : ℕ) : Prop where
+    (ρ : Representation ℂ A V) (S : Set (PadicAlgCl ℓ)) : Prop where
   cont : Continuous π
   un : M.Unramified D π
   padic : PlaceContinuous κ.toRingHom ρ
   hp : p ≠ t
   hl : ℓ ≠ t
-  pos : 0 < r
-  away : ¬t ∣ r
-  orders : M.CurveOrders D (ρ.asGroupHom.comp π) r
+  wild : M.TameCurves D t π ρ.asGroupHom
   closed : IsClosed S
   bounded : TotallyBounded S
   valid : ∀ d g, M.Occurs D t d g → Controlled ι.toRingHom S ρ (π g)⁻¹
@@ -62,7 +61,7 @@ theorem index_exists (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimension
   simpa only [inv_mul_cancel_right] using! (e _).mp a y
 
 namespace System
-variable (T : System t D π κ ι ρ S r) {F L : Type} [Field F] [Field L]
+variable (T : System t D π κ ι ρ S) {F L : Type} [Field F] [Field L]
     [Finite F] [CharP F t] [Algebra F L] {x : MvPolynomial J k →+* L}
 
 include T in
@@ -70,7 +69,7 @@ theorem companion (global : B.IsFunField F L) (nz : x D ≠ 0)
     (C : Specialization π x (Cl L)) :
     ∃ τ : Representation ℂ (GK L) V, PlaceContinuous ι.toRingHom τ ∧
       (∀ g, ι (character τ g) ∈ S) ∧
-      (∀ v, ∀ g ∈ (places F L).inertia v, τ (g^r) = 1) ∧
+      (∀ v, ∀ g ∈ (places F L).inertia v, Primary t g → τ g = 1) ∧
       ∀ v, CurveMap.Good D x v → (∀ g ∈ (places F L).inertia v, τ g = 1) ∧
         ∀ g ∈ (places F L).frobenius v, (ρ (C.map g)).charpoly = (τ g).charpoly := by
   let bad := (eventually_cofinite.mp (CurveMap.good_cofinite global nz)).toFinset
@@ -80,8 +79,6 @@ theorem companion (global : B.IsFunField F L) (nz : x D ≠ 0)
       pull ρ C.map g = 1 := by
     change ρ (C.map g) = 1
     rw [CurveMap.unramified C T.un hv g m,map_one]
-  have bd v g (m : g ∈ (places F L).inertia v) : pull ρ C.map (g^r) = 1 :=
-    congrArg Units.val (CurveMap.orders C global nz T.orders v g m)
   obtain ⟨f,_⟩ := map_constants (x.comp MvPolynomial.C) global.2.2
   obtain ⟨d,sz⟩ := relative_degree f
   have prop v (hv : v ∉ bad) g (hg : g ∈ (places F L).frobenius v) :
@@ -90,12 +87,12 @@ theorem companion (global : B.IsFunField F L) (nz : x D ≠ 0)
     obtain ⟨a,z,y,q⟩ := CurveMap.occurs (t := t) C global sz (ok v hv) e fr
     rw [map_inv,← q]
     exact T.valid _ _ y
-  obtain ⟨τ,c,tb,h,pol⟩ := controlled_companion global (Line.nonzero T.hp) (Line.nonzero T.hl)
+  obtain ⟨τ,c,tb,h,pol⟩ := controlled_tame global (Line.nonzero T.hp) (Line.nonzero T.hl)
     (T.padic.comp C.cont) bad (fun v m => inert v (ok v m)) T.closed
     (ι := ι) (fun v m g hg => ⟨(prop v m g hg).pure,(prop v m g hg).unit,(prop v m g hg).trace⟩)
-    T.pos (fun v _ => bd v)
-  exact ⟨τ,c,tb,fun v g hg => h v _ (inertia_pow hg _) (bd v g hg), fun v hv =>
-    ⟨fun g m => h v g m (inert _ hv g m),pol _ (inert _ hv)⟩⟩
+    (Fact.out : t.Prime) (fun v _ m h =>
+      congrArg Units.val (CurveMap.primary C global nz T.wild (v := v) m h))
+  exact ⟨τ,c,tb,h,fun v hv => pol _ (inert _ hv)⟩
 
 end System
 

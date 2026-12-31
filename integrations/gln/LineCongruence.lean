@@ -18,7 +18,7 @@ namespace TameLine
 open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     {M : NormalExtension (MvPolynomial J k)} {π : M.G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -31,7 +31,7 @@ variable {B I F K : Type} [Field F] [Finite F] [CharP F t]
 def reading (π : M.G →* A) (ρ : Representation ℂ A V) (x : MvPolynomial J k →+* F) :=
   character ρ (π (M.atPoint x).g)⁻¹
 
-variable (T : System t D π κ ι ρ S r)
+variable (T : System t D π κ ι ρ S)
 
 include T in
 theorem System.line (ind : Index V ι S δ n) (nz : Y D ≠ 0)
@@ -50,16 +50,18 @@ theorem System.line (ind : Index V ι S δ n) (nz : Y D ≠ 0)
   obtain ⟨τ,c,u,h,e⟩ := T.companion (F := F) (L := RatFunc F) (x := genericLine Y) RatFuncLinearPrimes.isFunField (nonzero (Y := Y) (D := D) nz) C
   have : CompactSpace (GK (RatFunc F)) := absoluteGaloisCompact_holds _
   obtain ⟨N,l,ker,act⟩ := ind τ c u
+  obtain ⟨r,away,orders⟩ := CurveMap.tame_quotient (F := F) (Fact.out : t.Prime) N
+    (fun v g m a => ker g (h v g m a))
   have data : Tame N b r := by
     constructor
     · intro W ne g hg
       obtain ⟨v,hw⟩ := place_below ne
-      exact ker (g^r) (h v g ⟨W,hw,hg⟩)
+      exact orders v g ⟨W,hw,hg⟩
     intro W ne x m g hg
     obtain ⟨v,hw⟩ := finite_place ne x
     have y := good (Y := Y) (D := D) (cover.outside (t := t) (u := v) hw m)
     exact ker g ((e (pl (some v)) y).1 g ⟨W,hw,hg⟩)
-  obtain ⟨g,fr,eq⟩ := data.classes (p := t) (K := K) (a := a) (φ := φ) T.away power ctrl inj avoid size l
+  obtain ⟨g,fr,eq⟩ := data.classes (p := t) (K := K) (a := a) (φ := φ) away power ctrl inj avoid size l
   have char (s : I) : reading π ρ (fiberAt Y (a s)) = character τ (g s) :=
     (character_conj ρ (specialization (t := t) (Y := Y) C T.un (a s) (ok s) (g s) (fr s))).symm.trans
       (character_of_charpoly (ρ := pull ρ C.map) (τ := τ) (x := g s) ((e _ (good_at (Y := Y) (D := D) (ok s))).2 _ (fr s)))

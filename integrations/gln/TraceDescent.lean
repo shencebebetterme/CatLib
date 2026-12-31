@@ -19,7 +19,7 @@ open External.Companion.Affine External.Companion.Affine.NormalExtension
 variable {J k V : Type} [Field k] [Finite k] [Finite J] {A : ProfiniteGrp.{0}}
     [IsIntegrallyClosed (MvPolynomial J k)]
     {π : (NormalExtension.generic (MvPolynomial J k)).G →* A} {D : MvPolynomial J k}
-    {t p ℓ r n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
+    {t p ℓ n : ℕ} [Fact t.Prime] [CharP k t] [Fact p.Prime] [Fact ℓ.Prime]
     [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
     {κ : ℂ ≃+* PadicAlgCl p} {ι : ℂ ≃+* PadicAlgCl ℓ}
     {ρ : Representation ℂ A V} {S : Set (PadicAlgCl ℓ)} {δ : ℝ}
@@ -31,7 +31,7 @@ local notation "R₀" => MvPolynomial J k
 local notation "M₀" => NormalExtension.generic R₀
 local notation "Ω₀" => Cl (RatFunc k)
 local notation "Γ₀" => GK (RatFunc k)
-variable [Finite Q] [DiscreteTopology Q] (T : System t D π κ ι ρ S r)
+variable [Finite Q] [DiscreteTopology Q] (T : System t D π κ ι ρ S)
     (u : (NormalExtension.generic (MvPolynomial J k)).Unramified E q)
     (c : Continuous q) (onto : Function.Surjective q) (ne : E ≠ 0) (le : D ∣ E)
     (v : ClassValues (values t u π ι ρ) δ)

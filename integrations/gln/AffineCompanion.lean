@@ -3,8 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-31 09:38:30 +08:00
 -/
-import integrations.gln.AffineCongruence
-import integrations.gln.ChartCurves
+import integrations.gln.AffineTameness
 import CatLib.FusionCategory.Frobenius.CurvePowers
 
 /-! # Companions on principal opens in arbitrary dimension
@@ -63,20 +62,12 @@ theorem affine_companion (ι : ℂ ≃+* PadicAlgCl ℓ)
         ∀ z ∈ (((U₀).classes t).tests b).forward, (ρ z).charpoly = (τ z).charpoly := by
   have := quotient_disconnected ((M₀).relations D) inferInstance
   let σ : Representation ℂ (Module.End ℂ V)ˣ V := Units.coeHom _
-  have test := tame_slicing b o hr ne hp hl
-  have l : Listed (((U₀).classes t).tests b) := ⟨_,rfl⟩
-  have val := test.values (π := σ) l ι ct ir det
+  have wild := CurveOrders.tame_at (ρ := ρ) (π := π₀) (κ := κ) o ct
+    (Fact.out : t.Prime) (mt (CharP.cast_eq_zero_iff k t r).mpr ne)
+  obtain ⟨val,τ,ct',ir',det',_,_,poly⟩ :=
+    affine_tame_companion (ρ := ρ) b wild hp hl ι ct ir det
   have pur : ∀ z ∈ (((U₀).classes t).tests b).forward, PureAt ρ z :=
     fun z hz => (val z hz).1.pureAt
-  obtain ⟨E,_,tr⟩ := test.trace_field (π := σ) l ι ct ir det
-  obtain ⟨S,cl,bd,valid⟩ := Controlled.exists_of_field (A := A₀) (ρ := ρ) ι
-    (fun z hz => (val _ hz).2) pur E tr
-  have sys : TameLine.System t D (π₀) κ ι ρ S r := by
-    refine ⟨(M₀).continuous_project D,U₀,ct,hp,hl,hr,?_,o,cl,bd,fun n g m => ?_⟩
-    · exact mt (CharP.cast_eq_zero_iff k t r).mpr ne
-    exact valid _ (((U₀).forward_iff ((M₀).surjective_project D) b _).mpr ⟨n,g,m,rfl⟩)
-  obtain ⟨τ,ct',ir',det',poly⟩ := test.glue (π := σ) l ct ir det
-    (sys.near b (MonoidHom.id _) (fun _ => rfl))
   refine ⟨val,τ,ct',ir',det',?_,poly⟩
   intro g m
   let C := NormalExtension.constants (algebraMap k R₀)
