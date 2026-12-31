@@ -144,6 +144,17 @@ of the three Artin generators in
 [Cabling.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/GroupTheory/BraidRelations/Cabling.lean)
 to a profinite group and expresses the five terms using double crossings.
 
+[PencilPartners](../../integrations/gln/PencilPartners.lean) retains the
+polynomial equivariance from the
+[Teichmüller assembly](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/Assembly/GrothendieckTeichmuller/Main.lean).
+[SpecifiedBraids](../../integrations/gln/SpecifiedBraids.lean) keeps the action
+on all Artin generators in the construction of the
+[pure action](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/GroupTheory/BraidRelations/Part06.lean).
+[PencilTower](../../integrations/gln/PencilTower.lean) links it to the
+[moduli action](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/GrothendieckTeichmuller/Part02.lean)
+with the same [Artin identification](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/GrothendieckTeichmuller/ProfiniteGroups/GrothendieckTeichmuller/Part03.lean)
+for each Grothendieck–Teichmüller pair.
+
 ## Relative cohomology
 
 [RelativeTrace](../../integrations/gln/RelativeTrace.lean) adapts

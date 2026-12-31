@@ -100,6 +100,7 @@ STAGES = {
         "CenterBraids",
         "PencilSurjection",
         "PencilCover", "PencilInertia",
+        "PencilPartners", "SpecifiedBraids", "PencilTower", "PencilWords", "PencilChart",
     ]),
 }
 FLAGS = [

@@ -56,9 +56,8 @@ def OfTower (τ : ℂ ≃+* ℂ) (m : ProfiniteInt₃) (f : F2) : Prop :=
     (∀ (I : Type) [Finite I] (a : M I), IsFamilyThenPath B a (t I a) (E I)) ∧
     Tri B (act m f)
 
-theorem pair_of_tower (τ : ℂ ≃+* ℂ) :
-    ∃ (m : ProfiniteInt₃) (f : F2), Chi τ m ∧ IsGrothendieckTeichmullerPair m f ∧
-      OfTower τ m f := by
+/-- Configuration and inverse-limit inputs shared with the polynomial comparison. -/
+theorem base_facts : BaseFacts := by
   have p2 : FreeProfiniteGroupLemmas.All := FreeProfiniteGroupLemmas.all_of P1.p1_all
   have ta : T.PathGroupTopologyFacts := T.pathGroupTopologyFacts_of_rightExactCompletion P1.p1_lex P1.p1_all.auxiliaryDatum
   have tb : T.ConfigurationFibrationFacts := T.configurationFibrationFacts_of_all P1.p1_all
@@ -85,6 +84,18 @@ theorem pair_of_tower (τ : ℂ ≃+* ℂ) :
   obtain ⟨ce, as, cx⟩ := PointPushingKernel.out P1.p1_all p2 p3 ex
   have b : Base := ⟨cn, nf, ex, up, fp, fi, hfr, hon,
     T.covering_profinite_of ta.hCovD ta.hPiHat ta.hUBas P1.p1_all.inj P1.p1_lex, T.covering_second_lemma_holds, ce, as, cx⟩
+  obtain ⟨_,pu,lu,ge,zl,lim⟩ := inverse_limit_statements_of_base b
+  exact ⟨b,P1.p1_all,p2,p3,ta,tb,pu,lu,ge,zl,lim⟩
+
+theorem pair_of_tower (τ : ℂ ≃+* ℂ) :
+    ∃ (m : ProfiniteInt₃) (f : F2), Chi τ m ∧ IsGrothendieckTeichmullerPair m f ∧
+      OfTower τ m f := by
+  have b := base_facts.b
+  have ta := base_facts.ta
+  have tb := base_facts.tb
+  have tc := T.braidGroupFacts_of_all P1.p1_all
+  have p2 := base_facts.p2
+  have p3 := base_facts.p3
   have la : ProfiniteBraidAction.BraidActionFacts := ⟨ProfiniteBraidAction.w1_holds₂, ProfiniteBraidAction.d1, ProfiniteBraidAction.dy, ProfiniteBraidAction.d2, ProfiniteBraidAction.D3Of_holds, ProfiniteBraidAction.opP_holds, ProfiniteBraidAction.cabling_holds, ProfiniteBraidAction.UnOf_holds,
     ProfiniteBraidAction.actOf_holds, ProfiniteBraidAction.grothendieckTeichmullerLemmaImplication_holds, ProfiniteBraidAction.kerOf_holds, ProfiniteBraidAction.fr3Of_holds, ProfiniteBraidAction.hexagonOf_holds, ProfiniteBraidAction.cycOf_holds, ProfiniteBraidAction.A3Of_holds, ProfiniteBraidAction.braidActionImplication5_holds,
     ProfiniteBraidAction.fiveOf_holds⟩
