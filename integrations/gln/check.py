@@ -108,6 +108,7 @@ STAGES = {
         "FrobeniusDivisibility",
         "Consequences", "ModuleCategories",
         "OrderedCohomology",
+        "PeriodicCohomology",
     ]),
 }
 FLAGS = [

@@ -53,6 +53,14 @@ for every finite image on a given space, including cocycles that do not
 factor through the finite image. For a fixed coefficient place, the
 pentagon and the fan criterion also hold for prepared systems.
 
+[PeriodicCohomology](PeriodicCohomology.lean) proves the same conclusions
+for semisimple systems with cohomologically rigid simple summands, including
+infinite images and arbitrary multiplicities. Here rigidity of a summand
+means that its endomorphism system has vanishing first cohomology.
+The cyclic construction also handles semisimple systems with a finite
+orbit under a suitable Frobenius operator. The proof of the local
+splittings uses the weight filtration and global semisimplicity.
+
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The [braid comparison](BraidComparison.lean)
@@ -472,7 +480,7 @@ independent cohomology applications.
 
 ```lean
 import integrations.gln.ModuleCategories
-import integrations.gln.OrderedCohomology
+import integrations.gln.PeriodicCohomology
 
 open CatLib CatLib.Frobenius CategoryTheory
 
@@ -487,6 +495,8 @@ example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
 #print axioms Gln.theorem14
 #print axioms Gln.finite_pentagon
 #print axioms Gln.finite_boundary
+#print axioms Gln.rigid_pentagon
+#print axioms Gln.rigid_boundary
 ```
 
 ```sh
