@@ -114,7 +114,8 @@ STAGES = {
         "NumberFields",
         "Kaplansky", "QuasiHopfDegrees", "FieldDivisibility",
         "PentagonVariations", "BraidLattices", "WeakDimensions",
-        "MixedCohomology", "ThreePointFiniteness",
+        "MixedCohomology",
+        "ThirdCusp", "CyclotomicCusp", "ThreePointFiniteness",
     ]),
 }
 FLAGS = [

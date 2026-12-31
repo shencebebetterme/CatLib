@@ -34,17 +34,24 @@ variable {ℓ p : ℕ} [Fact ℓ.Prime] {κ : ℂ ≃+* PadicAlgCl ℓ} {f : Fre
     {J : Pencil.Chart Growth.first (GroupOf r n)} {σ : GroupOf r n →ₜ* GroupOf r n}
     {δ : GroupOf r 4 →ₜ* GroupOf r 4}
 
+abbrev ArithmeticInput := ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℕ → Prop
+
+def Unbounded (T : ArithmeticInput) : Prop :=
+  ∀ ℓ : ℕ, ∀ [Fact ℓ.Prime], 2 < ℓ → ∀ N : ℕ, ∃ p : ℕ, p.Prime ∧ N < p ∧ T ℓ p
+
 /-- The specialization data used in the ordered tests. A common word
 controls the tower and every positive iterate admits the arithmetic test
 on the same three-punctured line. -/
-def TestTower (r : ℕ) : Prop :=
+def TowerFor (r : ℕ) (T : ArithmeticInput) : Prop :=
   ∃ J : ∀ n : ℕ, 0 < n → Pencil.Chart Growth.first (GroupOf r n),
     ∀ (ℓ : ℕ) [Fact ℓ.Prime] (κ : ℂ ≃+* PadicAlgCl ℓ) (p : ℕ), p.Prime → ℓ ≠ p →
     ∀ U : Set FreePair, IsOpen U → 1 ∈ U →
       ∃ f ∈ U, ∃ α : FreePair →* FreePair, Surjective α ∧
-        (LineFiniteness ℓ p → ∀ j : ℕ, 0 < j → FixedFinite ℓ p (Pencil.power α j)) ∧
+        (T ℓ p → ∀ j : ℕ, 0 < j → FixedFinite ℓ p (Pencil.power α j)) ∧
         ∀ n (hn : 0 < n), ∃ σ : GroupOf r n →ₜ* GroupOf r n, Testing κ p r n (J n hn) f σ ∧
           (J n hn).Compatible α σ.toMonoidHom
+
+def TestTower (r : ℕ) : Prop := TowerFor r (fun ℓ _ p => LineFiniteness ℓ p)
 
 /-- Only the three-punctured line over arbitrarily large residue
 characteristics is needed in the de Jong finite-image input. -/
@@ -57,7 +64,7 @@ theorem TestTower.uniform (t : TestTower r) : UniformOrdered r := by
   obtain ⟨f,b,_,_,_,c⟩ := a ℓ κ p hp ne U o e
   exact ⟨f,b,fun n hn => ⟨_,(c n hn).choose_spec.1⟩⟩
 
-theorem TestTower.ordered (t : TestTower r) (h : ThreePointFiniteness) (hn : 0 < n) :
+theorem TowerFor.ordered {T : ArithmeticInput} (t : TowerFor r T) (h : Unbounded T) (hn : 0 < n) :
     ArithmeticOrdered r n := by
   obtain ⟨D,a⟩ := t
   intro ℓ _ pos κ E _ _ _ _ q N
@@ -67,8 +74,15 @@ theorem TestTower.ordered (t : TestTower r) (h : ThreePointFiniteness) (hn : 0 <
   obtain ⟨σ,k,d⟩ := c n hn
   obtain ⟨δ,y⟩ := Move.aligned (c 4 (by decide)).choose_spec.1
   have good : (D n hn).GoodPrime p := ⟨hp,by omega⟩
-  exact ⟨p,D n hn,f,σ,δ,by omega,by omega,good,k,y,finite_of_chart good d s (u z.line),
+  exact ⟨p,D n hn,f,σ,δ,by omega,by omega,good,k,y,finite_of_chart good d s (u z),
     k.fixes_quotient q (sub v)⟩
+
+theorem TestTower.ordered (t : TestTower r) (h : ThreePointFiniteness) (hn : 0 < n) :
+    ArithmeticOrdered r n := by
+  apply TowerFor.ordered t _ hn
+  intro ℓ _ a N
+  obtain ⟨p,hp,b,u⟩ := h ℓ a N
+  exact ⟨p,hp,b,u.line⟩
 
 theorem TestTower.all (t : TestTower r) (h : ThreePointFiniteness) : AllLengths r :=
   fun _ hn => t.ordered h (by omega)

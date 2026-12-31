@@ -54,6 +54,13 @@ THEOREMS = (
     "testing_tower", "all_lengths_of_three_point",
     "pentagon_tests_of_three_point", "remaining_boundary_of_three_point",
     "universal_sections_of_three_point", "ordered_of_three_point",
+    "Tripod.third_cusp", "Tripod.raised_product",
+    "Tripod.Realized.line", "Tripod.cusp_powers",
+    "Tripod.marked_exponent", "Tripod.lift_at_roots",
+    "Tripod.arithmetic_power", "Tripod.near_cusps",
+    "arithmetic_tower", "all_lengths_of_simple_traces",
+    "pentagon_tests_of_simple_traces", "remaining_boundary_of_simple_traces",
+    "universal_sections_of_simple_traces", "ordered_of_simple_traces",
 )
 
 
