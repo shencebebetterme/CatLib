@@ -98,6 +98,7 @@ STAGES = {
         "TripodConstants", "TripodPlaces", "TripodInertia", "TripodWeights",
         "WordPentagon", "WeightedPentagons",
         "CenterBraids",
+        "PencilSurjection",
     ]),
 }
 FLAGS = [
