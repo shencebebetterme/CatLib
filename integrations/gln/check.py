@@ -99,6 +99,7 @@ STAGES = {
         "WordPentagon", "WeightedPentagons",
         "CenterBraids",
         "PencilSurjection",
+        "PencilCover", "PencilInertia",
     ]),
 }
 FLAGS = [
