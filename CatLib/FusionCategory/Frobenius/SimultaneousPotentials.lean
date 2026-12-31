@@ -49,9 +49,11 @@ theorem Testing.compatible (t : Testing κ p r n D f σ) (hr : 0 < r)
   have h := t.pure_splitting hr w.cont s m (j.transport t w.cont)
   exact ⟨(discrete_ss w.cont).mp h,w.coherent,t.potential hr q ne w j m o⟩
 
-theorem simultaneous {ι : Type} [Finite ι] (a : WeightedOrdered r n) (hr : 0 < r)
+/-- Keep the scalar weight witnessing compatibility. This also allows
+combining constraints from different finite lists. -/
+theorem simultaneous_choice {ι : Type} [Finite ι] (a : WeightedOrdered r n) (hr : 0 < r)
     (τ : ι → Representation ℂ (Ordered r n) V) (c : ∀ i, Prepared κ (τ i)) :
-    ∃ (S : Hodge.FourForms V r) (f : FreePair), ∀ i, Compatible S f (τ i) := by
+    ∃ (f : FreePair) (o : Primitive.Choice κ f V r), ∀ i, Compatible o.system.forms f (τ i) := by
   obtain ⟨D,test⟩ := a
   choose R l e s m using c
   have av : ∀ᶠ p : ℕ in atTop, ∀ i, p.Prime → Avoids κ p (R i) :=
@@ -65,11 +67,17 @@ theorem simultaneous {ι : Type} [Finite ι] (a : WeightedOrdered r n) (hr : 0 <
   obtain ⟨W,sub,op,one⟩ := mem_nhds_iff.mp j
   obtain ⟨f,y,σ,t⟩ := test ℓ κ p q ne W op one
   obtain ⟨o⟩ := Primitive.choose κ f V hr
-  refine ⟨o.system.forms,f,fun i => ?_⟩
+  refine ⟨f,o,fun i => ?_⟩
   rw [← e i]
   obtain ⟨U,k⟩ := sub y i t.coherent.pentagon
   exact t.compatible hr good ne
     (t.controls (l i) (bound p (by omega) i q) (s i)) k o
+
+theorem simultaneous {ι : Type} [Finite ι] (a : WeightedOrdered r n) (hr : 0 < r)
+    (τ : ι → Representation ℂ (Ordered r n) V) (c : ∀ i, Prepared κ (τ i)) :
+    ∃ (S : Hodge.FourForms V r) (f : FreePair), ∀ i, Compatible S f (τ i) := by
+  obtain ⟨f,o,h⟩ := simultaneous_choice a hr τ c
+  exact ⟨o.system.forms,f,h⟩
 
 end Association
 
