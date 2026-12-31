@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-31 12:57:13 +08:00
 -/
-import integrations.gln.BraidMonodromy
+import integrations.gln.RefinementMonodromy
 import integrations.gln.LineModels
 import Mathlib.Algebra.AlgebraicCard
 import CatLib.FusionCategory.Frobenius.ConfigurationLifting
@@ -29,10 +29,11 @@ attribute [local instance 1800] UniqueFactorizationMonoid.instIsIntegrallyClosed
 variable {I : Type*} {n p m : ℕ} {w : Fin n → I} {l : Type} [Field l] [Finite l]
     [Fact p.Prime] [CharP l p] (Y : RootFrame (colorExtension w l))
 
-theorem finite_braid_image (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card l)
+theorem extensible_braid_image (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card l)
     (hm : 0 < m) (cop : ¬ p ∣ m) (N : OpenNormalSubgroup (colorGroup Y m)) :
     ∃ q : stabilizer w →* Images.Part N, Surjective q ∧
-      ∀ b ∈ twists (stabilizer w), q b ^ m = 1 := by
+      (∀ b ∈ twists (stabilizer w), q b ^ m = 1) ∧
+      Images.Extends p (colorGroup Y m) (twists (stabilizer w)) m q := by
   obtain ⟨K,_,_,_,⟨M⟩⟩ := Detectors.frame w l
   let k := AlgebraicClosure l
   have : Countable (AlgebraicClosure l) := Set.countable_univ_iff.mp
@@ -47,18 +48,35 @@ theorem finite_braid_image (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card
   obtain ⟨V,h⟩ := TameLine.geometric_line l k p
   have a := Axis.configuration_layer (p := p) d h
   have := M.algebraic Y hn
-  exact braid_monodromy (p := p) a ne pos large d.invariant (M.full Y count)
+  exact refinement_monodromy (p := p) a (RingEquiv.refl k) Y ne pos large cop d.invariant (M.full Y count)
     d.through (b.onto.comp (M.deck_onto Y)) d.unram
+
+theorem finite_braid_image (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card l)
+    (hm : 0 < m) (cop : ¬ p ∣ m) (N : OpenNormalSubgroup (colorGroup Y m)) :
+    ∃ q : stabilizer w →* Images.Part N, Surjective q ∧
+      ∀ b ∈ twists (stabilizer w), q b ^ m = 1 := by
+  obtain ⟨q,s,h,_⟩ := extensible_braid_image Y pos large count hm cop N
+  exact ⟨q,s,h⟩
+
+/-- Specialization respects the power relations and detects prime-to-p
+quotients on every open subgroup containing the kernel. -/
+theorem geometric_on_covers (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card l)
+    (hm : 0 < m) (cop : ¬ p ∣ m) :
+    ∃ s : geometric (twists (stabilizer w)) m →* colorGroup Y m, Continuous s ∧ Surjective s ∧
+      OnCovers p s := by
+  have := stabilizer_fg w
+  exact Images.power_covers (Fact.out : p.Prime) _ _ (extensible_braid_image Y pos large count hm cop)
 
 theorem geometric_surjection (pos : 0 < n) (large : n < p) (count : n ≤ Nat.card l)
     (hm : 0 < m) (cop : ¬ p ∣ m) :
     ∃ s : geometric (twists (stabilizer w)) m →* colorGroup Y m, Continuous s ∧ Surjective s := by
-  have := stabilizer_fg w
-  exact Images.power_surjection _ _ (finite_braid_image Y pos large count hm cop)
+  obtain ⟨s,c,o,_⟩ := geometric_on_covers Y pos large count hm cop
+  exact ⟨s,c,o⟩
 
 open Lean in
 run_cmd do
-  for name in [``Axis.configuration_layer, ``finite_braid_image, ``geometric_surjection] do
+  for name in [``Axis.configuration_layer, ``extensible_braid_image, ``finite_braid_image,
+      ``geometric_on_covers, ``geometric_surjection] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

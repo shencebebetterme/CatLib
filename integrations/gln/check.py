@@ -90,8 +90,8 @@ STAGES = {
         "DiagonalAtlas", "ColoredMonodromy",
         "BraidMonodromy",
         "IntegralOrders", "LineModels",
-        "GeometricSurjection",
-        "IntegralPoints",
+        "IntegralPoints", "RefinementMonodromy", "GeometricSurjection",
+        "ConfigurationIntegrality",
     ]),
 }
 FLAGS = [

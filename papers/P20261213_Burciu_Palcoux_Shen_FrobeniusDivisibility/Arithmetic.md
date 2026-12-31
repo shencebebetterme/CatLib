@@ -2,19 +2,24 @@
 
 [Lean reader](Main.lean) · [Main proof guide](README.md) · [Esnault–Groechenig, §§2–3](https://arxiv.org/pdf/1711.06436)
 
-The entry point is `Palcoux.theorem11_standard_of_finite_fields`.
-It proves the same universally quantified divisibility statement as
-`theorem11_standard_of_remaining`. Its arithmetic hypothesis is
+The [optional gln build](../../integrations/gln/README.md#reproduce) proves
+[`Gln.configuration_integrality`](../../integrations/gln/ConfigurationIntegrality.lean)
+without any hypotheses. This is the entire statement
+[`Sphere.ConfigurationIntegrality`](../../CatLib/FusionCategory/Frobenius/Configuration.lean).
+An irreducible complex representation of a colored braid group with finite
+determinant, finite orders on disk twists and parabolic rigidity has a
+stable finitely generated abelian subgroup spanning the representation.
+
+Thus `Gln.theorem11_of_remaining_geometry` needs only
+[`RemainingCenterBraids`](../../CatLib/FusionCategory/Frobenius/RemainingCenters.lean),
+[`PentagonTests` and `RemainingBoundary`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean).
+The same three hypotheses give all three ratios in Theorem 1.1 via
+`Gln.theorem11_intrinsic_of_remaining_geometry`, in arbitrary universes.
+With ordinary CatLib imports,
+`Palcoux.theorem11_standard_of_finite_fields` also takes
 [`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
-The three other hypotheses on center braid blocks, the pentagon and
-higher boundary restrictions are unchanged. The general theorem remains conditional. The optional
-[`Gln.theorem11_of_braid_comparisons`](../../integrations/gln/BraidComparison.lean)
-reduces the arithmetic input to comparison on finite covers of the power
-quotient of an affine chart. Lean constructs the group and the Frobenius
-action, proves the companion theorem and compares cohomology.
-The [specialization map](../../integrations/gln/GeometricSurjection.lean)
-is now known to exist and be surjective. Its kernel remains to be
-controlled.
+The gln proof constructs the needed companions, compares cohomology and
+establishes [comparison on covers](#comparison-on-covers).
 
 ## From configurations to disk words
 
@@ -912,7 +917,7 @@ factors through the fixed quotient by
 Thus a single congruence tower there and a cohomology tower on the
 colored chart suffice for [the two tests](../../integrations/gln/OrderedSystems.lean).
 The cohomology tower may use any lift of arithmetic Frobenius.
-The comparison on finite covers of this quotient remains to be proved.
+The [comparison below](#comparison-on-covers) applies to finite covers of this quotient.
 
 ### Prime Frobenius on the chart
 
@@ -973,15 +978,15 @@ of characteristic t with at least n elements.
    finitely many homomorphisms are possible because the colored
    subgroup is finitely generated.
 
-## Remaining arithmetic input
+## Comparison on covers
 
-For [`Gln.theorem11_of_braid_comparisons`](../../integrations/gln/BraidComparison.lean)
-the remaining arithmetic input is a geometric comparison. For each
-coloring, power r and extension degree e, choose arbitrarily large
-residue primes t and a field of size t^e. The completed braid power
-quotient must surject continuously onto the geometric power quotient
-of the colored chart, preserving
-[prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
+[`Gln.braid_comparison`](../../integrations/gln/ConfigurationIntegrality.lean)
+adds a condition on the kernel of the surjection. Every continuous
+prime-to-t finite quotient of **every open subgroup containing the kernel**
+kills that kernel. The [condition](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean)
+allows the index of the subgroup to be divisible by t. An isomorphism
+on the maximal prime-to-t quotients of the two original groups would
+only address the subgroup of index one.
 
 Here is a [sufficient finite test](../../CatLib/FusionCategory/Frobenius/PowerLifting.lean).
 Write B for the geometric chart quotient and G for the discrete
@@ -990,6 +995,43 @@ surjection a from G onto Q killing the disk powers. For every
 surjection f from G to a finite group D killing the same powers
 with f(ker a) of order prime to t, show that D is a continuous
 quotient of B. There is no prescribed map from B to D in this test.
+
+The [refinement theorem](../../integrations/gln/RefinementMonodromy.lean)
+verifies this test at each finite level.
+
+1. Combine the complex lift of the layer with f on a
+   [connected cover](../../CatLib/FusionCategory/Frobenius/JointConfiguration.lean).
+   On the ordered open where the sum is nonzero, gln's Riemann
+   existence theorem gives a [field of integral functions](../../integrations/gln/IntegralPoints.lean).
+   Its [vertical inertia](../../CatLib/FusionCategory/Frobenius/RefinedField.lean)
+   is trivial. The new degree over the lifted layer is prime to t.
+2. At each root coordinate axis, [transverse loops](../../CatLib/FusionCategory/Frobenius/TransversePaths.lean)
+   detect the ramification index. Their images are products of the
+   [prescribed disk powers](../../CatLib/FusionCategory/Frobenius/LayerRatios.lean)
+   and their inverses. Together with the vertical calculation this
+   suffices for [purity in mixed characteristic](../../CatLib/FusionCategory/Frobenius/MixedPurity.lean).
+   It gives freeness on the [whole root chart](../../CatLib/FusionCategory/Frobenius/TamePieces.lean),
+   including the intersections of axes.
+3. [Connected reduction](../../CatLib/FusionCategory/Frobenius/ConnectedReduction.lean)
+   keeps the entire group. If a component could split off, approximate
+   its characteristic function with arbitrarily high precision. The
+   [valuation estimate](../../CatLib/FusionCategory/Frobenius/IndicatorPowers.lean)
+   for the polynomial $1-(1-x^n)^n$ adapts the idempotent lift in
+   [AxiomMath/Stacks, Tag 05BU](https://github.com/AxiomMath/Stacks/blob/d759079eeb1f37f8ae49e7c725b6b6838ac64a9e/StacksFrontier/RingTheory/Idempotents/IntegerPolynomial.lean).
+   Bounds on the degrees of the orbit traces rule out such a splitting.
+   [Lifting residue automorphisms](../../CatLib/FusionCategory/Frobenius/SpecialFiber.lean)
+   now recovers every deck transformation and gives the
+   [finite quotient](../../CatLib/FusionCategory/Frobenius/ReducedQuotient.lean).
+4. The sum was an auxiliary form. To remove it, take the
+   [intermediate field](../../CatLib/FusionCategory/Frobenius/IntermediateCovers.lean)
+   for the ordered cover and f. A [circle varying just the sum](../../CatLib/FusionCategory/Frobenius/SumCircles.lean)
+   is contractible in the original configuration space. Its lift
+   closes on this field. This proves the [missing horizontal test](../../CatLib/FusionCategory/Frobenius/TranslationExtension.lean)
+   and yields [unramifiedness throughout the interior](../../CatLib/FusionCategory/Frobenius/InteriorReduction.lean).
+   [Curve inertia](../../CatLib/FusionCategory/Frobenius/ReducedCurveInertia.lean)
+   satisfies the required power relations in the reduction. The
+   [projection to D](../../CatLib/FusionCategory/Frobenius/WittRefinement.lean)
+   therefore realizes D on B.
 
 The [compactness argument](../../CatLib/FusionCategory/Frobenius/CompatibleQuotients.lean)
 can keep these tests at every finite level. To recover a particular
@@ -1001,8 +1043,9 @@ subgroup inside the kernel of a map on an open subgroup gives
 comparison on covers.
 
 The comparison need not intertwine Frobenius or identify individual
-meridians. The theorem also assumes the categorical inputs
-`RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
+meridians. Taking a finite field of size t^e for each prime t larger
+than n and r supplies the comparisons used in the
+[companion argument](../../integrations/gln/BraidComparison.lean).
 
 ### Comparing cohomology over a polynomial field
 
@@ -1088,7 +1131,7 @@ This constructs the lifts used in the induction.
 
 The [integrated statement](../../integrations/gln/GeometricTests.lean)
 `Gln.theorem11_of_geometric_tests` checks the axioms of the result.
-The remaining [geometric input](../../integrations/gln/GeometricCharts.lean)
+For this alternative route the [geometric input](../../integrations/gln/GeometricCharts.lean)
 is a surjective comparison from the geometric Galois group with the
 indicated kernel and Frobenius equivariance up to conjugation, the
 two local conditions above, the congruence tower on the ordered
@@ -1138,5 +1181,11 @@ projection and ordered power relations. The [evaluation client](../../Tests/Frob
 checks the simultaneous residue equations and limits. The [arc client](../../Tests/FrobeniusArcs.lean)
 checks the local criterion and descent of trace residues.
 The [specialization client](../../Tests/FrobeniusSpecialization.lean)
-checks the configuration layers and the comparison criterion. These clients
+checks the configuration layers and the comparison criterion. The
+[chart purity](../../Tests/FrobeniusChartPurity.lean),
+[connected reduction](../../Tests/FrobeniusConnectedReduction.lean),
+[reduced inertia](../../Tests/FrobeniusReducedInertia.lean) and
+[refinement](../../Tests/FrobeniusWittRefinement.lean) clients check the passage
+back to positive characteristic. These clients and the
+[final gln client](../../integrations/gln/ConfigurationIntegrality.lean)
 reject axioms outside the usual Lean foundations.

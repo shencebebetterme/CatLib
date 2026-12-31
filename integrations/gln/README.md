@@ -1,6 +1,6 @@
 # Galois actions and function fields for Frobenius divisibility
 
-[Main.lean](Main.lean) uses the proofs in
+[ConfigurationIntegrality.lean](ConfigurationIntegrality.lean) uses the proofs in
 [constantterm/gln at 9924a35](https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451).
 This build is optional. The [paper](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Main.lean)
 and [arithmetic guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md)
@@ -8,13 +8,33 @@ also describe the reduction available with CatLib's ordinary imports.
 
 ## What this proves
 
-The [configuration theorem](BraidComparison.lean) gives
-`CatLib.Frobenius.Gln.theorem11_of_braid_comparisons`. It **remains
-conditional** on the geometric braid comparison on finite covers and
-three categorical inputs. The proof constructs the arithmetic group
-and the [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
-directly from the finite-field chart. The comparison with the braid
-group requires no Frobenius equivariance or additional inertia tests.
+[`CatLib.Frobenius.Gln.configuration_integrality`](ConfigurationIntegrality.lean)
+proves [`Sphere.ConfigurationIntegrality`](../../CatLib/FusionCategory/Frobenius/Configuration.lean)
+unconditionally. It gives a stable integral span for every irreducible
+parabolically rigid complex representation of a colored braid group with
+finite determinant and finite orders on disk twists.
+
+The paper's Theorem 1.1, in the form
+`Gln.theorem11_of_remaining_geometry`, **remains conditional** on
+
+* [`RemainingCenterBraids`](../../CatLib/FusionCategory/Frobenius/RemainingCenters.lean)
+  for three-strand blocks in modular centers,
+* [`PentagonTests r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
+  for levels r ≥ 3, and
+* [`RemainingBoundary n r`](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
+  for n ≥ 6 and r ≥ 3.
+
+The same [module](ConfigurationIntegrality.lean) exports
+`Gln.theorem11_intrinsic_of_remaining_geometry` for arbitrary object
+and morphism universes. With the same three hypotheses it proves
+integrality of $D^2/|X|^2$, $D/|X|$ and $D/d_p(X)$ for each pivot p.
+`Gln.periodic_local_bounds` discharges the local trace tests in the
+ordinary reader.
+
+The proof constructs the arithmetic group and its
+[Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
+directly from the finite-field chart. The [braid comparison](BraidComparison.lean)
+requires no Frobenius equivariance or additional inertia tests.
 
 [`Gln.affine_companion`](AffineCompanion.lean) proves the companion
 theorem on a principal open of affine space with finite determinant
@@ -23,7 +43,7 @@ curves. [Descent by inertia](FullSystems.lean) applies it to the
 configuration quotient. This removes the congruence tower assumed by
 `theorem11_of_tame_configurations`.
 
-For the remaining comparison, [SerreLifting](SerreLifting.lean) proves
+For specialization, [SerreLifting](SerreLifting.lean) proves
 that sections of sufficiently high degree lift over a complete ring.
 It takes a [finite cover](../../CatLib/FusionCategory/Frobenius/ProjectiveBounds.lean)
 of projective charts with [compatible local lifts](../../CatLib/FusionCategory/Frobenius/FormalCharts.lean).
@@ -77,12 +97,18 @@ root coordinates. [BraidMonodromy](BraidMonodromy.lean) uses shrinking
 loops to prove the disk relations on the complex lift. Compactness
 then gives one map onto the whole profinite group.
 
-The condition on its kernel is a separate issue. A
+The same map satisfies [`OnCovers`](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
+Every prime-to-characteristic finite quotient of an open subgroup
+containing the kernel descends, even when the index of the subgroup
+is divisible by the characteristic. By the
 [finite criterion](../../CatLib/FusionCategory/Frobenius/PowerLifting.lean)
-reduces it to realizing finite images with relative degree prime to
-the characteristic. See the
-[comparison argument](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#specialization-of-the-braid-group)
-for the precise distinction.
+it suffices to realize the corresponding finite refinements.
+[RefinementMonodromy](RefinementMonodromy.lean) uses
+[Riemann existence](IntegralPoints.lean) in the reverse direction.
+[Reduction over Witt vectors](../../CatLib/FusionCategory/Frobenius/WittRefinement.lean)
+gives the required quotient, including inertia bounds on curves through
+the boundary intersections. The [arithmetic guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#comparison-on-covers)
+gives the steps.
 
 The [earlier reduction](CurveQuotients.lean) also requires a cohomology
 tower on the colored chart. [Field comparison](FieldComparison.lean)
@@ -338,8 +364,8 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   [residue calculation](CurveSpecialization.lean) also gives the degree
   at a puncture. Every generator [has a puncture test](CurvePunctures.lean).
   The [resulting tests](ChartCurves.lean) need no separate comparisons
-  of local inertia. The two towers and comparison on covers are still
-  needed to apply this method to braid groups.
+  of local inertia. The proof above replaces both tower hypotheses and
+  supplies the comparison on covers.
 * [GenericCongruence](GenericCongruence.lean) proves the trace estimate
   near the identity of the generic Galois group without a tower. It uses
   [tame covers of a line](FrobeniusOnLines.lean), [bounded arithmetic
@@ -367,14 +393,15 @@ In `CatLib.Frobenius.Gln` the following results have been checked.
   lists, curves of bounded complexity mapping onto prescribed finite
   quotients through each fixed point and every sufficiently high degree
   point, a tower for congruences, descent by inertia, and the open
-  and detection tests for rigidity on the constructed groups. Realizing
-  these tests for colored configurations remains open. The other inputs
+  and detection tests for rigidity on the constructed groups. The proof
+  via finite-field charts avoids these additional tests. The other inputs
   are `RemainingCenterBraids`, `PentagonTests` and `RemainingBoundary`.
   [Fibrations](Fibrations.lean) allows other geometric groups satisfying
   comparison on covers. [Geometry](Geometry.lean) and [Main](Main.lean)
   allow other proofs of rigidity or the congruence condition.
 
-[MarkedTests](MarkedTests.lean), [Main](Main.lean) and the intermediate proofs check the transitive
+[ConfigurationIntegrality](ConfigurationIntegrality.lean), [Main](Main.lean)
+and the intermediate proofs check the transitive
 axioms of the imported Langlands theorem, the curve results and their
 applications to the paper.
 Only `propext`, `Classical.choice` and `Quot.sound` are accepted. Hypotheses
