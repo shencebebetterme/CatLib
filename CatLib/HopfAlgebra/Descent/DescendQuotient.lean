@@ -20,8 +20,7 @@ set_option maxHeartbeats 410000
 
 variable {R k A H ι : Type*} [CommRing R] [IsDomain R] [Field k] [Algebra R k]
     [IsTorsionFree R k] {n : ℕ}
-    [Ring A] [Algebra R A] [Ring H] [HopfAlgebra k H]
-    [Algebra R H] [IsScalarTower R k H]
+    [Ring A] [Algebra R A] [Ring H]
 
 theorem quotient_of_restriction (q : A →ₐ[R] Matrix (Fin n) (Fin n) k)
     (mem : ∀ a i j, q a i j ∈ Set.range (algebraMap R k))
@@ -45,20 +44,22 @@ theorem quotient_of_restriction (q : A →ₐ[R] Matrix (Fin n) (Fin n) k)
   change q a = φ (Matrix.single i j 1)
   simp only [φ,t,AlgHom.mapMatrix_apply,Matrix.map_single,map_one]
 
-variable {b : Basis ι k H}
+section
+variable [Algebra k H] [Algebra R H] [IsScalarTower R k H] {b : Basis ι k H}
 
 /-- It suffices to store the images of basis vectors and the preimages
 of the matrix units. No minor or determinant needs to be chosen. -/
-theorem DefinedOver.quotient (d : DefinedOver R b)
+theorem quotient_of_span (U : Subalgebra R H)
+    (e : ∀ a, a ∈ U ↔ a ∈ Submodule.span R (Set.range b))
     (q : H →ₐ[k] Matrix (Fin n) (Fin n) k)
     (mem : ∀ l i j, q (b l) i j ∈ Set.range (algebraMap R k))
     (units : ∀ i j, ∃ a ∈ Submodule.span R (Set.range b), q a = Matrix.single i j 1) :
-    MatrixQuotient R d.algebra n := by
-  let T := (q.restrictScalars R).comp d.algebra.val
+    MatrixQuotient R U n := by
+  let T := (q.restrictScalars R).comp U.val
   apply quotient_of_restriction T
   · rintro ⟨a,w⟩ i j
     change q a i j ∈ Set.range (algebraMap R k)
-    change a ∈ Submodule.span R (Set.range b) at w
+    replace w := (e a).mp w
     induction w using Submodule.span_induction with
     | mem _ h =>
       obtain ⟨l,e⟩ := h
@@ -75,6 +76,17 @@ theorem DefinedOver.quotient (d : DefinedOver R b)
       rw [map_mul,t,← algebraMap_smul k c x,map_smul,Matrix.smul_apply,smul_eq_mul]
   intro i j
   obtain ⟨a,t,y⟩ := units i j
-  exact ⟨⟨a,t⟩,y⟩
+  exact ⟨⟨a,(e a).mpr t⟩,y⟩
+
+end
+
+variable [HopfAlgebra k H] [Algebra R H] [IsScalarTower R k H] {b : Basis ι k H}
+
+theorem DefinedOver.quotient (d : DefinedOver R b)
+    (q : H →ₐ[k] Matrix (Fin n) (Fin n) k)
+    (mem : ∀ l i j, q (b l) i j ∈ Set.range (algebraMap R k))
+    (units : ∀ i j, ∃ a ∈ Submodule.span R (Set.range b), q a = Matrix.single i j 1) :
+    MatrixQuotient R d.algebra n :=
+  quotient_of_span d.algebra (fun _ => Iff.rfl) q mem units
 
 end CatLib.ScalarDescent
