@@ -8,11 +8,10 @@ It proves the same universally quantified divisibility statement as
 [`Sphere.PeriodicFiniteFields`](../../CatLib/FusionCategory/Frobenius/FiniteFieldReduction.lean).
 The three other hypotheses on center braid blocks, the pentagon and
 higher boundary restrictions are unchanged. The general theorem remains conditional. The optional
-[`Gln.theorem11_of_tame_configurations`](../../integrations/gln/FieldComparison.lean)
+[`Gln.theorem11_of_braid_comparisons`](../../integrations/gln/BraidComparison.lean)
 reduces the arithmetic input to comparison on finite covers of the power
-quotient of an affine chart and a congruence tower on the ordered chart.
-The group, action of Frobenius, inertia tests and cohomological
-comparison are constructed in Lean.
+quotient of an affine chart. Lean constructs the group and the Frobenius
+action, proves the companion theorem and compares cohomology.
 
 ## From configurations to disk words
 
