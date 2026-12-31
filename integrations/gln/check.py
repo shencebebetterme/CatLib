@@ -73,6 +73,7 @@ STAGES = {
         "RelativeSystems", "RelativeCocycles", "RelativeTrace", "RelativeFixed",
         "ProjectionModel", "RelativeSpreading", "RelativeFormula", "RelativeEigenvalues",
         "RelativeWeights", "RelativeMatching", "RelativeComparison", "FieldComparison",
+        "OrdersOnCurves", "LineLocations", "MarkedCover", "CurveValues", "SeparatingFunctions", "UnramifiedLift", "FrobeniusOnLines",
     ]),
 }
 FLAGS = [
