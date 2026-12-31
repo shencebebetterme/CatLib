@@ -6,7 +6,20 @@
 
 * **Theorem 1.1.** After Proposition 4.1, [the direct reduction](../../CatLib/FusionCategory/Frobenius/Proposition41.lean) uses braid characters on centers. The [marked trace estimate](../../CatLib/FusionCategory/Frobenius/MarkedPlaces.lean) bounds the spherical ratio at each finite place. This proves divisibility by spherical reduction. The older equivalence with bounded powers remains available independently.
 * **Lemma 10.1 and Theorem 1.4.** The [restricted internal end](../../CatLib/FusionCategory/Frobenius/LocalComponentDimension.lean) computes the square of the dimension of the chosen simple. Comparing with the ambient internal end proves the least-subcategory criterion. [Local FP divisibility](../../CatLib/FusionCategory/Frobenius/LocalDivisibility.lean) uses only this criterion. The complete comparison of component masses is still available for Proposition 3.1 of the companion paper.
-* **Scope.** The [small-indices reader](../P20261216_Burciu_Palcoux_SmallIndices/README.md) collects the coset, mass and index results previously in §§9–10 and 12. The proof of Theorem 1.1 still takes the four explicit geometric inputs. The references numbered [7], [15], [16] in the v2 audit below are [6], [13], [14] in v4.
+* **Scope.** The [small-indices reader](../P20261216_Burciu_Palcoux_SmallIndices/README.md) collects the coset, mass and index results previously in §§9–10 and 12. The ordinary reader gives the reduction with four geometric inputs. The references numbered [7], [15], [16] in the v2 audit below are [6], [13], [14] in v4.
+
+## Proof status with gln
+
+The [optional gln build](../../integrations/gln/README.md#reproduce) proves
+[configuration integrality](../../integrations/gln/ConfigurationIntegrality.lean)
+in full. The [arithmetic guide](Arithmetic.md) explains how specialization
+controls the disk powers and prime-to-characteristic quotients on covers.
+
+Theorem 1.1 remains conditional on three inputs. `Gln.theorem11_intrinsic_of_remaining_geometry`
+gives the three ratios for every simple object assuming
+[three-strand semisimplicity in the remaining centers](../../CatLib/FusionCategory/Frobenius/RemainingCenters.lean),
+[the five-point pentagon and higher boundary detection](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean).
+`Gln.theorem11_of_remaining_geometry` gives the universal statement in standard universes.
 
 ## A proof without the four geometric hypotheses in special cases
 
@@ -1182,7 +1195,7 @@ Each row names a **hypothesis** of the theorem. The [axiom audit](../../Tests/Fr
 
 **Scope of the comparison.** The proof uses the Artin group of the disk with colors and its explicit sphere quotient. In the Hodge inputs, integrals of closed forms are represented by their additive values on paths in a chamber. The hypotheses include the correspondence between algebraic maps of stacks and those paths, twists and frame rotations. In the arithmetic input, the smooth variety is modeled by the configuration of points in the plane unordered within colors. In place of constructing a compactification, Lean specifies its local groups and the injection of middle-extension cohomology into ordinary cohomology with locally trivial image. The degeneration curves and the Leray comparison are part of this specification. Deriving these comparisons from the geometry is additional work even if one grants the published theorem statements verbatim.
 
-**Remaining cases.** The [reader](Main.lean) proves `theorem11_standard_of_remaining` with the following narrower hypotheses. Its conclusion is still conditional.
+**Remaining cases.** The [reader](Main.lean) proves `theorem11_standard_of_remaining` with the following narrower hypotheses. With gln the first three rows suffice. [`Gln.periodic_local_bounds`](../../integrations/gln/ConfigurationIntegrality.lean) supplies the entire fourth row.
 
 | Input | Proved in Lean | Still needed for this reduction |
 | --- | --- | --- |
@@ -1278,7 +1291,7 @@ for every simple `X`, every comparison `u : X ≅ (doubleDual C).obj X`, and eve
 * `Palcoux.BraidSemisimplicity` asks for semisimplicity of the full Artin braid group on Hom(S, X^⊗n), for arbitrary X and simple S in the original modular category. By `Disk.Slots.braid_iff_pure` this is equivalent to the corresponding pure braid statement in [Godfard, Theorem 1.1](https://arxiv.org/pdf/2507.06318). [UnitarySplitting.lean](../../CatLib/FusionCategory/Frobenius/UnitarySplitting.lean) proves both statements for unitary braided fusion categories. The general case remains external. The transfer to the reverse product, pure subgroup and cut subgroups is proved in Lean.
 * `Palcoux.BoundaryDetection` asks for detection on boundary products.
 * `Palcoux.FiveCutPeriods` asks for reversible choices of four-point periods satisfying the five-term identity on conjugates of five interval twists. Slice semisimplicity gives reversible choices. The canonical section supplies simultaneous compatibility.
-* `Sphere.ConfigurationIntegrality` asks for arithmetic integrality of rigid irreducible local systems on colored configurations.
+* `Sphere.ConfigurationIntegrality` asks for arithmetic integrality of rigid irreducible local systems on colored configurations. [`Gln.configuration_integrality`](../../integrations/gln/ConfigurationIntegrality.lean) proves it.
 
 The two cohomological conditions can have different content thresholds. [CutGeometry.lean](../../CatLib/FusionCategory/Frobenius/CutGeometry.lean) gives the intermediate reduction through `Palcoux.CutRigidity`, which asks for three facts about diagonal words of high content.
 
