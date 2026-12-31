@@ -90,6 +90,7 @@ STAGES = {
         "DiagonalAtlas", "ColoredMonodromy",
         "BraidMonodromy",
         "IntegralOrders", "LineModels",
+        "GeometricSurjection",
     ]),
 }
 FLAGS = [
@@ -145,6 +146,32 @@ def graph(src, roots):
     return deps
 
 
+def pack_modules(lean, src, dest, jobs, modules):
+    def batch(i):
+        subprocess.run([lean, "-j2", "--run", PACK, src, dest, *modules[i:i+500]],
+                       check=True, cwd=ROOT)
+
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        list(pool.map(batch, range(0, len(modules), 500)))
+
+
+def pack_local(lean, paths, dest, jobs, clients):
+    """Only compact the CatLib build graph used by these clients, freshly on every run."""
+    local = re.compile(
+        r"^(?:public |private |meta )?import (?:all )?((?:CatLib|papers|results)(?:\.[\w.]+)?)\b",
+        re.MULTILINE)
+    sources = [HERE / f"{name}.lean" for name in clients]
+    modules = set()
+    while sources:
+        for m in local.findall(sources.pop().read_text(encoding="utf-8")):
+            if m not in modules:
+                modules.add(m)
+                sources.append(ROOT / module_path(m, ".lean"))
+    src = next(p for p in paths if (p / "CatLib").is_dir())
+    print(f"Checking {len(modules)} compacted local modules", flush=True)
+    pack_modules(lean, src, dest, jobs, sorted(modules))
+
+
 def pack_mathlib(lean, path, dest, jobs):
     """Reduce the mapping count when running a legacy client on Linux."""
     if dest.is_dir():
@@ -156,13 +183,7 @@ def pack_mathlib(lean, path, dest, jobs):
     print(f"Checking {len(modules)} compacted Mathlib modules", flush=True)
     with TemporaryDirectory(dir=dest.parent) as temp:
         out = Path(temp) / "mathlib"
-
-        def batch(i):
-            subprocess.run([lean, "-j2", "--run", PACK, mathlib, out, *modules[i:i+500]],
-                           check=True, cwd=ROOT)
-
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            list(pool.map(batch, range(0, len(modules), 500)))
+        pack_modules(lean, mathlib, out, jobs, modules)
         out.rename(dest)
 
 
@@ -256,7 +277,7 @@ def main():
     parser.add_argument("--stage", choices=STAGES, default="full")
     parser.add_argument("-j", "--jobs", type=int, default=4, help="parallel Lean processes")
     parser.add_argument("--pack", action=argparse.BooleanOptionalAction, default=None,
-                        help="compact Mathlib for legacy imports on Linux")
+                        help="compact Mathlib and local modules for legacy imports on Linux")
     parser.add_argument("--targets", action="store_true",
                         help="print the Lake imports of the selected clients and exit")
     args = parser.parse_args()
@@ -312,10 +333,14 @@ def main():
         compile_module(lean, env, src, lib, logs, name, True)
 
     build(deps, upstream, lib, args.jobs)
-    for client in clients:
-        name = f"integrations.gln.{client}"
-        compile_module(lean, classic, ROOT, lib, logs, name, False)
-        print(f"Checked {name}", flush=True)
+    with TemporaryDirectory(dir=base) as local:
+        if args.pack and args.stage == "full":
+            pack_local(lean, paths, Path(local), args.jobs, clients)
+            classic["LEAN_PATH"] = local + os.pathsep + classic["LEAN_PATH"]
+        for client in clients:
+            name = f"integrations.gln.{client}"
+            compile_module(lean, classic, ROOT, lib, logs, name, False)
+            print(f"Checked {name}", flush=True)
 
 
 if __name__ == "__main__":

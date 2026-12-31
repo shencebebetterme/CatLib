@@ -12,6 +12,9 @@ higher boundary restrictions are unchanged. The general theorem remains conditio
 reduces the arithmetic input to comparison on finite covers of the power
 quotient of an affine chart. Lean constructs the group and the Frobenius
 action, proves the companion theorem and compares cohomology.
+The [specialization map](../../integrations/gln/GeometricSurjection.lean)
+is now known to exist and be surjective. Its kernel remains to be
+controlled.
 
 ## From configurations to disk words
 
@@ -929,6 +932,47 @@ on the [geometric quotient](../../CatLib/FusionCategory/Frobenius/ChartFrobenius
 The coefficient map fixes the discriminant and permutes the roots
 within each color, so it [preserves the ordering subgroup](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean).
 
+## Specialization of the braid group
+
+For every positive number n of labels, prime t greater than n and
+positive r prime to t, [a continuous surjection](../../integrations/gln/GeometricSurjection.lean)
+exists from the completed colored braid group modulo the disk powers
+to the geometric chart quotient. The field may be any finite field
+of characteristic t with at least n elements.
+
+1. Fix one finite quotient of the geometric group. A
+   [finite set of integral functions](../../CatLib/FusionCategory/Frobenius/GeometricDetectors.lean)
+   detects its kernel. Order the roots, extend the constant field to
+   its algebraic closure and adjoin r-th roots of all differences
+   and the sum of the coordinates. This gives a
+   [finite Galois extension](../../CatLib/FusionCategory/Frobenius/FiniteConfiguration.lean)
+   of the ordered function field.
+2. Compactify by taking ratios of the forms, including the constant
+   one. On each [chart](../../CatLib/FusionCategory/Frobenius/ChartRatios.lean),
+   choose pivots successively outside the span of the earlier pivots.
+   Adjacent pivot ratios give coordinates. After adjoining their
+   r-th roots, [point inertia fixes the extension](../../CatLib/FusionCategory/Frobenius/ConfigurationLifting.lean).
+   The proof tests one coordinate at a time on
+   [geometric lines](../../integrations/gln/LineModels.lean). The
+   [value group bound](../../CatLib/FusionCategory/Frobenius/TameSubfield.lean)
+   separates the summands in a Frobenius expansion. This
+   [controls the denominators](../../CatLib/FusionCategory/Frobenius/PoleProbes.lean)
+   both on the torus and along the axes.
+3. [Lift the charts](../../integrations/gln/DiagonalAtlas.lean) over Witt
+   vectors. Successive corrections by [Serre vanishing](../../integrations/gln/SerreLifting.lean)
+   lift enough global sections to recover the chart rings. The
+   common open gives a [connected complex cover](../../integrations/gln/LiftedMonodromy.lean).
+   As a cluster shrinks, the two ends of a lifted rotation approach
+   the same point on a suitable chart. [Reduction of this inertia](../../CatLib/FusionCategory/Frobenius/ShrinkingInertia.lean)
+   kills the r-th power. The loop varying only the sum is killed
+   already on the original finite quotient. This yields a
+   [colored braid image](../../integrations/gln/BraidMonodromy.lean)
+   with all the required disk relations.
+4. [Compactness](../../CatLib/FusionCategory/Frobenius/ProfiniteImages.lean)
+   gives a single continuous surjection. At each finite level only
+   finitely many homomorphisms are possible because the colored
+   subgroup is finitely generated.
+
 ## Remaining arithmetic input
 
 For [`Gln.theorem11_of_braid_comparisons`](../../integrations/gln/BraidComparison.lean)
@@ -938,6 +982,23 @@ residue primes t and a field of size t^e. The completed braid power
 quotient must surject continuously onto the geometric power quotient
 of the colored chart, preserving
 [prime-to-t quotients on covers](../../CatLib/FusionCategory/Frobenius/CoverComparison.lean).
+
+Here is a [sufficient finite test](../../CatLib/FusionCategory/Frobenius/PowerLifting.lean).
+Write B for the geometric chart quotient and G for the discrete
+colored braid group. For each finite quotient Q of B, choose a
+surjection a from G onto Q killing the disk powers. For every
+surjection f from G to a finite group D killing the same powers
+with f(ker a) of order prime to t, show that D is a continuous
+quotient of B. There is no prescribed map from B to D in this test.
+
+The [compactness argument](../../CatLib/FusionCategory/Frobenius/CompatibleQuotients.lean)
+can keep these tests at every finite level. To recover a particular
+map, [combine](../../CatLib/FusionCategory/Frobenius/JointQuotients.lean)
+it with the tuple of all continuous maps from B to its target.
+If the enlarged image is a quotient of B, the new coordinate must
+coincide with an old one by finiteness. Applying this to a normal
+subgroup inside the kernel of a map on an open subgroup gives
+comparison on covers.
 
 The comparison need not intertwine Frobenius or identify individual
 meridians. The theorem also assumes the categorical inputs
@@ -1075,5 +1136,7 @@ action, ordered subgroups, collision lines and Kummer descent. The
 [chart client](../../Tests/FrobeniusCharts.lean) checks the arithmetic
 projection and ordered power relations. The [evaluation client](../../Tests/FrobeniusEvaluations.lean)
 checks the simultaneous residue equations and limits. The [arc client](../../Tests/FrobeniusArcs.lean)
-checks the local criterion and descent of trace residues. These clients
+checks the local criterion and descent of trace residues.
+The [specialization client](../../Tests/FrobeniusSpecialization.lean)
+checks the configuration layers and the comparison criterion. These clients
 reject axioms outside the usual Lean foundations.

@@ -61,9 +61,28 @@ homomorphisms from the lifted ring having the chosen restriction to
 the constants. [TameMonodromy](TameMonodromy.lean) combines the lifts
 and the complex covering for a smooth base with locally path-connected
 complex points. The fundamental group maps onto the effective group
-on a special fiber chart. Constructing the atlas for the braid
-comparison, imposing the twist relations and comparing finite covers
-in the opposite direction are further steps.
+on a special fiber chart.
+
+[GeometricSurjection](GeometricSurjection.lean) proves that the
+completed colored braid group with the disk powers imposed maps
+continuously **onto** the geometric configuration quotient. It holds
+for a nonempty configuration when the residue characteristic exceeds
+the number of labels and does not divide the positive power. The
+[finite layers](../../CatLib/FusionCategory/Frobenius/FiniteConfiguration.lean)
+adjoin roots of pairwise differences and of the sum. On each chart,
+[one-variable tests](LineModels.lean) and a
+[Frobenius calculation](../../CatLib/FusionCategory/Frobenius/PoleProbes.lean)
+prove that the normalization is unramified over the corresponding
+root coordinates. [BraidMonodromy](BraidMonodromy.lean) uses shrinking
+loops to prove the disk relations on the complex lift. Compactness
+then gives one map onto the whole profinite group.
+
+The condition on its kernel is a separate issue. A
+[finite criterion](../../CatLib/FusionCategory/Frobenius/PowerLifting.lean)
+reduces it to realizing finite images with relative degree prime to
+the characteristic. See the
+[comparison argument](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/Arithmetic.md#specialization-of-the-braid-group)
+for the precise distinction.
 
 The [earlier reduction](CurveQuotients.lean) also requires a cohomology
 tower on the colored chart. [Field comparison](FieldComparison.lean)
@@ -409,7 +428,8 @@ checker automatically uses [PackMathlib](PackMathlib.lean) there. This
 makes a separate copy of the imported private data and interpreter
 entries using Lean's module serialization API. It reloads each module
 and compares names, constants, values including opaque bodies, and
-imports. Modules with the Lean module header use the ordinary split
+imports. The full build also does this for the transitive local
+imports, in a fresh temporary directory on each run. Modules with the Lean module header use the ordinary split
 artifacts. The switches `--pack` and `--no-pack` override detection.
 Neither checkout, its dependencies nor the kernel settings need to
 be changed by the checker.
