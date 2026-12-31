@@ -4,6 +4,7 @@ Authors: shence
 Created: 2026-12-30 20:45:19 +08:00
 -/
 import integrations.gln.Euler
+import integrations.gln.TameCompanions
 import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.Part01
 
 /-! # Effective Rankin–Selberg comparisons on curves
@@ -94,7 +95,7 @@ theorem CurveTheorems.estimate (h : CurveTheorems)
 theorem CurveTheorems.cuspidal_tame (h : CurveTheorems)
     (hK : B.IsFunField ka K) (hl : (l : ka) ≠ 0) (hq : sq ^ 2 = Nat.card ka)
     (io : PadicAlgCl l →+* ℂ) (hS : S.Nonempty) (σ : Gal K l d)
-    (ir : σ.IsIrreducibleFiniteOrderDet ka) (un : FiniteTame S σ.ρ) :
+    (ir : σ.IsIrreducibleFiniteOrderDet ka) (un : CurveTame S σ.ρ) :
     ∃ A : Sat ka K (PadicAlgCl l), Cuspidal S sq io d A ∧ ∀ v ∉ S, σ.HasFrobeniusRootsAt v (A v) := by
   have lc := h.langlands ka K l sq d hK hl hq
   obtain ⟨A,cu,roots⟩ := lc.2.1 σ ir
@@ -124,14 +125,14 @@ theorem CurveTheorems.conjugate (h : CurveTheorems)
     (hK : B.IsFunField ka K) (hl : (l : ka) ≠ 0) (hq : sq ^ 2 = Nat.card ka)
     (κ : ℂ ≃+* PadicAlgCl l) (s : ℂ ≃ₐ[ℚ] ℂ)
     (hS : S.Nonempty) (σ : Gal K l d)
-    (ir : σ.IsIrreducibleFiniteOrderDet ka) (un : FiniteTame S σ.ρ) :
+    (ir : σ.IsIrreducibleFiniteOrderDet ka) (un : CurveTame S σ.ρ) :
     ∃ A T : Sat ka K (PadicAlgCl l), Cuspidal S sq κ.symm.toRingHom d A ∧
       Cuspidal S sq κ.symm.toRingHom d T ∧ (∀ v ∉ S, σ.HasFrobeniusRootsAt v (A v)) ∧
       ∀ {i}, ∀ x : Point ka K (B2.sS S) i, value κ.symm.toRingHom T x =
         s (value κ.symm.toRingHom A x) := by
   let e := ((κ.symm.trans s.toRingEquiv).trans κ).toRingHom
   obtain ⟨τ,t,eq,r⟩ := companion_of_LC h.langlands hK hl hl σ ir e
-  have tame := h.factors.transfer_rank hK hl hl κ (s.toRingEquiv.trans κ) σ τ un eq r
+  have tame := h.factors.transfer_tame_rank hK hl hl κ (s.toRingEquiv.trans κ) σ τ un eq r
   obtain ⟨A,a,ha⟩ := h.cuspidal_tame hK hl hq κ.symm.toRingHom hS σ ir un
   obtain ⟨T,u,ht⟩ := h.cuspidal_tame hK hl hq κ.symm.toRingHom hS τ t tame
   refine ⟨A,T,a,u,ha,?_⟩

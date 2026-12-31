@@ -47,6 +47,7 @@ STAGES = {
         "InertiaSums", "InertiaRanks", "InertiaTransfer", "FiniteTame",
         "InertialMonodromy", "FiniteBranchSet", "KummerDirections", "KummerKernels",
         "KummerDepth", "IsolatingCover", "InertiaDimensions", "CompanionUnipotence",
+        "CurveTame", "TameCompanions",
         "CurvePoints", "Slicing",
         "Euler", "ZetaGenus", "RankinBounds", "DegreeCurves", "Main",
         "Blocks", "Twist", "Reducible", "Vertical", "CurveTower", "Irreducible", "Geometry",

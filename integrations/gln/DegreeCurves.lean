@@ -28,7 +28,7 @@ def DetectingSlices {H : Type} [Group H] [TopologicalSpace H] (X : FrobeniusPoin
   ∃ q : ℕ, 1 < q ∧ ∀ b : ℕ, 0 < b → ∀ w ∈ X.points b,
     ∃ C : ℕ, ∀ᶠ m : ℕ in atTop, ∀ a ∈ X.points (m+b),
       ∃ L : Slice X p q (C*m), L.Through b w ∧ L.Through (m+b) a ∧
-        (pull ρ L.map).IsIrreducible ∧ FiniteTame L.omitPlaces (adicMatrices κ (pull ρ L.map))
+        (pull ρ L.map).IsIrreducible ∧ CurveTame L.omitPlaces (adicMatrices κ (pull ρ L.map))
 
 theorem DetectingSlices.estimates {H : Type} [Group H] [TopologicalSpace H]
     {Y : FrobeniusPoints H} {ρ : Representation ℂ H V}
@@ -78,7 +78,7 @@ theorem DegreeCurves.estimates (th : CurveTheorems) (curves : DegreeCurves X p)
   refine ⟨C,h.mono fun m z x hx => ?_⟩
   obtain ⟨L,a,b⟩ := z x hx
   exact ⟨L.toSlice,a,b,irreducible_pull_dense c L.onto.denseRange ir,
-    L.toSlice.tame (j := MonoidHom.id _) L.tame π κ⟩
+    L.toSlice.tame (j := MonoidHom.id _) L.tame.tame π κ⟩
 
 variable [IsTopologicalGroup B] [CompactSpace B] [TotallyDisconnectedSpace B]
 

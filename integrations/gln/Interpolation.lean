@@ -28,7 +28,7 @@ def Interpolation (X : FrobeniusPoints A) (p ℓ : ℕ) [Fact p.Prime] (j : A �
   ∃ q C : ℕ, 1 < q ∧ ¬ ℓ ∣ q ∧ ∀ (S : Finset ℕ) (w : ℕ → A),
     S.Nonempty → (∀ n ∈ S, 0 < n ∧ w n ∈ X.points n) →
     ∃ L : Slice X p q (C * ∑ i ∈ S, i), (∀ n ∈ S, L.Through n (w n)) ∧
-      L.Unramified ∧ FiniteTame L.omitPlaces (j.comp L.map)
+      L.Unramified ∧ CurveTame L.omitPlaces (j.comp L.map)
 
 namespace Slice
 

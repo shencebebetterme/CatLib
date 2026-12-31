@@ -11,7 +11,7 @@ import integrations.gln.Main
 One can choose the curves after specifying a finite quotient. The genus
 bound and the starting degree may depend on the quotient. The map j
 allows the curves to live on an open space before imposing the
-relations that bound the inertia of the source.
+relations that ensure tame inertia for the source.
 -/
 
 noncomputable section
@@ -32,7 +32,7 @@ def FiniteSlicing (X : FrobeniusPoints A) (p ℓ : ℕ) [Fact p.Prime] (j : A �
   ∃ q : ℕ, 1 < q ∧ ¬ ℓ ∣ q ∧ ∀ N : OpenNormalSubgroup A,
     ∀ b : ℕ, 0 < b → ∀ w ∈ X.points b, ∃ C : ℕ, ∀ᶠ m : ℕ in atTop, ∀ a ∈ X.points (m+b),
       ∃ L : Slice X p q (C*m), L.Through b w ∧ L.Through (m+b) a ∧ L.Unramified ∧
-        FullMod N L.map ∧ FiniteTame L.omitPlaces (j.comp L.map)
+        FullMod N L.map ∧ CurveTame L.omitPlaces (j.comp L.map)
 
 omit [Fact ℓ.Prime] in
 theorem Slicing.finite (h : Slicing X p ℓ) :
@@ -42,7 +42,7 @@ theorem Slicing.finite (h : Slicing X p ℓ) :
   obtain ⟨C,hC⟩ := z b hb w hw
   refine ⟨C,hC.mono fun m a y hy => ?_⟩
   obtain ⟨L,f,g⟩ := a y hy
-  refine ⟨L.toSlice,f,g,L.tame.outside,?_,L.tame⟩
+  refine ⟨L.toSlice,f,g,L.tame.outside,?_,L.tame.tame⟩
   intro x
   obtain ⟨z,rfl⟩ := L.onto x
   exact ⟨z,by rw [inv_mul_cancel]; exact N.one_mem⟩
@@ -54,7 +54,7 @@ variable [IsTopologicalGroup A] [CompactSpace A] (h : FiniteSlicing X p ℓ j) (
 include h l in
 theorem common (N : OpenNormalSubgroup A) : CommonTests X.forward fun x y =>
     ∃ (q t : ℕ) (C : Slice X p q t), C.Unramified ∧ FullMod N C.map ∧
-      FiniteTame C.omitPlaces (j.comp C.map) ∧ (ℓ : C.k) ≠ 0 ∧
+      CurveTame C.omitPlaces (j.comp C.map) ∧ (ℓ : C.k) ≠ 0 ∧
       ∃ (n m : ℕ) (w z : A), 0 < n ∧ 0 < m ∧ C.Through n w ∧ C.Through m z ∧
         IsConj w x ∧ IsConj z y := by
   obtain ⟨L,e⟩ := l

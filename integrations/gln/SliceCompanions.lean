@@ -75,7 +75,7 @@ purity theorem will both be used before the gluing step. -/
 theorem transfer (lc : LC) (l : Listed X) (un : C.Unramified)
     (hl : (ℓ : C.k) ≠ 0) (ι : ℂ ≃+* PadicAlgCl ℓ)
     (c : PlaceContinuous κ.toRingHom ρ) (ir : (pull ρ C.map).IsIrreducible)
-    (det : determinantFinite ρ) (ram : FiniteTame C.omitPlaces (adicMatrices κ (pull ρ C.map))) :
+    (det : determinantFinite ρ) (ram : CurveTame C.omitPlaces (adicMatrices κ (pull ρ C.map))) :
     (C.curve l un).SimpleLift ι.toRingHom ρ ∧
       ∀ a ∈ C.points, AbsolutelyPureAt ρ (C.map a) ∧ UnitsAt ι.toRingHom ρ (C.map a) := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ (GK C.K))

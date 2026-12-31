@@ -77,6 +77,9 @@ THEOREMS = (
     "Branch.isolate", "LocalFactors.at_puncture",
     "LocalFactors.all_ranks", "LocalFactors.unipotent",
     "LocalFactors.unipotent_iff",
+    "FiniteTame.tame", "CurveTame.of_inertia",
+    "CurveTame.wildFree", "LocalFactors.transfer_tame",
+    "LocalFactors.transfer_tame_rank",
 )
 
 
@@ -104,6 +107,7 @@ def main():
                             "integrations.gln.WeakDimensions",
                             "integrations.gln.MixedCohomology",
                             "integrations.gln.ModularAutomorphy", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.TameCompanions",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

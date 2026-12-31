@@ -3,7 +3,7 @@ Copyright (c) 2026 shence.
 Authors: shence
 Created: 2026-12-30 20:40:26 +08:00
 -/
-import integrations.gln.FiniteTame
+import integrations.gln.CurveTame
 import integrations.gln.Rankin
 import AnabelianGeometry.Foundations.GaloisRepresentations.TameInertia.TopologicallyUnipotent
 
@@ -101,12 +101,12 @@ theorem Rankin.Point.trace {f : GK K →* H} {x : Point ka K S n} {a : H}
   rw [← map_pow,matrixPlace.trace,RingEquiv.symm_apply_apply,character,map_pow ρ]
 
 /-- System on a slice. Only the restriction of this representation
-needs to be irreducible, and only its inertia has to be finite tame. -/
+needs to be irreducible, with tame inertia on that slice. -/
 theorem Slice.system (L : Slice X p q C) (c : PlaceContinuous κ.toRingHom ρ)
     (ir : (pull ρ L.map).IsIrreducible) (det : determinantFinite ρ)
-    (ram : FiniteTame L.omitPlaces (adicMatrices κ (pull ρ L.map))) :
+    (ram : CurveTame L.omitPlaces (adicMatrices κ (pull ρ L.map))) :
     ∃ σ : Gal L.K p (finrank ℂ V), σ.IsIrreducibleFiniteOrderDet L.k ∧
-      FiniteTame L.omitPlaces σ.ρ ∧ σ.ρ = adicMatrices κ (pull ρ L.map) := by
+      CurveTame L.omitPlaces σ.ρ ∧ σ.ρ = adicMatrices κ (pull ρ L.map) := by
   have : Nontrivial V := IsSimpleModule.nontrivial (MonoidAlgebra ℂ (GK L.K))
     (pull ρ L.map).asModule
   refine ⟨localSystem (κ := κ) (ρ := pull ρ L.map) (c.comp L.cont),
@@ -117,8 +117,8 @@ theorem Slice.system (L : Slice X p q C) (c : PlaceContinuous κ.toRingHom ρ)
     (ram.unr (σ := localSystem (κ := κ) (ρ := pull ρ L.map) (c.comp L.cont)) v e),rfl⟩
 
 theorem Slice.tame {U : Type} [Group U] (L : Slice X p q C) {j : H →* U}
-    (t : FiniteTame L.omitPlaces (j.comp L.map)) (π : Representation ℂ U V) (κ : ℂ ≃+* PadicAlgCl p) :
-    FiniteTame L.omitPlaces (adicMatrices κ (pull (pull π j) L.map)) := by
+    (t : CurveTame L.omitPlaces (j.comp L.map)) (π : Representation ℂ U V) (κ : ℂ ≃+* PadicAlgCl p) :
+    CurveTame L.omitPlaces (adicMatrices κ (pull (pull π j) L.map)) := by
   apply t.of_inertia
   intro v g _ hg
   apply Units.ext

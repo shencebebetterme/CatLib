@@ -137,7 +137,7 @@ theorem PolynomialMaps.interpolation [Fact p.Prime] [Fact ℓ.Prime]
   intro S w ne data
   obtain ⟨f,nz,bound,all⟩ := C.interpolate_points S w ne data
   obtain ⟨L⟩ := h f nz
-  refine ⟨(L.slice b no).weaken bound,?_,L.outside,L.tame⟩
+  refine ⟨(L.slice b no).weaken bound,?_,L.outside,L.tame.tame⟩
   intro n hn
   obtain ⟨pos,P,x,e,t⟩ := all n hn
   rw [← e]
