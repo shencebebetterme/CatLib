@@ -55,14 +55,13 @@ def braidImage (hn : 0 < n) (T : Reading (Colored (colorPerm w)) Q) : stabilizer
   (read (T.pull (slice (colorPerm w) hn)) (basePoint w)).comp (configurationBraids w).symm.toMonoidHom
 
 include hn in
-theorem Bounds.image (B : Bounds V (colorPerm w) m T)
-    (good : Good V (origin n).val) :
-    Surjective (braidImage hn T) ∧ ∀ b ∈ twists (stabilizer w), braidImage hn T b ^ m = 1 := by
+theorem twist_orders (T : Reading (Colored (colorPerm w)) Q)
+    (good : Good V (origin n).val)
+    (kill : ∀ {b : Space n} (γ : Path b b) {Z}, Shrinks V Z γ →
+      walk T (γ.map (forget _).continuous) ^ m = 1) :
+    ∀ b ∈ twists (stabilizer w), braidImage hn T b ^ m = 1 := by
   let U := T.pull (slice (colorPerm w) hn)
-  let r := read U (basePoint w)
   unfold braidImage
-  refine ⟨
-    (B.surjective hn good).comp (configurationBraids w).symm.surjective,?_⟩
   intro b hb
   by_cases e : b.val = 1
   · rw [show b = 1 from Subtype.ext e,map_one,one_pow]
@@ -72,8 +71,17 @@ theorem Bounds.image (B : Bounds V (colorPerm w) m T)
   rw [MonoidHom.comp_apply,MulEquiv.coe_toMonoidHom,eq]
   change walk U (((p.trans (turn ha)).trans p.symm).map
     (Intermediate.continuous_mark (colorPerm w))) ^ m = 1
+  have rot : walk U ((turn ha).map (Intermediate.continuous_mark (colorPerm w))) ^ m = 1 :=
+    kill (normalizedTurn hn ha) (spin_shrinks hn ha ga)
   rw [Path.map_trans,Path.map_trans,walk_trans,walk_trans,← Path.map_symm,
-    walk_symm,conj_pow,B.rotate hn ha ga,mul_one,mul_inv_cancel]
+    walk_symm,conj_pow,rot,mul_one,mul_inv_cancel]
+
+include hn in
+theorem Bounds.image (B : Bounds V (colorPerm w) m T)
+    (good : Good V (origin n).val) :
+    Surjective (braidImage hn T) ∧ ∀ b ∈ twists (stabilizer w), braidImage hn T b ^ m = 1 :=
+  ⟨(B.surjective hn good).comp (configurationBraids w).symm.surjective,
+    twist_orders hn T good B.twist⟩
 
 include hn in
 theorem Bounds.braid (B : Bounds V (colorPerm w) m T)
