@@ -77,6 +77,7 @@ STAGES = {
         "FiniteGaloisChange", "ConstantLine", "LineRamification", "LineFrobenius", "LineLift", "FiniteLineQuotients",
         "ControlledCompanion", "LineExceptions", "LineSpecialization", "BoundedSystem", "LineCongruence",
         "SegmentCongruence", "PointPairs", "FixedAnchor", "TraceLimits", "GenericLimits", "GenericCongruence",
+        "ArcCenters", "ArcRestriction", "ArcIndex", "ArcElements", "ArcTests", "FullCurves",
     ]),
 }
 FLAGS = [
