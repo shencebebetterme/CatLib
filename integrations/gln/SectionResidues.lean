@@ -30,8 +30,9 @@ open Multiplicative Classical
 
 variable {ℓ : ℕ} {U : SdDatum ℓ}
 
-theorem tower_cyclic (h : sdRes U) : CyclicRelation ℓ (range U.c) U.de := by
-  intro n f o k
+theorem tower_relation (h : sdRes U) (n : ℕ) (f : U.E →* Multiplicative (ZMod (ℓ^n)))
+    (o : IsOpen (f.ker : Set U.E)) :
+    toAdd (f U.de) + ∑ i, toAdd (f (U.c i)) = 0 := by
   let e : Option (Fin U.r) ↪ Option (Fin U.r) × U.E :=
     ⟨fun i => (i,1),fun _ _ e => congrArg Prod.fst e⟩
   have m : sdReps (sdGen U) ⊤ (Finset.univ.map e) := by
@@ -46,8 +47,12 @@ theorem tower_cyclic (h : sdRes U) : CyclicRelation ℓ (range U.c) U.de := by
     rw [FrobeniusFixedCharacters.pl,sdEval,dite_eq_left (Subgroup.mem_top _)]
     rfl
   rw [Finset.sum_map,Fintype.sum_option] at s
-  simp only [e,Function.Embedding.coeFn_mk,ev,sdGen,
-    k _ (mem_range_self _),toAdd_one,Finset.sum_const_zero,add_zero] at s
+  simpa only [e,Function.Embedding.coeFn_mk,ev,sdGen] using s
+
+theorem tower_cyclic (h : sdRes U) : CyclicRelation ℓ (range U.c) U.de := by
+  intro n f o k
+  have s := tower_relation h n f o
+  simp only [k _ (mem_range_self _),toAdd_one,Finset.sum_const_zero,add_zero] at s
   exact congrArg ofAdd s
 
 variable [Fact ℓ.Prime] (d : ModCharacter ℓ (range U.c)) (s : ZMod ℓ → U.E)
@@ -120,7 +125,7 @@ theorem tower_covers (h : sdRes U) : CoverResidues ℓ (range U.c) U.de := by
 
 open Lean in
 run_cmd do
-  for name in [``tower_cyclic, ``tower_covers] do
+  for name in [``tower_relation, ``tower_cyclic, ``tower_covers] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

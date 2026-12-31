@@ -85,6 +85,9 @@ THEOREMS = (
     "CurveMap.test", "CurveMap.unipotent",
     "CurveMap.tame", "slicing_of_tame",
     "affine_tame_companion",
+    "marked_tower", "marked_curve",
+    "cover_weights_off", "galois_lower_local",
+    "galois_local_weight",
 )
 
 
@@ -114,6 +117,7 @@ def main():
                             "integrations.gln.ModularAutomorphy", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
+                            "integrations.gln.ParabolicCurve",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)
