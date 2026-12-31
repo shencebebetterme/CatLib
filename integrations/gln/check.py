@@ -88,6 +88,7 @@ STAGES = {
         "OpenLifting",
         "ConnectedPoints", "PointExtension", "LiftedMonodromy", "TameMonodromy",
         "DiagonalAtlas", "ColoredMonodromy",
+        "BraidMonodromy",
     ]),
 }
 FLAGS = [
