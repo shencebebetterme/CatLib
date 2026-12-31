@@ -31,6 +31,19 @@ The adapted proofs use CatLib's pinned dependencies. No gln build or additional 
 
 ## Function fields
 
+[ResidueAlgebraic.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Valuations/DecompositionGroup/ResidueAlgebraic.lean)
+normalizes a polynomial by a coefficient of largest valuation.
+[AlgebraicPlaces](../../CatLib/FusionCategory/Frobenius/AlgebraicPlaces.lean)
+adapts the argument to algebraic extensions with a prescribed field
+of reduced coefficients. This handles both the horizontal and vertical
+valuation rings of the marked line.
+
+[AutomorphismGroupCompact.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/FundamentalGroups/LevelZeroDatum/AutomorphismGroupCompact.lean)
+passes through the perfect closure to prove compactness.
+[PerfectDecomposition](../../CatLib/FusionCategory/Frobenius/PerfectDecomposition.lean)
+adapts the argument to an arbitrary algebraic closure and proves conjugacy
+of the places over a marked point even for imperfect function fields.
+
 [GaloisSide.lean](https://github.com/constantterm/gln/blob/9924a353b78b2920c20fdf585ae0e302d6206451/AnabelianGeometry/Foundations/Statements/PurityGLn/GaloisSide.lean)
 specifies matrix representations, ramification and roots of geometric Frobenius.
 [AdicMatrices](../../CatLib/FusionCategory/Frobenius/AdicMatrices.lean)
