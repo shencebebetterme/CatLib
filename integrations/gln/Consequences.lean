@@ -5,6 +5,7 @@ Created: 2026-12-31 22:44:17 +08:00
 -/
 import integrations.gln.FrobeniusDivisibility
 import CatLib.FusionCategory.Frobenius.WeightedBraidSplitting
+import CatLib.HopfAlgebra.FiniteModuleRep.SimpleDegrees
 import Lean.Util.CollectAxioms
 
 /-! # Braid lattices, categorical quotients and the degree of a simple representation
@@ -83,12 +84,41 @@ theorem kaplanskySixth {H : Type*} [Ring H] [HopfAlgebra ℂ H]
   corollary13_quasiHopf
     (QuasiBialgebra.ofBialgebra_isQuasiHopf ℂ H) V
 
+/-- Corollary 1.3 for an ordinary left module in any universe.
+Its finite dimensionality follows from simplicity. -/
+theorem corollary13_module {H : Type*} [Ring H] [Algebra ℂ H]
+    [FiniteDimensional ℂ H] [IsSemisimpleRing H] {Q : QuasiBialgebra ℂ H}
+    (q : Q.IsQuasiHopf) (V : Type*) [AddCommGroup V] [Module ℂ V] [Module H V]
+    [IsScalarTower ℂ H V] (hv : IsSimpleModule H V) :
+    finrank ℂ V ∣ finrank ℂ H := by
+  obtain ⟨X,sX,e⟩ := FiniteModuleRep.simple_degree (k := ℂ) V hv
+  rw [e]
+  exact corollary13_quasiHopf q X
+
+theorem quasiHopf_frobeniusType {H : Type*} [Ring H] [Algebra ℂ H]
+    [FiniteDimensional ℂ H] [IsSemisimpleRing H] {Q : QuasiBialgebra ℂ H}
+    (q : Q.IsQuasiHopf) : Algebra.IsOfFrobeniusType ℂ H :=
+  FiniteModuleRep.isOfFrobeniusType_of_degrees fun X _ => corollary13_quasiHopf q X
+
+/-- Kaplansky's sixth conjecture over ℂ in the library's algebraic formulation. -/
+theorem hopf_frobeniusType (H : Type*) [Ring H] [HopfAlgebra ℂ H]
+    [FiniteDimensional ℂ H] [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType ℂ H :=
+  quasiHopf_frobeniusType (QuasiBialgebra.ofBialgebra_isQuasiHopf ℂ H)
+
+theorem simple_degree_dvd (H : Type*) [Ring H] [HopfAlgebra ℂ H]
+    [FiniteDimensional ℂ H] [IsSemisimpleRing H]
+    (V : Type*) [AddCommGroup V] [Module ℂ V] [Module H V]
+    [IsScalarTower ℂ H V] (hv : IsSimpleModule H V) :
+    finrank ℂ V ∣ finrank ℂ H :=
+  corollary13_module (QuasiBialgebra.ofBialgebra_isQuasiHopf ℂ H) V hv
+
 open Lean in
 run_cmd do
   for name in [``Gln.pure_braids, ``Gln.braid_splitting, ``Gln.corollary45,
       ``Gln.central_bounds, ``Gln.theorem11_full, ``Gln.one_isaacs,
       ``Gln.proposition91, ``Gln.corollary13_basedRing, ``Gln.corollary13_quasiHopf,
-      ``Gln.kaplanskySixth] do
+      ``Gln.kaplanskySixth, ``Gln.corollary13_module, ``Gln.quasiHopf_frobeniusType,
+      ``Gln.hopf_frobeniusType, ``Gln.simple_degree_dvd] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
