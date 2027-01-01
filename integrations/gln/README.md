@@ -112,6 +112,14 @@ automorphic function. The [three-point criterion](../../papers/P20261213_Burciu_
 specifies this extra hypothesis. None of these conditional implications
 is needed for Theorem 1.1.
 
+[TwistedTerms](TwistedTerms.lean) proves polynomiality and simultaneous
+functional equations at every finite coefficient depth.
+[SeriesSpan](SeriesSpan.lean) expresses both Whittaker evaluations by
+the same linear combination of lower eigenform tests across upper
+parameters of fixed determinant. [SeriesCriterion](SeriesCriterion.lean)
+deduces both unrestricted tests **assuming** the remaining
+[coefficient identity](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/ArithmeticDensity.md#what-remains-in-the-whittaker-comparison).
+
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
 directly from the finite-field chart. The [braid comparison](BraidComparison.lean)

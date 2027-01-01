@@ -96,6 +96,91 @@ Thus [Modular.weak_ordered](../../integrations/gln/WeakMatching.lean) takes the 
 directly. GLN's characteristic-zero correspondence cannot be applied
 to $E$ simply by changing the coefficient field.
 
+## What remains in the Whittaker comparison
+
+The [coefficient criterion](../../integrations/gln/SeriesCriterion.lean)
+gives a sufficient identity that involves only the **lower** automorphic
+forms. Its three consequences `coefficient_ordered`, `coefficient_pentagon`
+and `coefficient_boundary` are conditional on
+`Unbounded (fun ℓ _ p => CoefficientTests ℓ p)`. Here are the two parts
+already proved and the gap between them.
+
+### Finite Galois systems
+
+[Adjoining the inverse determinant](../../integrations/gln/ComparisonCriterion.lean)
+gives upper rank $u=r+2$ with determinant one. At every positive
+[coefficient depth](../../integrations/gln/FiniteGaloisData.lean)
+there is an open-kernel representation $W$ with the required local
+characteristic polynomials. It is tame at the three punctures and
+unramified elsewhere.
+
+[FrameFamily.twisted_terms](../../integrations/gln/TwistedTerms.lean)
+chooses a frame index threshold independent of that depth. For a frame
+above the threshold and a nonempty finite set of auxiliary places
+disjoint from the punctures, the same twisting character works for every
+open-kernel lower representation unramified outside the auxiliary set.
+Write $M$ for the twisted lower representation. The partial Euler
+products of $M$ and $M\otimes W$ are
+[polynomials](../../integrations/gln/PolynomialTerms.lean) $P$ and $Q$
+with
+
+$$
+\deg Q=u\deg P,\qquad
+\operatorname{lc}(Q)=\operatorname{lc}(P)^u,
+\qquad \operatorname{lc}(P)\text{ a unit}.
+$$
+
+Their [functional equations](../../integrations/gln/JointDuality.lean)
+use [common correction matrices](../../integrations/gln/TensorCorrections.lean)
+at the auxiliary places. Tensoring uses the contragredient Frobenius of
+$W$ there. These statements allow arbitrary maps from the coefficient
+quotient into a commutative local ring.
+
+### Automorphic evaluations
+
+[Fixed-degree separation](../../integrations/gln/DegreeSeparation.lean)
+uses lower eigenforms with frame shift eigenvalue one.
+[Finite-dimensional duality](../../integrations/gln/SpectralEvaluation.lean)
+expresses point evaluation on the admissible cusp forms as a finite
+linear combination of the resulting pairings. This functional preserves
+integrality on the given degree. The [origin test](../../integrations/gln/SeriesTests.lean)
+sums over the residue vectors and keeps the same Hecke data away from
+the auxiliary place.
+
+The [unfolding formulas](../../integrations/gln/SeriesUnfolding.lean)
+use coefficients of the partial Euler **series** directly, so they
+apply even when the chosen characteristic-zero lifts have no known
+polynomial Euler product. A [single linear combination](../../integrations/gln/SeriesSpan.lean)
+represents both Whittaker evaluations simultaneously as the upper
+parameters vary with fixed determinant.
+
+### Missing implication
+
+For [SeriesTest](../../integrations/gln/SeriesComparison.lean) the
+combined pair of functions $(U,V)$ respects congruences of all
+unramified upper characteristic polynomials at every depth.
+[CoefficientIdentity](../../integrations/gln/SeriesCriterion.lean)
+asks that, given two such tests and a finite $W$ at one depth, some
+lift of its polynomials and one scalar $a$ give
+$U_1=aV_1$ and $U_2=aV_2$ at that depth. The scalar and lift may
+depend on both tests and the depth.
+
+The missing step is to deduce this identity from the Galois data at
+arbitrarily large frame indices, with the same frame working at every
+coefficient depth. The functional equations above apply to
+matrix representations over the coefficient ring. The separation
+argument provides integrality of a linear combination and gives no
+integrality bound on its individual coefficients. Reducing the
+individual summands can therefore lose information needed for the
+combined identity.
+
+Once the identities hold, [congruence of the spherical vectors and
+coset sums](../../integrations/gln/SphericalCongruence.lean) permits
+changing lifts. [Proportionality across depths](../../integrations/gln/DepthProportionality.lean)
+uses two-by-two minors and treats the case in which every second
+coordinate vanishes separately. It recovers a common scalar over $E$
+without any compatibility requirement on the finite-depth scalars.
+
 ## Returning to complex coefficients
 
 The [arithmetic tower](../../integrations/gln/ThreePointFiniteness.lean) supplies the actions simultaneously at all
