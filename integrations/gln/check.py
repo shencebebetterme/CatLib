@@ -130,6 +130,7 @@ STAGES = {
         "ClosedPointTraces",
         "ModularRepresentatives", "ModularSupport", "ModularValues", "ModularEigenvalues", "ModularAutomorphy",
         "TameExponent", "TameRefinement", "TameSystems", "MarkedSystems", "TameGeometry",
+        "MarkedMonodromy", "TameMarkings",
     ]),
 }
 FLAGS = [
