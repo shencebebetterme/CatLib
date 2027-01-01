@@ -149,6 +149,7 @@ STAGES = {
         "WildPolynomial", "PolynomialTerms", "TensorCorrections", "JointDuality",
         "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
+        "DegreeSeparation", "DegreeColumns", "SpectralEvaluation", "SpectralSamples",
     ]),
 }
 FLAGS = [
