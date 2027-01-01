@@ -89,6 +89,7 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
     T.Finite → Disjoint T (Tripod.cuts k) → (∃ V ∈ T, V ≠ ⊤) →
     ∃ c : GK (RatFunc k) → PadicAlgClosureIntegers₅ ℓ,
       (∀ g, (c g.1 : PadicAlgCl ℓ) = ((B.character m).ρ g).val.det) ∧
+      IsOpenKernelRepresentation ⊤ (InertiaOff₂ (Tripod.cuts k)) (o1 c) ∧
       ∀ (R : Type) [CommRing R] [IsLocalRing R] [Algebra (PadicAlgClosureIntegers₅ ℓ) R],
       IsNilpotent (ℓ : R) → ∀ d u (σ : MatrixValuedFunction (GK (RatFunc k)) R d)
         (W : MatrixValuedFunction (GK (RatFunc k)) R u),
@@ -106,7 +107,7 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
   refine ⟨b N,fun m hm T ft dj nz => ?_⟩
   obtain ⟨a,ta,v⟩ := t T ft dj nz
   obtain ⟨c,D,eq,_,z,f⟩ := v N _ (hm.trans (B.depth m)) _ _ (B.admissible m).2.1
-  refine ⟨c,eq,fun R _ _ _ nil d u σ W hs hw dt => ?_⟩
+  refine ⟨c,eq,z.wi.2.2.1,fun R _ _ _ nil d u σ W hs hw dt => ?_⟩
   exact finite_twisting h z ta f nil hs
     ⟨hw.1,hw.2.1,fun g hg e => hw.2.2 g hg (e.imp id And.left)⟩ dt
 

@@ -1,0 +1,106 @@
+/-
+Copyright (c) 2027 shence.
+Authors: shence
+Created: 2027-01-01 12:36:50 +08:00
+-/
+import integrations.gln.FiniteTwisting
+import integrations.gln.SeriesScalars
+
+/-! # Leading terms of the twisted Euler products at every depth
+
+The auxiliary character specializes to the character of the Whittaker
+frame on geometric Frobenius. The lower system can be chosen after the
+frame and can vary with the depth.
+-/
+
+noncomputable section
+namespace CatLib.Frobenius.Gln.Modular
+open Function Set PadicSections PadicSections.G PadicSections.G.PurityGeneralLinear
+open HE HR FunctionFieldLanglands ProductFormulaTraceTheory KroneckerEigenvalues
+open FunctionFieldLFunctionRoots Deformation Cv Polynomial
+open scoped Classical
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 900000
+
+variable {k : Type} [Field k] [Finite k] {ℓ p r m : ℕ} [Fact ℓ.Prime]
+  {s : Specialization (PadicAlgCl ℓ) (SeriesClosure ℓ)}
+  {w : Sat k (RatFunc k) (PadicAlgCl ℓ)}
+
+local notation "G" => GK (RatFunc k)
+local notation "S" => Tripod.cuts k
+
+omit [Finite k] in
+theorem FrameFamily.geometric_twist (B : FrameFamily k ℓ r)
+    {c : G → PadicAlgClosureIntegers₅ ℓ}
+    (ec : ∀ g, (c g.1 : PadicAlgCl ℓ) = ((B.character m).ρ g).val.det)
+    (oc : IsOpenKernelRepresentation ⊤ (InertiaOff₂ S) (o1 c))
+    (v : P k (RatFunc k)) (hv : v.1 ∉ S) :
+    (c (frX v)⁻¹ : PadicAlgCl ℓ) = twistAt (B.frame m) v := by
+  have : Fact B.chart.p.Prime := ⟨B.ok.1⟩
+  have h := CongruenceComparison.bs B.ok B.distinct
+  obtain ⟨g,hg,a⟩ := Supercuspidality.sat_ex B.ok (B.character m)
+    (B.admissible m).2.1.1 v
+  have y := auxCountIdentity h oc.1 (fun t ht i hi =>
+    oc.2.2 i trivial ⟨t,⟨fun e => v.2.2 (ht.symm.trans (e ▸ rfl)),ht ▸ hv⟩,hi⟩)
+    (CongruenceComparison.fx h v) hg
+  have t : c (frX v)⁻¹ = c g.val⁻¹ := by
+    have det : (o1 c (frX v)⁻¹).det = (o1 c g.val⁻¹).det := by
+      rw [Matrix.det_eq_sign_charpoly_coeff,Matrix.det_eq_sign_charpoly_coeff,y]
+    rw [Matrix.det_unique,Matrix.det_unique] at det
+    exact det
+  rw [t,show g.val⁻¹ = (g⁻¹).val from rfl,ec,Matrix.det_eq_prod_roots_charpoly,← a,
+    (B.admissible m).2.2.1 v ((B.cuts m v).not.mpr hv)]
+  exact Multiset.prod_singleton _
+
+/-- Here `χ` is the same character for all lower systems and all
+coefficient depths at the given set of omitted places. -/
+def TwistedTerms (p : ℕ) (s : Specialization (PadicAlgCl ℓ) (SeriesClosure ℓ))
+    (F : AdditiveCharacterFrame k (RatFunc k) (PadicAlgCl ℓ))
+    (w : Sat k (RatFunc k) (PadicAlgCl ℓ)) (u n : ℕ)
+    (W : MRep G (Fin u) (seriesCut ℓ n)) : Prop :=
+  (∀ v, (W (frX v)⁻¹).charpoly =
+    (((w v).map fun x => X - C (s.entry x)).prod).map (seriesReduce ℓ n)) ∧
+  ∀ T : ValuationSubringSet (RatFunc k), T.Finite → Disjoint T S → (∃ V ∈ T, V ≠ ⊤) →
+    ∃ χ : G → seriesOrder ℓ,
+      (∀ v : P k (RatFunc k), v.1 ∉ S →
+        (χ (frX v)⁻¹ : SeriesClosure ℓ) = s.val (twistAt F v)) ∧
+      ∀ d (σ : MatrixValuedFunction G (seriesCut ℓ n) d),
+      IsOpenKernelRepresentation ⊤ (InertiaOff₂ T) σ →
+      TopComparison p (T ∪ S) (sc (seriesReduce ℓ n ∘ χ) σ) W
+
+theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Compatible s) :
+    ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ n u (w : Sat k (RatFunc k) (PadicAlgCl ℓ)),
+    FiniteData s p u (n+1) w → ∃ W, TwistedTerms p s (B.frame m) w u (n+1) W := by
+  have e : B.chart.p = p := CharP.eq k (Supercuspidality.chp B.ok) ‹CharP k p›
+  subst p
+  obtain ⟨b,h⟩ := B.uniform_twisting
+  obtain ⟨j,compat⟩ := hs.scalars
+  refine ⟨b,fun m hm n u w data => ?_⟩
+  obtain ⟨W,ow,dt,pol⟩ := data
+  refine ⟨W,pol,fun T ft dj nz => ?_⟩
+  obtain ⟨c,ec,oc,t⟩ := h m hm T ft dj nz
+  refine ⟨j ∘ c,fun v hv => ?_,fun d σ hσ => ?_⟩
+  · have a := B.geometric_twist ec oc v hv
+    have alg : IsAlgebraic ℚ (c (frX v)⁻¹ : PadicAlgCl ℓ) := by
+      rw [a]
+      obtain ⟨l,hl,z⟩ := twist_order (B.admissible m).1
+      apply IsIntegral.isAlgebraic
+      apply IsIntegral.of_pow hl
+      rw [z]
+      exact isIntegral_one
+    exact (compat _ alg).trans (congrArg s.val a)
+  · have := cut_local_ring ℓ n
+    have := cut_characteristic ℓ n
+    let _ := ((seriesReduce ℓ (n+1)).comp j).toAlgebra
+    exact t _ ⟨1,by rw [pow_one,CharP.cast_eq_zero _ ℓ]⟩ d u σ W hσ ow dt
+
+open Lean in
+run_cmd do
+  for name in [``FrameFamily.geometric_twist, ``FrameFamily.twisted_terms] do
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
+    logInfo m!"{name} uses only {axioms}"
+
+end CatLib.Frobenius.Gln.Modular
