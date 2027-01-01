@@ -69,7 +69,8 @@ structure FrobeniusOperator (σ : Representation ℂ P V) (κ : ℂ →+* PadicA
   det : ∀ z, LinearMap.det (T z) = 1
   intertwines : ∀ a, T frobenius * σ a = σ (φ a) * T frobenius
 
-theorem operator_of_intertwiner (h : Geometric κ.toRingHom σ) (φ : P ≃ₜ* P)
+theorem operator_of_continuous (ir : σ.IsIrreducible) (c : PlaceContinuous κ.toRingHom σ)
+    (φ : P ≃ₜ* P)
     (u : (End ℂ V)ˣ) (det : LinearMap.det u.val = 1)
     (inter : ∀ a, u.val * σ a = σ (φ a) * u.val) :
     ∃ T, FrobeniusOperator σ κ.toRingHom φ T := by
@@ -80,7 +81,7 @@ theorem operator_of_intertwiner (h : Geometric κ.toRingHom σ) (φ : P ≃ₜ* 
     have e := map_zpow (Units.map (LinearMap.det (M := V) (A := ℂ))) u k.toAdd
     rw [d,one_zpow] at e
     exact congrArg Units.val e
-  have hb : PlaceBounded κ.toRingHom t := bounded_normalizer h.irr h.cont.bounded z
+  have hb : PlaceBounded κ.toRingHom t := bounded_normalizer ir c.bounded z
     (fun k => normal_powers (φ := φ.toMulEquiv) inter k.toAdd) hd
   obtain ⟨T,c,e⟩ := extend_bounded κ t hb
   have res (k) : T (incl _ k) = t k := DFunLike.congr_fun e k
@@ -95,6 +96,12 @@ theorem operator_of_intertwiner (h : Geometric κ.toRingHom σ) (φ : P ≃ₜ* 
     rw [zpow_one]
   rw [hu]
   exact inter a
+
+theorem operator_of_intertwiner (h : Geometric κ.toRingHom σ) (φ : P ≃ₜ* P)
+    (u : (End ℂ V)ˣ) (det : LinearMap.det u.val = 1)
+    (inter : ∀ a, u.val * σ a = σ (φ a) * u.val) :
+    ∃ T, FrobeniusOperator σ κ.toRingHom φ T :=
+  operator_of_continuous h.irr h.cont φ u det inter
 
 theorem exists_operator {G : Type} [Group G] [Group.FG G] {S : Set G} {r : ℕ}
     (hr : 0 < r) (φ : geometric S r ≃ₜ* geometric S r)

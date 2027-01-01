@@ -61,7 +61,8 @@ structure Source (s : G →* P) (κ : ℂ →+* PadicAlgCl p)
   cont : ContinuousAtPlace κ ρ
   det : determinantFinite ρ
 
-theorem arithmetic_extension (h : Geometric κ σ) (t : FrobeniusOperator σ κ φ T)
+theorem arithmetic_of_continuous (c : PlaceContinuous κ σ) (d : determinantFinite σ)
+    (t : FrobeniusOperator σ κ φ T)
     (A : ArithmeticAction φ) :
     ∃ ρ : Representation ℂ A.Total V, Source A.embed κ σ ρ := by
   let ρ : Representation ℂ A.Total V := {
@@ -71,16 +72,21 @@ theorem arithmetic_extension (h : Geometric κ σ) (t : FrobeniusOperator σ κ 
       rw [map_one,map_one,mul_one]
     map_mul' a b := by
       rw [A.mul_left,map_mul,map_mul,map_mul,mul_assoc,← mul_assoc (σ (A.act _ _)),
-        ← t.compatible h.cont A,mul_assoc,mul_assoc] }
+        ← t.compatible c A,mul_assoc,mul_assoc] }
   refine ⟨ρ,MonoidHom.ext fun a => ?_,
-    (h.cont.comp A.continuous_left).mul (t.cont.comp A.continuous_right),?_⟩
+    (c.comp A.continuous_left).mul (t.cont.comp A.continuous_right),?_⟩
   · change σ a * T 1 = σ a
     rw [map_one,mul_one]
-  apply h.det.subset
+  apply d.subset
   rintro _ ⟨a,rfl⟩
   refine ⟨A.left a,?_⟩
   change LinearMap.det (σ _) = LinearMap.det (σ _ * T _)
   rw [map_mul,t.det,mul_one]
+
+theorem arithmetic_extension (h : Geometric κ σ) (t : FrobeniusOperator σ κ φ T)
+    (A : ArithmeticAction φ) :
+    ∃ ρ : Representation ℂ A.Total V, Source A.embed κ σ ρ :=
+  arithmetic_of_continuous h.cont h.det t A
 
 variable {r : ℕ} {S : Set G} [Group.FG G]
 
