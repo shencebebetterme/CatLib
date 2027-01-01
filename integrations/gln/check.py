@@ -152,6 +152,7 @@ STAGES = {
         "DegreeSeparation", "DegreeColumns", "SpectralEvaluation", "SpectralSamples",
         "SeriesTorus", "SeriesColumns", "SeriesUnfolding",
         "SeriesTests", "CommonTranslate", "SeriesSpan",
+        "SeriesComparison", "SeriesCriterion",
     ]),
 }
 FLAGS = [

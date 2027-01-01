@@ -96,14 +96,13 @@ def Paired (s : Specialization (PadicAlgCl ℓ) (SeriesClosure ℓ)) (n : ℕ)
     s.atDepth n (sample F Wh κ 1 z) =
       a * s.atDepth n (sample F Wh κ' (cy (r+2) K) z)
 
-theorem compare_pairs (place : Place s) (hF : F.IsAdmissibleAdditiveCharacterFrame)
+theorem compare_integral_pairs (place : Place s) (hF : F.IsAdmissibleAdditiveCharacterFrame)
     (hw : HasRankAndHeckeDeterminant F (r+2) w) (h : Sph F w Wh)
     (D : LaurentData s.order F w)
-    (hk : Kap F t κ) (e : κ t = 1) (hk' : Kap F t' κ') (e' : κ' t' = 1)
+    (hk : Kap F t κ) (e : κ t = 1) (hk' : Kap F t' κ') (two : κ' t' ∈ s.order)
     (pairs : ∀ (n : ℕ) (i j : Evaluation T r), Paired s (n+1) F Wh κ κ' i j) :
     ∃ u, Kap F t' u ∧ Compares s F T Wh κ u := by
   have one : κ t ∈ s.order := e.symm ▸ s.order.one_mem
-  have two : κ' t' ∈ s.order := e'.symm ▸ s.order.one_mem
   have l (i : Evaluation T r) : sample F Wh κ 1 i ∈ s.order :=
     (coset_congruent hF hw h hw h D D (n := 1) (fun _ _ => rfl)
       hk one (.inl rfl) (ad_single _ _) i.adelic).1
@@ -134,9 +133,17 @@ theorem compare_pairs (place : Place s) (hF : F.IsAdmissibleAdditiveCharacterFra
     ⟨(s.mem_order.mp (b i)).1,rfl⟩)
   exact ⟨(s.mem_order.mp (l i)).1,v.1,(p i).trans v.2.symm⟩
 
+theorem compare_pairs (place : Place s) (hF : F.IsAdmissibleAdditiveCharacterFrame)
+    (hw : HasRankAndHeckeDeterminant F (r+2) w) (h : Sph F w Wh)
+    (D : LaurentData s.order F w)
+    (hk : Kap F t κ) (e : κ t = 1) (hk' : Kap F t' κ') (e' : κ' t' = 1)
+    (pairs : ∀ (n : ℕ) (i j : Evaluation T r), Paired s (n+1) F Wh κ κ' i j) :
+    ∃ u, Kap F t' u ∧ Compares s F T Wh κ u :=
+  compare_integral_pairs place hF hw h D hk e hk' (e'.symm ▸ s.order.one_mem) pairs
+
 open Lean in
 run_cmd do
-  for name in [``Specialization.proportional, ``Place.nonzero_lift, ``compare_pairs] do
+  for name in [``Specialization.proportional, ``Place.nonzero_lift, ``compare_integral_pairs, ``compare_pairs] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
