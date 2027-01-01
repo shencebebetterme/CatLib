@@ -134,6 +134,7 @@ STAGES = {
         "MarkedMonodromy", "TameMarkings",
         "PrimitiveCollision", "DiskModels", "PrescribedTame",
         "LineValuations", "CleanPlaces", "OrderedLines", "LabelDetection", "MarkedCurves", "QuasiIntegrality",
+        "HeckeTranslates", "ConstantTermReduction", "VanishingAverages", "ConstantTermBlocks", "BlockHecke", "CuspidalColumns", "HeckeInduction", "HeckeValueBound", "WeakMatching",
     ]),
 }
 FLAGS = [
