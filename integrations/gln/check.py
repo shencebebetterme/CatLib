@@ -138,6 +138,7 @@ STAGES = {
         "MirabolicDescent", "HeckeSpecialization", "WhittakerPair", "SpecializedConverse", "SpecializedFourier", "IntegralWhittakerSum", "ReducedWhittakerSum", "NonvanishingReduction",
         "IntegralSchur", "SphericalIntegrality", "ResidueComparison",
         "SpecializedTwist", "ResidueParameters", "ComparisonCriterion",
+        "LargeResidue", "SeriesPlace", "CompatiblePlace",
     ]),
 }
 FLAGS = [

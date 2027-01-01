@@ -149,6 +149,9 @@ THEOREMS = (
     "Modular.Lifts.integral", "Modular.Lifts.realizes",
     "Modular.Compared.bound", "Modular.comparison_bound",
     "Modular.comparison_ordered",
+    "Modular.lift_kernel", "Modular.large_residue",
+    "Modular.series_cardinality", "Modular.place_at",
+    "Modular.place_over", "Modular.compatible_place",
 )
 
 
@@ -180,7 +183,8 @@ def main():
                             "integrations.gln.WeakMatching",
                             "integrations.gln.NonvanishingReduction",
                             "integrations.gln.ResidueComparison",
-                            "integrations.gln.ComparisonCriterion", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.ComparisonCriterion",
+                            "integrations.gln.CompatiblePlace", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
