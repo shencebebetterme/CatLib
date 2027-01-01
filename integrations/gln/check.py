@@ -139,6 +139,7 @@ STAGES = {
         "IntegralSchur", "SphericalIntegrality", "ResidueComparison",
         "SpecializedTwist", "ResidueParameters", "ComparisonCriterion",
         "LargeResidue", "SeriesPlace", "CompatiblePlace",
+        "WeilConjugators", "WeilTransports", "ClosedPointTransports", "AugmentedRoots", "NormalizedLifts", "FrobeniusLifts",
     ]),
 }
 FLAGS = [

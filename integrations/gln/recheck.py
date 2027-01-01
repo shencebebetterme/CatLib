@@ -152,6 +152,16 @@ THEOREMS = (
     "Modular.lift_kernel", "Modular.large_residue",
     "Modular.series_cardinality", "Modular.place_at",
     "Modular.place_over", "Modular.compatible_place",
+    "Modular.cover_degrees", "Modular.conjugator",
+    "Modular.product_step", "Modular.transport_conjugate",
+    "Modular.inert_conjugate", "Modular.standard_step",
+    "Modular.point_step", "Modular.point_conjugate",
+    "Modular.augmented_card", "Modular.transport_det",
+    "Modular.augmented_prod", "Modular.augmented_sum",
+    "Modular.augmented_eq", "Modular.Specialization.multiset_prod",
+    "Modular.normalized_lifts", "Modular.parameters_exists",
+    "Modular.Parameters.lifts", "Modular.Parameters.augmented",
+    "Modular.compare_parameters",
 )
 
 
@@ -184,7 +194,8 @@ def main():
                             "integrations.gln.NonvanishingReduction",
                             "integrations.gln.ResidueComparison",
                             "integrations.gln.ComparisonCriterion",
-                            "integrations.gln.CompatiblePlace", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.CompatiblePlace",
+                            "integrations.gln.FrobeniusLifts", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
