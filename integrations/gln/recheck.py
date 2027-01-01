@@ -186,6 +186,8 @@ THEOREMS = (
     "Modular.Specialization.proportional", "Modular.Place.nonzero_lift",
     "Modular.compare_pairs", "Modular.LiftedPair.transfer", "Modular.PairTests.residue",
     "Modular.pair_residue", "Modular.pair_ordered", "Modular.pair_pentagon", "Modular.pair_boundary",
+    "Modular.transfer_family", "Modular.finite_family", "Modular.open_family",
+    "Modular.split_trace", "Modular.reduced_trace", "Modular.euler_polynomial",
 )
 
 
@@ -222,6 +224,7 @@ def main():
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
                             "integrations.gln.PairTests",
+                            "integrations.gln.EulerPolynomial",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",

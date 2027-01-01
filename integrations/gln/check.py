@@ -144,6 +144,7 @@ STAGES = {
         "SuccessiveReduction", "ParameterCuts", "FiniteGaloisData", "FiniteComparison",
         "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
+        "CosetTransfer", "FiniteCocycles", "SplitTrace", "EulerPolynomial",
     ]),
 }
 FLAGS = [
