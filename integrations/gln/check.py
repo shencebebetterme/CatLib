@@ -143,6 +143,7 @@ STAGES = {
         "AuxiliaryCharacters", "PrimeFrames", "ResidueTests",
         "SuccessiveReduction", "ParameterCuts", "FiniteGaloisData", "FiniteComparison",
         "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
+        "DepthTwist", "DepthProportionality", "PairTests",
     ]),
 }
 FLAGS = [

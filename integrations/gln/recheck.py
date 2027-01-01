@@ -181,6 +181,11 @@ THEOREMS = (
     "Modular.PieriValues.unique", "Modular.Specialization.coefficient",
     "Modular.Specialization.pieri", "Modular.Specialization.last_unit",
     "Modular.Specialization.schur", "Modular.spherical_congruent", "Modular.coset_congruent",
+    "Modular.Place.power_in_order", "Modular.Place.twist_in_order",
+    "Modular.Place.laurent", "Modular.Specialization.factors_twist",
+    "Modular.Specialization.proportional", "Modular.Place.nonzero_lift",
+    "Modular.compare_pairs", "Modular.LiftedPair.transfer", "Modular.PairTests.residue",
+    "Modular.pair_residue", "Modular.pair_ordered", "Modular.pair_pentagon", "Modular.pair_boundary",
 )
 
 
@@ -216,7 +221,7 @@ def main():
                             "integrations.gln.CompatiblePlace",
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
-                            "integrations.gln.SphericalCongruence",
+                            "integrations.gln.PairTests",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",

@@ -70,14 +70,16 @@ def TwistedTerms (p : ℕ) (s : Specialization (PadicAlgCl ℓ) (SeriesClosure �
 
 theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Compatible s) :
     ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ n u (w : Sat k (RatFunc k) (PadicAlgCl ℓ)),
-    FiniteData s p u (n+1) w → ∃ W, TwistedTerms p s (B.frame m) w u (n+1) W := by
+    FiniteData s p u (n+1) w → ∃ W : MRep G (Fin u) (seriesCut ℓ (n+1)),
+      IsOpenKernelRepresentation ⊤ (InertiaOff₂ S ∪ WildInertiaOver p S) W ∧
+      (∀ g, (W g).det = 1) ∧ TwistedTerms p s (B.frame m) w u (n+1) W := by
   have e : B.chart.p = p := CharP.eq k (Supercuspidality.chp B.ok) ‹CharP k p›
   subst p
   obtain ⟨b,h⟩ := B.uniform_twisting
   obtain ⟨j,compat⟩ := hs.scalars
   refine ⟨b,fun m hm n u w data => ?_⟩
   obtain ⟨W,ow,dt,pol⟩ := data
-  refine ⟨W,pol,fun T ft dj nz => ?_⟩
+  refine ⟨W,ow,dt,pol,fun T ft dj nz => ?_⟩
   obtain ⟨c,ec,oc,t⟩ := h m hm T ft dj nz
   refine ⟨j ∘ c,fun v hv => ?_,fun d σ hσ => ?_⟩
   · have a := B.geometric_twist ec oc v hv
