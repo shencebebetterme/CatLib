@@ -150,6 +150,7 @@ STAGES = {
         "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
         "DegreeSeparation", "DegreeColumns", "SpectralEvaluation", "SpectralSamples",
+        "SeriesTorus", "SeriesColumns", "SeriesUnfolding",
     ]),
 }
 FLAGS = [
