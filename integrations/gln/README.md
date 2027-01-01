@@ -47,6 +47,14 @@ unconditionally. It gives a stable integral span for every irreducible
 parabolically rigid complex representation of a colored braid group with
 finite determinant and finite orders on disk twists.
 
+[QuasiIntegrality](QuasiIntegrality.lean) removes the finite-order
+restriction. `Gln.quasi_integrality` gives a projective integral model
+under quasi-unipotence. `Gln.esnaultGroechenig` proves the full
+configuration statement in CatLib using cyclic disk-twist subgroups
+and their restriction kernel. The [proof guide](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/QuasiRigid.md)
+explains the comparison on covers, marked inertia, detecting curves
+and the transfer of parabolic rigidity.
+
 [`Gln.remaining_center_braids`](CenterBraids.lean) proves the entire
 three-strand condition in the ordinary reader. In fact, `Gln.mixed_braids`
 allows three different simple inputs in a ribbon fusion category, and
@@ -93,6 +101,16 @@ one fixed word among failures with the same local conjugacy classes.
 [PentagonVariations](PentagonVariations.lean) proves the analogous
 criterion for both parts of the pentagon test, including compatibility
 of the primitives for all five faces.
+
+[SameDegreeDensity](SameDegreeDensity.lean) reduces both unrestricted
+tests to a uniform bound on the number of Frobenius traces per degree
+on the three-punctured line. [HeckeValueBound](HeckeValueBound.lean)
+proves this bound for first Hecke eigenvalues in positive characteristic
+different from the residue characteristic. [WeakMatching](WeakMatching.lean)
+deduces the two tests **assuming** the existence of a matching nonzero
+automorphic function. The [three-point criterion](../../papers/P20261213_Burciu_Palcoux_Shen_FrobeniusDivisibility/ArithmeticDensity.md)
+specifies this extra hypothesis. None of these conditional implications
+is needed for Theorem 1.1.
 
 The proof constructs the arithmetic group and its
 [Frobenius action](../../CatLib/FusionCategory/Frobenius/ConfigurationAction.lean)
@@ -517,10 +535,13 @@ import integrations.gln.PentagonVariations
 import integrations.gln.WeakDimensions
 import integrations.gln.BraidLattices
 import integrations.gln.QuasiHopfDegrees
+import integrations.gln.QuasiIntegrality
+import integrations.gln.WeakMatching
 
 open CatLib CatLib.Frobenius CategoryTheory
 
 example : Palcoux.Theorem11 := Gln.theorem11
+example : External.EsnaultGroechenig := Gln.esnaultGroechenig
 
 example (H : Type*) [Ring H] [HopfAlgebra ℂ H] [FiniteDimensional ℂ H]
     [IsSemisimpleRing H] : Algebra.IsOfFrobeniusType ℂ H :=
@@ -549,6 +570,11 @@ example (k : Type*) [Field k] [IsAlgClosed k] [CharZero k]
 #print axioms Gln.rigid_pentagon
 #print axioms Gln.rigid_boundary
 #print axioms Gln.uniform_diagonal
+#print axioms Gln.quasi_integrality
+#print axioms Gln.esnaultGroechenig
+#print axioms Gln.same_degree_density
+#print axioms Gln.Modular.eigenvalue_bound
+#print axioms Gln.Modular.weak_ordered
 #print axioms Gln.number_pentagon_iff
 #print axioms Gln.remaining_discrete_iff
 #print axioms Gln.pentagon_discrete_iff

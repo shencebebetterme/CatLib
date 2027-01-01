@@ -43,6 +43,22 @@ The statement includes semisimplicity of these restrictions. In
 particular, on five marks it gives the full [SimpleTests](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
 condition with the choices in the required order.
 
+### Virtually abelian systems and tensor products
+
+[Growth.Torus.mixed_sections](../../CatLib/FusionCategory/Frobenius/MixedSections.lean)
+applied to [Gln.uniform_ordered](../../integrations/gln/UniformCohomology.lean)
+makes one choice covering the above systems and also all semisimple
+[virtually abelian systems](../../CatLib/FusionCategory/Frobenius/AbelianInterpolation.lean).
+This includes tensor products of a semisimple recurrent system and a
+semisimple virtually abelian system, together with their summands.
+[Interpolation](../../CatLib/FusionCategory/Frobenius/InterpolableSystems.lean) allows
+the torus characters to move even if they have no finite Frobenius
+orbit. The [five-point test](../../CatLib/FusionCategory/Frobenius/AbelianPentagon.lean)
+and [joint boundary detection](../../CatLib/FusionCategory/Frobenius/AbelianMonodromy.lean)
+apply to semisimple virtually abelian systems. The
+[fan argument](../../CatLib/FusionCategory/Frobenius/InterpolatedFans.lean) also treats the
+mixed tensor products.
+
 ## Which arithmetic actions suffice
 
 Take a coefficient place $\kappa$ identifying $\mathbb C$ with
@@ -234,6 +250,10 @@ fields. The field is allowed to vary.
 ## Remaining universal questions
 
 These stronger questions are independent of the proof of Theorem 1.1.
+The [three-point criterion](ArithmeticDensity.md) treats them together.
+A uniform bound per degree on certain Frobenius traces in positive
+characteristic would give the two conclusions for all semisimple
+systems. The following are alternative criteria in characteristic zero.
 
 * [PentagonTests](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
   at positive level is [equivalent](../../CatLib/FusionCategory/Frobenius/NumberFieldPentagon.lean)

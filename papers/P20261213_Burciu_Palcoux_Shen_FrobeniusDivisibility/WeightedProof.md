@@ -375,17 +375,20 @@ in each realization over that field.
 ## Scope of the comparison
 
 The original [four reference inputs](../../CatLib/FusionCategory/Frobenius/ReferenceReduction.lean)
-are useful for comparing proofs. `Gln.pure_braids` proves one of them
-literally. For integrality, the proof gives the exact configuration
-statement used here with finite local orders. It does not claim the full
-Esnault–Groechenig theorem with quasi-unipotent monodromy. For the other
-two inputs we proved the conclusions on the diagonal systems. The
+are useful for comparing proofs. Lean proves both `Gln.pure_braids`
+and [Gln.esnaultGroechenig](QuasiRigid.md) in their stated generality.
+The second uses the cyclic disk-twist model of local cohomology and
+allows quasi-unipotent twists. The proof of Theorem 1.1 needs only its
+finite-order case. For the other two inputs the arithmetic proof gives
+the required conclusions on the diagonal systems. The
 [universal tests](../../CatLib/FusionCategory/Frobenius/OrderedTests.lean)
 `PentagonTests` and `RemainingBoundary` range over other representations
 too. The [ordered cohomology guide](OrderedCohomology.md) gives the
 uniform results for these representations, including every finite image
-and every semisimple system with rigid simple summands. It specifies
-the remaining questions for systems with no periodic comparison.
+and every semisimple system with rigid simple summands. It also covers
+semisimple virtually abelian systems. A [three-point criterion](ArithmeticDensity.md)
+would settle both universal questions. The remaining condition is a
+bound on the number of distinct Frobenius traces per degree.
 
 The ordinary [reader](Main.lean) checks all implications from the two
 arithmetic inputs using CatLib and its regular dependencies. The
