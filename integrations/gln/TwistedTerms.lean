@@ -6,7 +6,7 @@ Created: 2027-01-01 12:36:50 +08:00
 import integrations.gln.FiniteTwisting
 import integrations.gln.SeriesScalars
 
-/-! # Leading terms of the twisted Euler products at every depth
+/-! # Polynomial twists with prescribed leading terms at every depth
 
 The auxiliary character specializes to the character of the Whittaker
 frame on geometric Frobenius. The lower system can be chosen after the
@@ -66,7 +66,7 @@ def TwistedTerms (p : ℕ) (s : Specialization (PadicAlgCl ℓ) (SeriesClosure �
         (χ (frX v)⁻¹ : SeriesClosure ℓ) = s.val (twistAt F v)) ∧
       ∀ d (σ : MatrixValuedFunction G (seriesCut ℓ n) d),
       IsOpenKernelRepresentation ⊤ (InertiaOff₂ T) σ →
-      TopComparison p (T ∪ S) (sc (seriesReduce ℓ n ∘ χ) σ) W
+      PolynomialComparison p (T ∪ S) (sc (seriesReduce ℓ n ∘ χ) σ) W
 
 theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Compatible s) :
     ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ n u (w : Sat k (RatFunc k) (PadicAlgCl ℓ)),

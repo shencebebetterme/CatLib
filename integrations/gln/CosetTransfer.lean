@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 12:51:02 +08:00
 -/
-import integrations.gln.FiniteTwisting
+import integrations.gln.FiniteComparison
 
 /-! # Descent of universal cocycles through nonnormal subgroups
 

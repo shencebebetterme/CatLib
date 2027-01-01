@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 12:30:14 +08:00
 -/
-import integrations.gln.FiniteComparison
+import integrations.gln.PolynomialTerms
 
 /-! # A uniform top term for the finite Galois comparison
 
@@ -53,13 +53,6 @@ section
 variable {R : Type} [CommRing R] [IsLocalRing R] [Algebra (PadicAlgClosureIntegers₅ ℓ) R]
     {d u : ℕ} {σ : MatrixValuedFunction (GK K) R d} {W : MatrixValuedFunction (GK K) R u}
 
-/-- The degree and leading coefficient are determined by the lower system.
-The two Euler products use the same omitted places. -/
-def TopComparison (p : ℕ) (Z : ValuationSubringSet K)
-    (σ : MatrixValuedFunction (GK K) R d) (W : MatrixValuedFunction (GK K) R u) : Prop :=
-  ∃ n t, HasLFunctionTopTerm p ⊤ Z (k1 σ) n t ∧
-    HasLFunctionTopTerm p ⊤ Z (k2 σ W) (u * n) (t ^ u)
-
 theorem finite_twisting (h : IsFunctionFieldCharPrimeToEll ℓ p k K)
     (z : WildCharacterFrame p T S J c D) (ta : IsTamelyMultiplicativeExponent p T a)
     (f : TwistingFormulaBasicPairs p (PadicAlgClosure₃ ℓ) T S J c D a)
@@ -97,7 +90,7 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
       IsOpenKernelRepresentation ⊤
         (InertiaOff₂ (Tripod.cuts k) ∪ WildInertiaOver B.chart.p (Tripod.cuts k)) W →
       (∀ g, (W g).det = 1) →
-      TopComparison B.chart.p (T ∪ Tripod.cuts k)
+      PolynomialComparison B.chart.p (T ∪ Tripod.cuts k)
         (sc (ProductFormulaTraceTheory.up R c) σ) W := by
   have : Fact B.chart.p.Prime := ⟨B.ok.1⟩
   have h := CongruenceComparison.bs B.ok B.distinct
@@ -108,8 +101,10 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
   obtain ⟨a,ta,v⟩ := t T ft dj nz
   obtain ⟨c,D,eq,_,z,f⟩ := v N _ (hm.trans (B.depth m)) _ _ (B.admissible m).2.1
   refine ⟨c,eq,z.wi.2.2.1,fun R _ _ _ nil d u σ W hs hw dt => ?_⟩
-  exact finite_twisting h z ta f nil hs
-    ⟨hw.1,hw.2.1,fun g hg e => hw.2.2 g hg (e.imp id And.left)⟩ dt
+  have w : IsOpenKernelRepresentation ⊤ (InertiaOff₂ (Tripod.cuts k) ∪
+      (WildInertiaOver B.chart.p (Tripod.cuts k) ∩ (N : Set _))) W :=
+    ⟨hw.1,hw.2.1,fun g hg e => hw.2.2 g hg (e.imp id And.left)⟩
+  exact polynomial_twisting h z hs w (finite_twisting h z ta f nil hs w dt)
 
 open Lean in
 run_cmd do
