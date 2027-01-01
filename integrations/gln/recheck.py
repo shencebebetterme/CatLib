@@ -98,6 +98,10 @@ THEOREMS = (
     "below_of_affine_rigidity", "ParabolicCurves.rigid",
     "affine_rigidity_transfer",
     "full_rigidity_transfer",
+    "tame_exponent", "ComplexPoints.tame_refinement",
+    "ComplexPoints.tame_braid_comparison", "full_tame_companion",
+    "marked_system", "marked_input",
+    "esnaultGroechenig_of_tame",
 )
 
 
@@ -131,6 +135,7 @@ def main():
                             "integrations.gln.TameEigenclasses",
                             "integrations.gln.TameRigidityTransfer",
                             "integrations.gln.FullRigidityTransfer",
+                            "integrations.gln.TameGeometry",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

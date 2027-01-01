@@ -129,6 +129,7 @@ STAGES = {
         "ThirdCusp", "CyclotomicCusp", "ThreePointFiniteness",
         "ClosedPointTraces",
         "ModularRepresentatives", "ModularSupport", "ModularValues", "ModularEigenvalues", "ModularAutomorphy",
+        "TameExponent", "TameRefinement", "TameSystems", "MarkedSystems", "TameGeometry",
     ]),
 }
 FLAGS = [
