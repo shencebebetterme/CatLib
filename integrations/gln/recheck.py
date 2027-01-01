@@ -190,6 +190,7 @@ THEOREMS = (
     "Modular.split_trace", "Modular.reduced_trace", "Modular.euler_polynomial",
     "Modular.root_difference_unit", "Modular.wild_polynomial", "Modular.polynomial_top",
     "Modular.open_tensor", "Modular.polynomial_twisting",
+    "Modular.inertia_powers", "Modular.inertia_trace", "Modular.local_operators",
 )
 
 
@@ -226,6 +227,7 @@ def main():
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
                             "integrations.gln.PairTests",
+                            "integrations.gln.LocalOperators",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",

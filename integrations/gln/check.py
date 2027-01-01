@@ -145,6 +145,7 @@ STAGES = {
         "CosetTransfer", "FiniteCocycles", "SplitTrace", "EulerPolynomial",
         "WildPolynomial", "PolynomialTerms", "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
+        "InertiaPowers", "LocalOperators",
     ]),
 }
 FLAGS = [
