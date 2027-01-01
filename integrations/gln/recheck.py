@@ -107,6 +107,14 @@ THEOREMS = (
     "Line.linear_uniformizer", "Line.origin_small",
     "Line.primitive_collision", "label_coordinates",
     "turn_model", "prescribed_tame",
+    "geometric_residue", "degree_drop",
+    "constant_regular", "clean_place",
+    "covered_line", "kernel_cosets",
+    "ordered_line", "ordered_degrees",
+    "ordered_frobenius", "ordered_detection",
+    "marked_curves", "tame_geometry",
+    "eventually_tame", "quasi_integrality",
+    "twist_integrality", "esnaultGroechenig",
 )
 
 
@@ -143,6 +151,7 @@ def main():
                             "integrations.gln.TameGeometry",
                             "integrations.gln.TameMarkings",
                             "integrations.gln.PrescribedTame",
+                            "integrations.gln.QuasiIntegrality",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

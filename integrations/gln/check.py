@@ -132,6 +132,7 @@ STAGES = {
         "TameExponent", "TameRefinement", "TameSystems", "MarkedSystems", "TameGeometry",
         "MarkedMonodromy", "TameMarkings",
         "PrimitiveCollision", "DiskModels", "PrescribedTame",
+        "LineValuations", "CleanPlaces", "OrderedLines", "LabelDetection", "MarkedCurves", "QuasiIntegrality",
     ]),
 }
 FLAGS = [

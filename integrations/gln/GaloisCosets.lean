@@ -49,35 +49,48 @@ theorem powers_geometric (a : GK K)
   have m := conj_mem_geometricSubgroup u (Subgroup.mem_top (a^n * ((a^n)⁻¹*g) * (a^n)⁻¹))
   rwa [mul_inv_cancel_left] at m
 
-theorem geometric_cosets (global : B.IsFunField k K)
+omit [IsTopologicalGroup Q] [T2Space Q] [TotallyDisconnectedSpace Q] in
+theorem kernel_cosets {A : Type} [Group A] [TopologicalSpace A] [IsTopologicalGroup A]
+    [T2Space A] [CompactSpace A] [TotallyDisconnectedSpace A]
+    {i : Q →* A} (R : NormalInclusion i) (d : A →* ProInt) (cd : Continuous d)
+    (ker : d.ker = i.range) (global : B.IsFunField k K)
     (a : GK K) (ha : ∀ x ∈ kSet (K := K) p, a x = x ^ Nat.card k)
     (N : OpenNormalSubgroup Q) :
-    ∃ M : OpenNormalSubgroup U.Total, ∀ v : GK K →* U.Total, Continuous v →
-      Degrees k p (U.right.comp v) → FullMod M v →
+    ∃ M : OpenNormalSubgroup A, ∀ v : GK K →* A, Continuous v →
+      Degrees k p (d.comp v) → FullMod M v →
       ∃ s : GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K)) →* Q,
-        Continuous s ∧ (∀ g, v g.val = U.embed (s g)) ∧ FullMod N s := by
-  obtain ⟨M,test⟩ := U.geometric_test N
+        Continuous s ∧ (∀ g, v g.val = i (s g)) ∧ FullMod N s := by
+  obtain ⟨M,test⟩ := R.degree_test d cd (by
+    intro x
+    rw [← MonoidHom.mem_ker,ker]
+    exact ⟨x,rfl⟩) N
   refine ⟨M,?_⟩
   intro v c degrees full
   let Γ := GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K))
-  obtain ⟨s,eq⟩ := U.geometric_map (v := v) Γ (by
-    intro g m
+  let b : Γ →* i.range := (v.comp Γ.subtype).codRestrict _ (by
+    rintro ⟨g,m⟩
+    rw [← ker]
+    change d (v g) = 1
     have z := degrees g 0 (by
       intro x hx
       rw [pow_zero,pow_one]
       exact m.2 ⟨x,hx⟩)
     rwa [pow_zero] at z)
+  let e := MonoidHom.ofInjective R.injective
+  let s := e.symm.toMonoidHom.comp b
+  have eq (x : Γ) : v x.val = i (s x) :=
+    congrArg Subtype.val (e.apply_symm_apply (b x)).symm
   have u : Continuous s := by
-    apply (U.continuous_embed.isClosedEmbedding U.inclusion.injective).isInducing.continuous_iff.mpr
-    rw [show U.embed ∘ s = v ∘ Γ.subtype from funext fun x => (eq x).symm]
+    apply (R.continuous.isClosedEmbedding R.injective).isInducing.continuous_iff.mpr
+    rw [show i ∘ s = v ∘ Γ.subtype from funext fun x => (eq x).symm]
     exact c.comp continuous_subtype_val
   have d : Dense {g : GK K | ∃ n : ℕ, ∀ x ∈ kSet (K := K) p, g x = x ^ ((Nat.card k)^n)} :=
     dense_setOf_of_forall_frobAt global _ (finite_empty : (∅ : Set (P k K)).Finite)
       fun _ _ _ h _ m => ⟨_,constants_at global h m⟩
   refine ⟨s,u,eq,?_⟩
   intro x
-  obtain ⟨b,hb⟩ := full (U.embed x)
-  obtain ⟨g,m,n,pw⟩ := d.inter_open_nonempty {g | (U.embed x)⁻¹ * v g ∈ M}
+  obtain ⟨b,hb⟩ := full (i x)
+  obtain ⟨g,m,n,pw⟩ := d.inter_open_nonempty {g | (i x)⁻¹ * v g ∈ M}
     (M.isOpen.preimage (continuous_const.mul c)) ⟨b,hb⟩
   let y : Γ := ⟨_,powers_geometric a ha g n pw⟩
   refine ⟨y,test x (v g) (v a) n m (degrees g n pw) _ ?_⟩
@@ -85,9 +98,18 @@ theorem geometric_cosets (global : B.IsFunField k K)
   change v (g * (a^n)⁻¹) = _
   rw [map_mul,map_inv,map_pow]
 
+theorem geometric_cosets (global : B.IsFunField k K)
+    (a : GK K) (ha : ∀ x ∈ kSet (K := K) p, a x = x ^ Nat.card k)
+    (N : OpenNormalSubgroup Q) :
+    ∃ M : OpenNormalSubgroup U.Total, ∀ v : GK K →* U.Total, Continuous v →
+      Degrees k p (U.right.comp v) → FullMod M v →
+      ∃ s : GeometricGaloisSubgroup₇ p (⊤ : Subgroup (GK K)) →* Q,
+        Continuous s ∧ (∀ g, v g.val = U.embed (s g)) ∧ FullMod N s := by
+  exact kernel_cosets U.inclusion U.right U.continuous_right U.ker_right global a ha N
+
 open Lean in
 run_cmd do
-  for name in [``geometric_cosets] do
+  for name in [``kernel_cosets, ``geometric_cosets] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
