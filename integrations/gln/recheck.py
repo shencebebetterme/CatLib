@@ -94,6 +94,10 @@ THEOREMS = (
     "galois_lower_at", "galois_weight_at",
     "galois_parabolic", "galois_is_local",
     "galois_weight_iff_local",
+    "local_on_image", "affine_local_weight",
+    "below_of_affine_rigidity", "ParabolicCurves.rigid",
+    "affine_rigidity_transfer",
+    "full_rigidity_transfer",
 )
 
 
@@ -125,6 +129,8 @@ def main():
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
                             "integrations.gln.TameEigenclasses",
+                            "integrations.gln.TameRigidityTransfer",
+                            "integrations.gln.FullRigidityTransfer",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

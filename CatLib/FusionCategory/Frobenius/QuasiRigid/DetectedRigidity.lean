@@ -51,7 +51,9 @@ theorem local_test {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup
     [T2Space P] [TotallyDisconnectedSpace P] [CompactSpace P] {i : P →* Q}
     (R : NormalInclusion k) (ci : Continuous i) (fi : i.range.FiniteIndex)
     (c : PlaceContinuous κ ρ) :
-    ∃ N : OpenNormalSubgroup P, ∀ (L : NormalInclusion j) (s : B →* P) (t : A →* U)
+    ∃ N : OpenNormalSubgroup P, ∀ {A B : Type} [Group A] [TopologicalSpace A]
+      [Group B] [TopologicalSpace B] [T2Space A] [IsTopologicalGroup A] [CompactSpace B]
+      {j : B →* A} (L : NormalInclusion j) (s : B →* P) (t : A →* U)
       (_ : Continuous s) (v : Continuous t), (∀ x, t (j x) = k (i (s x))) → FullMod N s →
       ∀ (b : A) (D : Set B) (r : ℝ), (∀ x ∈ D, L.action b⁻¹ x ∈ D) →
       R.Below c (t b) r →
@@ -61,7 +63,7 @@ theorem local_test {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup
       LocalRigid κ (pull ρ k) ((i.comp s) '' D) := by
   obtain ⟨N,h⟩ := detect_cover (α := pull ρ k) ci fi (c.comp R.continuous)
   refine ⟨N,?_⟩
-  intro L f t uf v eq m b D r st upper lower
+  intro A B _ _ _ _ _ _ _ j L f t uf v eq m b D r st upper lower
   let s := i.comp f
   have u : Continuous s := ci.comp uf
   change ∀ x, t (j x) = k (s x) at eq

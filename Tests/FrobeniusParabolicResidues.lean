@@ -7,7 +7,7 @@ import CatLib.FusionCategory.Frobenius.QuasiRigid.ParabolicCover
 import CatLib.FusionCategory.Frobenius.QuasiRigid.MarkedQuotient
 import CatLib.FusionCategory.Frobenius.QuasiRigid.TameCurves
 import CatLib.FusionCategory.Frobenius.QuasiRigid.TameLocalWeight
-import CatLib.FusionCategory.Frobenius.QuasiRigid.DetectedRigidity
+import CatLib.FusionCategory.Frobenius.QuasiRigid.LocalComparison
 import Lean.Util.CollectAxioms
 
 open CatLib.Frobenius.External.Companion
@@ -27,7 +27,9 @@ run_cmd do
       ``FixedBound.of_pull, ``Covered.exactAt, ``localRigid_iff, ``CoefficientAction.stable_local,
       ``CoefficientAction.local_rigid, ``FrobeniusMap.below_lifts, ``adicCocycles.finite_of_first,
       ``adicCocycles.detect_all, ``adicCocycles.detect_classes, ``adicCocycles.detect_cover,
-      ``NormalInclusion.Below.power, ``NormalInclusion.local_test] do
+      ``NormalInclusion.Below.power, ``NormalInclusion.local_test,
+      ``LocalRigid.of_covered, ``LocalRigid.of_dense, ``OnCovers.local_pull,
+      ``OnCovers.parabolic_iff] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

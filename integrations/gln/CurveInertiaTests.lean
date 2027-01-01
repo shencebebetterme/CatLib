@@ -47,6 +47,11 @@ structure TestCurve (M : NormalExtension (MvPolynomial J k)) (D : MvPolynomial J
   outside : ∀ v ∉ cut, (places base field).Unramified map v
   images : ∀ v ∉ cut, ∀ g ∈ (places base field).frobenius v, map g ∈ E
   inertia : ∀ v, ∀ g ∈ (places base field).inertia v, ∃ z ∈ M.curveInertia D, π z = map g
+  degrees : ∀ (C : NormalExtension.Constants M k) (a : A →* ProInt),
+    (∀ z, a (π z) = C.degree z) → ∀ v : P base field, ∃ n : ℕ, 0 < n ∧
+      ∀ w : ClosureValuationSubring field, below w = v.val →
+      Nat.card (IsLocalRing.ResidueField (below w)) = Nat.card k ^ n ∧
+      ∀ g, FrobAt g w → a (map g) = External.Companion.frobenius ^ n
 
 attribute [instance] TestCurve.fbase TestCurve.finite TestCurve.char TestCurve.fld TestCurve.alg
 
@@ -71,9 +76,13 @@ theorem test (c : Continuous π) {z : M.G} (hz : z ∈ M.curveInertia D) :
   let bad := (Filter.eventually_cofinite.mp (good_cofinite fg nz)).toFinset
   have ok (z : P F K) (hz : z ∉ bad) : Good D x z :=
     of_not_not (fun m => hz (Set.Finite.mem_toFinset _ |>.mpr m))
-  exact ⟨⟨F,K,fg,T.map,T.cont,bad,fun v hv => unramified T u (ok v hv),
+  refine ⟨⟨F,K,fg,T.map,T.cont,bad,fun v hv => unramified T u (ok v hv),
     fun v hv => images fg size T u onto b (ok v hv),
-    fun _ _ m => inertia T fg nz m⟩,v,g,⟨w,rfl,i,l⟩,eq⟩
+    fun _ _ m => inertia T fg nz m,?_⟩,v,g,⟨w,rfl,i,l⟩,eq⟩
+  intro C a deg u
+  have pos := (FunctionFieldLFunctionRoots.base_holds _ _ fg).2.2.2.2.2.2.1 u
+  exact ⟨d.val * u.deg,Nat.mul_pos d.pos pos.1,fun _ e =>
+    ⟨absolute_degree fg size e,fun _ fr => degree T fg size C a deg e fr⟩⟩
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
   [Fact p.Prime] [Fact ℓ.Prime]
