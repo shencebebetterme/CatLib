@@ -151,6 +151,7 @@ STAGES = {
         "DepthTwist", "DepthProportionality", "PairTests",
         "DegreeSeparation", "DegreeColumns", "SpectralEvaluation", "SpectralSamples",
         "SeriesTorus", "SeriesColumns", "SeriesUnfolding",
+        "SeriesTests", "CommonTranslate", "SeriesSpan",
     ]),
 }
 FLAGS = [

@@ -19,35 +19,66 @@ open Classical Matrix PadicSections PadicSections.G FunctionFieldLanglands Cv B2
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
 
-def SeriesExpansion : Prop := ForAllCharacterFrames fun ka K Om _ _ _ _ F k => ∀ w (Wh : Fam ka K (k + 2) → Om) (s : ℤˣ), HasRankAndHeckeDeterminant F (k + 2) w → Sph F w Wh → ∃ (t t' g₀ : Fam ka K (k + 1)) (κ κ' : Fam ka K (k + 1) → Om) (d₀ : ℤ),
-  Kap F t κ ∧ Kap F t' κ' ∧ IsAdelicFamily g₀ ∧ ∀ x ∉ F.T, F.D x = 0 → g₀ x = 1 ∧ ∃ c₁ : Om, c₁ ≠ 0 ∧ ∀ A η (φ : ResidueVectorForm Om x k) (d : ℤ), (∀ ξ, Dat F {F.v, x} A η fun g => φ g ξ) →
-    (∀ g (h : GL (Fin (k + 1)) x.1) ξ, lc x φ g (GeneralLinearGroup.map x.1.subtype h) ξ = φ g ((h.val.map (IsLocalRing.residue x.1)).mulVec ξ)) →
+variable {ka K Om : Type} [Field ka] [Field K] [Algebra ka K] [Field Om] {k : ℕ}
+
+/-- Both expressions use only the lower form, its Hecke data, and
+the upper parameters. The second expression depends on the support. -/
+def Equations (F : AdditiveCharacterFrame ka K Om) (x : P ka K) (w : Sat ka K Om)
+    (s : ℤˣ) (g₀ : Fam ka K (k+1)) (d₀ : ℤ) (c₁ : Om)
+    (A : Sat ka K Om) (η : Om) (φ : ResidueVectorForm Om x k) (d : ℤ) (u v : Om) : Prop :=
     let a : ℤ := (k + 2) * ((k + 1 : ℤ) * F.D.deg + (k + 2) * F.v.deg)
-    F.sq ^ (d - d₀) * DegreePairing F x 1 Wh κ φ d = c₁ * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w) (d - d₀ - n * x.deg) *
+    F.sq ^ (d - d₀) * u = c₁ * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w) (d - d₀ - n * x.deg) *
       wh F (fun g => OperatorProductCoeff (ResidueVectorHeckeSum F x) ((w x).map (· / F.sq ^ (k * x.deg))).toList n (FT F x 1 φ) g (Pi.single (Fin.last k) 1)) g₀ ∧
-    ((∀ g ξ, ξ ≠ 0 → φ g ξ = 0) → F.sq ^ (d₀ + a - d) * DegreePairing F x (cy (k + 2) K) Wh κ' φ d = c₁ * η ^ (k + 2) * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w).inv (d₀ + a - d - n * x.deg) *
+    ((∀ g ξ, ξ ≠ 0 → φ g ξ = 0) → F.sq ^ (d₀ + a - d) * v = c₁ * η ^ (k + 2) * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w).inv (d₀ + a - d - n * x.deg) *
       wh F (fun g => OperatorProductCoeff (ResidueFormHeckeOperator F x) ((w x).map (fun y => (y * F.sq ^ (k * x.deg))⁻¹)).toList n φ g 0) g₀) ∧
-    ((∀ g, φ g 0 = 0) → F.sq ^ (d₀ + a + (k + 2) * x.deg - d) * DegreePairing F x (cy (k + 2) K) Wh κ' φ d = c₁ * η ^ (k + 2) * (w x).prod * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w).inv (d₀ + a + (k + 2) * x.deg - d - n * x.deg) *
+    ((∀ g, φ g 0 = 0) → F.sq ^ (d₀ + a + (k + 2) * x.deg - d) * v = c₁ * η ^ (k + 2) * (w x).prod * ∑ᶠ n : ℕ, coeff (insert x F.T) (A.mul w).inv (d₀ + a + (k + 2) * x.deg - d - n * x.deg) *
       wh F (fun g => OperatorProductCoeff (ResidueFormHeckeOperator F x) ((w x).map (fun y => (y * F.sq ^ (k * x.deg))⁻¹)).toList n (FT F x (-1) (ResidueVectorTransform F x φ)) (g * Pi.mulSingle x (Lo.pw (F.pi x) 1)) (Pi.single 0 ((s : ℤ) : Lo.κ x.1))) g₀)
 
+def Expanded (F : AdditiveCharacterFrame ka K Om) (x : P ka K) (w : Sat ka K Om)
+    (Wh : Fam ka K (k+2) → Om) (s : ℤˣ) (g₀ : Fam ka K (k+1))
+    (κ κ' : Fam ka K (k+1) → Om) (d₀ : ℤ) (c₁ : Om) : Prop :=
+  ∀ A η (φ : ResidueVectorForm Om x k) (d : ℤ),
+    (∀ ξ, Dat F {F.v, x} A η fun g => φ g ξ) → IsMulVecEquivariant φ →
+    Equations F x w s g₀ d₀ c₁ A η φ d (DegreePairing F x 1 Wh κ φ d)
+      (DegreePairing F x (cy (k+2) K) Wh κ' φ d)
+
+/-- The two kernels and the mass factor at each place are chosen before
+the upper parameters. The central translate is displayed separately. -/
+def SeriesExpansion : Prop := ForAllCharacterFrames fun ka K Om _ _ _ _ F k =>
+  ∀ s : ℤˣ, ∃ τ : Fam ka K (k+1), let t := tp F.pi (a0 F k)
+    ∃ κ, Kap F t κ ∧ κ t = 1 ∧
+      (∀ C : Om, C ≠ 0 → Kap F (t * τ) fun g => C * κ (g * τ⁻¹)) ∧
+      ∀ x ∉ F.T, F.D x = 0 → ∃ a : Om, a ≠ 0 ∧
+        ∀ w (Wh : Fam ka K (k+2) → Om), HasRankAndHeckeDeterminant F (k+2) w → Sph F w Wh →
+        let C := oU Wh t
+        Expanded F x w Wh s t κ (fun g => C * κ (g * τ⁻¹)) (hd (a0 F k) (k+1)) (a * C)
+
 theorem series_unfolding_of : CuspFormHypothesesConjunction → LocalAlgebraFacts → WhittakerSumInvariance → LocalMatrixFunctionProperty → Mx → SeriesExpansion := by
-  intro kf kl w3 cc mx ka K Om _ _ _ _ F k hF ne w Wh s hw h
-  obtain ⟨κ, hκ⟩ := exists_Kap (k := k) hF (kG1 kf)
+  intro kf kl w3 cc mx ka K Om _ _ _ _ F k hF ne s
+  obtain ⟨κ₀, hκ₀⟩ := exists_Kap (k := k) hF (kG1 kf)
   obtain ⟨τ, b, hb, ta, td, t1, t2, tw⟩ := exists_tau (k := k) hF s
-  have hC := oU_tp_a0_ne_zero kf mx hF hw h
-  have hκ' := kap_tr hκ (τ := τ) (fun z hz => (t1 z fun e => hF.2.2.2.2.1 (e ▸ hz)).trans (centralDivisorElement_apply_eq_one (D_T hF (Finset.mem_insert_of_mem hz)))) t2 hC
-  refine ⟨_, _, tp F.pi (a0 F k), _, _, hd (a0 F k) (k + 1), hκ, hκ', isAdelicFamily_tp_of_units _ _, fun x hx hD => ⟨a0_x hx hD, ?_⟩⟩
+  let t := tp F.pi (a0 F k)
+  let κ := fun g => (κ₀ t)⁻¹ * κ₀ g
+  have nz : κ₀ t ≠ 0 := hκ₀.2.2.1
+  have hκ : Kap F t κ := kap_smul hκ₀ (inv_ne_zero nz)
+  have trans := fun (C : Om) (hc : C ≠ 0) =>
+    kap_tr hκ (τ := τ) (fun z hz => (t1 z fun e => hF.2.2.2.2.1 (e ▸ hz)).trans (centralDivisorElement_apply_eq_one (D_T hF (Finset.mem_insert_of_mem hz)))) t2 hc
+  refine ⟨τ,κ,hκ,inv_mul_cancel₀ nz,trans,fun x hx hD => ?_⟩
   obtain ⟨c, cV, c0, v0, un, ev⟩ := core (k := k) kf hF hx mx w3
   have ev : FourierSideEigenvalueCondition hF κ cV := fun d f => ev d f hκ
   have q0 : (Nat.card ka : Om) ≠ 0 := hF.2.2.2.2.2.2.2.1 ▸ pow_ne_zero _ (sq_ne hF)
   have fr := frame0 hF (kG1 kf) (ne_and_notMem_of_notMem_places hx).2 hD
   have ch : Lo.Chain := kl.2.2.2.2.2.1
-  refine ⟨c * cV * ((Nat.card ka : Om) ^ de (a0 F k) * κ (tp F.pi (a0 F k)) * oU Wh (tp F.pi (a0 F k))),
-    mul_ne_zero (mul_ne_zero c0 v0) (mul_ne_zero (mul_ne_zero (zpow_ne_zero _ q0) hκ.2.2.1) hC), fun A η φ d hd hE => ?_⟩
-  have hE : IsMulVecEquivariant φ := by
-    rintro g _ ⟨u, rfl⟩ ξ
-    rw [rm_map_eq_map_residue]; exact hE g u ξ
+  refine ⟨c * cV * ((Nat.card ka : Om) ^ de (a0 F k) * κ t),
+    mul_ne_zero (mul_ne_zero c0 v0) (mul_ne_zero (zpow_ne_zero _ q0) hκ.2.2.1),
+    fun w Wh hw h => ?_⟩
+  have hC := oU_tp_a0_ne_zero kf mx hF hw h
+  have hκ' := trans _ hC
+  dsimp only
+  intro A η φ d hd hE
+  unfold Equations
   intro a
+  dsimp only [t] at *
   by_cases h0 : φ = 0
   · subst h0
     have z1 : ∀ s, FT F x s (0 : ResidueVectorForm Om x k) = 0 := fun s => by funext g y; simp [Cv.FT]
