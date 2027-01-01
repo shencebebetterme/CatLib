@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 13:07:38 +08:00
 -/
-import integrations.gln.InertiaPowers
+import integrations.gln.TameTracePowers
 
 /-! # A single integral pair of operators for each local correction
 
