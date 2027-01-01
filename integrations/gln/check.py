@@ -142,7 +142,7 @@ STAGES = {
         "WeilConjugators", "WeilTransports", "ClosedPointTransports", "AugmentedRoots", "NormalizedLifts", "FrobeniusLifts",
         "AuxiliaryCharacters", "PrimeFrames", "ResidueTests",
         "SuccessiveReduction", "ParameterCuts", "FiniteGaloisData", "FiniteComparison",
-        "FiniteTwisting", "SeriesScalars", "TwistedTerms",
+        "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
     ]),
 }
 FLAGS = [

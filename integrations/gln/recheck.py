@@ -178,6 +178,9 @@ THEOREMS = (
     "Modular.finite_twisting", "Modular.FrameFamily.uniform_twisting",
     "Modular.residue_integral", "Modular.Compatible.scalars",
     "Modular.FrameFamily.geometric_twist", "Modular.FrameFamily.twisted_terms",
+    "Modular.PieriValues.unique", "Modular.Specialization.coefficient",
+    "Modular.Specialization.pieri", "Modular.Specialization.last_unit",
+    "Modular.Specialization.schur", "Modular.spherical_congruent", "Modular.coset_congruent",
 )
 
 
@@ -213,7 +216,7 @@ def main():
                             "integrations.gln.CompatiblePlace",
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
-                            "integrations.gln.TwistedTerms",
+                            "integrations.gln.SphericalCongruence",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
