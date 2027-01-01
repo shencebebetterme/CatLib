@@ -62,23 +62,23 @@ theorem solutions_mono {U N : OpenNormalSubgroup B} (h : U ≤ N) :
 variable [IsTopologicalGroup P] [CompactSpace P] [TotallyDisconnectedSpace P] [T2Space P]
     [TotallyDisconnectedSpace B] [T2Space B]
 
-theorem covers_of_finite [Group.FG G] {u : G →* P}
+/-- Compactness retains a decreasing family of closed marking conditions. -/
+theorem covers_with_markings [Group.FG G] {u : G →* P}
     (d : DenseRange u) (hp : p.Prime)
-    (h : ∀ N : OpenNormalSubgroup B, ∃ a : P →* Part N, Continuous a ∧
-      Surjective a ∧ Gives p B a) :
-    ∃ s : P →* B, Continuous s ∧ Surjective s ∧ OnCovers p s := by
-  have ne (N : OpenNormalSubgroup B) : (solutions p P N).Nonempty := by
-    obtain ⟨a,c,s,g⟩ := h N
-    choose f hf using fun x => projects N (a x)
-    exact ⟨f,⟨a,c⟩,s,g,hf⟩
-  have dir : Directed (· ⊇ ·) (solutions p P (B := B)) :=
-    fun U N => ⟨U ⊓ N,solutions_mono inf_le_left,solutions_mono inf_le_right⟩
+    (R : OpenNormalSubgroup B → Set (P → B))
+    (cl : ∀ N, IsClosed (R N)) (mono : ∀ {U N}, U ≤ N → R U ⊆ R N)
+    (ne : ∀ N, (solutions p P N ∩ R N).Nonempty) :
+    ∃ s : P →* B, Continuous s ∧ Surjective s ∧ OnCovers p s ∧ ∀ N, (s : P → B) ∈ R N := by
+  have dir : Directed (· ⊇ ·) fun N => solutions p P N ∩ R N :=
+    fun U N => ⟨U ⊓ N,inter_subset_inter (solutions_mono inf_le_left) (mono inf_le_left),
+      inter_subset_inter (solutions_mono inf_le_right) (mono inf_le_right)⟩
+  have closed (N) := (closed_solutions (p := p) d N).inter (cl N)
   obtain ⟨N,_⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one
     (G := B) isOpen_univ (mem_univ _)
   have : Nonempty (OpenNormalSubgroup B) := ⟨N⟩
   obtain ⟨f,hf⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed _
-    dir ne (fun N => (closed_solutions d N).isCompact) (closed_solutions d)
-  choose a s g e using fun N => (show f ∈ solutions p P N from mem_iInter.mp hf N)
+    dir ne (fun N => (closed N).isCompact) closed
+  choose a s g e using fun N => (show f ∈ solutions p P N from (mem_iInter.mp hf N).1)
   let t : P →* B := {
     toFun := f
     map_one' := separate fun W => by rw [e,map_one,map_one]
@@ -105,8 +105,22 @@ theorem covers_of_finite [Group.FG G] {u : G →* P}
     have v : x * (x⁻¹ * f y) ∈ U := sub (QuotientGroup.eq.mp ((e W y).trans hy).symm)
     rw [mul_inv_cancel_left] at v
     exact ⟨f y,v,y,rfl⟩
-  refine ⟨t,cont,sur,onCovers d hp t cont sur fun W => (g W).weaken ?_⟩
+  refine ⟨t,cont,sur,onCovers d hp t cont sur fun W => (g W).weaken ?_,
+    fun N => (mem_iInter.mp hf N).2⟩
   exact fun x hx => (e W x).trans hx
+
+theorem covers_of_finite [Group.FG G] {u : G →* P}
+    (d : DenseRange u) (hp : p.Prime)
+    (h : ∀ N : OpenNormalSubgroup B, ∃ a : P →* Part N, Continuous a ∧
+      Surjective a ∧ Gives p B a) :
+    ∃ s : P →* B, Continuous s ∧ Surjective s ∧ OnCovers p s := by
+  have ne (N : OpenNormalSubgroup B) : (solutions p P N).Nonempty := by
+    obtain ⟨a,c,s,g⟩ := h N
+    choose f hf using fun x => projects N (a x)
+    exact ⟨f,⟨a,c⟩,s,g,hf⟩
+  obtain ⟨t,c,s,h,_⟩ := covers_with_markings (B := B) d hp (fun _ => univ)
+    (fun _ => isClosed_univ) (fun _ => Subset.rfl) (fun N => by simpa using ne N)
+  exact ⟨t,c,s,h⟩
 
 end Images
 
