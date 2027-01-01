@@ -200,6 +200,8 @@ THEOREMS = (
     "Modular.dual_matrices", "Modular.reverse_expand", "Modular.dilate_expand",
     "Modular.dilate_charpolyRev", "Modular.cyclic_charpolyRev", "Modular.inverse_charpolyRev",
     "Modular.GroupInverse.reverse", "Modular.GroupInverse.reversal", "Modular.reversal_roots",
+    "Modular.polynomial_unique", "Modular.roots_of_matrix", "Modular.matrix_reversal",
+    "Modular.inverse_roots", "Modular.both_roots", "Modular.ring_duality",
 )
 
 
@@ -236,8 +238,7 @@ def main():
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
                             "integrations.gln.PairTests",
-                            "integrations.gln.DualMatrix",
-                            "integrations.gln.ReverseFactors",
+                            "integrations.gln.RingDuality",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",

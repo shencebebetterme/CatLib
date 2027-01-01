@@ -147,7 +147,7 @@ STAGES = {
         "WildPolynomial", "PolynomialTerms", "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
         "TameTracePowers", "LocalOperators", "LocalPolynomials", "SeriesDeterminants",
-        "ReverseFactors",
+        "ReverseFactors", "MatrixRoots", "RingDuality",
     ]),
 }
 FLAGS = [
