@@ -128,6 +128,7 @@ STAGES = {
         "MixedCohomology",
         "ThirdCusp", "CyclotomicCusp", "ThreePointFiniteness",
         "ClosedPointTraces",
+        "GeometricTwists", "ChebotarevDegrees", "PrescribedFrobenius", "SameDegreeDensity",
         "ModularRepresentatives", "ModularSupport", "ModularValues", "ModularEigenvalues", "ModularAutomorphy",
         "TameExponent", "TameRefinement", "TameSystems", "MarkedSystems", "TameGeometry",
         "MarkedMonodromy", "TameMarkings",

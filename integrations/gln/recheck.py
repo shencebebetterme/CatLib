@@ -115,6 +115,10 @@ THEOREMS = (
     "marked_curves", "tame_geometry",
     "eventually_tame", "quasi_integrality",
     "twist_integrality", "esnaultGroechenig",
+    "Synchronous.geometric_twist", "Synchronous.classes",
+    "Synchronous.geometric_classes", "Synchronous.prescribe",
+    "same_degree_density", "simple_of_bounded",
+    "all_lengths_of_bounded", "ordered_of_bounded",
 )
 
 
@@ -141,7 +145,8 @@ def main():
                             "integrations.gln.PentagonVariations",
                             "integrations.gln.WeakDimensions",
                             "integrations.gln.MixedCohomology",
-                            "integrations.gln.ModularAutomorphy", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.ModularAutomorphy",
+                            "integrations.gln.SameDegreeDensity", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
