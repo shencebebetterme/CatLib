@@ -142,6 +142,13 @@ THEOREMS = (
     "Modular.schur_mem", "Modular.LaurentData.spherical",
     "Modular.kap_integral", "Modular.normalized_test",
     "Modular.LocalComparison.form",
+    "Modular.Specialization.multiset_sum", "Modular.Place.pow_mem",
+    "Modular.finite_twists", "Modular.twist_integral",
+    "Modular.hC_linear", "Modular.twisted_linear",
+    "Modular.Lifts.det", "Modular.Place.square_root",
+    "Modular.Lifts.integral", "Modular.Lifts.realizes",
+    "Modular.Compared.bound", "Modular.comparison_bound",
+    "Modular.comparison_ordered",
 )
 
 
@@ -172,7 +179,8 @@ def main():
                             "integrations.gln.SameDegreeDensity",
                             "integrations.gln.WeakMatching",
                             "integrations.gln.NonvanishingReduction",
-                            "integrations.gln.ResidueComparison", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.ResidueComparison",
+                            "integrations.gln.ComparisonCriterion", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
