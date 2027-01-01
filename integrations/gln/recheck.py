@@ -200,6 +200,8 @@ THEOREMS = (
     "Modular.dual_matrices", "Modular.reverse_expand", "Modular.dilate_expand",
     "Modular.dilate_charpolyRev", "Modular.cyclic_charpolyRev", "Modular.inverse_charpolyRev",
     "Modular.GroupInverse.reverse", "Modular.GroupInverse.reversal", "Modular.reversal_roots",
+    "Modular.inertia_empty", "Modular.wild_model", "Modular.tensor_span",
+    "Modular.restrict_product", "Modular.joint_duality",
     "Modular.polynomial_unique", "Modular.roots_of_matrix", "Modular.matrix_reversal",
     "Modular.inverse_roots", "Modular.both_roots", "Modular.ring_duality",
 )

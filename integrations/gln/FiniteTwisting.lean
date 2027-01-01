@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 12:30:14 +08:00
 -/
-import integrations.gln.PolynomialTerms
+import integrations.gln.JointDuality
 
 /-! # A uniform top term for the finite Galois comparison
 
@@ -91,6 +91,8 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
         (InertiaOff₂ (Tripod.cuts k) ∪ WildInertiaOver B.chart.p (Tripod.cuts k)) W →
       (∀ g, (W g).det = 1) →
       PolynomialComparison B.chart.p (T ∪ Tripod.cuts k)
+        (sc (ProductFormulaTraceTheory.up R c) σ) W ∧
+      JointEquation B.chart.p T (Tripod.cuts k)
         (sc (ProductFormulaTraceTheory.up R c) σ) W := by
   have : Fact B.chart.p.Prime := ⟨B.ok.1⟩
   have h := CongruenceComparison.bs B.ok B.distinct
@@ -104,7 +106,13 @@ theorem FrameFamily.uniform_twisting [Finite k] {r : ℕ} (B : FrameFamily k ℓ
   have w : IsOpenKernelRepresentation ⊤ (InertiaOff₂ (Tripod.cuts k) ∪
       (WildInertiaOver B.chart.p (Tripod.cuts k) ∩ (N : Set _))) W :=
     ⟨hw.1,hw.2.1,fun g hg e => hw.2.2 g hg (e.imp id And.left)⟩
-  exact polynomial_twisting h z hs w (finite_twisting h z ta f nil hs w dt)
+  refine ⟨polynomial_twisting h z hs w (finite_twisting h z ta f nil hs w dt),
+    joint_duality h z ?_ w⟩
+  refine ⟨hs.1,hs.2.1,fun g hg j => hs.2.2 g hg ?_⟩
+  rcases j with ⟨t,⟨nt,bt⟩,i⟩|e
+  · exact ⟨t,⟨nt,fun b => bt (.inl b)⟩,i⟩
+  obtain ⟨⟨t,nt,bt,i⟩,_⟩ := z.wi.1 e
+  exact ⟨t,⟨nt,z.fin.2.2.1.notMem_of_mem_right bt⟩,i⟩
 
 open Lean in
 run_cmd do

@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 13:05:23 +08:00
 -/
-import integrations.gln.PolynomialTerms
+import integrations.gln.EulerPolynomial
 
 /-! # Powers of the two integral operators at an omitted place
 

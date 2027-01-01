@@ -22,11 +22,17 @@ set_option maxHeartbeats 1200000
 variable {l p : ℕ} [Fact l.Prime] {ka K : Type} [Field ka] [Field K] [Algebra ka K]
     {Λ : Type} [Ring Λ] [Algebra (PadicAlgClosureIntegers₅ l) Λ]
 
+def frobeniusSpan (l p : ℕ) [Fact l.Prime] {H : Subgroup (GK K)}
+    (s : ClosureValuationSubring K) {Λ : Type} [Ring Λ] [Algebra (PadicAlgClosureIntegers₅ l) Λ]
+    (π : H →* Λ) : Submodule (PadicAlgClosureIntegers₅ l) Λ :=
+  Submodule.span _ {x | ∃ a b F : H, InertAt a.1 s ∧ InertAt b.1 s ∧
+    F.1 = fr p H s ∧ x = π a * π F * π b}
+
 theorem local_operators (h : IsFunctionFieldCharPrimeToEll l p ka K)
     (H : Subgroup (GK K)) (s : ClosureValuationSubring K)
     (hH : IsOpenGaloisSubgroup₂ H) (hs : s ≠ ⊤)
     (π : H →* Λ) (ho : IsOpen (π.ker : Set H)) :
-    ∃ B C : Λ, ∀ d (ρ : Λ →ₐ[PadicAlgClosureIntegers₅ l] Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l))
+    ∃ B C : Λ, B ∈ frobeniusSpan l p s π ∧ C ∈ frobeniusSpan l p s π ∧ ∀ d (ρ : Λ →ₐ[PadicAlgClosureIntegers₅ l] Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l))
       (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d) Y Yv,
       IsEllAdicRepUnramifiedOff H Set.univ f → (∀ g : H, f g = ρ (π g)) →
       IsInertiaInvariantRoots p H f s Y → IsInertiaInvariantRoots p H (du f) s Yv →
@@ -68,7 +74,15 @@ theorem local_operators (h : IsFunctionFieldCharPrimeToEll l p ka K)
   let E := c • ∑ x : P ⧸ N, π (Subgroup.inclusion hPH x.out)
   let B := π ⟨fr p H s,hφH⟩
   let L := π ⟨τ,hτ.1⟩
-  refine ⟨B * E, ∑ i ∈ Finset.range (p ^ dg p H s), L^i * B * E,?_⟩
+  have mem (i : ℕ) : L^i * B * E ∈ frobeniusSpan l p s π := by
+    unfold E L
+    rw [mul_smul_comm,Finset.mul_sum,← map_pow]
+    apply Submodule.smul_mem
+    refine Submodule.sum_mem _ fun x _ => Submodule.subset_span ?_
+    exact ⟨⟨τ,hτ.1⟩^i,Subgroup.inclusion hPH x.out,⟨fr p H s,hφH⟩,
+      (ValuationInertiaSubgroup₂ s).pow_mem hτ.2 i,(hP x.out.2).2,rfl,rfl⟩
+  refine ⟨B * E, ∑ i ∈ Finset.range (p ^ dg p H s), L^i * B * E,
+    by simpa using mem 0,Submodule.sum_mem _ (fun i _ => mem i),?_⟩
   rintro d ρ f Y Yv ⟨hf, hfc, -⟩ matchπ ⟨e, b, A, hb, hr, hA, rfl⟩ ⟨e', b', A', hb', hr', hA', rfl⟩ k hk
   let F : P →* Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l) :=
     { toFun := fun a => f a, map_one' := hf.1, map_mul' := fun a b => hf.2 _ (hPH a.2) _ (hPH b.2) }

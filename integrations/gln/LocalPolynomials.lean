@@ -34,18 +34,54 @@ theorem psm_identity {d : ℕ} (B C : Matrix (Fin d) (Fin d) (PadicAlgClosure₃
     and_true,one_dvd,ite_true,Nat.cast_one,one_mul,Nat.div_one]
   linear_combination h j hj
 
+def InertiaUnit {H : Subgroup (GK K)} (s : ClosureValuationSubring K) (π : H →* Λ) : Prop :=
+  ∃ g : H, InertAt g.1 s ∧ IsUnit (1 - π g)
+
+structure LocalPair (l p : ℕ) [Fact l.Prime] {H : Subgroup (GK K)}
+    (s : ClosureValuationSubring K) {Λ : Type} [Ring Λ] [Algebra (PadicAlgClosureIntegers₅ l) Λ]
+    (π : H →* Λ) (B C : Λ) : Prop where
+  first : B ∈ frobeniusSpan l p s π
+  second : C ∈ frobeniusSpan l p s π
+  vanish : InertiaUnit s π → B = 0 ∧ C = 0
+
+theorem inertia_empty {H : Subgroup (GK K)} {s : ClosureValuationSubring K}
+    {d : ℕ} {f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d} {Y}
+    (a : IsInertiaInvariantRoots p H f s Y) (g : H) (hg : InertAt g.1 s)
+    (u : IsUnit (1 - f g)) : Y = 0 := by
+  obtain ⟨k,b,A,inj,eq,_,rfl⟩ := a
+  cases k with
+  | zero => simp [Matrix.charpoly_isEmpty]
+  | succ n =>
+    have zero (v : Fin (n+1) → PadicAlgClosure₃ l) : v = 0 := by
+      apply inj
+      apply mulVec_injective_of_isUnit u
+      have e := (eq _).mp ⟨v,rfl⟩ g.1 g.2 hg
+      rw [sub_mulVec,one_mulVec,e,sub_self,mulVec_zero,mulVec_zero]
+    exact (one_ne_zero (zero 1)).elim
+
 theorem local_polynomials (h : IsFunctionFieldCharPrimeToEll l p ka K)
     (H : Subgroup (GK K)) (s : ClosureValuationSubring K)
     (hH : IsOpenGaloisSubgroup₂ H) (hs : s ≠ ⊤)
     (π : H →* Λ) (ho : IsOpen (π.ker : Set H)) :
-    ∃ B C : Λ, ∀ d (ρ : Λ →ₐ[PadicAlgClosureIntegers₅ l] Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l))
+    ∃ B C : Λ, LocalPair l p s π B C ∧ ∀ d (ρ : Λ →ₐ[PadicAlgClosureIntegers₅ l] Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l))
       (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d) Y Yv,
       IsEllAdicRepUnramifiedOff H Set.univ f → (∀ g : H, f g = ρ (π g)) →
       IsInertiaInvariantRoots p H f s Y → IsInertiaInvariantRoots p H (du f) s Yv →
       (ρ B).charpolyRev * pp (Y.map ((p : PadicAlgClosure₃ l) ^ dg p H s / ·)) =
         (ρ C).charpolyRev * pp Yv := by
-  obtain ⟨B,C,e⟩ := local_operators h H s hH hs π ho
-  refine ⟨B,C,fun d ρ f Y Yv hf hm a b => psm_identity _ _ _ _ fun k hk => ?_⟩
+  by_cases unit : InertiaUnit s π
+  · refine ⟨0,0,⟨Submodule.zero_mem _,Submodule.zero_mem _,fun _ => ⟨rfl,rfl⟩⟩,?_⟩
+    intro d ρ f Y Yv _ hm a b
+    obtain ⟨g,i,u⟩ := unit
+    have t : IsUnit (1 - f g) := by rw [hm,← map_one ρ,← map_sub]; exact u.map ρ
+    have t' : IsUnit (1 - du f (g⁻¹ : H)) := by
+      rw [du,Subgroup.coe_inv,inv_inv,← transpose_one,← transpose_sub]
+      rw [Matrix.isUnit_iff_isUnit_det,det_transpose,← Matrix.isUnit_iff_isUnit_det]
+      exact t
+    rw [inertia_empty a g i t,inertia_empty b g⁻¹ (InertiaFrobeniusProduct.inv i) t',
+      Multiset.map_zero]
+  obtain ⟨B,C,m,n,e⟩ := local_operators h H s hH hs π ho
+  refine ⟨B,C,⟨m,n,fun h => (unit h).elim⟩,fun d ρ f Y Yv hf hm a b => psm_identity _ _ _ _ fun k hk => ?_⟩
   rw [e d ρ f Y Yv hf hm a b k hk,pow_mul]
   simp [psm,div_eq_mul_inv,mul_pow,Multiset.sum_map_mul_left]
 
@@ -62,6 +98,7 @@ theorem operator_duality (h : IsFunctionFieldCharPrimeToEll l p ka K)
     (π : H →* Λ) (hoπ : IsOpen (π.ker : Set H)) :
     ∃ (S : Finset (PlaceOrbitQuotient H)) (B C : PlaceOrbitQuotient H → Λ),
     (∀ o, o ∈ S ↔ o.out ≠ ⊤ ∧ below o.out ∈ Z) ∧
+    (∀ o ∈ S, LocalPair l p o.out π (B o) (C o)) ∧
     ∀ d (ρ : Λ →ₐ[PadicAlgClosureIntegers₅ l] Matrix (Fin d) (Fin d) (PadicAlgClosure₃ l))
       (f : MatrixValuedFunction (GK K) (PadicAlgClosure₃ l) d) U V,
       IsEllAdicRepUnramifiedOff H Z f → (∀ g : H, du f g = ρ (π g)) →
@@ -73,9 +110,9 @@ theorem operator_duality (h : IsFunctionFieldCharPrimeToEll l p ka K)
   have q := (hE l p ka K h H hH).2
   have fin := LocalFrobenius.fin_r (fun J j => (hE l p ka K h J j).2) hH hZ
   let S := fin.toFinset
-  choose! B C op using fun o : PlaceOrbitQuotient H => fun ho : o ∈ S =>
+  choose! B C pair op using fun o : PlaceOrbitQuotient H => fun ho : o ∈ S =>
     local_polynomials h H o.out hH (fin.mem_toFinset.mp ho).1 π hoπ
-  refine ⟨S,B,C,fun _ => fin.mem_toFinset,?_⟩
+  refine ⟨S,B,C,fun _ => fin.mem_toFinset,pair,?_⟩
   intro d ρ f U V hf hm hU hV
   have hd := DualityPart03.isEllAdicRepUnramifiedOff_dual hf
   have hd' : IsEllAdicRepUnramifiedOff H Set.univ (du f) :=
@@ -113,7 +150,7 @@ theorem operator_duality (h : IsFunctionFieldCharPrimeToEll l p ka K)
 
 open Lean in
 run_cmd do
-  for name in [``psm_identity,``local_polynomials,``operator_duality] do
+  for name in [``psm_identity,``inertia_empty,``local_polynomials,``operator_duality] do
     let axioms ← collectAxioms name
     for ax in axioms do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do

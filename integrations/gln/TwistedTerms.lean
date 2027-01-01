@@ -10,7 +10,9 @@ import integrations.gln.SeriesScalars
 
 The auxiliary character specializes to the character of the Whittaker
 frame on geometric Frobenius. The lower system can be chosen after the
-frame and can vary with the depth.
+frame and can vary with the depth. Each comparison also holds after
+any map to a local coefficient ring, with simultaneous functional
+equations and the same omitted factors before tensoring.
 -/
 
 noncomputable section
@@ -64,9 +66,12 @@ def TwistedTerms (p : ℕ) (s : Specialization (PadicAlgCl ℓ) (SeriesClosure �
     ∃ χ : G → seriesOrder ℓ,
       (∀ v : P k (RatFunc k), v.1 ∉ S →
         (χ (frX v)⁻¹ : SeriesClosure ℓ) = s.val (twistAt F v)) ∧
-      ∀ d (σ : MatrixValuedFunction G (seriesCut ℓ n) d),
+      ∀ (R : Type) [CommRing R] [IsLocalRing R] (φ : seriesCut ℓ n →+* R)
+        (d : ℕ) (σ : MatrixValuedFunction G R d),
       IsOpenKernelRepresentation ⊤ (InertiaOff₂ T) σ →
-      PolynomialComparison p (T ∪ S) (sc (seriesReduce ℓ n ∘ χ) σ) W
+      let W' := fun g => φ.mapMatrix (W g)
+      let M := sc (φ ∘ seriesReduce ℓ n ∘ χ) σ
+      PolynomialComparison p (T ∪ S) M W' ∧ JointEquation p T S M W'
 
 theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Compatible s) :
     ∃ m₀ : ℕ, ∀ m ≥ m₀, ∀ n u (w : Sat k (RatFunc k) (PadicAlgCl ℓ)),
@@ -81,7 +86,7 @@ theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Co
   obtain ⟨W,ow,dt,pol⟩ := data
   refine ⟨W,ow,dt,pol,fun T ft dj nz => ?_⟩
   obtain ⟨c,ec,oc,t⟩ := h m hm T ft dj nz
-  refine ⟨j ∘ c,fun v hv => ?_,fun d σ hσ => ?_⟩
+  refine ⟨j ∘ c,fun v hv => ?_,fun R _ _ φ d σ hσ => ?_⟩
   · have a := B.geometric_twist ec oc v hv
     have alg : IsAlgebraic ℚ (c (frX v)⁻¹ : PadicAlgCl ℓ) := by
       rw [a]
@@ -91,10 +96,25 @@ theorem FrameFamily.twisted_terms [CharP k p] (B : FrameFamily k ℓ r) (hs : Co
       rw [z]
       exact isIntegral_one
     exact (compat _ alg).trans (congrArg s.val a)
-  · have := cut_local_ring ℓ n
-    have := cut_characteristic ℓ n
-    let _ := ((seriesReduce ℓ (n+1)).comp j).toAlgebra
-    exact t _ ⟨1,by rw [pow_one,CharP.cast_eq_zero _ ℓ]⟩ d u σ W hσ ow dt
+  · have := cut_characteristic ℓ n
+    let _ := (φ.comp ((seriesReduce ℓ (n+1)).comp j)).toAlgebra
+    let W' : MRep G (Fin u) R := φ.mapMatrix.toMonoidHom.comp W
+    have om : IsOpenKernelRepresentation ⊤ (InertiaOff₂ S ∪ WildInertiaOver B.chart.p S) W' := by
+      refine ⟨⟨map_one W',fun g _ h _ => map_mul W' g h⟩,?_,fun g hg v => ?_⟩
+      · have ok := ow.2.1
+        simp only [Subgroup.mem_top,true_and] at ok ⊢
+        apply Subgroup.isOpen_mono (H₁ := W.ker) (H₂ := W'.ker) _ ok
+        intro g hg
+        change φ.mapMatrix (W g) = 1
+        rw [MonoidHom.mem_ker.mp hg,map_one]
+      · change φ.mapMatrix (W g) = 1
+        rw [ow.2.2 g hg v,map_one]
+    have det (g : G) : (W' g).det = 1 := by
+      change (φ.mapMatrix (W g)).det = 1
+      rw [← RingHom.map_det,dt,map_one]
+    have nil : IsNilpotent (ℓ : R) :=
+      ⟨1,by rw [pow_one,← map_natCast φ,CharP.cast_eq_zero _ ℓ,map_zero]⟩
+    exact t R nil d u σ W' hσ om det
 
 open Lean in
 run_cmd do

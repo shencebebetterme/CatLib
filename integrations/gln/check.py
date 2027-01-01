@@ -144,10 +144,11 @@ STAGES = {
         "SuccessiveReduction", "ParameterCuts", "FiniteGaloisData", "FiniteComparison",
         "CosetTransfer", "FiniteCocycles", "SplitTrace", "CocycleInverses",
         "FrobeniusMatrix", "EulerPolynomial", "DualMatrix",
-        "WildPolynomial", "PolynomialTerms", "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
-        "DepthTwist", "DepthProportionality", "PairTests",
         "TameTracePowers", "LocalOperators", "LocalPolynomials", "SeriesDeterminants",
         "ReverseFactors", "MatrixRoots", "RingDuality",
+        "WildPolynomial", "PolynomialTerms", "TensorCorrections", "JointDuality",
+        "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
+        "DepthTwist", "DepthProportionality", "PairTests",
     ]),
 }
 FLAGS = [

@@ -33,6 +33,7 @@ theorem ring_duality (h : IsFunctionFieldCharPrimeToEll l p ka K)
     (z : De) (hz : IsUnit (1 - π z.1)) :
     ∃ (S : Finset (PlaceOrbitQuotient H)) (B C' : PlaceOrbitQuotient H → L),
       (∀ o, o ∈ S ↔ o.out ≠ ⊤ ∧ below o.out ∈ Z) ∧
+      (∀ o ∈ S, LocalPair l p o.out π (B o) (C' o)) ∧
       ∀ (R : Type) [CommRing R] [IsLocalRing R] [Algebra 𝓞ₗ R] (d : ℕ)
         (ρ : L →ₐ[𝓞ₗ] Matrix (Fin d) (Fin d) R) (κ κv : GK K → R[X]),
         (∀ g : H, κ g.1⁻¹ = (ρ (π g)).charpolyRev) →
@@ -46,10 +47,10 @@ theorem ring_duality (h : IsFunctionFieldCharPrimeToEll l p ka K)
   obtain ⟨r,hr,m,n,A,U,V,a,u,uv⟩ := dual_matrices (O := 𝓞ₗ) h H Z hH hZ hV De hD π πo πI z hz
     ((Algebra.ofId 𝓞ₗ (PadicAlgClosure₃ l)).mapMatrix.comp (Algebra.leftMulMatrix (MonoidAlgebra.basis G 𝓞ₗ)))
     ((Matrix.map_injective hi).comp (Algebra.leftMulMatrix_injective _))
-  obtain ⟨S,B,C',hS,e⟩ := operator_duality h H Z hH hZ π πo
+  obtain ⟨S,B,C',hS,pair,e⟩ := operator_duality h H Z hH hZ π πo
   have deg (o) (ho : o ∈ S) : 1 ≤ dg p H o.out :=
     (KroneckerEigenvalues.lo h hH ((hS o).mp ho).1).2.1
-  refine ⟨S,B,C',hS,?_⟩
+  refine ⟨S,B,C',hS,pair,?_⟩
   intro R _ _ _ d ρ κ κv hκ hκv
   have t := transfer_duality hi hr ((p^r : ℕ) • A) V S deg B C' (fun b τ => by
     obtain ⟨f,Y,Yv,hf,hm,hy,hv,q,qv⟩ := both_roots h hH hZ hV πo πI z.1
