@@ -140,6 +140,7 @@ STAGES = {
         "SpecializedTwist", "ResidueParameters", "ComparisonCriterion",
         "LargeResidue", "SeriesPlace", "CompatiblePlace",
         "WeilConjugators", "WeilTransports", "ClosedPointTransports", "AugmentedRoots", "NormalizedLifts", "FrobeniusLifts",
+        "AuxiliaryCharacters", "PrimeFrames", "ResidueTests",
     ]),
 }
 FLAGS = [

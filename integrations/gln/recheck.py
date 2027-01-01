@@ -162,6 +162,11 @@ THEOREMS = (
     "Modular.normalized_lifts", "Modular.parameters_exists",
     "Modular.Parameters.lifts", "Modular.Parameters.augmented",
     "Modular.compare_parameters",
+    "Modular.frame_family", "Modular.frameFamily",
+    "Modular.FrameFamily.coprime", "Modular.auxiliary",
+    "Modular.Auxiliary.compared", "Modular.Auxiliary.finite",
+    "Modular.residue_comparisons", "Modular.residue_all_lengths",
+    "Modular.residue_ordered",
 )
 
 
@@ -195,7 +200,8 @@ def main():
                             "integrations.gln.ResidueComparison",
                             "integrations.gln.ComparisonCriterion",
                             "integrations.gln.CompatiblePlace",
-                            "integrations.gln.FrobeniusLifts", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.FrobeniusLifts",
+                            "integrations.gln.ResidueTests", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
