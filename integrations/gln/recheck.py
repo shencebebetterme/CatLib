@@ -132,6 +132,13 @@ THEOREMS = (
     "Modular.weak_bound", "Modular.weak_finite",
     "Modular.weak_bounded", "Modular.weak_all_lengths",
     "Modular.weak_ordered",
+    "Modular.MirabolicPair.deep", "Modular.MirabolicPair.form",
+    "Modular.Specialization.hecke", "Modular.Specialization.equal.scale",
+    "Modular.Compares.approx", "Modular.Compares.realizes",
+    "Modular.Specialization.finsum", "Modular.whittaker_zero",
+    "Modular.series_integral", "Modular.translated_term",
+    "Modular.reduced_whittaker", "Modular.Specialization.root_ne_one",
+    "Modular.reduced_nonzero", "Modular.specialized_form",
 )
 
 
@@ -160,7 +167,8 @@ def main():
                             "integrations.gln.MixedCohomology",
                             "integrations.gln.ModularAutomorphy",
                             "integrations.gln.SameDegreeDensity",
-                            "integrations.gln.WeakMatching", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.WeakMatching",
+                            "integrations.gln.NonvanishingReduction", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",

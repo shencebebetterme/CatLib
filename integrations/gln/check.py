@@ -135,6 +135,7 @@ STAGES = {
         "PrimitiveCollision", "DiskModels", "PrescribedTame",
         "LineValuations", "CleanPlaces", "OrderedLines", "LabelDetection", "MarkedCurves", "QuasiIntegrality",
         "HeckeTranslates", "ConstantTermReduction", "VanishingAverages", "ConstantTermBlocks", "BlockHecke", "CuspidalColumns", "HeckeInduction", "HeckeValueBound", "WeakMatching",
+        "MirabolicDescent", "HeckeSpecialization", "WhittakerPair", "SpecializedConverse", "SpecializedFourier", "IntegralWhittakerSum", "ReducedWhittakerSum", "NonvanishingReduction",
     ]),
 }
 FLAGS = [
