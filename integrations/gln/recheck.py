@@ -194,6 +194,12 @@ THEOREMS = (
     "Modular.psm_identity", "Modular.local_polynomials", "Modular.operator_duality",
     "Modular.series_determinant", "Modular.series_product", "Modular.transfer_series",
     "Modular.transfer_duality",
+    "Modular.reduced_mul", "Modular.reduced_inverse", "Modular.GroupInverse.blocks",
+    "Modular.frobenius_matrix", "Modular.EulerMatrix.specialize", "Modular.opposite_injective",
+    "Modular.GroupInverse.unop", "Modular.transpose_factor", "Modular.EulerMatrix.dual",
+    "Modular.dual_matrices", "Modular.reverse_expand", "Modular.dilate_expand",
+    "Modular.dilate_charpolyRev", "Modular.cyclic_charpolyRev", "Modular.inverse_charpolyRev",
+    "Modular.GroupInverse.reverse", "Modular.GroupInverse.reversal", "Modular.reversal_roots",
 )
 
 
@@ -230,7 +236,8 @@ def main():
                             "integrations.gln.FrobeniusLifts",
                             "integrations.gln.ResidueTests",
                             "integrations.gln.PairTests",
-                            "integrations.gln.SeriesDeterminants",
+                            "integrations.gln.DualMatrix",
+                            "integrations.gln.ReverseFactors",
                             "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",

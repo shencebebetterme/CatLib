@@ -142,10 +142,12 @@ STAGES = {
         "WeilConjugators", "WeilTransports", "ClosedPointTransports", "AugmentedRoots", "NormalizedLifts", "FrobeniusLifts",
         "AuxiliaryCharacters", "PrimeFrames", "ResidueTests",
         "SuccessiveReduction", "ParameterCuts", "FiniteGaloisData", "FiniteComparison",
-        "CosetTransfer", "FiniteCocycles", "SplitTrace", "EulerPolynomial",
+        "CosetTransfer", "FiniteCocycles", "SplitTrace", "CocycleInverses",
+        "FrobeniusMatrix", "EulerPolynomial", "DualMatrix",
         "WildPolynomial", "PolynomialTerms", "FiniteTwisting", "SeriesScalars", "TwistedTerms", "SchurReduction", "SphericalCongruence",
         "DepthTwist", "DepthProportionality", "PairTests",
         "TameTracePowers", "LocalOperators", "LocalPolynomials", "SeriesDeterminants",
+        "ReverseFactors",
     ]),
 }
 FLAGS = [

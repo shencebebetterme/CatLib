@@ -3,7 +3,7 @@ Copyright (c) 2027 shence.
 Authors: shence
 Created: 2027-01-01 12:57:48 +08:00
 -/
-import integrations.gln.SplitTrace
+import integrations.gln.FrobeniusMatrix
 
 /-! # Polynomiality over finite coefficient rings by a split trace formula
 
@@ -25,6 +25,43 @@ variable {l p : ℕ} [Fact l.Prime] {ka K : Type} [Field ka] [Field K] [Algebra 
   {O : Type} [CommRing O] [Algebra O (PadicAlgClosure₃ l)]
   [Algebra ℤ_[l] O] [IsScalarTower ℤ_[l] O (PadicAlgClosure₃ l)]
 
+omit [Algebra ℤ_[l] O] [IsScalarTower ℤ_[l] O (PadicAlgClosure₃ l)] in
+theorem EulerMatrix.specialize (hB : IsFunctionFieldCharPrimeToEll l p ka K)
+    (hi : Function.Injective (algebraMap O (PadicAlgClosure₃ l)))
+    {H : Subgroup (GK K)} {Z : ValuationSubringSet K} (hH : IsOpenGaloisSubgroup₂ H)
+    {G : Type} [Group G] [Finite G] {π : H → MonoidAlgebra O G}
+    {r m : ℕ} (hr : 1 ≤ r) {A : Matrix (Fin m) (Fin m) (MonoidAlgebra O G)}
+    (h : EulerMatrix l p O Z π r A)
+    {R : Type} [CommRing R] [Algebra O R] {d : ℕ}
+    (ρ : MonoidAlgebra O G →ₐ[O] Matrix (Fin d) (Fin d) R) (κ : GK K → R[X])
+    (hκ : ∀ g : H, κ g.1⁻¹ = (ρ (π g)).charpolyRev) :
+    IsLFunctionQuotient p H Z κ (expand _ r (bm ρ.toRingHom ((p^r : ℕ) • A)).charpolyRev) 1 := by
+  have h1 := fundamentalIdentity_holds
+  have hS := DworkTheory.groupRingSeriesDetEqOne_holds
+  obtain ⟨e1, e2⟩ := h1 l p ka K hB H hH
+  obtain ⟨x, hx⟩ : ∃ x : PlaceOrbitQuotient H → H, ∀ o : PlaceOrbitQuotient H, o.out ≠ ⊤ → (x o).1 = fr p H o.out :=
+    ⟨fun o => if h : o.out ≠ ⊤ then ⟨_, (e2 _ h).1⟩ else 1, fun o h => by simp only [dite_eq_left h]⟩
+  have d1 : ∀ o : PlaceOrbitQuotient H, o.out ≠ ⊤ → 1 ≤ dg p H o.out := fun o ho => (e2 _ ho).2.1.1
+  have hf : ∀ n, {o : PlaceOrbitQuotient H | IsPlaceOff Z o.out ∧ dg p H o.out = n}.Finite :=
+    fun n => (e1 n).subset fun o ho => ⟨ho.1.1,ho.2⟩
+  obtain ⟨D,w,w0,hw⟩ := exU _ _ (fun o => π (x o)) hf (fun o ho => d1 o ho.1) m r hr
+    ((p^r : ℕ) • A) 0
+  refine ⟨by simp,fun N => ?_⟩
+  rw [finprod_congr fun o : PlaceOrbitQuotient H => finprod_congr fun ho : IsPlaceOff Z (Quot.out o) ∧ _ => by rw [← hx o ho.1.1,hκ]]
+  have zero : expand R r (ρ.toRingHom 0).charpolyRev = 1 := by simp [Matrix.charpolyRev]
+  rw [← zero]
+  refine (hw R _ ρ.toRingHom).1 ?_ N
+  refine LeadingCoefficient.det_powerSeries_block_matrix_eq_one hS (PadicAlgClosure₃ l)
+    hi D (fun n => w.map (PowerSeries.coeff n)) w0 (fun b τ => (hw _ _ τ.toRingHom).2 ?_) R _ ρ
+  let k := fun g : GK K => if a : g⁻¹ ∈ H then (τ (π ⟨g⁻¹,a⟩)).charpolyRev else 1
+  have eq (g : H) : k g.1⁻¹ = (τ (π g)).charpolyRev := by simp [k,g.2]
+  intro N
+  have q := (h b τ k eq).2 N
+  rw [finprod_congr fun o : PlaceOrbitQuotient H => finprod_congr fun ho : IsPlaceOff Z (Quot.out o) ∧ _ => by rw [← hx o ho.1.1,eq]] at q
+  rw [map_zero,show expand (PadicAlgClosure₃ l) r
+    (0 : Matrix (Fin b) (Fin b) (PadicAlgClosure₃ l)).charpolyRev = 1 by simp [Matrix.charpolyRev]]
+  exact q
+
 theorem euler_polynomial (hB : IsFunctionFieldCharPrimeToEll l p ka K)
     (hi : Function.Injective (algebraMap O (PadicAlgClosure₃ l)))
     (H : Subgroup (GK K)) (Z : ValuationSubringSet K) (hH : IsOpenGaloisSubgroup₂ H)
@@ -37,94 +74,19 @@ theorem euler_polynomial (hB : IsFunctionFieldCharPrimeToEll l p ka K)
     (ρ : MonoidAlgebra O G →ₐ[O] Matrix (Fin d) (Fin d) R) (κ : GK K → R[X])
     (hκ : ∀ g : H, κ g.1⁻¹ = (ρ (π g)).charpolyRev) :
     ∃ P, IsLFunctionQuotient p H Z κ P 1 := by
-  have h1 := fundamentalIdentity_holds
-  have hTM := cocycleTrace_of_invariantCharacters h1 compactMatrixGroup_lemma_holds
-    (invariantCharacters_of_frobeniusOnTower frobeniusOnTower_holds)
-  have hS := DworkTheory.groupRingSeriesDetEqOne_holds
-  have lcπ : IsLocallyConstant π :=
-    (FoxDerivatives.lc π.toHomUnits (by
-      convert πo using 1
-      ext g; exact Units.ext_iff)).comp Units.val
-  obtain ⟨u,hu⟩ := hz.exists_left_inv
-  obtain ⟨J,_,ξ',y',fam⟩ := open_family (O := O) hB H Z hH hZ hV De hD π πo πI
-  let m := Fintype.card J
-  let E := (Fintype.equivFin J).symm
-  let ξ := ξ' ∘ E
-  let y := y' ∘ E
-  let μ := π.comp De.subtype
-  have hξ : UniversalCocycleFamily.Fam l O μ {g : De | g.1.1 ∈ InertiaOff₂ Z} ξ y := by
-    intro a _ _ τ
-    exact ⟨fun i => (fam a τ).1 (E i),fun v hv g =>
-      ((fam a τ).2 v hv g).trans (Fintype.sum_equiv E.symm _ _ (fun j => by simp [ξ,y]))⟩
-  obtain ⟨r, hr, c1, c2, F', hF, c3⟩ := cst hB H hH
-  obtain ⟨F, rfl⟩ : ∃ F : H, F.1 = F' := ⟨⟨_, hF⟩, rfl⟩
-  obtain ⟨e1, e2⟩ := h1 l p ka K hB H hH
-  have hn : De.Normal := ⟨fun g hg h => (hD _).2 ⟨Subtype.prop _, fun x ⟨n, hn, hx⟩ => by
-    have := ((hD g).1 hg).2 (h.1.symm x) ⟨n, hn, by rw [← map_pow, hx]⟩
-    show h.1 (g.1 (h.1.symm x)) = x
-    rw [this, AlgEquiv.apply_symm_apply]⟩⟩
-  let cj : H → De →* De := fun h => (MulAut.conjNormal h : MulAut De).toMonoidHom
-  have cc : ∀ h, Continuous (cj h) := fun h => Continuous.subtype_mk (f := fun g : De => h * g.1 * h⁻¹) (by fun_prop) _
-  obtain ⟨hp, hlp, _, _, -⟩ := id hB
-  have : Fact p.Prime := ⟨hp⟩
-  have : CharP K p := charP_of_injective_algebraMap (algebraMap ka K).injective p
-  obtain ⟨x, hx⟩ : ∃ x : PlaceOrbitQuotient H → H, ∀ o : PlaceOrbitQuotient H, o.out ≠ ⊤ → (x o).1 = fr p H o.out :=
-    ⟨fun o => if h : o.out ≠ ⊤ then ⟨_, (e2 _ h).1⟩ else 1, fun o h => by simp only [dite_eq_left h]⟩
-  have d1 : ∀ o : PlaceOrbitQuotient H, o.out ≠ ⊤ → 1 ≤ dg p H o.out := fun o ho => (e2 _ ho).2.1.1
-  let A := reducedOperator μ ξ y z u (cj F⁻¹) (π F)
-  have hf : ∀ n, {o : PlaceOrbitQuotient H | IsPlaceOff Z o.out ∧ dg p H o.out = n}.Finite :=
-    fun n => (e1 n).subset fun o ho => ⟨ho.1.1,ho.2⟩
-  obtain ⟨D,w,w0,hw⟩ := exU _ _ (fun o => π (x o)) hf (fun o ho => d1 o ho.1) m r hr
-    ((p^r : ℕ) • A) 0
-  refine ⟨expand R r (bm ρ.toRingHom ((p^r : ℕ) • A)).charpolyRev,by simp,fun N => ?_⟩
-  rw [finprod_congr fun o : PlaceOrbitQuotient H => finprod_congr fun ho : IsPlaceOff Z (Quot.out o) ∧ _ => by rw [← hx o ho.1.1,hκ]]
-  have zero : expand R r (ρ.toRingHom 0).charpolyRev = 1 := by simp [Matrix.charpolyRev]
-  rw [← zero]
-  refine (hw R _ ρ.toRingHom).1 ?_ N
-  refine LeadingCoefficient.det_powerSeries_block_matrix_eq_one hS (PadicAlgClosure₃ l)
-    hi D (fun n => w.map (PowerSeries.coeff n)) w0 (fun b τ => (hw _ _ τ.toRingHom).2 ?_) R _ ρ
-  let σ : H →* Matrix _ _ (PadicAlgClosure₃ l) := τ.toMonoidHom.comp π
-  obtain ⟨f,f1,f2⟩ := rc H hH Z σ (lcπ.comp τ) fun g hg => by
-    have t : σ g = 1 := (congrArg τ (πI g hg)).trans (map_one τ)
-    rw [← mul_one (σ g⁻¹),← t,← map_mul,inv_mul_cancel,map_one,t]
-  have f3 : ∀ g : H, du f g = σ g := fun g => by
-    rw [du,← Subgroup.coe_inv,f2,inv_inv,transpose_transpose]
-  refine LogarithmicDerivative.main _ _ (fun o => σ (x o)) (fin_lt _ _ hf) (fun o ho => d1 o ho.1) r hr
-    (fun o ho => c2 _ (e2 _ ho.1).1 _ fun c hc => AffineCurveCorrespondences.frobenius_apply_of_mem_kSet p (e2 _ ho.1).2.1 hc) _ _ fun j hj => ?_
-  have tm := hTM l p ka K hB H Z b f hH hZ hV f1
-  obtain ⟨T',t1,t2⟩ := tm.2 (F ^ j : H) (F ^ j).2 (r * j) r (Nat.mul_pos hr hj) (c3 j) c1
-  obtain ⟨e,he⟩ := zc H Z De hD f (fun g => τ (μ g)) (fun g => (f3 g.1).symm)
-  have := tm.1
-  have := Module.Finite.equiv e
-  have it : ∀ (j : ℕ) (g : De), ((cj F⁻¹)^[j] g).1 = (F ^ j)⁻¹ * g * F ^ j := fun j g => by
-    induction j with
-    | zero => simp
-    | succ j ih => rw [Function.iterate_succ_apply', pow_succ]; simp [cj, mul_assoc] at ih ⊢; simp [ih, mul_assoc]
-  have t3 := reduced_trace hξ (lcπ.comp_continuous continuous_subtype_val)
-    (fun g hg => πI _ hg) z u hu (cj F⁻¹) (cc _) (fun g hg => conj_mem_inertiaOff₂ _ _ hg _)
-    (π F) (fun g => by simp [cj,μ,← map_mul,mul_assoc]) τ j hj (e.conj T') fun v g => by
-    obtain ⟨v,rfl⟩ := e.surjective v
-    rw [LinearEquiv.conj_apply_apply,e.symm_apply_apply,he,he,t1,f3,map_pow,it];rfl
-  rw [LinearMap.trace_conj'] at t3
-  have s2 : bm τ.toRingHom ((p^r : ℕ) • A) =
-      ((p : PadicAlgClosure₃ l) ^ r) • bm τ.toRingHom A := by
-    ext i j
-    rw [← Nat.cast_pow, Nat.cast_smul_eq_nsmul]
-    simp only [bm,of_apply,Matrix.smul_apply,map_nsmul]
-  rw [s2,_root_.smul_pow,trace_smul,smul_eq_mul,← pow_mul,t3,map_zero,zero_pow (by omega : j ≠ 0),
-    trace_zero,zero_sub,← mul_neg,neg_sub]
-  rw [f3,map_pow,sn] at t2
-  change _ = _ * (_ * ((σ F ^ j).trace - _))
-  rw [← mul_assoc,← t2]
-  refine finsum_congr fun o => finsum_congr fun ho => ?_
-  rw [← hx o ho.1.1,← Subgroup.coe_inv,← Subgroup.coe_pow,f2,trace_transpose,inv_pow,inv_inv,map_pow]
+  let _ : Fintype G := Fintype.ofFinite _
+  obtain ⟨r,hr,_,m,A,_,_,e⟩ := frobenius_matrix (O := O) hB H Z hH hZ hV De hD π πo πI z hz
+    ((Algebra.ofId O (PadicAlgClosure₃ l)).mapMatrix.comp (Algebra.leftMulMatrix (MonoidAlgebra.basis G O)))
+    ((Matrix.map_injective hi).comp (Algebra.leftMulMatrix_injective _))
+  exact ⟨_,e.specialize hB hi hH hr ρ κ hκ⟩
 
 open Lean in
 run_cmd do
-  let axioms ← collectAxioms ``euler_polynomial
-  for ax in axioms do
-    unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
-      throwError "euler_polynomial depends on {ax}"
-  logInfo m!"euler_polynomial uses only {axioms}"
+  for name in [``EulerMatrix.specialize,``euler_polynomial] do
+    let axioms ← collectAxioms name
+    for ax in axioms do
+      unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
+        throwError "{name} depends on {ax}"
+    logInfo m!"{name} uses only {axioms}"
 
 end CatLib.Frobenius.Gln.Modular
