@@ -167,6 +167,13 @@ THEOREMS = (
     "Modular.Auxiliary.compared", "Modular.Auxiliary.finite",
     "Modular.residue_comparisons", "Modular.residue_all_lengths",
     "Modular.residue_ordered",
+    "Modular.Specialization.mem_order", "Modular.Specialization.first_val",
+    "Modular.Specialization.equal_of_congruent", "Modular.roots_polynomial",
+    "Modular.in_series_order", "Modular.Parameters.integral",
+    "Modular.Parameters.polynomial", "Modular.tame_open",
+    "Modular.Parameters.finite_data", "Modular.FiniteComparison.local_test",
+    "Modular.FiniteTests.residue", "Modular.finite_residue",
+    "Modular.finite_all_lengths", "Modular.finite_ordered",
 )
 
 
@@ -201,7 +208,8 @@ def main():
                             "integrations.gln.ComparisonCriterion",
                             "integrations.gln.CompatiblePlace",
                             "integrations.gln.FrobeniusLifts",
-                            "integrations.gln.ResidueTests", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.ResidueTests",
+                            "integrations.gln.FiniteComparison", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",
