@@ -139,6 +139,9 @@ THEOREMS = (
     "Modular.series_integral", "Modular.translated_term",
     "Modular.reduced_whittaker", "Modular.Specialization.root_ne_one",
     "Modular.reduced_nonzero", "Modular.specialized_form",
+    "Modular.schur_mem", "Modular.LaurentData.spherical",
+    "Modular.kap_integral", "Modular.normalized_test",
+    "Modular.LocalComparison.form",
 )
 
 
@@ -168,7 +171,8 @@ def main():
                             "integrations.gln.ModularAutomorphy",
                             "integrations.gln.SameDegreeDensity",
                             "integrations.gln.WeakMatching",
-                            "integrations.gln.NonvanishingReduction", "integrations.gln.CompanionUnipotence",
+                            "integrations.gln.NonvanishingReduction",
+                            "integrations.gln.ResidueComparison", "integrations.gln.CompanionUnipotence",
                             "integrations.gln.TameCompanions",
                             "integrations.gln.AffineTameness",
                             "integrations.gln.ParabolicCurve",

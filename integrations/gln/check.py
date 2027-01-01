@@ -136,6 +136,7 @@ STAGES = {
         "LineValuations", "CleanPlaces", "OrderedLines", "LabelDetection", "MarkedCurves", "QuasiIntegrality",
         "HeckeTranslates", "ConstantTermReduction", "VanishingAverages", "ConstantTermBlocks", "BlockHecke", "CuspidalColumns", "HeckeInduction", "HeckeValueBound", "WeakMatching",
         "MirabolicDescent", "HeckeSpecialization", "WhittakerPair", "SpecializedConverse", "SpecializedFourier", "IntegralWhittakerSum", "ReducedWhittakerSum", "NonvanishingReduction",
+        "IntegralSchur", "SphericalIntegrality", "ResidueComparison",
     ]),
 }
 FLAGS = [
