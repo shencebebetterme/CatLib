@@ -104,6 +104,9 @@ THEOREMS = (
     "esnaultGroechenig_of_tame",
     "ComplexPoints.marked_monodromy", "ComplexPoints.marked_tame_refinement",
     "ComplexPoints.marked_tame_braid",
+    "Line.linear_uniformizer", "Line.origin_small",
+    "Line.primitive_collision", "label_coordinates",
+    "turn_model", "prescribed_tame",
 )
 
 
@@ -139,6 +142,7 @@ def main():
                             "integrations.gln.FullRigidityTransfer",
                             "integrations.gln.TameGeometry",
                             "integrations.gln.TameMarkings",
+                            "integrations.gln.PrescribedTame",
                             "integrations.gln.BraidLattices",
                             "integrations.gln.QuasiHopfDegrees", "--", *names],
                            check=True, env=env, cwd=ROOT, stdout=out)

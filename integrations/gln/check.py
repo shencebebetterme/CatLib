@@ -131,6 +131,7 @@ STAGES = {
         "ModularRepresentatives", "ModularSupport", "ModularValues", "ModularEigenvalues", "ModularAutomorphy",
         "TameExponent", "TameRefinement", "TameSystems", "MarkedSystems", "TameGeometry",
         "MarkedMonodromy", "TameMarkings",
+        "PrimitiveCollision", "DiskModels", "PrescribedTame",
     ]),
 }
 FLAGS = [
